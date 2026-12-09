@@ -1,0 +1,305 @@
+@if (!inApp) {
+  <div hlmEmpty class="h-full">
+    <div hlmEmptyHeader>
+      <div hlmEmptyTitle>{{ T.preview.notInApp }}</div>
+      <p hlmEmptyDescription>{{ T.preview.notInAppText }}</p>
+    </div>
+  </div>
+} @else {
+<div [class]="store.focus() ? 'fixed inset-0 z-50 flex flex-col bg-background' : 'flex min-h-0 flex-1 flex-col'">
+  <!-- One line of tools. The case and its words live behind the case button. -->
+  <div class="flex min-h-12 shrink-0 flex-wrap items-center gap-2 border-b px-3 py-2 whitespace-nowrap">
+    <!-- Came from a ticket: one click back to it -->
+    @if (backTo(); as key) {
+      <a hlmBtn variant="ghost" size="sm" class="-ml-1 shrink-0" [href]="'#/tickets/' + key" [attr.aria-label]="'Back to ' + key"><ng-icon name="lucideArrowLeft" />{{ key }}</a>
+      <span class="h-5 w-px shrink-0 bg-zinc-200"></span>
+    }
+    <!-- What you look at: the prototype, the real app on DEV, or both side by side -->
+    <div class="flex rounded-md p-0.5" style="box-shadow: inset 0 0 0 0.5px var(--hair-strong)" role="tablist" [attr.aria-label]="T.preview.view">
+      @for (m of modes; track m.id) {
+        <button class="flex h-7 items-center gap-1.5 rounded-md px-2.5 text-[13px] transition-colors" role="tab" [attr.aria-selected]="mode() === m.id"
+          [class]="mode() === m.id ? 'bg-zinc-900 text-white' : 'text-zinc-500 hover:text-zinc-900'" (click)="setMode(m.id)"><ng-icon [name]="m.icon" size="14" />{{ m.label }}</button>
+      }
+    </div>
+    @if (mode() !== 'real') {
+    <hlm-popover align="start" sideOffset="6">
+      <button hlmPopoverTrigger hlmBtn variant="outline" size="sm" class="max-w-[50vw]" [attr.aria-label]="T.preview.pickCase">
+        <span class="truncate">{{ caseLabel() }}</span><ng-icon name="lucideChevronDown" />
+      </button>
+      <hlm-popover-content *hlmPopoverPortal="let ctx" class="w-[560px] space-y-3">
+        <div class="grid grid-cols-2 gap-3">
+          <div class="grid gap-1">
+            <label hlmLabel class="text-muted-foreground text-xs" for="pv-source">{{ T.preview.source }}</label>
+            <hlm-native-select size="sm" selectId="pv-source" selectClass="w-full" [value]="proto.sourceId()" (valueChange)="pickSource($event)">
+              @for (s of sources; track s.id) { <option hlmNativeSelectOption [value]="s.id">{{ s.name }}</option> }
+            </hlm-native-select>
+          </div>
+          @if (proto.sourceId() === 'ideas') {
+            <div class="col-span-2 grid gap-1 order-first">
+              <label hlmLabel class="text-muted-foreground text-xs" for="pv-idea">{{ W.pick }}</label>
+              <hlm-native-select size="sm" selectId="pv-idea" selectClass="w-full" [value]="proto.idea() ?? ''" (valueChange)="pickIdea($event)">
+                <option hlmNativeSelectOption value="">{{ W.main }}</option>
+                @for (i of ticketIdeas(); track i.branch) { <option hlmNativeSelectOption [value]="i.branch">{{ i.title }} ({{ W.files(i.files.length) }})</option> }
+              </hlm-native-select>
+              @if (!ticketIdeas().length) { <p class="text-muted-foreground text-xs">{{ W.none }}</p> }
+            </div>
+          }
+          <div class="grid gap-1">
+            <label hlmLabel class="text-muted-foreground text-xs" for="pv-size">{{ T.preview.size }}</label>
+            <hlm-native-select size="sm" selectId="pv-size" selectClass="w-full" [value]="sizeId()" (valueChange)="sizeId.set($event ?? 'fill')">
+              @for (s of sizes; track s.id) { <option hlmNativeSelectOption [value]="s.id">{{ s.name }}</option> }
+            </hlm-native-select>
+          </div>
+          <div class="col-span-2 grid gap-1">
+            <label hlmLabel class="text-muted-foreground text-xs" for="pv-ticket">{{ T.preview.ticket }}</label>
+            <hlm-native-select size="sm" selectId="pv-ticket" selectClass="w-full" [value]="ticketId()" (valueChange)="pickTicket($event)">
+              <option hlmNativeSelectOption value="">{{ T.preview.noTicket }}</option>
+              @for (g of byModule(); track g[0]) {
+                <optgroup hlmNativeSelectOptGroup [label]="g[0]">
+                  @for (t of g[1]; track t.id) { <option hlmNativeSelectOption [value]="t.id">{{ t.id }} {{ t.title }}</option> }
+                </optgroup>
+              }
+            </hlm-native-select>
+          </div>
+          <div class="col-span-2 grid gap-1">
+            <label hlmLabel class="text-muted-foreground text-xs" for="pv-ac">{{ T.preview.ac }}</label>
+            <hlm-native-select size="sm" selectId="pv-ac" selectClass="w-full" [value]="acId()" (valueChange)="pickAc($event)" [disabled]="!ticket()">
+              @for (a of ticket()?.acceptanceCriteria ?? []; track a.id) {
+                <option hlmNativeSelectOption [value]="a.id" [disabled]="a.buildStatus === 'todo'">{{ acLabel(a) }}</option>
+              }
+            </hlm-native-select>
+          </div>
+          <div class="col-span-2 grid gap-1">
+            <label hlmLabel class="text-muted-foreground text-xs" for="pv-persona">{{ T.preview.persona }}</label>
+            <hlm-native-select size="sm" selectId="pv-persona" selectClass="w-full" [value]="personaFixed() ? 'case' : persona()" (valueChange)="pickPersona($event)" [disabled]="personaFixed()">
+              @if (personaFixed()) {
+                <option hlmNativeSelectOption value="case">{{ T.preview.asCase(casePersona()?.name ?? '') }}</option>
+              } @else {
+                <option hlmNativeSelectOption value="case">{{ T.preview.personaDefault }}</option>
+                @for (p of personas; track p.id) { <option hlmNativeSelectOption [value]="p.id">{{ p.name }}, {{ p.role }}</option> }
+              }
+            </hlm-native-select>
+            @if (personaFixed()) { <p class="text-muted-foreground text-xs">{{ T.preview.personaFixed }}</p> }
+          </div>
+        </div>
+        @if (ac(); as a) {
+          <div class="bg-muted/50 max-h-48 space-y-1 overflow-y-auto rounded-md p-3 text-sm">
+            <p><span class="font-medium">{{ a.id }}</span> {{ acText(a) }}</p>
+            @if (a.howToTest.expectedResult) { <p class="text-muted-foreground"><span class="font-medium">{{ T.preview.expected }}:</span> {{ a.howToTest.expectedResult }}</p> }
+          </div>
+        }
+        <p class="text-muted-foreground text-xs">{{ proto.source().name }}: {{ proto.source().note }}</p>
+      </hlm-popover-content>
+    </hlm-popover>
+
+    }
+    @if (page().gate && mode() !== 'real') {
+      <span class="inline-flex items-center gap-1 text-xs text-amber-800" [attr.title]="T.preview.gate"><ng-icon name="lucideKeyRound" size="14" />{{ T.preview.gateShort }}</span>
+    }
+    @if (scale() < 1) { <span class="text-muted-foreground text-xs">{{ T.preview.scaled(scale()) }}</span> }
+    <!-- Ideas: which idea is in place, what the idea server is doing, and when an idea no longer fits -->
+    @if (proto.sourceId() === 'ideas' && mode() !== 'real') {
+      @let st = ideas.state();
+      <span class="inline-flex max-w-56 shrink-0 items-center gap-1.5 rounded-md border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-xs text-indigo-900" [attr.title]="st.note || ideaTitle() || W.main">
+        <ng-icon name="lucideGitBranch" size="12" class="shrink-0" />
+        <span class="truncate">{{ st.status === 'starting' ? W.starting : st.status === 'switching' ? W.switching : st.status === 'failed' || st.status === 'off' ? W.failed : (ideaTitle() ?? W.mainShort) }}</span>
+      </span>
+      @if (st.note) { <span class="inline-flex min-w-0 max-w-64 items-center gap-1 text-xs text-amber-800" [attr.title]="st.note"><ng-icon name="lucideTriangleAlert" size="12" class="shrink-0" /><span class="truncate">{{ st.note }}</span></span> }
+    }
+
+    <div class="ml-auto flex items-center gap-3">
+      @if (mode() !== 'real') {
+        <button hlmBtn [variant]="pointOn() ? 'default' : 'outline'" size="sm" (click)="pointOn.set(!pointOn())" [attr.aria-pressed]="pointOn()" [attr.title]="P.toggleHint"><ng-icon name="lucideCrosshair" />{{ P.toggle }}</button>
+      }
+      <label class="flex items-center gap-2 text-sm"><hlm-switch [checked]="ownersOn()" (checkedChange)="ownersOn.set($event)" aria-label="Show owners" />{{ T.preview.owners }}</label>
+      @if (ownersOn()) {
+        <label class="flex items-center gap-2 text-sm"><hlm-switch [checked]="libraryOn()" (checkedChange)="libraryOn.set($event)" aria-label="NDBX pieces too" />{{ T.preview.libraryShort }}</label>
+      }
+      <label class="flex items-center gap-2 text-sm" [attr.title]="T.preview.toolsHint"><hlm-switch [checked]="toolsOn()" (checkedChange)="toolsOn.set($event)" aria-label="Prototype tools" />{{ T.preview.tools }}</label>
+      @if (tooBig()) {
+        <button hlmBtn variant="outline" size="sm" (click)="zoom.set(zoom() === 'fit' ? 'actual' : 'fit')">{{ zoom() === 'fit' ? T.preview.actual : T.preview.fit }}</button>
+      }
+      <button hlmBtn variant="ghost" size="sm" (click)="reload()" [attr.aria-label]="T.preview.reload" [attr.title]="T.preview.reload"><ng-icon name="lucideRotateCw" /></button>
+      <button hlmBtn variant="ghost" size="sm" (click)="openOutside()" [attr.aria-label]="T.preview.openBrowser" [attr.title]="T.preview.openBrowser"><ng-icon name="lucideExternalLink" /></button>
+      <button hlmBtn [variant]="store.focus() ? 'default' : 'outline'" size="sm" (click)="store.focus.set(!store.focus())">
+        <ng-icon [name]="store.focus() ? 'lucideMinimize2' : 'lucideMaximize2'" />{{ store.focus() ? T.preview.exitFull : T.preview.full }}
+      </button>
+    </div>
+  </div>
+
+  <!-- The stage: the prototype at its real size, everything else lies over it; the real app beside it when asked -->
+  <div class="relative flex min-h-0 flex-1">
+  <div class="relative min-w-0 flex-1" [class.hidden]="mode() === 'real'">
+    @if (mode() === 'both') {
+      <div class="absolute inset-x-0 top-0 z-30 flex h-8 items-center gap-2 bg-white px-3 text-[13px]" style="border-bottom: 0.5px solid var(--hair)">
+        <span class="loom-dot bg-indigo-500"></span><span class="font-medium text-zinc-900">{{ T.preview.protoPane }}</span><span class="text-zinc-400">{{ proto.source().name }}</span>
+      </div>
+    }
+    <div #viewport class="bg-muted/40 absolute inset-0 overflow-auto" [class.top-8]="mode() === 'both'">
+      @if (proto.error(); as err) {
+        <div class="relative z-10 p-6">
+          <div hlmAlert variant="destructive">
+            <ng-icon name="lucideOctagonX" />
+            <h4 hlmAlertTitle>{{ T.preview.failed }}</h4>
+            <div hlmAlertDescription>{{ err }}</div>
+            <div hlmAlertAction class="flex gap-2">
+              <button hlmBtn size="sm" variant="outline" (click)="pickSource(proto.sourceId())">{{ T.preview.retry }}</button>
+              @if (proto.sourceId() === 'local') { <button hlmBtn size="sm" (click)="pickSource('main')">{{ T.preview.useMain }}</button> }
+            </div>
+          </div>
+        </div>
+      }
+      <div class="relative mx-auto bg-white" [class.invisible]="!!proto.error()" [class.shadow-sm]="sizeId() !== 'fill'" [style.width.px]="frame().w" [style.height.px]="frame().h">
+        <div #frameHost class="h-full w-full"></div>
+
+        @if (ownersOn()) {
+          <div class="pointer-events-none absolute inset-0">
+            @for (s of shown(); track trackRow(s)) {
+              <div class="absolute rounded-md border-2 transition-opacity" [class]="s.layer.box"
+                [class.opacity-20]="hover() && hover() !== s.key && !(hover() === 'lib' && s.library)"
+                [style.left.px]="s.x" [style.top.px]="s.y" [style.width.px]="s.w" [style.height.px]="s.h">
+                @if (!s.library) {
+                  <span class="absolute top-0 left-0 inline-flex max-w-full items-center gap-1 truncate rounded-br px-2 py-0.5 text-xs leading-4 font-medium" [class]="s.layer.chip">
+                    @if (s.layer.locked) { <ng-icon name="lucideLock" size="10" /> }{{ s.layer.code }} {{ s.layer.name }}
+                  </span>
+                }
+              </div>
+            }
+          </div>
+        }
+        @if (pointOn()) {
+          <div class="pointer-events-none absolute inset-0">
+            @if (pointBox(); as b) {
+              <div class="absolute rounded-sm border-2 border-indigo-600 bg-indigo-500/5" [style.left.px]="b.x * scale()" [style.top.px]="b.y * scale()" [style.width.px]="b.w * scale()" [style.height.px]="b.h * scale()">
+                <span class="absolute -top-5 left-0 rounded-sm bg-indigo-700 px-1.5 text-xs leading-5 whitespace-nowrap text-white">{{ b.label }}</span>
+              </div>
+            }
+            @if (pointed(); as id) {
+              <div class="absolute rounded-sm border-2 border-indigo-700" [style.left.px]="id.picked.box.x * scale()" [style.top.px]="id.picked.box.y * scale()" [style.width.px]="id.picked.box.w * scale()" [style.height.px]="id.picked.box.h * scale()"></div>
+            }
+          </div>
+        }
+        @if (loading()) { <div class="bg-background/70 absolute inset-0 grid place-items-center text-sm">{{ T.preview.loading }}</div> }
+        @if (failed(); as why) {
+          <div class="bg-background absolute inset-0 grid place-items-center p-6">
+            <div hlmEmpty>
+              <div hlmEmptyHeader><div hlmEmptyTitle>{{ T.preview.failed }}</div><p hlmEmptyDescription>{{ T.preview.failedText(why) }}</p></div>
+              <button hlmBtn size="sm" (click)="reload()">{{ T.preview.retry }}</button>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    @if (pointOn() && !pointed()) {
+      <div class="bg-background absolute top-3 left-1/2 z-20 -translate-x-1/2 rounded-md border px-3 py-1.5 text-sm shadow">{{ P.hint }}</div>
+    }
+    <!-- Point: what the designer clicked, all of it, in one place -->
+    @if (pointed(); as id) {
+      <aside class="bg-background absolute inset-y-0 right-0 z-20 w-80 overflow-y-auto border-l shadow-2xl" [attr.aria-label]="P.title">
+        <div class="flex items-start gap-2 border-b px-4 py-3">
+          <div class="min-w-0 flex-1 space-y-1">
+            <h2 class="text-sm font-semibold">{{ P.title }}</h2>
+            <p class="text-muted-foreground truncate text-xs">&lt;{{ id.picked.tag }}&gt;@if (id.picked.text) { "{{ id.picked.text }}" }</p>
+          </div>
+          <button hlmBtn variant="ghost" size="sm" (click)="pointed.set(null)" [attr.aria-label]="P.close" [attr.title]="P.close"><ng-icon name="lucideX" /></button>
+        </div>
+        <section class="border-b px-4 py-3">
+          <span class="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs leading-4 font-medium" [class]="id.layer.chip">
+            @if (id.layer.locked) { <ng-icon name="lucideLock" size="10" /> }{{ id.layer.code }} {{ id.layer.name }}
+          </span>
+          <p class="text-muted-foreground mt-1 text-xs">{{ id.layer.can }}</p>
+          <p class="mt-1 text-xs"><span class="font-medium">{{ P.owner }}:</span> {{ id.owner.owner }}</p>
+        </section>
+        <section class="space-y-2 border-b px-4 py-3 text-sm">
+          @if (id.component; as c) {
+            <div><span class="text-muted-foreground text-xs">{{ P.drawnBy }}</span><div class="font-medium">&lt;{{ c.tag }}&gt;</div></div>
+            <div><span class="text-muted-foreground text-xs">{{ P.files }}</span>
+              @for (f of [c.files.html, c.files.scss, c.files.ts]; track $index) { @if (f) { <div class="truncate font-mono text-xs" [attr.title]="f">{{ f.split('/').pop() }}</div> } }
+              @if (c.files.html; as h) { <div class="text-muted-foreground truncate text-xs" [attr.title]="h">{{ h.split('/').slice(0, -1).join('/') }}</div> }
+            </div>
+            @if (id.within.length) { <div><span class="text-muted-foreground text-xs">{{ P.inside }}</span><div class="font-mono text-xs">{{ id.within.join(' › ') }}</div></div> }
+          } @else {
+            <p class="text-muted-foreground text-xs">{{ P.noComponent }}</p>
+          }
+          @if (id.library) { <div><span class="text-muted-foreground text-xs">{{ P.library }}</span><div class="font-mono text-xs">{{ id.library }} <span class="text-muted-foreground font-sans">({{ layers.library.code }})</span></div></div> }
+        </section>
+        <section class="border-b px-4 py-3">
+          <h3 class="text-muted-foreground mb-2 text-xs">{{ P.styles }}</h3>
+          <ul class="space-y-1">
+            @for (st of id.picked.styles; track st.prop) {
+              <li class="text-xs"><div class="flex justify-between gap-2"><span class="text-muted-foreground">{{ st.prop }}</span><span class="font-mono">{{ st.value }}</span></div>
+                @if (st.tokens.length) { <div class="truncate font-mono text-indigo-700" [attr.title]="st.tokens.join(', ')">{{ st.tokens.join(', ') }}</div> }
+              </li>
+            }
+          </ul>
+          @if (id.raw.length) { <p class="mt-2 text-xs text-amber-800">{{ P.rawNote(id.raw.length) }}</p> }
+        </section>
+        <div class="px-4 py-3">
+          <button hlmBtn size="sm" class="w-full" (click)="tellAbout(id)"><ng-icon name="lucideBot" />{{ P.tell }}</button>
+        </div>
+      </aside>
+    }
+    <!-- Who owns what: lies over the right edge, never squeezes the prototype -->
+    @if (showList()) {
+      <aside class="bg-background absolute inset-y-0 right-0 z-20 w-80 overflow-y-auto border-l shadow-2xl" [attr.aria-label]="T.preview.onScreen">
+        <div class="flex items-start gap-2 border-b px-4 py-3">
+          <div class="flex-1 space-y-1">
+            <h2 class="text-sm font-semibold">{{ T.preview.onScreen }}</h2>
+            <p class="text-muted-foreground text-xs">{{ T.preview.onScreenHint }}</p>
+          </div>
+          <button hlmBtn variant="ghost" size="sm" (click)="listOpen.set(false)" [attr.aria-label]="T.preview.hideList" [attr.title]="T.preview.hideList"><ng-icon name="lucideX" /></button>
+        </div>
+        @for (g of rows().groups; track g.layer.id) {
+          <section class="border-b px-4 py-3">
+            <span class="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs leading-4 font-medium" [class]="g.layer.chip">
+              @if (g.layer.locked) { <ng-icon name="lucideLock" size="10" /> }{{ g.layer.code }} {{ g.layer.name }}
+            </span>
+            <p class="text-muted-foreground mt-1 mb-2 text-xs">{{ g.layer.can }}</p>
+            <ul class="space-y-1">
+              @for (s of g.items; track s.key) {
+                <li class="hover:bg-muted rounded-md px-2 py-2 text-sm" (mouseenter)="hover.set(s.key)" (mouseleave)="hover.set(null)" (focusin)="hover.set(s.key)" (focusout)="hover.set(null)" tabindex="0">
+                  <div class="font-medium">{{ s.name }}@if (s.label) { <span class="text-muted-foreground font-normal">: {{ s.label }}</span> }</div>
+                  <div class="flex items-center gap-2"><span class="text-muted-foreground min-w-0 flex-1 text-xs">{{ s.owner.owner }}</span>
+                    <button hlmBtn variant="ghost" size="sm" class="h-6 px-2 text-xs" (click)="askAbout(s)" [attr.aria-label]="T.preview.askAbout(s.name)"><ng-icon name="lucideBot" size="12" />{{ T.preview.ask }}</button></div>
+                  @if (hover() === s.key) {
+                    <div class="text-muted-foreground pt-1 text-xs"><span class="font-medium">{{ T.preview.from }}:</span> {{ s.owner.source }}</div>
+                    @if (s.owner.note) { <div class="pt-1 text-xs text-amber-800">{{ s.owner.note }}</div> }
+                  }
+                </li>
+              }
+            </ul>
+          </section>
+        } @empty {
+          <p class="text-muted-foreground px-4 py-3 text-sm">{{ T.preview.noBoxes }}</p>
+        }
+        @if (rows().lib.length) {
+          <section class="border-b px-4 py-3" (mouseenter)="hover.set('lib')" (mouseleave)="hover.set(null)">
+            <span class="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs leading-4 font-medium" [class]="layers.library.chip"><ng-icon name="lucideLock" size="10" />{{ layers.library.code }} {{ layers.library.name }}</span>
+            <p class="pt-2 text-sm font-medium">{{ T.preview.pieces(rows().lib.length) }}</p>
+            <p class="text-muted-foreground text-xs">{{ layers.library.can }}</p>
+          </section>
+        }
+      </aside>
+    } @else if (ownersOn() && !store.chatOpen()) {
+      <button hlmBtn size="sm" variant="outline" class="bg-background absolute top-3 right-3 z-20 shadow" (click)="listOpen.set(true)">{{ T.preview.showList }}</button>
+    }
+  </div>
+  <!-- The real app on DEV: its own login and cookies; nothing from it is saved by Loom -->
+  <div class="relative min-w-0 flex-1 bg-white" [class.hidden]="mode() === 'proto'" [style.border-left]="mode() === 'both' ? '0.5px solid var(--hair-strong)' : null">
+    <div class="flex h-8 items-center gap-2 bg-white px-3 text-[13px]" style="border-bottom: 0.5px solid var(--hair)">
+      <span class="loom-dot shrink-0 bg-amber-500"></span><span class="shrink-0 whitespace-nowrap font-medium text-zinc-900">{{ T.preview.realPane }}</span><span class="min-w-0 truncate text-zinc-400">{{ realHost() }}</span>
+      <span class="loom-chip loom-tone-need ml-2 shrink-0 whitespace-nowrap">{{ T.preview.realData }}</span>
+      <span class="ml-auto flex shrink-0 items-center gap-1 whitespace-nowrap">
+        @if (realLoading()) { <span class="text-zinc-400">{{ T.preview.realLoading }}</span> }
+        <button hlmBtn variant="ghost" size="icon-sm" (click)="realReload()" [attr.aria-label]="T.preview.reload" [attr.title]="T.preview.reload"><ng-icon name="lucideRotateCw" /></button>
+      </span>
+    </div>
+    <div #realHostEl class="absolute inset-x-0 top-8 bottom-0"></div>
+    @if (realFailed(); as why) {
+      <div class="absolute inset-x-0 top-8 bottom-0 grid place-items-center bg-white p-6"><div class="max-w-sm space-y-2 text-center"><p class="text-sm font-medium">{{ T.preview.realFailed }}</p><p class="loom-hint">{{ why }}</p><button hlmBtn size="sm" variant="outline" (click)="realReload()">{{ T.preview.retry }}</button></div></div>
+    }
+  </div>
+  </div>
+</div>
+}

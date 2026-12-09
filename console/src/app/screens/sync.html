@@ -1,0 +1,449 @@
+<div class="loom-page" data-sync>
+  <div class="flex flex-wrap items-start gap-3">
+    <div class="min-w-0 flex-1 space-y-1">
+      <h1 class="loom-title">{{ G.title }}</h1>
+      <p class="loom-sub">{{ G.sub }}</p>
+    </div>
+    <span class="loom-hint flex items-center gap-2 pt-2 text-xs tabular-nums" data-sync-checked>
+      @if (git.fetching()) { <ng-icon name="lucideLoaderCircle" size="13" class="animate-spin" />{{ G.checking }} }
+      @else { {{ s()?.fetchedAt ? G.checked(since(s()!.fetchedAt!)) : G.never }} }
+    </span>
+    <button hlmBtn size="sm" variant="outline" (click)="git.fetch()" [disabled]="git.fetching() || !s()?.ok" data-sync-fetch><ng-icon name="lucideRotateCw" [class.animate-spin]="git.fetching()" />{{ G.fetch }}</button>
+    <a hlmBtn size="sm" variant="outline" href="#/sync/clone" data-sync-clone-open><ng-icon name="lucideCloudDownload" />{{ G.clone }}</a>
+    @if (s()?.ok) { <button hlmBtn size="sm" (click)="openPush()" data-sync-push-open><ng-icon name="lucideUpload" />{{ G.pushTo }}</button> }
+  </div>
+
+  @if (note(); as n) {
+    <div class="loom-inset flex items-start gap-2 text-[13px]" [class.text-red-800]="!n.ok" data-sync-note>
+      <ng-icon [name]="n.ok ? 'lucideCheck' : 'lucideCircleAlert'" size="15" class="mt-0.5 shrink-0" />
+      <span class="min-w-0 flex-1">{{ n.text }}</span>
+      <button hlmBtn size="icon-xs" variant="ghost" (click)="note.set(null)" aria-label="Dismiss"><ng-icon name="lucideX" /></button>
+    </div>
+  }
+
+  @if (first(); as f) {
+    <section class="loom-card p-6" data-first-run>
+      <div class="mb-1 flex items-center gap-2"><ng-icon name="lucideCheck" size="16" class="text-emerald-700" /><h2 class="loom-section-title flex-1">{{ G.first.title(projectName()) }}</h2>
+        <button hlmBtn size="xs" variant="ghost" (click)="doneFirst()">{{ G.first.done }}</button></div>
+      <p class="loom-hint mb-4 text-[13px]">{{ G.first.sub }}</p>
+      <div class="space-y-1.5">
+        @if (f.install) {
+          <div class="loom-inset flex flex-wrap items-center gap-3 !py-3">
+            <span class="min-w-0 flex-1"><span class="block text-sm font-medium">{{ G.first.install }}</span><span class="loom-hint block text-xs tabular-nums">{{ f.install }} · {{ G.first.installWhy }}</span></span>
+            @if (firstConfirm() === 'install') {
+              <span class="text-xs text-amber-800">{{ G.first.installConfirm }}</span>
+              <button hlmBtn size="xs" (click)="runFirst(f.install)" data-first-install-go>{{ G.first.runIt }}</button>
+              <button hlmBtn size="xs" variant="outline" (click)="firstConfirm.set('')">{{ G.sheet.cancel }}</button>
+            } @else { <button hlmBtn size="xs" variant="outline" (click)="firstConfirm.set('install')" data-first-install><ng-icon name="lucideSquareTerminal" />{{ G.first.inTerminal }}</button> }
+          </div>
+        }
+        @if (f.start) {
+          <div class="loom-inset flex items-center gap-3 !py-3">
+            <span class="min-w-0 flex-1"><span class="block text-sm font-medium">{{ G.first.start }}</span><span class="loom-hint block text-xs tabular-nums">{{ f.start }}</span></span>
+            <button hlmBtn size="xs" variant="outline" (click)="runFirst(f.start)"><ng-icon name="lucideSquareTerminal" />{{ G.first.inTerminal }}</button>
+          </div>
+        }
+        <div class="loom-inset flex items-center gap-3 !py-3">
+          <span class="min-w-0 flex-1 text-[13px]">{{ f.loomProject ? G.first.loomYes : G.first.loomNo }}</span>
+        </div>
+        @if (f.claude) { <div class="loom-inset !py-3 text-[13px]">{{ G.first.claude }}</div> }
+      </div>
+    </section>
+  }
+
+  @if (!s()) {
+    <p class="loom-hint">{{ G.checking }}</p>
+  } @else if (!s()!.ok) {
+    <div class="loom-card p-6 text-sm">{{ s()!.repo ? G.notGit : G.noRepo }}</div>
+  } @else {
+    @let snap = s()!;
+    <div class="grid gap-4 xl:grid-cols-2">
+      <!-- This machine: branch, what is not committed, the last commits, the checks -->
+      <section class="loom-card p-6" data-sync-machine>
+        <div class="mb-3 flex items-center gap-2">
+          <ng-icon name="lucideMonitor" size="16" class="loom-icon" />
+          <h2 class="loom-section-title flex-1">{{ G.machine }}</h2>
+        </div>
+        <div class="loom-facts loom-facts-tight">
+          <span class="loom-fact-label">{{ G.branch }}</span>
+          <div class="relative">
+            <button class="loom-chip" (click)="branchOpen.set(!branchOpen())" [attr.aria-expanded]="branchOpen()" [disabled]="busy() === 'switch'" data-sync-branch>
+              <ng-icon name="lucideGitBranch" size="13" />{{ snap.branch }}<ng-icon name="lucideChevronDown" size="13" />
+            </button>
+            @if (branchOpen()) {
+              <div class="bg-popover absolute top-8 left-0 z-30 max-h-80 w-72 overflow-y-auto rounded-xl border p-1 shadow-lg" role="menu">
+                <div class="loom-eyebrow px-2 pt-1.5 pb-1">{{ G.localBranches }}</div>
+                @for (b of snap.local ?? []; track b.name) {
+                  <button class="loom-row" role="menuitem" (click)="switchTo(b.name)" [attr.aria-current]="b.name === snap.branch ? 'true' : null" [attr.data-branch]="b.name">
+                    <span class="min-w-0 flex-1 truncate">{{ b.name }}</span>@if (b.name === snap.branch) { <ng-icon name="lucideCheck" size="14" /> }
+                  </button>
+                }
+                @if (remoteOnly().length) {
+                  <div class="loom-eyebrow px-2 pt-2 pb-1">{{ G.remoteBranches }}</div>
+                  @for (b of remoteOnly(); track b) { <button class="loom-row" role="menuitem" (click)="switchTo(b)"><span class="min-w-0 flex-1 truncate">{{ b }}</span></button> }
+                }
+              </div>
+            }
+          </div>
+          <span class="loom-fact-label">{{ G.notCommitted }}</span>
+          <span class="text-sm" data-sync-dirty>
+            @if (snap.changes?.length) {
+              {{ G.changes(snap.changes!.length) }}
+              @for (k of kindCounts(); track k[0]) { <span class="loom-hint ml-2 text-xs">{{ G.kinds[k[0]] }} {{ k[1] }}</span> }
+            } @else { <span class="loom-hint">{{ G.clean }}</span> }
+          </span>
+          <span class="loom-fact-label">{{ G.gate }}</span>
+          <span class="text-sm" [class]="gateText().tone === 'ok' ? 'text-emerald-800' : gateText().tone === 'bad' ? 'text-red-800' : 'loom-hint'">{{ gateText().text }}</span>
+        </div>
+
+        @if (groups().length) {
+          <div class="mt-4 space-y-1.5">
+            @for (g of groups(); track g.area) {
+              <div class="loom-inset !p-0">
+                <button class="flex w-full items-center gap-2 px-3 py-2 text-left text-[13px]" (click)="openArea.set(openArea() === g.area ? null : g.area)" [attr.aria-expanded]="openArea() === g.area">
+                  <span class="min-w-0 flex-1 font-medium">{{ g.area }}</span><span class="loom-count-pill">{{ g.files.length }}</span>
+                  <ng-icon name="lucideChevronDown" size="14" class="loom-icon transition-transform" [class.rotate-180]="openArea() === g.area" />
+                </button>
+                @if (openArea() === g.area) {
+                  <ul class="space-y-0.5 px-3 pb-2">
+                    @for (f of g.files.slice(0, 60); track f.file) {
+                      <li class="flex items-center gap-2 text-xs"><span class="w-16 shrink-0" [class]="f.kind === 'conflict' ? 'text-red-700' : 'loom-hint'">{{ G.kinds[f.kind] }}</span><span class="min-w-0 flex-1 truncate tabular-nums" [attr.title]="f.file">{{ f.file }}</span></li>
+                    }
+                  </ul>
+                }
+              </div>
+            }
+          </div>
+        }
+
+        <div class="mt-6 mb-2 text-xs font-medium" style="color: var(--ink-3)">{{ G.lastCommits }}</div>
+        <ul class="space-y-1.5">
+          @for (c of snap.commits ?? []; track c.sha) {
+            <li class="flex items-baseline gap-2 text-[13px]">
+              <span class="loom-hint w-16 shrink-0 tabular-nums text-xs">{{ c.sha }}</span>
+              @if (headline(c.subject).kind) { <span class="loom-chip !h-5 !px-2 !text-[11px]">{{ headline(c.subject).kind }}</span> }
+              <span class="min-w-0 flex-1 truncate" [attr.title]="c.subject">{{ headline(c.subject).text }}</span>
+              <span class="loom-hint shrink-0 text-xs">{{ ago(c.date) }}</span>
+            </li>
+          }
+        </ul>
+      </section>
+
+      <!-- Every remote, named by what it is -->
+      <div class="space-y-4">
+        @for (r of snap.remotes ?? []; track r.name) {
+          <section class="loom-card p-6" [attr.data-remote]="r.name">
+            <div class="mb-3 flex flex-wrap items-center gap-2">
+              <h2 class="loom-section-title">{{ r.label }}</h2>
+              <span class="loom-chip !h-5 !px-2 !text-[11px]" [class]="'loom-tone-' + tagOf(r).tone"><ng-icon [name]="tagOf(r).icon" size="11" />{{ tagOf(r).label }}</span>
+              @if (r.tracked) { <span class="loom-hint text-xs">{{ G.tracks }}</span> }
+              <span class="flex-1"></span>
+              @if (r.web) { <a hlmBtn size="xs" variant="ghost" [href]="r.web" target="_blank" rel="noopener"><ng-icon name="lucideExternalLink" />{{ G.open }}</a> }
+            </div>
+            <p class="loom-hint mb-3 truncate text-xs tabular-nums" [attr.title]="r.url">{{ r.name }} · {{ r.url }}</p>
+            <div class="space-y-1.5">
+              <div class="loom-inset flex items-center gap-3 !py-2.5" data-remote-current>
+                <span class="min-w-0 flex-1 text-[13px]">{{ G.thisBranch(snap.branch ?? '') }}</span>
+                @if (!r.current) { <span class="loom-hint text-[13px]">{{ G.notThere }}</span> }
+                @else if (!r.current.ahead && !r.current.behind) { <span class="text-[13px] text-emerald-800">{{ G.upToDate }}</span> }
+                @else {
+                  @if (r.current.ahead) { <span class="loom-count-pill is-you !ml-0 !inline-flex gap-1 !px-2" data-ahead><ng-icon name="lucideArrowUp" size="11" />{{ G.toPush(r.current.ahead) }}</span> }
+                  @if (r.current.behind) { <span class="loom-count-pill !ml-0 !inline-flex gap-1 !px-2" data-behind><ng-icon name="lucideArrowDown" size="11" />{{ G.toPull(r.current.behind) }}</span> }
+                }
+              </div>
+              @if (r.main) {
+                <div class="loom-inset flex items-center gap-3 !py-2.5">
+                  <span class="min-w-0 flex-1 text-[13px]">{{ G.mainLine(r.main.branch) }}</span>
+                  @if (!r.main.ahead && !r.main.behind) { <span class="text-[13px] text-emerald-800">{{ G.upToDate }}</span> }
+                  @if (r.main.ahead) { <span class="loom-hint text-xs">{{ G.toPush(r.main.ahead) }}</span> }
+                  @if (r.main.behind) { <span class="loom-hint text-xs">{{ G.toPull(r.main.behind) }}</span> }
+                </div>
+              }
+            </div>
+            <div class="mt-3 flex flex-wrap items-center gap-2">
+              <span class="loom-hint min-w-0 flex-1 truncate text-xs">
+                @if (r.fetch && !r.fetch.ok) { <span class="text-amber-800">{{ G.cantReach }}: {{ r.fetch.message }}</span> }
+                @else if (r.fetch) { {{ G.checked(since(r.fetch.at)) }} }
+              </span>
+              @if (r.current?.behind) { <button hlmBtn size="sm" variant="outline" (click)="pull(r)" [disabled]="!!busy()" data-pull><ng-icon [name]="busy() === 'pull:' + r.name ? 'lucideLoaderCircle' : 'lucideArrowDown'" [class.animate-spin]="busy() === 'pull:' + r.name" />{{ G.pull }}</button> }
+              <button hlmBtn size="sm" variant="outline" (click)="openPush(r)" data-push-here><ng-icon name="lucideUpload" />{{ G.pushHere }}</button>
+            </div>
+          </section>
+        }
+      </div>
+    </div>
+
+    <!-- The prototype's workspace: is each frozen version and idea on each remote -->
+    <section class="loom-card p-6" data-sync-workspace>
+      <h2 class="loom-section-title">{{ G.workspace }}</h2>
+      <p class="loom-hint mt-1 mb-4 text-xs">{{ G.workspaceSub }}</p>
+      @if (snap.workspace && (snap.workspace.versions.length || snap.workspace.ideas.length)) {
+        <div class="overflow-x-auto">
+          <table class="w-full text-[13px]">
+            <thead><tr class="text-left">
+              <th class="loom-hint py-2 pr-4 font-medium"></th>
+              @for (r of snap.remotes ?? []; track r.name) { <th class="loom-hint py-2 pr-4 font-medium whitespace-nowrap">{{ r.label }}</th> }
+            </tr></thead>
+            <tbody>
+              @for (v of snap.workspace.versions; track v.tag ?? v.commit) {
+                <tr style="border-top: 0.5px solid var(--hair)">
+                  <td class="py-2 pr-4"><span class="font-medium">{{ G.version(v.ticket, v.version) }}</span><span class="loom-hint ml-2 text-xs">{{ v.status }}</span></td>
+                  @for (r of snap.remotes ?? []; track r.name) {
+                    <td class="py-2 pr-4 whitespace-nowrap">
+                      @if (v.on[r.name]?.commit && v.on[r.name]?.tag !== false) { <span class="text-emerald-800">{{ v.on[r.name]?.tag ? G.tagAndCommit : G.commitOnly }}</span> }
+                      @else if (v.on[r.name]?.commit) { <span>{{ G.commitOnly }}</span> }
+                      @else { <span class="loom-hint">{{ G.missing }}</span> }
+                    </td>
+                  }
+                </tr>
+              }
+              @for (i of snap.workspace.ideas; track i.branch) {
+                <tr style="border-top: 0.5px solid var(--hair)">
+                  <td class="py-2 pr-4"><span class="font-medium">{{ i.ticket }}</span><span class="loom-hint ml-2 text-xs">{{ G.idea }}: {{ i.title }}</span></td>
+                  @for (r of snap.remotes ?? []; track r.name) {
+                    <td class="py-2 pr-4 whitespace-nowrap">@if (i.on[r.name]) { <span class="text-emerald-800">{{ G.ideaThere }}</span> } @else { <span class="loom-hint">{{ G.missing }}</span> }</td>
+                  }
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else { <p class="loom-hint text-[13px]">{{ G.noWorkspace }}</p> }
+    </section>
+  }
+</div>
+
+<!-- Push: where to, which branch, what goes, then one confirm -->
+@if (sheet() === 'push' && s()?.ok) {
+  <div class="absolute inset-0 z-30 flex justify-end" style="background: oklch(0.2 0.01 260 / 0.08)" (click)="closeSheet()">
+    <aside class="loom-card m-3 flex w-[560px] max-w-[calc(100%-24px)] flex-col overflow-hidden" (click)="$event.stopPropagation()" role="dialog" [attr.aria-label]="G.sheet.title" data-push-sheet>
+      <header class="flex items-center gap-2 px-6 pt-6 pb-3">
+        <h2 class="loom-title flex-1 !text-lg">{{ G.sheet.title }}</h2>
+        <button hlmBtn size="icon-sm" variant="ghost" (click)="closeSheet()" [attr.aria-label]="G.sheet.close"><ng-icon name="lucideX" /></button>
+      </header>
+      <div class="min-h-0 flex-1 space-y-6 overflow-y-auto px-6 pb-6">
+        <div>
+          <div class="loom-fact-label mb-2">{{ G.sheet.where }}</div>
+          <div class="space-y-1.5" role="radiogroup">
+            @for (r of s()!.remotes ?? []; track r.name) {
+              <button class="loom-inset flex w-full items-center gap-3 !py-2.5 text-left" role="radio" [attr.aria-checked]="dest()?.remote === r.name"
+                [style.box-shadow]="dest()?.remote === r.name ? 'inset 0 0 0 1.5px var(--accent)' : null" (click)="pickRemote(r.name)" [attr.data-dest]="r.name">
+                <span class="grid size-4 shrink-0 place-items-center rounded-full" [style.box-shadow]="'inset 0 0 0 1.5px ' + (dest()?.remote === r.name ? 'var(--accent)' : 'var(--hair-strong)')">@if (dest()?.remote === r.name) { <span class="size-2 rounded-full" style="background: var(--accent)"></span> }</span>
+                <span class="min-w-0 flex-1"><span class="block text-sm font-medium">{{ r.label }}</span><span class="loom-hint block truncate text-xs">{{ r.name }} · {{ r.url }}</span></span>
+                <span class="loom-chip !h-5 !px-2 !text-[11px]" [class]="'loom-tone-' + tagOf(r).tone"><ng-icon [name]="tagOf(r).icon" size="11" />{{ tagOf(r).label }}</span>
+                @if (s()!.lastPush?.remote === r.name) { <span class="loom-hint text-xs">{{ G.sheet.last }}</span> }
+              </button>
+            }
+          </div>
+        </div>
+
+        @if (dest(); as d) {
+          <div>
+            <div class="loom-fact-label mb-2">{{ G.sheet.branch }}</div>
+            <div class="loom-tabs" role="tablist">
+              @for (m of modes; track m) { <button class="loom-tab" role="tab" [attr.aria-selected]="d.mode === m" (click)="pickMode(m)" [attr.data-mode]="m">{{ G.sheet.modes[m] }}</button> }
+            </div>
+            <div class="mt-2">
+              @switch (d.mode) {
+                @case ('current') { <p class="text-[13px]"><ng-icon name="lucideGitBranch" size="13" class="loom-icon mr-1 align-[-2px]" />{{ s()!.branch }}</p> }
+                @case ('new') {
+                  <label class="loom-field"><ng-icon name="lucideGitBranch" size="14" class="loom-icon" /><input class="min-w-0 flex-1 bg-transparent outline-none tabular-nums" [value]="newName()" (input)="setNew($any($event.target).value)" aria-label="New branch name" data-new-branch /></label>
+                  <p class="loom-hint mt-1.5 text-xs">{{ G.sheet.newHint }}</p>
+                }
+                @case ('existing') {
+                  <div class="flex flex-wrap gap-1.5">
+                    @for (b of destRemote()?.branches ?? []; track b) { <button class="loom-chip" [class.loom-tone-live]="existing() === b" (click)="setExisting(b)">{{ b }}</button> }
+                  </div>
+                }
+              }
+            </div>
+          </div>
+
+          <div data-push-preview>
+            <div class="loom-fact-label mb-2">{{ G.sheet.whatGoes }} @if (pvLoading()) { <ng-icon name="lucideLoaderCircle" size="12" class="animate-spin" /> }</div>
+            @if (pv(); as p) {
+              @if (!p.ok) { <p class="text-[13px] text-red-800">{{ p.message }}</p> }
+              @else {
+                <div class="mb-2 flex flex-wrap items-center gap-2 text-[13px]">
+                  <span class="font-medium" data-push-count>{{ G.sheet.commits(p.commits.length) }}</span><span class="loom-hint">·</span><span>{{ G.sheet.files(p.files.length) }}</span>
+                  @for (g of fileGroups(); track g[0]) { <span class="loom-chip !h-5 !px-2 !text-[11px]">{{ g[0] }} {{ g[1] }}</span> }
+                </div>
+                @if (!p.commits.length) { <p class="loom-hint text-[13px]">{{ G.sheet.noCommits }}</p> }
+                <ul class="loom-inset max-h-48 space-y-1 overflow-y-auto">
+                  @for (c of p.commits.slice(0, 40); track c.sha) {
+                    <li class="flex items-baseline gap-2 text-[13px]"><span class="loom-hint w-16 shrink-0 tabular-nums text-xs">{{ c.sha }}</span><span class="min-w-0 flex-1 truncate" [attr.title]="c.subject">{{ headline(c.subject).text }}</span></li>
+                  } @empty { <li class="loom-hint text-xs">{{ G.sheet.noCommits }}</li> }
+                </ul>
+                @if (p.dirty) { <p class="loom-hint mt-2 text-xs">{{ G.sheet.dirty(p.dirty) }}</p> }
+                <p class="mt-2 text-xs" [class]="p.gate?.current ? (p.gate.ok ? 'text-emerald-800' : 'text-red-800') : 'loom-hint'">{{ G.gate }}: {{ p.gate?.current ? (p.gate.ok ? G.gateOk(p.gate.passed, p.gate.total) : G.gateBad(p.gate.passed, p.gate.total)) : p.gate ? G.gateOld : G.gateNone }}</p>
+                @if (p.guard.length) {
+                  <div class="mt-3 rounded-xl px-4 py-3" style="background: oklch(0.97 0.02 25); box-shadow: inset 0 0 0 0.5px oklch(0.87 0.06 25)" data-push-guard>
+                    <div class="mb-1 flex items-center gap-1.5 text-xs font-semibold" style="color: oklch(0.5 0.17 27)"><ng-icon name="lucideShieldAlert" size="14" />{{ G.sheet.guardTitle }}</div>
+                    <ul class="space-y-0.5 text-[13px]">@for (g of p.guard; track $index) { <li class="tabular-nums">{{ G.sheet.guardLine(g.file, g.line, g.why) }}</li> }</ul>
+                  </div>
+                }
+                @if (p.why && !p.guard.length) { <p class="mt-3 text-[13px] text-amber-800" data-push-why>{{ p.why }}</p> }
+              }
+            }
+          </div>
+        }
+      </div>
+
+      <!-- One confirm for the one thing that leaves the machine -->
+      <footer class="px-6 py-4" style="border-top: 0.5px solid var(--hair)">
+        @if (pushed(); as r) {
+          <div class="flex flex-wrap items-center gap-2 text-[13px]" data-push-result>
+            <ng-icon [name]="r.ok ? 'lucideCheck' : 'lucideCircleAlert'" size="15" [class]="r.ok ? 'text-emerald-700' : 'text-red-700'" />
+            <span class="min-w-0 flex-1">{{ r.message }}</span>
+            @if (r.link) { <a hlmBtn size="sm" [href]="r.link" target="_blank" rel="noopener"><ng-icon name="lucideExternalLink" />{{ r.pr ? G.sheet.openPr : G.sheet.openThere }}</a> }
+            <button hlmBtn size="sm" variant="outline" (click)="closeSheet()">{{ G.sheet.close }}</button>
+          </div>
+        } @else if (busy() === 'push') {
+          <div class="space-y-2" data-push-progress>
+            <div class="flex items-center gap-2 text-[13px]"><ng-icon name="lucideLoaderCircle" size="14" class="animate-spin" />{{ G.sheet.working }} · {{ git.progress()?.phase ?? '' }} {{ git.progress() ? git.progress()!.pct + '%' : '' }}</div>
+            <div class="h-1 overflow-hidden rounded-full" style="background: var(--inset)"><div class="h-full rounded-full transition-[width]" style="background: var(--accent)" [style.width.%]="git.progress()?.pct ?? 8"></div></div>
+          </div>
+        } @else if (confirming() && pv()?.ok) {
+          <div class="space-y-3" data-push-confirm>
+            <p class="text-sm font-medium">{{ G.sheet.confirmTitle }}</p>
+            <p class="text-[13px]">{{ G.sheet.confirm(pv()!.commits.length, pv()!.remote.label, pv()!.branch) }}</p>
+            @if (pv()!.remote.public) { <p class="text-[13px] text-amber-800">{{ G.sheet.confirmPublic }}</p> }
+            <div class="flex gap-2"><button hlmBtn size="sm" (click)="pushNow()" data-push-now><ng-icon name="lucideUpload" />{{ G.sheet.now }}</button><button hlmBtn size="sm" variant="outline" (click)="confirming.set(false)">{{ G.sheet.cancel }}</button></div>
+          </div>
+        } @else {
+          <div class="flex items-center gap-2">
+            <span class="loom-hint min-w-0 flex-1 truncate text-xs">{{ pv()?.ok ? pv()!.remote.label + ' · ' + pv()!.branch : '' }}</span>
+            <button hlmBtn size="sm" variant="outline" (click)="closeSheet()">{{ G.sheet.cancel }}</button>
+            <button hlmBtn size="sm" [disabled]="!pv()?.ok || pv()!.blocked || pvLoading()" (click)="confirming.set(true)" data-push-go>
+              <ng-icon name="lucideUpload" />{{ pv()?.ok && pv()!.commits.length ? G.sheet.go(pv()!.commits.length) : G.sheet.goBranch }}
+            </button>
+          </div>
+        }
+      </footer>
+    </aside>
+  </div>
+}
+
+<!-- Clone: paste an address (the main way); the lists are second. Connect a GitHub only when it is needed. -->
+@if (sheet() === 'clone') {
+  <div class="absolute inset-0 z-30 flex justify-end" style="background: oklch(0.2 0.01 260 / 0.08)" (click)="closeSheet()">
+    <aside class="loom-card m-3 flex w-[580px] max-w-[calc(100%-24px)] flex-col overflow-hidden" (click)="$event.stopPropagation()" role="dialog" [attr.aria-label]="G.cl.title" data-clone-sheet>
+      <header class="flex items-start gap-2 px-6 pt-6 pb-4">
+        <div class="min-w-0 flex-1"><h2 class="loom-title !text-lg">{{ G.cl.title }}</h2><p class="loom-hint mt-1 text-[13px]">{{ G.cl.sub }}</p></div>
+        <button hlmBtn size="icon-sm" variant="ghost" (click)="closeSheet()" [attr.aria-label]="G.sheet.close"><ng-icon name="lucideX" /></button>
+      </header>
+      <div class="min-h-0 flex-1 space-y-6 overflow-y-auto px-6 pb-6">
+        <!-- 1. The address -->
+        <div class="space-y-2">
+          <label class="loom-fact-label" for="clone-address">{{ G.cl.pasteLabel }}</label>
+          <label class="loom-field !h-11"><ng-icon name="lucideLink" size="15" class="loom-icon" />
+            <input id="clone-address" class="min-w-0 flex-1 bg-transparent text-sm outline-none" [placeholder]="G.cl.address" [value]="address()" (input)="setAddress($any($event.target).value)" (keydown.enter)="lookUp()" data-clone-address />
+            @if (resolving()) { <ng-icon name="lucideLoaderCircle" size="14" class="animate-spin loom-icon" /> }
+          </label>
+          <p class="loom-hint text-xs">{{ G.cl.pasteHint }}</p>
+          @if (found(); as f) {
+            @if (f.ok) {
+              <div class="loom-inset flex items-center gap-3 !py-3" data-clone-found>
+                <ng-icon name="lucideGitBranch" size="16" class="loom-icon shrink-0" />
+                <span class="min-w-0 flex-1"><span class="block truncate text-sm font-medium">{{ f.name }}</span>
+                  <span class="loom-hint block truncate text-xs">{{ G.cl.hostName[f.host ?? 'other'] }}@if (f.defaultBranch) { · {{ G.cl.mainBranch(f.defaultBranch) }} }@if (f.description) { · {{ f.description }} }</span></span>
+                @if (f.visibility) { <span class="loom-chip !h-5 !px-2 !text-[11px]" [class.loom-tone-need]="f.visibility === 'public'">{{ f.visibility }}</span> }
+              </div>
+            } @else { <p class="text-[13px] text-amber-800" data-clone-notfound>{{ f.message }}</p> }
+          }
+        </div>
+
+        <!-- Connect a GitHub: only when the address or the list needs it -->
+        @if (needHost(); as h) {
+          <div class="loom-inset space-y-3 !p-4" data-clone-connect>
+            <div class="flex items-center gap-2"><ng-icon name="lucideLock" size="14" class="loom-icon" /><span class="text-sm font-medium">{{ G.cl.connect(G.cl.hosts[h]) }}</span></div>
+            @if (h === 'github') {
+              <p class="text-[13px]">{{ hosts()?.githubState === 'no-gh' ? G.cl.ghInstall : G.cl.ghLogin }}</p>
+              <div class="flex flex-wrap items-center gap-2">
+                <code class="min-w-0 flex-1 truncate rounded-md px-2 py-1 text-[13px] tabular-nums" style="background: var(--surface); box-shadow: inset 0 0 0 0.5px var(--hair)">{{ ghCommand() }}</code>
+                <button hlmBtn size="xs" variant="outline" (click)="copy(ghCommand())"><ng-icon [name]="copied() === ghCommand() ? 'lucideCheck' : 'lucideCopy'" />{{ G.cl.copy }}</button>
+                <button hlmBtn size="xs" variant="outline" (click)="runInTerminal(ghCommand())" data-connect-terminal><ng-icon name="lucideSquareTerminal" />{{ G.cl.openTerminal }}</button>
+              </div>
+            } @else {
+              <p class="text-[13px]">{{ hosts()?.companyState === 'invalid' ? G.cl.tokenBad : hosts()?.companyState === 'unreachable' ? G.cl.tokenFar : G.cl.tokenHow }}</p>
+              @if (hosts()?.companyState !== 'unreachable') {
+                <ol class="space-y-2 text-[13px]">
+                  <li class="flex gap-2"><span class="loom-count-pill !ml-0">1</span><span class="min-w-0 flex-1">{{ G.cl.tokenStep1 }} <a class="text-[var(--accent)] underline underline-offset-2" [href]="tokenPage" target="_blank" rel="noopener">{{ G.cl.tokenPageLabel }}</a></span></li>
+                  <li class="flex gap-2"><span class="loom-count-pill !ml-0">2</span><span class="min-w-0 flex-1">{{ G.cl.tokenStep2 }}</span></li>
+                  <li class="flex gap-2"><span class="loom-count-pill !ml-0">3</span><span class="min-w-0 flex-1 space-y-2"><span class="block">{{ G.cl.tokenStep3 }}</span>
+                    <span class="flex flex-wrap items-center gap-2"><code class="min-w-0 flex-1 truncate rounded-md px-2 py-1 text-[13px] tabular-nums" style="background: var(--surface); box-shadow: inset 0 0 0 0.5px var(--hair)">{{ tokenCommand }}</code>
+                      <button hlmBtn size="xs" variant="outline" (click)="copy(tokenCommand)"><ng-icon [name]="copied() === tokenCommand ? 'lucideCheck' : 'lucideCopy'" />{{ G.cl.copy }}</button>
+                      <button hlmBtn size="xs" variant="outline" (click)="runInTerminal(tokenCommand)"><ng-icon name="lucideSquareTerminal" />{{ G.cl.openTerminal }}</button></span></span></li>
+                </ol>
+              }
+            }
+            <button hlmBtn size="xs" variant="ghost" (click)="checkHosts()"><ng-icon name="lucideRotateCw" />{{ G.cl.checkAgain }}</button>
+          </div>
+        }
+        @if (hosts()?.tokenOpen) { <p class="text-xs text-amber-800">{{ G.cl.tokenOpen }}</p> }
+
+        <!-- 2. Where it goes -->
+        @if (picked(); as p) {
+          <div class="space-y-3" data-clone-picked>
+            @if (already().length) {
+              <div class="loom-inset space-y-2 !p-4" data-clone-already>
+                <div class="text-[13px] font-medium">{{ G.cl.already }}</div>
+                @for (d of already(); track d) {
+                  <div class="flex items-center gap-2 text-[13px]"><span class="min-w-0 flex-1 truncate tabular-nums" [attr.title]="d">{{ shortPath(d) }}</span><button hlmBtn size="xs" variant="outline" (click)="openExisting(d)">{{ G.cl.openIt }}</button></div>
+                }
+              </div>
+            }
+            <div class="loom-facts">
+              <span class="loom-fact-label">{{ G.cl.folder }}</span>
+              <div class="flex gap-2"><label class="loom-field flex-1"><input class="min-w-0 flex-1 bg-transparent outline-none tabular-nums" [value]="parent()" (input)="parent.set($any($event.target).value)" data-clone-parent /></label><button hlmBtn size="sm" variant="outline" class="h-9" (click)="chooseParent()"><ng-icon name="lucideFolderOpen" />{{ G.cl.choose }}</button></div>
+              <span class="loom-fact-label">{{ G.cl.name }}</span>
+              <label class="loom-field"><input class="min-w-0 flex-1 bg-transparent outline-none tabular-nums" [value]="folderName()" (input)="folderName.set($any($event.target).value)" data-clone-name /></label>
+            </div>
+            <p class="loom-hint text-xs tabular-nums">{{ G.cl.willBe(clonePath()) }}</p>
+          </div>
+        }
+
+        <!-- Or from a list (second) -->
+        <div>
+          <button class="loom-hint flex items-center gap-1.5 text-[13px] hover:text-[var(--ink)]" (click)="toggleList()" [attr.aria-expanded]="listOpen()" data-clone-list-toggle>
+            <ng-icon name="lucideChevronDown" size="14" class="transition-transform" [class.rotate-180]="listOpen()" />{{ G.cl.orList }}
+          </button>
+          @if (listOpen()) {
+            <div class="mt-3 space-y-3">
+              <div class="loom-tabs" role="tablist">
+                @for (h of ['company', 'github']; track h) { <button class="loom-tab" role="tab" [attr.aria-selected]="host() === h" (click)="setHost($any(h))" [attr.data-host]="h">{{ G.cl.hosts[h] }}</button> }
+              </div>
+              <label class="loom-field"><input class="min-w-0 flex-1 bg-transparent outline-none" [placeholder]="G.cl.search" [value]="q()" (input)="setQ($any($event.target).value)" /></label>
+              <div class="max-h-64 space-y-1 overflow-y-auto">
+                @if (reposLoading()) { <p class="loom-hint flex items-center gap-2 text-[13px]"><ng-icon name="lucideLoaderCircle" size="13" class="animate-spin" />{{ G.cl.loading }}</p> }
+                @else if (reposMsg()) { <p class="text-[13px] text-amber-800">{{ reposMsg() }}</p> }
+                @for (r of repos(); track r.url) {
+                  <button class="loom-row-2" (click)="pickFromList(r)" [attr.aria-current]="picked()?.url === r.url ? 'true' : null">
+                    <span class="min-w-0 flex-1"><span class="flex items-center gap-2"><span class="truncate text-[13px] font-medium">{{ r.name }}</span><span class="loom-chip !h-5 !px-2 !text-[11px]">{{ r.visibility }}</span></span>
+                      @if (r.description) { <span class="loom-hint block truncate text-xs">{{ r.description }}</span> }</span>
+                    <span class="loom-hint shrink-0 text-xs">{{ shortDate(r.updatedAt) }}</span>
+                  </button>
+                } @empty { @if (!reposLoading() && !reposMsg()) { <p class="loom-hint text-[13px]">{{ G.cl.none }}</p> } }
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+      <footer class="px-6 py-4" style="border-top: 0.5px solid var(--hair)">
+        @if (busy() === 'clone') {
+          <div class="space-y-2" data-clone-progress>
+            <div class="flex items-center gap-2 text-[13px]"><ng-icon name="lucideLoaderCircle" size="14" class="animate-spin" />{{ G.cl.working }} · {{ git.progress()?.phase ?? '' }} {{ git.progress() ? git.progress()!.pct + '%' : '' }}</div>
+            <div class="h-1 overflow-hidden rounded-full" style="background: var(--inset)"><div class="h-full rounded-full transition-[width]" style="background: var(--accent)" [style.width.%]="git.progress()?.pct ?? 8"></div></div>
+          </div>
+        } @else if (clRes(); as r) {
+          <div class="flex items-center gap-2 text-[13px]" data-clone-result><ng-icon [name]="r.ok ? 'lucideCheck' : 'lucideCircleAlert'" size="15" [class]="r.ok ? 'text-emerald-700' : 'text-red-700'" /><span class="min-w-0 flex-1">{{ r.ok ? G.cl.done : r.message }}</span>@if (!r.ok) { <button hlmBtn size="sm" variant="outline" (click)="clRes.set(null)">{{ G.cl.again }}</button> }</div>
+        } @else {
+          <div class="flex items-center justify-end gap-2">
+            <button hlmBtn size="sm" variant="outline" (click)="closeSheet()">{{ G.sheet.cancel }}</button>
+            <button hlmBtn size="sm" [disabled]="!picked() || !folderName().trim() || !parent().trim()" (click)="cloneNow()" data-clone-go><ng-icon name="lucideCloudDownload" />{{ G.cl.go }}</button>
+          </div>
+        }
+      </footer>
+    </aside>
+  </div>
+}

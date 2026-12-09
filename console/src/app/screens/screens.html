@@ -1,0 +1,72 @@
+<!-- Screens: the panel is the app's own map (area, then screen) with each screen's owner; the work area shows one. -->
+<div class="flex min-h-0 flex-1">
+  <aside class="loom-panel" [attr.aria-label]="T.nav.screens">
+    <div class="loom-panel-head">
+      <h2 class="loom-section-title">{{ T.nav.screens }} <span class="text-muted-foreground font-normal tabular-nums">{{ list().length }}</span></h2>
+      <div class="flex flex-wrap gap-1" role="group" [attr.aria-label]="T.screens.filter">
+        @for (f of filters; track f[0]) {
+          <button class="loom-chip transition-colors" [class]="show() === f[0] ? 'bg-foreground text-background' : 'loom-tone-quiet hover:text-foreground'" [attr.aria-pressed]="show() === f[0]" (click)="setShow(f[0])">{{ f[1] }}</button>
+        }
+      </div>
+    </div>
+    <div class="loom-panel-body">
+      @for (g of areas(); track g.area) {
+        <div class="loom-group">{{ g.area }}<span class="ml-auto tabular-nums">{{ g.items.length }}</span></div>
+        <div class="loom-tree">
+          @for (s of g.items; track s.id) {
+            <a class="loom-row" [href]="'#/screens/' + s.id" [attr.aria-current]="s.id === picked()?.id ? 'true' : null" [attr.title]="s.pattern">
+              <span class="loom-dot" [class]="s.layer.chip.split(' ')[0]" [attr.aria-label]="s.layer.name"></span>
+              <span class="min-w-0 flex-1 truncate">{{ s.name }}</span>
+              <span class="loom-meta">{{ s.tickets.length }}</span>
+            </a>
+          }
+        </div>
+      }
+    </div>
+    <!-- Dot colour = owner layer, the same colours as Show owners in Preview -->
+    <div class="loom-hint flex flex-wrap gap-x-3 gap-y-1 border-t px-3 py-2">
+      @for (l of layersShown(); track l.id) { <span class="flex items-center gap-1"><span class="loom-dot" [class]="l.chip.split(' ')[0]"></span>{{ l.code }} {{ l.short }}</span> }
+    </div>
+  </aside>
+
+  <div class="min-w-0 flex-1 overflow-y-auto">
+    @if (picked(); as s) {
+      <div class="max-w-5xl space-y-6 px-8 pt-6 pb-10">
+        <header class="space-y-3">
+          <div class="text-muted-foreground tabular-nums text-xs">{{ s.pattern }}</div>
+          <h1 class="text-lg leading-snug font-semibold">{{ s.name }}</h1>
+          <div class="flex flex-wrap gap-2">
+            <a hlmBtn size="sm" [href]="'#/preview/' + s.tickets[0].key">{{ T.screens.open }}</a>
+            <button hlmBtn size="sm" variant="outline" (click)="ask(s)"><ng-icon name="lucideBot" />{{ T.screens.ask }}</button>
+          </div>
+        </header>
+        <section class="loom-card p-4">
+          <div class="loom-facts">
+            <span class="loom-fact-label"><ng-icon name="lucideShield" size="13" />{{ T.screens.layer }}</span>
+            <span><span class="loom-chip" [class]="s.layer.chip">@if (s.layer.locked) { <ng-icon name="lucideLock" size="11" /> }{{ s.layer.code }} {{ s.layer.name }}</span></span>
+            <span class="loom-fact-label"><ng-icon name="lucidePencil" size="13" />{{ T.screens.canI }}</span>
+            <span>{{ s.layer.can }}</span>
+            <span class="loom-fact-label"><ng-icon name="lucideUsers" size="13" />{{ T.screens.owner }}</span>
+            <span>{{ s.owner.owner }}</span>
+            <span class="loom-fact-label"><ng-icon name="lucideFileSearch" size="13" />{{ T.screens.from }}</span>
+            <span class="text-muted-foreground">{{ s.owner.source }}</span>
+            <span class="loom-fact-label"><ng-icon name="lucideLayoutGrid" size="13" />{{ T.screens.casesLabel }}</span>
+            <span>{{ T.screens.cases(s.cases) }} · {{ T.screens.tickets(s.tickets.length) }}</span>
+          </div>
+          @if (s.owner.note) { <p class="loom-inset mt-3 text-xs text-amber-800">{{ s.owner.note }}</p> }
+        </section>
+        <section class="space-y-2">
+          <h2 class="loom-section-title">{{ T.screens.onIt }}</h2>
+          <div class="loom-card p-1">
+            @for (t of s.tickets; track t.key) {
+              <a [href]="'#/tickets/' + t.key" class="loom-row"><span class="text-muted-foreground tabular-nums text-xs">{{ t.key }}</span><span class="min-w-0 flex-1 truncate">{{ t.title }}</span><span class="loom-meta">{{ T.screens.cases(t.cases) }}</span></a>
+            }
+          </div>
+        </section>
+        <p class="loom-hint">{{ T.screens.claimsLater }}</p>
+      </div>
+    } @else {
+      <div class="grid h-full place-items-center p-6"><div class="text-center"><p class="text-sm font-medium">{{ T.screens.pick }}</p><p class="loom-hint">{{ T.screens.pickText }}</p></div></div>
+    }
+  </div>
+</div>

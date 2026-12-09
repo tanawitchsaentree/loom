@@ -1,0 +1,43 @@
+@if (term.tabs().length) {
+  <section class="loom-term relative flex shrink-0 flex-col bg-white" [class.hidden]="!term.open()" [class.flex-1]="term.maximized()" [class.min-h-0]="term.maximized()"
+    [style.height.px]="term.maximized() ? null : term.height()" [attr.aria-label]="T.term.title" style="border-top: 0.5px solid var(--hair-strong)">
+    @if (!term.maximized()) {
+      <!-- Drag this edge to make the terminal taller or shorter -->
+      <div class="absolute inset-x-0 -top-1 z-10 h-2 cursor-ns-resize touch-none" (pointerdown)="drag($event)" role="separator" aria-orientation="horizontal" [attr.aria-label]="T.term.resize"></div>
+    }
+    <header class="flex h-9 shrink-0 items-center gap-1 px-2" (mousedown)="$event.preventDefault()" style="border-bottom: 0.5px solid var(--hair)" role="tablist" [attr.aria-label]="T.term.tabs">
+      <ng-icon name="lucideSquareTerminal" size="15" class="text-muted-foreground mr-1 shrink-0" />
+      @for (t of term.tabs(); track t.id; let n = $index) {
+        <div class="group/tab flex h-7 max-w-44 min-w-0 items-center rounded-md text-[13px]" [class]="t.id === term.active() ? 'bg-zinc-100 text-zinc-900' : 'text-zinc-500 hover:bg-zinc-50'">
+          <button class="flex h-7 min-w-0 flex-1 items-center gap-1.5 pr-1 pl-2.5" role="tab" [attr.aria-selected]="t.id === term.active()" (click)="term.select(t.id)" (keydown)="tabKey($event, t.id)"
+            [attr.title]="term.label(t) + ' (⌘' + (n + 1) + ')'">
+            @if (t.state === 'exited') { <span class="size-1.5 shrink-0 rounded-full bg-red-500" [attr.aria-label]="T.term.ended"></span> }
+            <span class="truncate">{{ term.label(t) }}</span>
+          </button>
+          <button class="text-muted-foreground hover:text-foreground grid size-5 shrink-0 place-items-center rounded-md opacity-60 group-hover/tab:opacity-100 focus-visible:opacity-100" (click)="term.closeTab(t.id)"
+            [attr.aria-label]="T.term.closeTab" [attr.title]="T.term.closeTab + ' (⌘W)'"><ng-icon name="lucideX" size="12" /></button>
+        </div>
+      }
+      <button hlmBtn variant="ghost" size="icon-xs" (click)="term.newTab()" [attr.aria-label]="T.term.newTab" [attr.title]="T.term.newTab + ' (⌘T)'"><ng-icon name="lucidePlus" size="14" /></button>
+      <span class="flex-1"></span>
+      <button hlmBtn variant="ghost" size="icon-xs" (click)="term.searching.set(!term.searching())" [attr.aria-label]="T.term.search" [attr.title]="T.term.search + ' (⌘F)'" [attr.aria-pressed]="term.searching()"><ng-icon name="lucideSearch" size="14" /></button>
+      <button hlmBtn variant="ghost" size="icon-xs" (click)="term.maximized.set(!term.maximized())" [attr.aria-label]="term.maximized() ? T.term.restore : T.term.maximize" [attr.title]="term.maximized() ? T.term.restore : T.term.maximize">
+        <ng-icon [name]="term.maximized() ? 'lucideMinimize2' : 'lucideMaximize2'" size="14" /></button>
+      <button hlmBtn variant="ghost" size="icon-xs" (click)="term.hide()" [attr.aria-label]="T.term.hide" [attr.title]="T.term.hide + ' (⌃`)'"><ng-icon name="lucideChevronDown" size="15" /></button>
+    </header>
+    @if (term.searching()) {
+      <div class="bg-popover absolute top-11 right-4 z-20 flex items-center gap-1 rounded-lg border p-1 shadow-md">
+        <input #q type="text" class="h-7 w-52 rounded-md bg-transparent px-2 text-[13px] outline-none" [class.text-red-600]="miss()" [placeholder]="T.term.findPlaceholder" [attr.aria-label]="T.term.search"
+          (input)="find(q.value, false)" (keydown)="findKey($event, q)" />
+        <button hlmBtn variant="ghost" size="icon-xs" (click)="find(q.value, true)" [attr.aria-label]="T.term.prev"><ng-icon name="lucideChevronUp" size="14" /></button>
+        <button hlmBtn variant="ghost" size="icon-xs" (click)="find(q.value, false)" [attr.aria-label]="T.term.nextMatch"><ng-icon name="lucideChevronDown" size="14" /></button>
+        <button hlmBtn variant="ghost" size="icon-xs" (click)="term.closeSearch()" [attr.aria-label]="T.term.closeSearch"><ng-icon name="lucideX" size="14" /></button>
+      </div>
+    }
+    <div class="relative min-h-0 flex-1 overflow-hidden bg-white">
+      @for (t of term.tabs(); track t.id) {
+        <div [loomTermHost]="t.id" class="absolute inset-0" [hidden]="t.id !== term.active()"></div>
+      }
+    </div>
+  </section>
+}

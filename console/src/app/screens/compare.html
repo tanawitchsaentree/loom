@@ -1,0 +1,108 @@
+<div class="flex min-h-0 flex-1 flex-col">
+  <div class="flex flex-wrap items-end gap-4 border-b px-4 py-3">
+    <div>
+      <h1 class="text-lg font-semibold">{{ T.compare.title }}</h1>
+      <p class="text-muted-foreground text-xs">{{ T.compare.sub }}</p>
+    </div>
+    @if (withShots().length) {
+      <div class="grid gap-1">
+        <label hlmLabel class="text-muted-foreground text-xs" for="cmp-ticket">{{ T.compare.ticket }}</label>
+        <hlm-native-select size="sm" selectId="cmp-ticket" [value]="ticket()?.key ?? ''" (valueChange)="pick($event)">
+          @for (t of withShots(); track t.key) { <option hlmNativeSelectOption [value]="t.key">{{ t.key }} {{ t.title }}</option> }
+        </hlm-native-select>
+      </div>
+      <label class="ml-auto flex items-center gap-2 pb-2 text-sm">
+        <hlm-switch [checked]="onlyChanged()" (checkedChange)="onlyChanged.set($event)" [aria-label]="T.compare.onlyChanged" />{{ T.compare.onlyChanged }}
+      </label>
+    }
+  </div>
+
+  @if (ticket(); as t) {
+    <div class="min-h-0 flex-1 overflow-auto">
+      <table class="w-full border-separate border-spacing-0 text-sm">
+        <thead class="bg-background sticky top-0 z-10">
+          <tr>
+            <th class="bg-background w-56 border-b px-4 py-2 text-left align-bottom text-xs font-medium">AC</th>
+            @for (c of columns(); track c.set; let i = $index) {
+              <th class="bg-background min-w-64 border-b px-3 py-2 text-left align-bottom font-normal">
+                <div class="flex items-center gap-2">
+                  <span class="text-sm font-semibold">{{ c.label }}</span>
+                  @if (i === 0) { <span hlmBadge variant="secondary">{{ T.compare.baseline }}</span> }
+                  @if (c.idea) { <span hlmBadge variant="outline">{{ c.idea.status }}</span> }
+                </div>
+                @if (c.sub) { <div class="text-muted-foreground line-clamp-2 text-xs">{{ c.sub }}</div> }
+                <div class="text-muted-foreground text-xs">{{ T.compare.taken(when(t.shots[c.set]?.takenAt)) }}</div>
+                @if (c.idea && c.idea.status === 'open') {
+                  <div class="flex gap-2 pt-2">
+                    <hlm-dialog>
+                      <button hlmBtn size="sm" variant="outline" hlmDialogTrigger>{{ T.compare.take }}</button>
+                      <hlm-dialog-content *hlmDialogPortal="let ctx">
+                        <hlm-dialog-header><h3 hlmDialogTitle>{{ T.compare.takeTitle(c.idea.title) }}</h3><p hlmDialogDescription>{{ T.compare.takeText }}</p></hlm-dialog-header>
+                        <ng-container *ngTemplateOutlet="cmd; context: { $implicit: C.merge(c.idea.id) }" />
+                        <hlm-dialog-footer><button hlmBtn hlmDialogClose>{{ T.compare.close }}</button></hlm-dialog-footer>
+                      </hlm-dialog-content>
+                    </hlm-dialog>
+                    <hlm-dialog>
+                      <button hlmBtn size="sm" variant="ghost" hlmDialogTrigger>{{ T.compare.notThis }}</button>
+                      <hlm-dialog-content *hlmDialogPortal="let ctx">
+                        <hlm-dialog-header><h3 hlmDialogTitle>{{ T.compare.rejectTitle(c.idea.title) }}</h3><p hlmDialogDescription>{{ T.compare.rejectText }}</p></hlm-dialog-header>
+                        <ng-container *ngTemplateOutlet="cmd; context: { $implicit: C.reject(c.idea.id) }" />
+                        <hlm-dialog-footer><button hlmBtn hlmDialogClose>{{ T.compare.close }}</button></hlm-dialog-footer>
+                      </hlm-dialog-content>
+                    </hlm-dialog>
+                  </div>
+                }
+              </th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of rows(); track r.ac.id) {
+            <tr>
+              <td class="border-b px-4 py-3 align-top">
+                <div class="font-mono text-xs font-medium">{{ r.ac.id }}</div>
+                <div class="text-muted-foreground line-clamp-4 text-xs">{{ r.ac.statement }}</div>
+              </td>
+              @for (x of r.cells; track x.col.set; let i = $index) {
+                <td class="border-b px-3 py-3 align-top">
+                  <button class="block w-full text-left" (click)="big.set({ ac: r.ac.id, set: x.col.set })" [attr.aria-label]="T.compare.enlarge(r.ac.id)">
+                    <loom-shot [ticket]="t.key" [set]="x.col.set" [file]="x.shot?.file ?? null" [alt]="r.ac.id + ', ' + x.col.label" />
+                  </button>
+                  @if (i > 0 && x.shot) {
+                    <span class="loom-chip mt-2" [class]="x.same ? 'loom-tone-quiet' : 'loom-tone-live'">{{ x.same ? T.compare.same : T.compare.changed }}</span>
+                  }
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else if (!ws.loading()) {
+    <div hlmEmpty class="flex-1"><div hlmEmptyHeader><div hlmEmptyTitle>{{ T.compare.noTickets }}</div><p hlmEmptyDescription>{{ T.compare.noneText }}</p></div></div>
+  }
+</div>
+
+@if (big(); as b) {
+  <div class="fixed inset-0 z-50 flex flex-col bg-black/70 p-6" (click)="big.set(null)" role="dialog" [attr.aria-label]="T.compare.enlarge(b.ac)">
+    <div class="mb-3 flex items-center gap-3 text-white">
+      <span class="font-semibold">{{ T.compare.enlarge(b.ac) }}</span>
+      <button hlmBtn size="sm" variant="secondary" class="ml-auto" (click)="big.set(null)"><ng-icon name="lucideX" />{{ T.compare.close }}</button>
+    </div>
+    <div class="grid min-h-0 flex-1 grid-cols-2 gap-4 overflow-auto" (click)="$event.stopPropagation()">
+      @for (set of [columns()[0].set, b.set]; track $index) {
+        <div class="space-y-1">
+          <div class="text-sm text-white">{{ $index === 0 ? T.compare.baseline + ': ' : '' }}{{ colName(set) }}</div>
+          <loom-shot [ticket]="ticket()!.key" [set]="set" [file]="fileOf(set, b.ac)" [tall]="true" [alt]="b.ac + ', ' + set" />
+        </div>
+      }
+    </div>
+  </div>
+}
+
+<ng-template #cmd let-c>
+  <div class="bg-muted flex items-start gap-2 rounded-md px-3 py-2">
+    <code class="min-w-0 flex-1 tabular-nums text-xs break-words">{{ c }}</code>
+    <button hlmBtn variant="ghost" size="sm" (click)="copy(c)" [attr.aria-label]="T.tickets.copy"><ng-icon name="lucideCopy" /></button>
+  </div>
+</ng-template>

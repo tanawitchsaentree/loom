@@ -1,0 +1,62 @@
+@let i = item();
+@let d = i.done;
+<div class="loom-job" data-figma-job [attr.data-state]="d ? (d.ok ? 'ok' : 'over') : 'running'">
+  <div class="loom-job-head">
+    <loom-brand name="figma" [size]="14" />
+    <span class="min-w-0 flex-1 truncate font-medium">{{ T.figmaJob.title(i.screen) }}</span>
+    @if (!d) { <ng-icon name="lucideLoaderCircle" size="13" class="animate-spin text-zinc-500" /> }
+    @else if (d.ok) { <span class="loom-job-tag is-ok">{{ T.figmaJob.atBaseline }}</span> }
+    @else { <span class="loom-job-tag is-bad">{{ d.error ? T.figmaJob.failed : T.figmaJob.over }}</span> }
+  </div>
+
+  <div class="loom-job-panel">
+    @if (d && img()) {
+      <a class="loom-job-shot" [href]="d.link" target="_blank" rel="noopener" [attr.title]="T.figmaJob.open"><img [src]="img()" alt="" /></a>
+    }
+    @if (d && !d.error) {
+      <div class="loom-job-row"><span class="loom-job-k">{{ T.figmaJob.left(d.count ?? 0, d.baseline ?? 0) }}</span></div>
+      <div class="loom-job-row text-zinc-500"><span>{{ d.loomOnly ? T.figmaJob.loomOnly : T.figmaJob.withFixer }}</span><span class="tabular-nums">{{ T.figmaJob.via(d.via ?? '') }} · {{ T.figmaJob.took(secs(d.ms)) }}</span></div>
+    }
+    @if (d?.error) { <p class="loom-job-row text-red-700">{{ d?.error }}</p> }
+
+    <button class="loom-job-row loom-job-toggle" (click)="showSteps.set(!showSteps())" data-figma-steps>
+      <span class="min-w-0 flex-1 truncate text-left">{{ i.steps.at(-1)?.text ?? '' }}</span>
+      <span class="text-zinc-500 tabular-nums">{{ i.steps.length }}</span>
+      <ng-icon name="lucideChevronDown" size="12" [class.rotate-180]="showSteps()" />
+    </button>
+    @if (showSteps() || !d) {
+      <ol class="loom-job-steps">
+        @for (s of i.steps; track s.id) {
+          <li>
+            @switch (s.state) {
+              @case ('running') { <ng-icon name="lucideLoaderCircle" size="12" class="animate-spin text-zinc-500" /> }
+              @case ('done') { <ng-icon name="lucideCircleCheck" size="12" class="text-emerald-600" /> }
+              @default { <ng-icon name="lucideCircleX" size="12" class="text-red-600" /> }
+            }
+            <span class="min-w-0 flex-1">{{ s.text }}@if (s.detail) { <span class="block truncate text-zinc-500" [attr.title]="s.detail">{{ s.detail }}</span> }</span>
+          </li>
+        }
+      </ol>
+    }
+
+    @if (d?.mismatches?.length) {
+      <button class="loom-job-row loom-job-toggle" (click)="showLeft.set(!showLeft())">
+        <span class="flex-1 text-left">{{ T.figmaJob.mismatches }}</span><span class="text-zinc-500 tabular-nums">{{ d?.mismatches?.length }}</span>
+        <ng-icon name="lucideChevronDown" size="12" [class.rotate-180]="showLeft()" />
+      </button>
+      @if (showLeft()) { <ul class="loom-job-steps">@for (m of d?.mismatches; track $index) { <li class="text-zinc-600">{{ m }}</li> }</ul> }
+    }
+    @if (d?.needsOwner?.length && !d?.ok) {
+      <div class="loom-job-row loom-job-k">{{ T.figmaJob.owner }}</div>
+      <ul class="loom-job-steps">@for (m of d?.needsOwner; track $index) { <li class="text-zinc-600">{{ m }}</li> }</ul>
+    }
+  </div>
+
+  @if (d) {
+    <div class="loom-job-foot">
+      @if (d.link) { <a hlmBtn size="sm" variant="outline" [href]="d.link" target="_blank" rel="noopener"><ng-icon name="lucideExternalLink" size="13" />{{ T.figmaJob.open }}</a> }
+      <button hlmBtn size="sm" variant="ghost" (click)="again.emit(i.screen)">{{ T.figmaJob.again }}</button>
+    </div>
+    @if (i.cost) { <div class="px-3 pb-3"><loom-cost-strip [row]="i.cost" data-cost-strip /></div> }
+  }
+</div>

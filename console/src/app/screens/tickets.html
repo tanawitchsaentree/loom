@@ -1,0 +1,380 @@
+<!-- Tickets: the panel lists them (grouped by module), the work area shows one ticket or the board. -->
+<div class="flex min-h-0 flex-1">
+  <aside class="loom-panel" [attr.aria-label]="T.nav.tickets">
+    <div class="loom-panel-head">
+      <label class="loom-field">
+        <ng-icon name="lucideSearch" size="16" class="loom-icon" />
+        <input type="search" class="min-w-0 flex-1 bg-transparent outline-none placeholder:text-zinc-400" [placeholder]="T.tickets.searchShort" [attr.aria-label]="T.tickets.search" [value]="q()" (input)="q.set($any($event.target).value)" />
+      </label>
+    </div>
+    <div class="loom-panel-body">
+      @if (ws.error(); as err) { <p class="px-2 py-2 text-sm text-red-700">{{ err }}</p> }
+      <!-- The PI plan first: what the team and the BA focus on -->
+      @if (ws.plan(); as plan) {
+        <a class="loom-row mt-2" href="#/tickets" [attr.aria-current]="!id() ? 'true' : null"><ng-icon name="lucideTarget" size="16" class="text-indigo-600" /><span class="flex-1 font-medium">{{ T.tickets.planTitle(plan.pi) }}</span><span class="loom-meta">{{ plan.points.length }}</span></a>
+        @for (g of sprints(); track g.sprint) {
+          <div class="loom-group">{{ g.sprint }}<span class="ml-auto tabular-nums">{{ g.points.length }}</span></div>
+          @for (p of g.points; track p.index) {
+            <a class="loom-row" [href]="pointHref(p)" [attr.aria-current]="isPointCurrent(p) ? 'true' : null" [attr.title]="p.topic">
+              <span class="loom-dot" [class]="p.priority === 'High' ? 'bg-amber-500' : p.priority === 'Medium' ? 'bg-indigo-500' : 'bg-zinc-300'"></span>
+              <span class="min-w-0 flex-1 truncate">{{ p.topic }}</span>
+              <span class="loom-meta">{{ p.ux[0]?.key?.replace('BMPCC-', '') ?? T.tickets.noUx }}</span>
+            </a>
+          }
+        }
+      }
+      <!-- Everything else, folded away until asked for -->
+      <button class="loom-group w-full text-left" (click)="othersOpen.set(!othersOpen())" [attr.aria-expanded]="othersOpen() || !!q()">
+        <ng-icon [name]="othersOpen() || q() ? 'lucideChevronDown' : 'lucideChevronRight'" size="14" />{{ T.tickets.others }}<span class="ml-auto tabular-nums">{{ others().length }}</span>
+      </button>
+      @if (othersOpen() || q()) {
+        @for (g of otherGroups(); track g.module) {
+          <div class="mt-2 px-2 tabular-nums text-xs text-zinc-400">{{ g.module }}</div>
+          <div class="loom-tree mt-1">
+            @for (t of g.items; track t.key) {
+              <a class="loom-row" [href]="'#/tickets/' + t.key" [attr.aria-current]="t.key === id() ? 'true' : null" [attr.title]="t.key + ' ' + t.title">
+                <span class="min-w-0 flex-1 truncate">{{ clean(t.title) }}</span>
+                <span class="loom-meta">{{ t.blocking.length ? T.tickets.toDecideShort(t.blocking.length) : short(t) }}</span>
+              </a>
+            }
+          </div>
+        }
+      }
+    </div>
+  </aside>
+
+  <div class="min-w-0 flex-1 overflow-y-auto">
+    @if (!id() || id()!.startsWith('point-')) {
+      @if (ws.plan(); as plan) {
+        <!-- The PI plan as status cards, one per open point, by sprint -->
+        <div class="max-w-6xl space-y-8 px-8 pt-6 pb-10">
+          <header class="flex items-end gap-6">
+            <div class="min-w-0 flex-1 space-y-2">
+              <div class="loom-eyebrow">{{ T.tickets.planEyebrow(plan.pi) }}</div>
+              <h1 class="loom-title">{{ T.tickets.planHeading }}</h1>
+              <p class="loom-sub">{{ T.tickets.planSub(plan.points.length, highCount(), withoutUx()) }}</p>
+            </div>
+            <button hlmBtn variant="outline" class="h-9 rounded-md" (click)="openOut(plan.url)"><loom-brand name="confluence" [size]="14" />{{ T.tickets.openConfluence }}</button>
+          </header>
+          @for (g of sprints(); track g.sprint; let gi = $index) {
+            <section class="space-y-4">
+              <div class="flex items-center gap-3">
+                <span class="font-mono text-xs text-zinc-400 tabular-nums">{{ (gi + 1).toString().padStart(2, '0') }}</span>
+                <h2 class="loom-section-title">{{ g.sprint }}</h2>
+                <span class="font-mono text-xs text-zinc-400 tabular-nums">{{ g.points.length }}</span>
+                <span class="h-px flex-1" style="background: var(--hair)"></span>
+              </div>
+              <div class="grid grid-cols-[repeat(auto-fill,minmax(340px,1fr))] gap-4">
+                @for (p of g.points; track p.index) {
+                  @let tk = p.ux[0]?.ticket;
+                  <article class="loom-shell flex flex-col transition-shadow hover:shadow-[0_8px_24px_-12px_oklch(0_0_0/0.18)]" [id]="'point-' + p.index" [class.ring-1]="id() === 'point-' + p.index" [class.ring-indigo-400]="id() === 'point-' + p.index">
+                    <div class="space-y-2 px-3 pt-3 pb-3">
+                      <div class="flex items-center gap-2">
+                        <span class="font-mono text-xs text-zinc-400 tabular-nums">#{{ (p.no ?? '-').toString().padStart(2, '0') }}</span>
+                        <span class="truncate tabular-nums text-xs text-zinc-400">{{ p.context }}</span>
+                        <span class="ml-auto flex gap-1">
+                          @if (p.priority) { <span class="loom-chip" [class]="p.priority === 'High' ? 'loom-tone-need' : p.priority === 'Medium' ? 'loom-tone-live' : 'loom-tone-quiet'">{{ p.priority }}</span> }
+                          <span class="loom-chip loom-tone-quiet">{{ p.status }}</span>
+                        </span>
+                      </div>
+                      <h3 class="text-[17px] leading-snug font-semibold tracking-[-0.01em] text-zinc-900">{{ p.topic }}</h3>
+                      @if (p.openPoint) { <p class="line-clamp-2 text-[13px] text-zinc-500">{{ p.openPoint }}</p> }
+                    </div>
+                    <div class="loom-inset">
+                      <div class="loom-facts loom-facts-tight grid-cols-[6.5rem_1fr] text-[13px]">
+                        <span class="loom-fact-label">{{ T.tickets.fUx }}</span>
+                        <span class="min-w-0">
+                          @for (u of p.ux; track u.key) { <span class="flex items-center gap-2 truncate"><span class="font-mono text-xs text-zinc-500">{{ u.key }}</span><span class="text-zinc-900">{{ u.status }}</span></span> }
+                          @empty { <span class="loom-chip loom-tone-need">{{ p.ticketNote || T.tickets.noUxYet }}</span> }
+                        </span>
+                        <span class="loom-fact-label">{{ T.tickets.fProto }}</span>
+                        <span class="min-w-0 text-zinc-900">
+                          @if (tk) { {{ short(tk) }}@if (tk.blocking.length) { <span class="text-amber-700"> · {{ T.tickets.blocking(tk.blocking.length) }}</span> } }
+                          @else { <span class="text-zinc-400">{{ T.tickets.notInProto }}</span> }
+                        </span>
+                        <span class="loom-fact-label">{{ T.tickets.fEpic }}</span>
+                        <span class="min-w-0 truncate text-zinc-900">@for (e of p.epic; track e.key) { <span class="flex items-center gap-2"><span class="font-mono text-xs text-zinc-500">{{ e.key }}</span><span>{{ e.status }}</span></span> } @empty { <span class="text-zinc-400">-</span> }</span>
+                        <span class="loom-fact-label">{{ T.tickets.fFigma }}</span>
+                        <span class="min-w-0">@for (f of p.figma ?? []; track f) { <button class="text-indigo-600 hover:underline" (click)="openOut(f)">{{ T.tickets.openFigma }}</button> } @empty { <span class="text-zinc-400">{{ T.tickets.noFigma }}</span> }</span>
+                      </div>
+                    </div>
+                    <div class="mt-auto flex items-center gap-1 px-2 pt-2 pb-1">
+                      @if (tk) {
+                        <a hlmBtn size="sm" variant="ghost" class="h-8" [href]="'#/tickets/' + tk.key"><ng-icon name="lucideFileText" />{{ T.tickets.openTicket }}</a>
+                        <a hlmBtn size="sm" variant="ghost" class="h-8" [href]="'#/preview/' + tk.key"><ng-icon name="lucidePlay" />{{ T.tickets.tryShort }}</a>
+                      }
+                      @if (p.ux[0]) { <button hlmBtn size="sm" variant="ghost" class="ml-auto h-8 text-zinc-500" (click)="openWorkspace(p.ux[0].key)"><ng-icon name="lucideExternalLink" />{{ T.tickets.inWorkspace }}</button> }
+                    </div>
+                  </article>
+                }
+              </div>
+            </section>
+          }
+          <p class="loom-hint">{{ T.tickets.planSource(plan.editedAt ? when(plan.editedAt) : '') }}</p>
+        </div>
+      } @else {
+        <div class="grid h-full place-items-center p-6"><div class="max-w-sm text-center"><p class="text-sm font-medium">{{ T.tickets.noPlan }}</p><p class="loom-hint">{{ T.tickets.noPlanText }}</p></div></div>
+      }
+    } @else if (picked(); as t) {
+      @let s = standing(t);
+      @for (key of [t.key]; track key) {
+      <div class="loom-fade space-y-6 px-8 pt-6 pb-8" [class]="tabOf(t) === 'flow' ? 'max-w-7xl' : 'max-w-4xl'">
+        <header class="flex items-start gap-4">
+          <span class="grid size-12 shrink-0 place-items-center rounded-xl text-white" [class]="moduleColor(t.module)"><ng-icon [name]="moduleIcon(t.module)" size="22" /></span>
+          <div class="min-w-0 flex-1 space-y-1">
+            <h1 class="loom-title leading-tight">{{ t.title }}</h1>
+            <div class="text-base text-zinc-500">#{{ t.key }} · {{ t.module }}</div>
+          </div>
+          <!-- One next step by where the ticket stands; Try it is always there, primary only when it is the next step -->
+          @let step = nextStep(t);
+          @let ac = firstAc(t);
+          <div class="flex shrink-0 gap-2">
+            <button hlmBtn variant="outline" class="h-10 rounded-lg" (click)="askClaude(t)"><ng-icon name="lucideBot" />{{ T.tickets.askShort }}</button>
+            <a hlmBtn [variant]="step === 'try' ? 'default' : 'outline'" class="h-10 rounded-lg" [href]="tryHref(t)" [attr.title]="ac ? T.tickets.tryHint(ac) : T.tickets.tryNone"><ng-icon name="lucidePlay" />{{ ac ? T.tickets.tryAc(ac) : T.tickets.tryShort }}</a>
+            @if (step === 'plan') {
+              <button hlmBtn class="h-10 rounded-lg" (click)="planFirst(t)" [attr.title]="T.tickets.nextPlanHint"><ng-icon name="lucideTarget" />{{ T.tickets.nextPlan }}</button>
+            } @else if (step === 'decide') {
+              <button hlmBtn class="h-10 rounded-lg" (click)="openDecisions()" [attr.title]="T.tickets.nextDecideHint"><ng-icon name="lucideLock" />{{ T.tickets.nextDecide(t.blocking.length) }}</button>
+            }
+          </div>
+        </header>
+
+        <section class="loom-shell">
+          <div class="loom-inset space-y-4 p-4">
+            <div class="loom-facts">
+              <span class="loom-fact-label"><ng-icon name="lucideFlag" size="16" class="loom-icon" />{{ T.tickets.where }}</span>
+              <span><span class="loom-chip" [class]="s.tone === 'ok' ? 'loom-tone-ok' : s.tone === 'wait' ? 'loom-tone-live' : 'loom-tone-quiet'"><ng-icon [name]="s.tone === 'ok' ? 'lucideCircleCheck' : 'lucideHistory'" size="14" />{{ s.tone === 'ok' ? T.tickets.stOk : s.tone === 'wait' ? T.tickets.stWait : T.tickets.stNone }}</span></span>
+              <span class="loom-fact-label"><ng-icon name="lucideLock" size="16" class="loom-icon" />{{ T.tickets.decisions }}</span>
+              <span>@if (t.blocking.length) { <span class="loom-chip loom-tone-need"><ng-icon name="lucideHourglass" size="14" />{{ T.tickets.blocking(t.blocking.length) }}</span> } @else { <span class="text-zinc-900">{{ T.tickets.noBlocking }}</span> }</span>
+              <span class="loom-fact-label"><ng-icon name="lucideLayoutGrid" size="16" class="loom-icon" />{{ T.tickets.cases }}</span>
+              <span class="flex items-center gap-3 text-zinc-900"><span class="tabular-nums">{{ t.acsDone }} of {{ t.acsTotal }}</span><span class="h-2 w-32 overflow-hidden rounded-full bg-zinc-100"><span class="block h-full rounded-full bg-indigo-500" [style.width.%]="t.acsTotal ? (t.acsDone / t.acsTotal) * 100 : 0"></span></span></span>
+              <span class="loom-fact-label"><ng-icon name="lucideGitBranch" size="16" class="loom-icon" />{{ T.tickets.ideasTitle }}</span>
+              <span class="text-zinc-900">{{ t.ideasOpen.length ? T.tickets.ideas(t.ideasOpen.length) : T.tickets.noIdeasShort }}</span>
+              @if (t.jira) {
+                <span class="loom-fact-label"><loom-brand name="jira" [size]="15" />Jira</span>
+                <span class="text-zinc-900">{{ t.jira.status }}@if (t.jira.team) { <span class="text-zinc-400"> · {{ t.jira.team }}</span> }</span>
+              }
+            </div>
+          </div>
+          <div class="flex items-center gap-4 px-3 pt-3 pb-1 text-sm text-zinc-500">
+            <span class="flex items-center gap-1"><ng-icon name="lucideMessageSquare" size="14" />{{ T.tickets.notesCount(t.notesWaiting.length) }}</span>
+            @if (t.lastChange) { <span class="flex items-center gap-1"><ng-icon name="lucideClock" size="14" />{{ t.lastChange }}</span> }
+          </div>
+        </section>
+
+        <!-- One part at a time -->
+        <div>
+          <div class="loom-tabs" role="tablist">
+            @for (k of tabs; track k) {
+              <button class="loom-tab" role="tab" [attr.aria-selected]="tabOf(t) === k" (click)="tab.set(k)"><ng-icon [name]="tabIcon[k]" size="18" class="text-zinc-400" />{{ T.tickets.tab[k] }} <span class="text-zinc-400 tabular-nums">{{ tabCount(t, k) }}</span></button>
+            }
+          </div>
+          @for (k of [t.key + tabOf(t)]; track k) {
+          <div class="loom-fade pt-4">
+            @switch (tabOf(t)) {
+              @case ('flow') {
+    <!-- User flow: the board (big picture, then each flow), then the Journey step by step -->
+    <section class="space-y-4">
+      @if (graph(); as g) {
+        <loom-flow-canvas [graph]="g" [ticket]="t.key" (tryAc)="openAc(t, $event)" />
+        @if (g.source === 'journey') {
+          <p class="loom-hint text-amber-800">{{ T.tickets.flowLinear(uxFile(t)) }}</p>
+        }
+        @if (flows()?.length) { <h3 class="pt-2 text-sm font-semibold text-zinc-900">{{ T.tickets.flowSteps2 }}</h3> }
+      }
+      @for (f of flows() ?? []; track f.letter + f.title) {
+        @let ac = flowAc(f, t);
+        <article class="loom-card p-4">
+          <header class="mb-3 flex flex-wrap items-center gap-2">
+            <span class="grid size-7 shrink-0 place-items-center rounded-md bg-indigo-600 text-sm font-semibold text-white">{{ f.letter }}</span>
+            <h3 class="text-base font-semibold text-zinc-900">{{ f.title }}</h3>
+            @if (f.where) { <span class="loom-chip loom-tone-quiet">{{ f.where }}</span> }
+            <span class="text-sm text-zinc-500">{{ T.tickets.flowSteps(f.steps.length) }}</span>
+            @for (a of f.acs; track a) { <span class="font-mono text-xs text-zinc-500">{{ a }}</span> }
+            <span class="ml-auto"></span>
+            @if (ac) {
+              <a hlmBtn size="sm" variant="outline" [href]="flowHref(f, t)"><ng-icon name="lucidePlay" />{{ T.tickets.flowTryAc(ac) }}</a>
+            } @else {
+              <span class="text-xs text-zinc-400">{{ T.tickets.flowNoCase }}</span>
+            }
+          </header>
+          <!-- The steps in order, left to right; open one to see what the person sees, believes, does and feels -->
+          <ol class="flex gap-2 overflow-x-auto pb-1">
+            @for (s of f.steps; track s.n; let last = $last) {
+              @let k = f.letter + '-' + s.n;
+              <li class="flex shrink-0 items-stretch gap-2">
+                <button class="w-56 rounded-lg border p-3 text-left text-sm transition-colors" [class]="openStep() === k ? 'border-indigo-500 bg-indigo-50' : 'border-zinc-200 bg-white hover:border-zinc-300'"
+                  [attr.aria-expanded]="openStep() === k" (click)="toggleStep(k)" [disabled]="!s.sees && !s.does && !s.believes && !s.feels">
+                  <span class="mb-1 block text-xs font-medium text-zinc-500">{{ s.n }}</span>
+                  <span class="line-clamp-3 text-zinc-900">{{ s.text }}</span>
+                </button>
+                @if (!last) { <span class="self-center text-zinc-300" aria-hidden="true">›</span> }
+              </li>
+            }
+          </ol>
+          @for (s of f.steps; track s.n) {
+            @if (openStep() === f.letter + '-' + s.n) {
+              <div class="mt-3 grid grid-cols-2 gap-3 rounded-lg bg-zinc-50 p-3 text-sm lg:grid-cols-4">
+                @for (part of [['sees', s.sees], ['believes', s.believes], ['does', s.does], ['feels', s.feels]]; track part[0]) {
+                  @if (part[1]) { <div><div class="mb-1 text-xs font-medium text-zinc-500">{{ $any(T.tickets)[part[0]!] }}</div><p class="text-zinc-900">{{ part[1] }}</p></div> }
+                }
+              </div>
+            }
+          }
+        </article>
+      } @empty {
+        @if (flows() !== null) {
+          <div class="loom-card p-4 text-sm"><p class="font-medium">{{ T.tickets.flowNone }}</p><p class="loom-hint">{{ T.tickets.flowNoneText }}</p></div>
+        }
+      }
+      @if (flows()?.length) { <p class="loom-hint">{{ T.tickets.flowFrom(uxFile(t)) }}</p> }
+    </section>
+              }
+              @case ('decide') {
+    <!-- What needs a decision: notes that block Final first -->
+    <section class="space-y-2">
+      @for (n of t.notesWaiting; track n.id) {
+        <div class="loom-card border-l-[1.5px] p-3 text-sm" [class]="n.kind !== 'added' ? 'border-l-amber-400' : 'border-l-transparent'">
+          <div class="mb-1 flex flex-wrap items-center gap-2">
+            <span class="font-mono text-xs">{{ n.id }}</span>
+            <span hlmBadge variant="outline">{{ T.tickets.kind[n.kind] }}</span>
+            @if (n.kind !== 'added') { <span class="inline-flex items-center gap-1 text-xs font-medium text-amber-900"><ng-icon name="lucideLock" size="12" />{{ T.tickets.blocksFinal }}</span> }
+            @if (n.acs?.length) { <span class="text-muted-foreground text-xs">{{ n.acs.join(', ') }}</span> }
+          </div>
+          <p>{{ n.text }}</p>
+          @if (n.why) { <p class="text-muted-foreground mt-1 text-xs">{{ n.why }}</p> }
+          @if (n.askWho) { <p class="mt-1 text-xs font-medium">{{ T.tickets.askWho(n.askWho) }}</p> }
+        </div>
+      } @empty {
+        <p class="text-sm">{{ T.tickets.nothing }}</p>
+      }
+      @if (t.notesWaiting.length) {
+        <hlm-dialog>
+          <button hlmBtn variant="outline" size="sm" hlmDialogTrigger>{{ T.tickets.howDecide }}</button>
+          <hlm-dialog-content *hlmDialogPortal="let ctx">
+            <hlm-dialog-header>
+              <h3 hlmDialogTitle>{{ T.tickets.howDecideTitle }}</h3>
+              <p hlmDialogDescription>{{ T.tickets.howDecideText }}</p>
+            </hlm-dialog-header>
+            <code class="bg-muted block rounded-md p-3 tabular-nums text-xs break-words">{{ C.decideNote(t.file, t.notesWaiting[0].id) }}</code>
+            <hlm-dialog-footer><button hlmBtn hlmDialogClose>{{ T.tickets.close }}</button></hlm-dialog-footer>
+          </hlm-dialog-content>
+        </hlm-dialog>
+      }
+      @if (t.openPoints.length) {
+        <div class="space-y-1 pt-2">
+          <h4 class="text-xs font-semibold">{{ T.tickets.openPoints }}</h4>
+          @for (o of t.openPoints; track $index) {
+            <div class="rounded-md border px-3 py-2 text-sm">
+              <div class="flex items-center gap-2"><span class="font-medium">{{ o.topic }}</span>@if (o.priority) { <span hlmBadge variant="outline">{{ o.priority }}</span> }<span class="text-muted-foreground ml-auto text-xs">{{ o.status }}</span></div>
+              <p class="text-muted-foreground text-xs">{{ o.openPoint }}</p>
+            </div>
+          }
+        </div>
+      }
+    </section>
+              }
+              @case ('versions') {
+    <!-- Versions: what dev may build from -->
+    <section class="space-y-2">
+      @for (v of t.versions; track v.version) {
+        <div class="flex items-center gap-3 rounded-md border px-3 py-2 text-sm">
+          <span class="font-medium">v{{ v.version }}</span>
+          <span hlmBadge [variant]="v.status === 'Final' ? 'default' : v.status === 'Superseded' ? 'outline' : 'secondary'">{{ v.status }}</span>
+          <span class="min-w-0 flex-1 truncate">{{ v.summary }}</span>
+          <span class="text-muted-foreground text-xs">{{ v.date }}@if (v.decidedBy) { · {{ T.tickets.decidedBy(v.decidedBy) }} }</span>
+        </div>
+      } @empty {
+        <div class="rounded-md border border-dashed px-3 py-3">
+          <p class="text-sm font-medium">{{ T.tickets.noVersions }}</p>
+          <p class="text-muted-foreground text-xs">{{ T.tickets.noVersionsText }}</p>
+        </div>
+      }
+      <hlm-dialog>
+        <button hlmBtn size="sm" variant="outline" hlmDialogTrigger>{{ T.tickets.freeze }}</button>
+        <hlm-dialog-content *hlmDialogPortal="let ctx" class="sm:max-w-xl">
+          <hlm-dialog-header>
+            <h3 hlmDialogTitle>{{ T.tickets.freezeTitle(t.key) }}</h3>
+            <p hlmDialogDescription>{{ T.tickets.freezeText }}</p>
+          </hlm-dialog-header>
+          <hlm-toggle-group type="single" variant="outline" size="sm" [value]="freezeAs()" (valueChange)="setFreeze($event)" aria-label="Freeze as">
+            <button hlmToggleGroupItem value="Presented">Presented</button>
+            <button hlmToggleGroupItem value="Final" [disabled]="t.blocking.length > 0">Final</button>
+          </hlm-toggle-group>
+          <p class="text-sm">{{ freezeAs() === 'Final' ? T.tickets.asFinal : T.tickets.asPresented }}</p>
+          @if (t.blocking.length) { <p class="text-sm text-amber-800">{{ T.tickets.finalBlocked(t.blocking.length) }}</p> }
+          <p class="text-muted-foreground text-xs">{{ T.tickets.commands }}</p>
+          @for (c of [C.freeze(t.key, freezeAs()), C.build(t.key, nextN(t)), C.announce(t.key, nextN(t))]; track c) {
+            <div class="bg-muted flex items-start gap-2 rounded-md px-3 py-2">
+              <code class="min-w-0 flex-1 tabular-nums text-xs break-words">{{ c }}</code>
+              <button hlmBtn variant="ghost" size="sm" (click)="copy(c)" [attr.aria-label]="T.tickets.copy"><ng-icon name="lucideCopy" /></button>
+            </div>
+          }
+          <p class="text-muted-foreground text-xs">{{ T.tickets.previewOnly }}</p>
+          <hlm-dialog-footer><button hlmBtn hlmDialogClose>{{ T.tickets.close }}</button></hlm-dialog-footer>
+        </hlm-dialog-content>
+      </hlm-dialog>
+    </section>
+              }
+              @case ('ideas') {
+    <!-- Ideas: proposals on their own branch and link -->
+    <section class="space-y-2">
+      @for (p of t.ideasOpen.concat(t.ideasDecided); track p.id) {
+        <div class="rounded-md border px-3 py-2 text-sm">
+          <div class="flex items-center gap-2">
+            <span class="font-medium">{{ p.title }}</span>
+            <span hlmBadge variant="outline" class="ml-auto">{{ p.status }}</span>
+            @if (p.branch && p.status === 'open') { <button hlmBtn size="sm" variant="outline" class="h-7" (click)="showIdea(p.branch, t)"><ng-icon name="lucideEye" />{{ T.tickets.ideaShow }}</button> }
+          </div>
+          <p class="text-muted-foreground mt-1 flex items-center gap-1 tabular-nums text-xs"><ng-icon name="lucideGitBranch" size="12" />{{ p.branch ?? p.id }}</p>
+          @if (p.reason) { <p class="text-muted-foreground text-xs">{{ p.reason }}</p> }
+        </div>
+      } @empty {
+        <p class="text-muted-foreground text-sm">{{ T.tickets.noIdeas }}</p>
+      }
+    </section>
+              }
+              @case ('cost') {
+    <!-- What Claude spent on this ticket, everywhere it was worked on -->
+    <section class="space-y-3" data-ticket-cost>
+      @let cr = cost.ticketRows(t.key);
+      @if (cr.length) {
+        <p class="text-sm tabular-nums text-zinc-700">{{ T.cost.ticketTotal(usd(cr.reduce(sumUsd, 0)), cr.length) }}</p>
+        <div class="loom-card divide-y divide-dashed divide-zinc-200 px-4">
+          @for (r of cr.slice(0, 30); track r.id) {
+            <div class="space-y-1.5 py-2.5">
+              <div class="flex items-baseline gap-2 text-[13px] tabular-nums"><span class="w-24 shrink-0 text-zinc-500">{{ r.at.slice(0, 10) }}</span><span class="min-w-0 flex-1 truncate text-zinc-900" [attr.title]="r.prompt">{{ r.prompt }}</span><span class="shrink-0 text-zinc-500">{{ kindLabel(r.kind) }}</span></div>
+              <loom-cost-strip [row]="r" />
+            </div>
+          }
+        </div>
+        <a hlmBtn size="sm" variant="outline" href="#/cost"><ng-icon name="lucideCircleDollarSign" />{{ T.cost.openPage }}</a>
+      } @else {
+        <p class="loom-hint">{{ T.cost.ticketNone }}</p>
+      }
+    </section>
+              }
+              @default {
+    <section class="space-y-2">
+      <ul class="space-y-2">
+        @for (c of t.commits; track c.sha) {
+          <li class="flex gap-2 text-sm">
+            <span class="text-muted-foreground w-20 shrink-0 text-xs">{{ c.date }}</span>
+            @if (c.kind) { <span hlmBadge variant="outline" class="shrink-0">{{ c.kind }}</span> }
+            <span class="min-w-0">{{ c.headline ?? c.subject }}</span>
+          </li>
+        }
+      </ul>
+    </section>
+              }
+            }
+          </div>
+          }
+        </div>
+      </div>
+      }
+    } @else {
+      <div class="grid h-full place-items-center p-6"><div class="text-center"><p class="text-sm font-medium">{{ T.tickets.pick }}</p><p class="loom-hint">{{ T.tickets.pickText }}</p></div></div>
+    }
+  </div>
+</div>

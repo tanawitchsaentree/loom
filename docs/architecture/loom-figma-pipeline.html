@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><title>Loom: building in Figma and the prototype</title>
+<style>
+  :root {
+    --ink: #17171c; --muted: #6b6b76; --line: #d9d9e0; --bg: #fbfbfc;
+    --you: #eef2ff; --you-b: #6366f1;
+    --app: #f0f7ff; --app-b: #3b82f6;
+    --bridge: #fff7e6; --bridge-b: #f59e0b;
+    --main: #ecfdf3; --main-b: #16a34a;
+    --mac: #f4f4f6; --mac-b: #71717a;
+    --out: #fff1f1; --out-b: #e11d48;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 13px/1.45 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+  .page { position: relative; width: 1990px; padding: 40px 48px 36px; }
+  h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 0 0 28px; font-size: 14px; max-width: 1100px; }
+  .cols { display: grid; grid-template-columns: 150px 360px 190px 320px 300px 240px; gap: 60px; align-items: start; }
+  .zone { border-radius: 16px; padding: 14px 14px 16px; border: 1.5px solid; position: relative; }
+  .zone > .zt { font-weight: 700; font-size: 13px; letter-spacing: 0.02em; text-transform: uppercase; margin-bottom: 2px; }
+  .zone > .zs { color: var(--muted); font-size: 12px; margin-bottom: 12px; }
+  .z-you { background: var(--you); border-color: var(--you-b); }
+  .z-app { background: var(--app); border-color: var(--app-b); }
+  .z-bridge { background: var(--bridge); border-color: var(--bridge-b); }
+  .z-main { background: var(--main); border-color: var(--main-b); }
+  .z-mac { background: var(--mac); border-color: var(--mac-b); }
+  .z-out { background: var(--out); border-color: var(--out-b); border-style: dashed; }
+  .group { margin-top: 10px; }
+  .group > .gt { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin: 0 2px 6px; }
+  .box { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; position: relative; z-index: 2; }
+  .box b { display: block; font-size: 13px; }
+  .box span { display: block; color: var(--muted); font-size: 11.5px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .chip { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; font-size: 11.5px; position: relative; z-index: 2; }
+  .person { text-align: center; padding: 18px 6px; }
+  .person .face { width: 54px; height: 54px; border-radius: 50%; background: #fff; border: 1.5px solid var(--you-b); margin: 0 auto 8px; display: grid; place-items: center; font-size: 22px; }
+  .layers { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; font-size: 11.5px; margin-top: 4px; }
+  .layers i { font-style: normal; font-weight: 700; }
+  svg#wires { position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: visible; }
+  .lbl { font-size: 11px; fill: #3f3f46; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+  .legend { display: flex; gap: 22px; margin-top: 30px; color: var(--muted); font-size: 12px; align-items: center; flex-wrap: wrap; }
+  .legend .k { display: inline-flex; align-items: center; gap: 7px; }
+  .legend svg { overflow: visible; }
+  .rules { margin-top: 22px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .rule { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .rule b { display: block; margin-bottom: 3px; }
+  .rule span { color: var(--muted); font-size: 12px; }
+  .flow { margin-top: 26px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .flow .ft { font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.02em; margin-bottom: 10px; }
+  .flow ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 0; counter-reset: s; }
+  .flow li { counter-increment: s; position: relative; padding: 0 18px 0 34px; }
+  .flow li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 11px; font-weight: 700; display: grid; place-items: center; }
+  .flow li:not(:last-child)::after { content: ''; position: absolute; right: 4px; top: 10px; width: 10px; height: 2px; background: var(--line); }
+  .flow li b { display: block; }
+  .flow li span { color: var(--muted); font-size: 12px; }
+  .num { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 10.5px; font-weight: 700; margin-right: 6px; vertical-align: 1px; }
+</style>
+<style>
+  .cols { grid-template-columns: 210px 270px 250px 250px 290px 330px !important; gap: 58px !important; }
+  .box span.tag { display: inline-block; width: auto; margin-top: 2px; } .tag { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; margin-left: 6px; vertical-align: 1px; }
+  .t-ok { background: #dcfce7; color: #166534; } .t-later { background: #fef3c7; color: #92400e; } .t-no { background: #ffe4e6; color: #9f1239; } .t-test { background: #e0e7ff; color: #3730a3; }
+  .loop { margin-top: 30px; display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 16px; }
+  .loop .rule b { margin-bottom: 6px; }
+  .loop ul { margin: 4px 0 0; padding-left: 18px; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="page" id="page">
+  <h1>Building in Figma and the prototype from Loom</h1>
+  <p class="sub">Agreed between the Loom session and the Kit / cookbook session, 27-11-2026. One request becomes a plan the designer approves; generators write everything, nothing is drawn by hand, so running again gives the same result. Code to Figma is kept in step automatically; a change made by hand in Figma is found and turned into a proposal, never applied by itself.</p>
+
+  <div class="cols">
+    <div class="zone z-you">
+      <div class="zt">Ask</div><div class="zs">In a Loom room</div>
+      <div class="box" id="ask"><b>"Add a Reopened status"</b><span>"New cookbook recipe CC-2", "Template for a list page", "Put this screen in Figma"</span></div>
+      <div class="box" id="ctx"><b>Room context</b><span>ticket, screen, the part pointed at, its owner layer</span></div>
+    </div>
+
+    <div class="zone z-mac">
+      <div class="zt">Sources</div><div class="zs">The only places anything is written down</div>
+      <div class="box" id="specs"><b>Specs</b><span>recipes.json (cookbook), specs.json (doc text), catalog.json (library keys)</span></div>
+      <div class="box" id="manifest"><b>Manifest</b><span>links only: code side, Figma name, owner, ticket, generator. Points to the specs, never copies them</span></div>
+      <div class="box" id="code"><b>Prototype code</b><span>components, tokens, routes in claim-management</span></div>
+      <div class="box" id="map"><b>Screen map</b><span>who owns each part: our page, shell, other teams</span></div>
+    </div>
+
+    <div class="zone z-app">
+      <div class="zt">Router</div><div class="zs">Decides where it goes, by a fixed table</div>
+      <div class="box" id="r1"><b>New meaning</b><span>a variant on a master that exists</span></div>
+      <div class="box" id="r2"><b>New part</b><span>a property on that master</span></div>
+      <div class="box" id="r3"><b>New reusable thing</b><span>a CO/ master on its level page in the Kit</span></div>
+      <div class="box" id="r4"><b>Screen, recipe, doc</b><span>its page in the Kit; a ticket's screen goes to its PI file later</span></div>
+      <div class="box" id="r5"><b>New page, file or pack</b><span>page: a new level or chapter. File: PI or Explore, once approved. Pack: masters for another team</span></div>
+    </div>
+
+    <div class="zone z-bridge">
+      <div class="zt">Plan</div><div class="zs">A card in Loom. Nothing is written yet</div>
+      <div class="box" id="plan"><b>What and where</b><span>file, page, section, name; create or update; owner layer and the rule that decided it</span></div>
+      <div class="box" id="steps"><b>Steps</b><span>which generators run, one Figma call per page</span></div>
+      <div class="box" id="stale"><b>Also affected</b><span>screens, cookbook examples and doc pages that use it</span></div>
+      <div class="box" id="blocked"><b>Blocked or assumed</b><span>said out loud, e.g. "PI files not approved yet"</span></div>
+      <div class="box" id="ok"><b>Designer approves</b><span>Go, or Not yet with a reason</span></div>
+    </div>
+
+    <div class="zone z-main">
+      <div class="zt">Build</div><div class="zs">Generators only; each write is stamped</div>
+      <div class="box" id="gen"><b>Generators</b><span>catalog prelude, Kit masters, figma-doc, cookbook cli, examples as specs</span></div>
+      <div class="box" id="call"><b>Figma, page by page</b><span>use_figma through Claude Code; resumes after a network drop</span><span class="tag t-test">tested headless</span></div>
+      <div class="box" id="stamp"><b>Stamp</b><span>on every master: generator, inputs hash, properties hash</span></div>
+      <div class="box" id="repo"><b>Prototype code</b><span>a separate step under the repo's own rules: pre-build checklist, audits, commit</span></div>
+    </div>
+
+    <div class="zone z-out">
+      <div class="zt">Where it lands</div><div class="zs">Figma files and the repo</div>
+      <div class="box" id="kit"><b>Claims Kit <span class="tag t-ok">now</span></b><span>Foundations, Atoms, Molecules, Organisms, Templates, Screens, Cookbook, Doc pages</span></div>
+      <div class="box" id="explore"><b>Claims Explore <span class="tag t-later">when created</span></b><span>ideas and proposals, never built by dev</span></div>
+      <div class="box" id="pi"><b>Claims PI files <span class="tag t-later">after approval</span></b><span>epic, ticket, version columns, AC rows</span></div>
+      <div class="box" id="team"><b>Team file <span class="tag t-no">never written</span></b><span>read only, for reference</span></div>
+      <div class="box" id="proto"><b>claim-management</b><span>the component, its route, the ticket; Preview shows it</span></div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span class="k"><svg width="42" height="10"><path d="M0 5 H34" stroke="#3b82f6" stroke-width="1.6" fill="none" marker-end="url(#a-blue)"/></svg>feeds</span>
+    <span class="k"><svg width="42" height="10"><path d="M0 5 H34" stroke="#16a34a" stroke-width="1.6" fill="none" marker-end="url(#a-green)"/></svg>writes, after Go</span>
+
+  </div>
+
+  <div class="loop">
+    <div class="rule"><b><span class="num">A</span>Audit: is everything in step?</b>
+      <ul>
+        <li>Code to Figma: every component, token and screen in the manifest is in Figma, with the same variants, properties and text.</li>
+        <li>Hand edit: a master whose properties hash no longer matches its stamp. Becomes a proposal for code, for a person to approve.</li>
+        <li>Missing or out of count: doc pages and screen notes that no longer match their master.</li>
+      </ul>
+    </div>
+    <div class="rule"><b><span class="num">B</span>Stale, then one press</b>
+      <ul>
+        <li>A change marks everything that uses it as stale: master, screens, cookbook examples, doc pages.</li>
+        <li>Loom lists them. Regenerate is one press, never automatic.</li>
+      </ul>
+    </div>
+    <div class="rule"><b><span class="num">C</span>Against production</b>
+      <ul>
+        <li>Library versions: prototype 22.6, production 21.10.</li>
+        <li>scan.mjs counts how many ways each pattern is built across the 6 repos.</li>
+        <li>Report only. Production is never changed from here.</li>
+      </ul>
+    </div>
+  </div>
+
+  <svg id="wires">
+    <defs>
+      <marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3b82f6"/></marker>
+      <marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#16a34a"/></marker>
+      <marker id="a-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#e11d48"/></marker>
+      <marker id="a-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#a1a1aa"/></marker>
+    </defs>
+  </svg>
+</div>
+<script>
+  const W = [
+    ['ask', 'manifest', 'blue'], ['ctx', 'map', 'blue'],
+    ['specs', 'r3', 'blue'], ['manifest', 'r1', 'blue'], ['map', 'r5', 'blue'],
+    ['r2', 'plan', 'blue'], ['r4', 'steps', 'blue'],
+    ['ok', 'gen', 'green'], ['ok', 'repo', 'green'],
+    ['call', 'kit', 'green'], ['call', 'explore', 'green'], ['repo', 'proto', 'green'],
+  ];
+  const page = document.getElementById('page');
+  const svg = document.getElementById('wires');
+  const P = page.getBoundingClientRect();
+  const r = (id) => { const b = document.getElementById(id).getBoundingClientRect(); return { l: b.left - P.left, r: b.right - P.left, t: b.top - P.top, b: b.bottom - P.top, cx: (b.left + b.right) / 2 - P.left, cy: (b.top + b.bottom) / 2 - P.top }; };
+  const color = { blue: '#3b82f6', green: '#16a34a', red: '#e11d48', grey: '#a1a1aa' };
+  for (const [f, t, c, label] of W) {
+    const a = r(f), b = r(t);
+    let x1, y1, x2, y2, d;
+    if (b.l > a.r) { x1 = a.r; y1 = a.cy; x2 = b.l; y2 = b.cy; const m = (x2 - x1) / 2; d = `M${x1} ${y1} C${x1 + m} ${y1} ${x2 - m} ${y2} ${x2} ${y2}`; }
+    else if (a.l > b.r) { x1 = a.l; y1 = a.cy; x2 = b.r; y2 = b.cy; const m = (x1 - x2) / 2; d = `M${x1} ${y1} C${x1 - m} ${y1} ${x2 + m} ${y2} ${x2} ${y2}`; }
+    else { // same column: loop out on the right side
+      x1 = a.r; y1 = a.cy; x2 = b.r; y2 = b.cy; const o = 26; d = `M${x1} ${y1} C${x1 + o} ${y1} ${x2 + o} ${y2} ${x2} ${y2}`;
+    }
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', d); p.setAttribute('fill', 'none'); p.setAttribute('stroke', color[c]);
+    p.setAttribute('stroke-width', c === 'grey' ? '1.4' : '1.6'); if (c === 'red') p.setAttribute('stroke-dasharray', '6 4');
+    p.setAttribute('marker-end', `url(#a-${c})`); p.setAttribute('opacity', '0.9');
+    svg.appendChild(p);
+    if (label) {
+      const L = p.getTotalLength(), pt = p.getPointAtLength(L / 2);
+      const tx = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      tx.setAttribute('x', pt.x); tx.setAttribute('y', pt.y - 5); tx.setAttribute('text-anchor', 'middle'); tx.setAttribute('class', 'lbl'); tx.textContent = label;
+      svg.appendChild(tx);
+    }
+  }
+  svg.setAttribute('width', page.scrollWidth); svg.setAttribute('height', page.scrollHeight);
+  document.body.dataset.ready = '1';
+</script>
+</body></html>

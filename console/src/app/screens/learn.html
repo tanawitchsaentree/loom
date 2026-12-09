@@ -1,0 +1,130 @@
+<div class="loom-page">
+  <div class="space-y-1">
+    <h1 class="text-lg font-semibold">{{ T.learn.title }}</h1>
+    <p class="loom-hint">{{ T.learn.sub }}</p>
+  </div>
+
+  <!-- Taste: what you said you like or hate, caught from what you write -->
+  @if (ins.tastes().length) {
+    <section class="space-y-3">
+      <div class="space-y-1"><h2 class="loom-section-title">{{ T.learn.taste }}</h2><p class="loom-hint">{{ T.learn.tasteHint }}</p></div>
+      @for (c of ins.tastes(); track c.text) {
+        <div class="loom-card flex items-start gap-3 p-4">
+          <ng-icon name="lucideHeart" size="16" class="mt-1 shrink-0 text-rose-500" />
+          <div class="min-w-0 flex-1 space-y-1"><p class="text-sm text-zinc-900">“{{ c.text }}”</p><p class="loom-hint">{{ T.learn.from(c.from) }}</p></div>
+          <div class="flex shrink-0 gap-1">
+            <button hlmBtn size="sm" variant="outline" (click)="shareTaste(c)"><ng-icon name="lucideUsers" />{{ T.learn.share }}</button>
+            <button hlmBtn size="sm" variant="ghost" (click)="ins.addRule(T.learn.tasteRule(c.text)); ins.dropTaste(c.text)">{{ T.learn.keep }}</button>
+            <button hlmBtn size="icon-sm" variant="ghost" (click)="ins.dropTaste(c.text)" [attr.aria-label]="T.learn.drop"><ng-icon name="lucideX" /></button>
+          </div>
+        </div>
+      }
+    </section>
+  }
+
+  <!-- 0. Lessons the reviewer found in real work: share with the team, keep for me, or drop -->
+  @if (ins.candidates().length) {
+    <section class="space-y-2">
+      <div><h2 class="loom-section-title">{{ T.learn.lessons }}</h2><p class="loom-hint">{{ T.learn.lessonsHint }}</p></div>
+      @for (c of ins.candidates(); track c.text) {
+        <div class="loom-card flex items-start gap-3 p-4">
+          <ng-icon name="lucideBookOpen" size="16" class="mt-1 shrink-0 text-indigo-600" />
+          <div class="min-w-0 flex-1 space-y-1"><p class="text-sm">{{ c.text }}</p><p class="loom-hint">{{ T.learn.from(c.from) }}</p></div>
+          <div class="flex shrink-0 gap-1">
+            <button hlmBtn size="sm" variant="outline" (click)="share(c)"><ng-icon name="lucideUsers" />{{ T.learn.share }}</button>
+            <button hlmBtn size="sm" variant="ghost" (click)="ins.addRule(c.text); ins.dropCandidate(c.text)">{{ T.learn.keep }}</button>
+            <button hlmBtn size="icon-sm" variant="ghost" (click)="ins.dropCandidate(c.text)" [attr.aria-label]="T.learn.drop"><ng-icon name="lucideX" /></button>
+          </div>
+        </div>
+      }
+    </section>
+  }
+
+  <!-- 1. Suggestions first: the only thing here that asks for a decision -->
+  <section class="space-y-2">
+    <h2 class="loom-section-title">{{ T.learn.suggest }}</h2>
+    @for (s of suggestions(); track s.id) {
+      <div class="loom-card flex items-start gap-3 border-l-[1.5px] border-l-amber-500 p-4">
+        <ng-icon name="lucideLightbulb" size="16" class="mt-1 shrink-0 text-amber-600" />
+        <div class="min-w-0 flex-1 space-y-1">
+          <p class="text-sm font-medium">{{ s.rule }}</p>
+          <p class="loom-hint">{{ s.why }}</p>
+        </div>
+        <button hlmBtn size="sm" (click)="ins.addRule(s.rule)"><ng-icon name="lucidePlus" />{{ T.learn.add }}</button>
+      </div>
+    } @empty {
+      <p class="loom-hint">{{ T.learn.noSuggest(days()) }}</p>
+    }
+    @if (ins.rules().length) {
+      <div class="loom-card p-4">
+        <div class="loom-fact-label pb-2">{{ T.learn.rulesNow }}</div>
+        @for (r of ins.rules(); track r) {
+          <div class="flex items-center gap-2 py-1 text-sm"><ng-icon name="lucideCheck" size="14" class="shrink-0 text-emerald-600" /><span class="min-w-0 flex-1">{{ r }}</span>
+            <button hlmBtn size="icon-sm" variant="ghost" (click)="ins.removeRule(r)" [attr.aria-label]="T.learn.remove"><ng-icon name="lucideX" /></button></div>
+        }
+      </div>
+    }
+  </section>
+
+  <div class="grid items-start gap-6 lg:grid-cols-2">
+    <!-- 2. The prototype repo: are fixes going down? -->
+    <section class="loom-card space-y-3 p-4">
+      <div><h2 class="loom-section-title">{{ T.learn.repo }}</h2><p class="loom-hint">{{ T.learn.repoHint }}</p></div>
+      <div class="space-y-2">
+        @for (m of months(); track m.month) {
+          <div class="grid grid-cols-[4rem_1fr_3rem] items-center gap-3 text-xs">
+            <span class="text-muted-foreground tabular-nums">{{ m.month }}</span>
+            <div class="bg-muted h-2 overflow-hidden rounded-full"><div class="h-full rounded-full" [class]="m.share >= 40 ? 'bg-amber-500' : 'bg-indigo-500'" [style.width.%]="m.share"></div></div>
+            <span class="text-right tabular-nums">{{ m.share }}%</span>
+          </div>
+        } @empty { <p class="loom-hint">{{ T.learn.noRepo }}</p> }
+      </div>
+      @if (lastFixes().length) {
+        <div class="loom-inset space-y-1">
+          <div class="loom-fact-label">{{ T.learn.lastFixes }}</div>
+          @for (c of lastFixes(); track c.subject) { <p class="truncate text-xs"><span class="text-muted-foreground tabular-nums">{{ c.date }}</span> {{ c.subject.replace('fix: ', '') }}</p> }
+        </div>
+      }
+      <p class="loom-hint">{{ T.learn.repoDoc }}</p>
+    </section>
+
+    <!-- 3. Checks after work -->
+    <section class="loom-card space-y-3 p-4">
+      <div><h2 class="loom-section-title">{{ T.learn.gate }}</h2><p class="loom-hint">{{ T.learn.gateHint }}</p></div>
+      @if (gatePass() !== null) {
+        <p class="text-sm"><span class="text-lg font-semibold tabular-nums">{{ gatePass() }}%</span> {{ T.learn.gatePassed(totals().gates) }}@if (gateFails().length) { {{ T.learn.failedMost }} }</p>
+        @for (f of gateFails(); track f[0]) {
+          <div class="grid grid-cols-[1fr_2rem] items-center gap-3 text-xs"><span class="truncate tabular-nums">{{ f[0] }}</span><span class="text-right tabular-nums">{{ f[1] }}</span></div>
+        }
+      } @else { <p class="loom-hint">{{ T.learn.noGate }}</p> }
+    </section>
+
+    <!-- 4. What you correct -->
+    <section class="loom-card space-y-3 p-4">
+      <div><h2 class="loom-section-title">{{ T.learn.correct }}</h2><p class="loom-hint">{{ T.learn.correctHint(totals().sends, totals().adjusts, totals().denied) }}</p></div>
+      <div class="loom-facts">
+        <span class="loom-fact-label">{{ T.learn.adjusted }}</span>
+        <span class="flex flex-wrap gap-1">@for (a of adjustHow().slice(0, 6); track a[0]) { <span class="loom-chip loom-tone-quiet">{{ a[0] }} · {{ a[1] }}</span> } @empty { <span class="loom-hint">{{ T.learn.none }}</span> }</span>
+        <span class="loom-fact-label">{{ T.learn.saidNo }}</span>
+        <span class="flex flex-wrap gap-1">@for (a of deniedTools(); track a[0]) { <span class="loom-chip loom-tone-quiet">{{ a[0] }} · {{ a[1] }}</span> } @empty { <span class="loom-hint">{{ T.learn.none }}</span> }</span>
+        <span class="loom-fact-label">{{ T.learn.errors }}</span>
+        <span class="flex flex-wrap gap-1">@for (a of errorCodes(); track a[0]) { <span class="loom-chip loom-tone-bad">{{ T.chat.errors[a[0]] ? a[0] : a[0] }} · {{ a[1] }}</span> } @empty { <span class="loom-hint">{{ T.learn.none }}</span> }</span>
+      </div>
+    </section>
+
+    <!-- 5. How Loom is used: what nobody opens is a UX question -->
+    <section class="loom-card space-y-3 p-4">
+      <div><h2 class="loom-section-title">{{ T.learn.use }}</h2><p class="loom-hint">{{ T.learn.useHint }}</p></div>
+      @for (p of pageUse(); track p.page) {
+        <div class="grid grid-cols-[6rem_1fr_2rem] items-center gap-3 text-xs">
+          <span [class.text-muted-foreground]="!p.n">{{ pageName(p.page) }}</span>
+          <div class="bg-muted h-2 overflow-hidden rounded-full"><div class="h-full rounded-full bg-indigo-500" [style.width]="p.n ? width(p.n, maxPage()) : '0'"></div></div>
+          <span class="text-right tabular-nums">{{ p.n }}</span>
+        </div>
+      }
+      <p class="loom-hint">{{ T.learn.unused }}</p>
+    </section>
+  </div>
+
+  <p class="loom-hint">{{ T.learn.privacy }}</p>
+</div>

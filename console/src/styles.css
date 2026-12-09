@@ -1,0 +1,358 @@
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
+@import 'tailwindcss/utilities.css';
+
+@import '@spartan-ng/brain/hlm-tailwind-preset.css';
+@import '@xterm/xterm/css/xterm.css';
+
+/* You can add global styles to this file, and also import other style files */
+
+:root {
+  color-scheme: light;
+
+  /* One family everywhere: the system font (SF Pro on a Mac). Numbers line up with tabular figures. */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji';
+  --font-mono: var(--font-sans);
+
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+:root.dark {
+  color-scheme: dark;
+
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.985 0 0);
+  --sidebar-primary-foreground: oklch(0.205 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* ── Claude answers: light and ink ───────────────────────────────────────────
+   sweep: a band of light runs across text that is being reconsidered.
+   ink:   each new piece of text arrives soft and lit, then settles to ink.
+   pass:  one quiet pass of light when a new version lands.
+   size:  the answer grows and shrinks smoothly while it changes. */
+:root {
+  --loom-glow: oklch(0.58 0.2 285);
+  --loom-glow-soft: oklch(0.93 0.05 285);
+}
+.loom-sweep {
+  background-image: linear-gradient(100deg, var(--muted-foreground) 0%, var(--muted-foreground) 38%, var(--loom-glow) 48%, oklch(0.75 0.15 300) 52%, var(--muted-foreground) 62%, var(--muted-foreground) 100%);
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: loom-sweep 2.2s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+.loom-sweep-dim { opacity: 0.45; transition: opacity 0.4s ease; }
+@keyframes loom-sweep { from { background-position: 100% 0; } to { background-position: -60% 0; } }
+
+.loom-ink { animation: loom-ink 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes loom-ink {
+  0% { opacity: 0; filter: blur(4px); color: var(--loom-glow); text-shadow: 0 0 12px oklch(0.7 0.18 285 / 0.7); }
+  35% { opacity: 1; filter: blur(0); color: var(--loom-glow); text-shadow: 0 0 8px oklch(0.7 0.18 285 / 0.35); }
+  100% { color: var(--foreground); text-shadow: 0 0 0 transparent; }
+}
+
+.loom-pass { isolation: isolate; }
+.loom-pass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 30%, var(--loom-glow-soft) 50%, transparent 70%);
+  background-size: 260% 100%;
+  mix-blend-mode: multiply;
+  animation: loom-pass 1.3s cubic-bezier(0.3, 0, 0.2, 1) both;
+}
+@keyframes loom-pass { 0% { background-position: 110% 0; opacity: 1; } 80% { opacity: 1; } 100% { background-position: -70% 0; opacity: 0; } }
+
+.loom-size { transition: height 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.loom-fade { animation: loom-fade 0.35s ease-out both; }
+@keyframes loom-fade { from { opacity: 0; transform: translateY(2px); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
+
+/* Where words will come: a soft band of light over grey bars */
+.loom-skel { background: linear-gradient(100deg, var(--muted) 30%, oklch(0.93 0.04 285) 50%, var(--muted) 70%); background-size: 300% 100%; animation: loom-skel 1.6s ease-in-out infinite; }
+@keyframes loom-skel { from { background-position: 100% 0; } to { background-position: -50% 0; } }
+/* Panels slide in and out instead of popping */
+.loom-slide-in { animation: loom-slide-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.loom-slide-out { animation: loom-slide-out 0.16s ease-in both; }
+@keyframes loom-slide-in { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes loom-slide-out { to { transform: translateX(24px); opacity: 0; } }
+/* A card that needs an answer arrives with one ring of light */
+.loom-ask { animation: loom-ask 1.2s ease-out 1; }
+@keyframes loom-ask { 0% { box-shadow: 0 0 0 0 oklch(0.77 0.16 70 / 0.55); } 100% { box-shadow: 0 0 0 10px oklch(0.77 0.16 70 / 0); } }
+.loom-pop { animation: loom-pop 0.16s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes loom-pop { from { opacity: 0; transform: translateY(4px) scale(0.98); } to { opacity: 1; transform: none; } }
+.loom-drawer { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.32s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s ease; }
+.loom-drawer-open { grid-template-rows: 1fr; opacity: 1; }
+
+.loom-twinkle { animation: loom-twinkle 1.6s ease-in-out infinite; }
+@keyframes loom-twinkle { 0%, 100% { opacity: 0.55; transform: scale(0.92) rotate(0deg); } 50% { opacity: 1; transform: scale(1.08) rotate(12deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .loom-sweep, .loom-ink, .loom-pass::after, .loom-fade, .loom-twinkle, .loom-pop, .loom-skel, .loom-slide-in, .loom-slide-out, .loom-ask { animation: none; }
+  .loom-sweep { color: var(--muted-foreground); background: none; }
+  .loom-size, .loom-drawer { transition: none; }
+}
+.loom-sweep code { background: transparent; }
+
+/* ── Rhythm: the few shapes every page is built from (docs/visual-rhythm.md) ─────────────────
+   Spacing 4/8/12/16/24, text 12/14/18, radius md/lg/xl. tools/rhythm.mjs keeps templates on it. */
+/* ── Fineline ─────────────────────────────────────────────────────────────────────────────────
+   Everything is drawn with hairlines (0.5px), monochrome with one cobalt accent, technical labels
+   in Geist Mono caps, and a dotted drafting paper under the work. Colour is only for meaning. */
+:root {
+  --hair: oklch(0.9 0.004 260);
+  --hair-strong: oklch(0.8 0.006 260);
+  --ink: oklch(0.2 0.01 260);
+  --ink-2: oklch(0.45 0.01 260);
+  --ink-3: oklch(0.62 0.008 260);
+  --paper: oklch(0.985 0.002 260);
+  --accent: oklch(0.53 0.2 262);
+  --accent-soft: oklch(0.96 0.025 262);
+  /* Shell (docs/shell.md): cool grey chrome, white surface, cards on it, inset rows in the cards */
+  --chrome: oklch(0.955 0.0035 255);
+  --chrome-hover: oklch(0.932 0.004 255);
+  --chrome-current: oklch(0.918 0.005 255);
+  --surface: oklch(0.992 0.0012 260);
+  --raised: oklch(1 0 0);
+  --inset: oklch(0.979 0.0025 260);
+  --edge-light: inset 0 1px 0 0 oklch(1 0 0 / 0.9);
+  --shadow-surface: 0 0 0 0.5px oklch(0.25 0.012 260 / 0.1), 0 1px 1px oklch(0.25 0.012 260 / 0.03), 0 12px 32px -20px oklch(0.25 0.012 260 / 0.22);
+  --shadow-card: 0 0 0 0.5px oklch(0.25 0.012 260 / 0.11), 0 1px 2px oklch(0.25 0.012 260 / 0.05);
+  --shadow-pill: 0 0 0 0.5px oklch(0.25 0.012 260 / 0.13), 0 1px 2px oklch(0.25 0.012 260 / 0.06), inset 0 1px 0 0 oklch(1 0 0 / 0.9);
+}
+[data-slot='button'] { border-width: 0.5px; box-shadow: none; }
+.loom-paper { background-color: var(--surface); }
+
+@layer components {
+  /* ── Shell (docs/shell.md, reference/shell-ref-2026-12-09.png) ─────────────────────────────────
+     Top bar and menu on the grey chrome, no borders; the work on one white surface floating on it. */
+  .loom-chrome { background: var(--chrome); }
+  .loom-top { @apply flex h-14 shrink-0 items-center gap-2 px-3; }
+  .loom-logo { @apply grid size-8 shrink-0 place-items-center rounded-lg; color: white; background: var(--ink); box-shadow: var(--edge-light), 0 1px 2px oklch(0.2 0.01 260 / 0.2); }
+  .loom-top-icon { @apply grid size-8 shrink-0 place-items-center rounded-lg outline-none; color: var(--ink-3); transition: background-color 120ms, color 120ms; }
+  .loom-top-icon:hover { color: var(--ink); background: var(--chrome-hover); }
+  .loom-slash { @apply px-0.5 text-[15px] select-none; color: var(--hair-strong); }
+  /* A raised white pill on the chrome: hairline, a light top edge, the faintest shadow */
+  .loom-pill { @apply inline-flex h-8 shrink-0 items-center gap-2 rounded-full px-3 text-[13px] whitespace-nowrap outline-none; color: var(--ink); background: var(--raised); box-shadow: var(--shadow-pill); transition: background-color 120ms, color 120ms; }
+  .loom-pill:hover { background: oklch(0.99 0.001 260); }
+  .loom-pill:focus-visible { box-shadow: var(--shadow-pill), 0 0 0 2px var(--accent-soft), 0 0 0 3px var(--accent); }
+  .loom-pill:disabled { opacity: 0.5; }
+  .loom-pill.is-on { color: white; background: var(--ink); box-shadow: var(--edge-light), 0 1px 2px oklch(0.2 0.01 260 / 0.25); }
+  .loom-pill.is-on .loom-icon { color: oklch(0.85 0.005 260); }
+  .loom-pill-tag { @apply rounded-md px-1.5 py-0.5 text-[11px] tabular-nums; color: var(--ink-3); background: var(--inset); box-shadow: inset 0 0 0 0.5px var(--hair); }
+  .loom-status-dot { @apply size-2 shrink-0 rounded-full; background: var(--hair-strong); }
+  .loom-status-dot.is-ok { background: oklch(0.66 0.15 155); box-shadow: 0 0 0 3px oklch(0.66 0.15 155 / 0.14); }
+  .loom-status-dot.is-bad { background: oklch(0.6 0.2 27); box-shadow: 0 0 0 3px oklch(0.6 0.2 27 / 0.14); }
+  .loom-status-dot.is-need { background: oklch(0.74 0.15 65); box-shadow: 0 0 0 3px oklch(0.74 0.15 65 / 0.16); }
+  /* Counts: quiet grey; cobalt for what waits on you; red for a machine problem */
+  .loom-count-pill { @apply ml-auto grid h-[18px] min-w-[18px] shrink-0 place-items-center rounded-full px-1.5 text-[11px] leading-none font-semibold tabular-nums; color: var(--ink-2); background: var(--chrome-current); }
+  .loom-count-pill.is-you { color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 0.5px oklch(0.85 0.05 262); }
+  .loom-count-pill.is-bad { color: oklch(0.5 0.18 27); background: oklch(0.95 0.03 27); }
+  .loom-pill .loom-count-pill { @apply ml-0; }
+
+  /* Menu */
+  .loom-side { @apply flex w-[232px] shrink-0 flex-col gap-0.5 overflow-y-auto px-3 pb-3; transition: width 160ms ease; }
+  .loom-side.is-folded { @apply w-[64px] items-center px-2; }
+  .loom-find { @apply mb-1 flex h-9 w-full cursor-text items-center gap-2 rounded-lg px-2.5; background: oklch(0.975 0.002 260); box-shadow: inset 0 0 0 0.5px var(--hair-strong), var(--edge-light); }
+  .loom-find:focus-within { background: var(--raised); box-shadow: inset 0 0 0 1px var(--accent), 0 0 0 3px var(--accent-soft); }
+  .loom-find input { @apply min-w-0 flex-1 bg-transparent text-[13px] outline-none; color: var(--ink); }
+  .loom-find input::placeholder { color: var(--ink-3); }
+  .loom-find input::-webkit-search-cancel-button { display: none; }
+  .loom-side-label { @apply px-2.5 pt-4 pb-1.5 text-xs font-medium; color: var(--ink-3); }
+  .loom-side-gap { @apply my-2 w-6; height: 0.5px; background: var(--hair-strong); }
+  .loom-side-row { @apply relative flex h-8 w-full shrink-0 items-center gap-2.5 rounded-lg px-2.5 text-[14px] outline-none; color: var(--ink-2); transition: background-color 120ms, color 120ms; }
+  .loom-side-row > ng-icon { @apply shrink-0; color: var(--ink-3); }
+  .loom-side-row:hover { color: var(--ink); background: var(--chrome-hover); }
+  .loom-side-row:focus-visible { box-shadow: inset 0 0 0 1.5px var(--accent); }
+  .loom-side-row[aria-current='page'] { color: var(--ink); font-weight: 500; background: var(--chrome-current); box-shadow: inset 0 0 0 0.5px oklch(0.86 0.005 260); }
+  .loom-side-row[aria-current='page'] > ng-icon { color: var(--ink); }
+  .is-folded .loom-side-row { @apply size-10 justify-center px-0; }
+  .is-folded .loom-side-word { display: none; }
+  .is-folded .loom-side-row .loom-count-pill { @apply absolute -top-0.5 -right-0.5 h-4 min-w-4 px-1; box-shadow: 0 0 0 1.5px var(--chrome); }
+  .loom-side-card { @apply mt-3 space-y-0.5 rounded-xl p-1.5; background: var(--surface); box-shadow: var(--shadow-card), var(--edge-light); }
+  .loom-side-card-row { @apply flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-[13px] outline-none; color: var(--ink); transition: background-color 120ms; }
+  .loom-side-card-row:hover, .loom-side-card-row[aria-current='page'] { background: var(--inset); }
+  .loom-side-card-row > ng-icon { @apply shrink-0; }
+  /* Project menu (docs/git.md): roomy rows, name over a short path, actions as clear rows. */
+  .loom-project-row { @apply flex min-h-[52px] w-full items-center gap-3 rounded-lg px-3 py-2 outline-none; color: var(--ink); transition: background-color 120ms; }
+  button.loom-project-row:hover, .loom-project-row:focus-visible { background: var(--inset); }
+  .loom-project-row[aria-current='true'] { background: var(--inset); box-shadow: inset 0 0 0 0.5px var(--hair); }
+  .loom-project-action { @apply flex h-10 w-full items-center gap-3 rounded-lg px-3 text-[14px] outline-none; color: var(--ink); transition: background-color 120ms; }
+  .loom-project-action:hover, .loom-project-action:focus-visible { background: var(--inset); }
+  .loom-project-action.is-primary { font-weight: 500; color: var(--accent); }
+  .loom-project-action.is-primary:hover { background: var(--accent-soft); }
+
+  /* The surface: the one white sheet the work sits on */
+  .loom-surface { @apply relative mr-2.5 mb-2.5 flex min-w-0 flex-1 flex-col overflow-hidden; border-radius: 16px; background: var(--surface); box-shadow: var(--shadow-surface), var(--edge-light); }
+  .is-folded + .loom-surface { @apply ml-0; }
+
+  /* "Picked up from the brief": a thin divider in the thread, opens into the brief Claude got. */
+  .loom-picked-line { @apply flex w-full items-center gap-2 text-[11px]; color: var(--ink-3); }
+  .loom-picked-line:hover { color: var(--ink-2); }
+  .loom-picked-rule { @apply flex-1; height: 0.5px; background: var(--hair); }
+  .loom-picked-body { @apply mt-2 space-y-2 rounded-lg bg-white p-3 text-xs leading-relaxed; color: var(--ink-2); box-shadow: inset 0 0 0 0.5px var(--hair); }
+
+  /* A job Loom ran by itself: grey card, white inner panel of rows, hairlines (activity-stream reference). */
+  .loom-job { @apply overflow-hidden rounded-xl text-[13px]; background: oklch(0.975 0.003 260); box-shadow: inset 0 0 0 0.5px var(--hair); }
+  .loom-job-head { @apply flex items-center gap-2 px-3 py-2.5; color: var(--ink); }
+  .loom-job-tag { @apply rounded-full px-2 py-0.5 text-[11px] font-medium; }
+  .loom-job-tag.is-ok { color: oklch(0.45 0.12 155); background: oklch(0.95 0.04 155); }
+  .loom-job-tag.is-bad { color: oklch(0.5 0.17 35); background: oklch(0.95 0.04 50); }
+  .loom-job-panel { @apply mx-2 mb-2 overflow-hidden rounded-lg bg-white; box-shadow: 0 0 0 0.5px var(--hair); }
+  .loom-job-shot { @apply block max-h-64 overflow-hidden; border-bottom: 0.5px solid var(--hair); }
+  .loom-job-shot img { @apply w-full; }
+  .loom-job-row { @apply flex w-full items-center gap-2 px-3 py-2; color: var(--ink-2); }
+  .loom-job-row + .loom-job-row, .loom-job-steps + .loom-job-row { border-top: 0.5px solid var(--hair); }
+  .loom-job-k { color: var(--ink); font-weight: 500; }
+  .loom-job-toggle:hover { background: oklch(0.985 0.002 260); }
+  .loom-job-steps { @apply space-y-1 px-3 pt-1 pb-2 text-xs; color: var(--ink-2); }
+  .loom-job-steps li { @apply flex items-start gap-2; }
+  .loom-job-steps li > ng-icon { @apply mt-0.5 shrink-0; }
+  .loom-job-foot { @apply flex items-center gap-2 px-3 pb-3; }
+
+  /* Panel: a drafting index */
+  .loom-panel { @apply flex w-[304px] shrink-0 flex-col; background: var(--surface); border-right: 0.5px solid var(--hair); }
+  .loom-panel-head { @apply space-y-2 p-4 pb-3; border-bottom: 0.5px solid var(--hair); }
+  .loom-panel-body { @apply min-h-0 flex-1 overflow-y-auto px-2 pt-1 pb-4; }
+  .loom-group { @apply mt-4 mb-1 flex h-7 w-full items-center gap-2 px-2 text-xs font-medium; color: var(--ink-3); border-bottom: 0.5px solid var(--hair); }
+  .loom-group:hover { color: var(--ink); }
+  .loom-row { @apply relative flex h-8 w-full items-center gap-2 rounded-md px-2 text-left text-[13px] outline-none transition-colors; color: var(--ink-2); }
+  .loom-row-2 { @apply relative flex w-full items-start gap-2 rounded-md px-2 py-2 text-left outline-none transition-colors; color: var(--ink-2); }
+  .loom-row:hover, .loom-row-2:hover { color: var(--ink); background: var(--inset); }
+  .loom-row[aria-current='true'], .loom-row-2[aria-current='true'] { color: var(--ink); background: oklch(0.955 0.0035 255); box-shadow: inset 0 0 0 0.5px var(--hair); }
+    .loom-meta { @apply ml-auto shrink-0 text-xs tabular-nums; color: var(--ink-3); }
+  .loom-dot { @apply size-1.5 shrink-0 rounded-full; }
+  .loom-tree { @apply ml-[15px] pl-2; border-left: 0.5px solid var(--hair); }
+  .loom-icon { @apply shrink-0; color: var(--ink-3); }
+  .loom-field { @apply flex h-9 w-full items-center gap-2 rounded-lg px-3 text-[13px]; background: var(--inset); box-shadow: inset 0 0 0 0.5px var(--hair-strong), var(--edge-light); color: var(--ink); }
+  .loom-field:focus-within { background: var(--raised); box-shadow: inset 0 0 0 1px var(--accent), 0 0 0 3px var(--accent-soft); }
+  .loom-kbd { @apply ml-auto grid h-5 min-w-5 place-items-center rounded px-1 text-xs; color: var(--ink-3); box-shadow: inset 0 0 0 0.5px var(--hair-strong); }
+
+  /* Work area */
+  .loom-page { @apply w-full max-w-[1240px] space-y-7 px-8 pt-6 pb-10; }
+  .loom-eyebrow { @apply text-xs; color: var(--ink-3); }
+  .loom-title { @apply text-[22px] leading-tight font-semibold tracking-[-0.015em]; color: var(--ink); }
+  .loom-sub { @apply text-[14px]; color: var(--ink-2); }
+  /* A sheet: white, hairline edge, small corner ticks like a drawing frame */
+  .loom-card { @apply relative rounded-xl; background: var(--raised); box-shadow: var(--shadow-card), var(--edge-light); }
+  .loom-sheet { @apply relative; background: var(--raised); box-shadow: var(--shadow-card); }
+  .loom-sheet::before, .loom-sheet::after { content: ''; position: absolute; width: 8px; height: 8px; border-color: var(--ink-3); pointer-events: none; }
+  .loom-sheet::before { top: -4px; left: -4px; border-top: 0.5px solid; border-left: 0.5px solid; }
+  .loom-sheet::after { bottom: -4px; right: -4px; border-bottom: 0.5px solid; border-right: 0.5px solid; }
+  .loom-shell { @apply relative rounded-xl p-1; background: var(--raised); box-shadow: var(--shadow-card), var(--edge-light); }
+  .loom-inset { @apply rounded-lg p-3; background: var(--inset); box-shadow: inset 0 0 0 0.5px var(--hair); }
+  /* Facts: mono labels, values in ink, a dotted hairline between rows */
+  .loom-facts { @apply grid grid-cols-[9rem_1fr] items-center text-[14px]; }
+  .loom-facts > * { @apply py-2.5; border-bottom: 0.5px dashed var(--hair); }
+  .loom-facts > *:nth-last-child(-n + 2) { border-bottom: 0; }
+  .loom-facts-tight > * { @apply py-1.5; }
+  .loom-fact-label { @apply flex items-center gap-2 text-xs; color: var(--ink-3); }
+  .loom-section-title { @apply text-[15px] font-semibold tracking-[-0.01em]; color: var(--ink); }
+  .loom-hint { @apply text-[13px]; color: var(--ink-3); }
+
+  /* Tags: a hairline pill with a dot; colour lives only in the dot and the word */
+  .loom-chip { @apply inline-flex h-6 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-xs font-medium whitespace-nowrap; background: var(--chrome); box-shadow: inset 0 0 0 0.5px var(--hair); color: var(--ink-2); }
+  .loom-chip > ng-icon { display: none !important; }
+  .loom-chip::before { content: ''; width: 5px; height: 5px; border-radius: 9999px; background: var(--ink-3); }
+  .loom-tone-need { color: oklch(0.47 0.12 60); background: oklch(0.965 0.035 80); box-shadow: inset 0 0 0 0.5px oklch(0.88 0.07 75); }
+  .loom-tone-need::before { background: oklch(0.72 0.17 60); }
+  .loom-tone-live { color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 0.5px oklch(0.88 0.05 262); }
+  .loom-tone-live::before { background: var(--accent); }
+  .loom-tone-ok { color: oklch(0.45 0.1 160); background: oklch(0.965 0.03 160); box-shadow: inset 0 0 0 0.5px oklch(0.88 0.06 160); }
+  .loom-tone-ok::before { background: oklch(0.62 0.15 160); }
+  .loom-tone-quiet::before { background: var(--hair-strong); }
+  .loom-tone-bad { color: oklch(0.5 0.18 25); background: oklch(0.965 0.025 25); box-shadow: inset 0 0 0 0.5px oklch(0.88 0.06 25); }
+  .loom-tone-bad::before { background: oklch(0.6 0.2 25); }
+
+  /* Tabs: thin icon and word, a 1px cobalt line under the one in use */
+  .loom-tabs { @apply inline-flex max-w-full gap-0.5 overflow-x-auto rounded-[10px] p-0.5; background: var(--chrome); box-shadow: inset 0 0 0 0.5px var(--hair); }
+  .loom-tab { @apply relative flex h-8 shrink-0 items-center gap-2 rounded-lg px-3 text-[13px] whitespace-nowrap outline-none transition-colors; color: var(--ink-2); }
+  .loom-tab:hover { color: var(--ink); }
+  .loom-tab[aria-selected='true'] { color: var(--ink); font-weight: 500; background: var(--raised); box-shadow: var(--shadow-pill); }
+  .loom-tab:focus-visible { box-shadow: inset 0 0 0 1.5px var(--accent); }
+  .loom-tab[aria-selected='true'] > ng-icon { color: var(--ink) !important; }
+
+  /* Board: columns ruled by hairlines, numbered like a drawing set */
+  .loom-col { @apply flex w-[320px] shrink-0 flex-col gap-3; }
+  .loom-col-head { @apply flex h-9 items-center gap-2 text-[13px] font-medium; color: var(--ink-2); border-bottom: 0.5px solid var(--hair-strong); }
+  .loom-count { @apply ml-auto text-xs tabular-nums; color: var(--ink-3); }
+}
+
+/* Terminal dock (src/app/screens/terminal-dock.*): xterm draws its own elements, so these rules are global.
+   The padding sits on .xterm itself because the fit step subtracts it when it counts rows and columns. */
+.loom-term .xterm { padding: 8px 12px 4px; height: 100%; }
+.loom-term .xterm-viewport { background-color: transparent !important; }
+.loom-term .xterm-viewport::-webkit-scrollbar { width: 10px; }
+.loom-term .xterm-viewport::-webkit-scrollbar-thumb { background: var(--hair-strong); border-radius: 5px; border: 2px solid #fff; }
+.loom-collapsed { flex: 0 0 0px; min-height: 0; overflow: hidden; visibility: hidden; }

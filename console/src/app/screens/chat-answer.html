@@ -1,0 +1,152 @@
+<!-- Each kind of part has its own look (chat-answer.css), so the eye finds the answer, then the rest. -->
+<ng-template #rich let-list let-ink="ink" let-top="top">
+  @for (b of list; track $index; let i = $index) {
+    @switch (b.t) {
+      @case ('h') { <p [class]="b.level <= 2 ? 'ans-h2' : 'ans-h3'"><ng-container *ngTemplateOutlet="line; context: { $implicit: b.v, ink }" /></p> }
+      @case ('p') { <p [class]="top && isLead(list, i) ? 'ans-lead' : 'ans-p'"><ng-container *ngTemplateOutlet="line; context: { $implicit: b.v, ink }" /></p> }
+      @case ('ul') {
+        <ul class="ans-list">@for (li of b.items; track $index; let j = $index) {
+          <li [class]="b.checks[j] === null ? 'ans-li' : 'ans-li ans-task'">
+            @if (b.checks[j] === null) { <span class="ans-dot" aria-hidden="true"></span> }
+            @else { <ng-icon [name]="b.checks[j] ? 'lucideCircleCheck' : 'lucideCircle'" size="15" [class]="b.checks[j] ? 'ans-check-on' : 'ans-check-off'" /> }
+            <span class="min-w-0"><ng-container *ngTemplateOutlet="line; context: { $implicit: li, ink }" /></span>
+          </li>
+        }</ul>
+      }
+      @case ('ol') {
+        <ol class="ans-list">@for (li of b.items; track $index; let j = $index) {
+          <li class="ans-li"><span class="ans-num">{{ j + 1 }}</span><span class="min-w-0 pt-px"><ng-container *ngTemplateOutlet="line; context: { $implicit: li, ink }" /></span></li>
+        }</ol>
+      }
+      @case ('table') {
+        <div class="ans-table-wrap"><table class="ans-table">
+          <thead><tr>@for (h of b.head; track $index; let c = $index) { <th [class.ans-num-col]="b.num[c]"><ng-container *ngTemplateOutlet="line; context: { $implicit: h, ink: false }" /></th> }</tr></thead>
+          <tbody>@for (row of b.rows; track $index) {
+            <tr>@for (h of b.head; track $index; let c = $index) { <td [class.ans-num-col]="b.num[c]" [class.ans-first]="c === 0"><ng-container *ngTemplateOutlet="line; context: { $implicit: row[c] ?? '', ink }" /></td> }</tr>
+          }</tbody>
+        </table></div>
+      }
+      @case ('quote') {
+        <div class="ans-callout" [attr.data-kind]="b.kind" [attr.role]="b.kind === 'warning' || b.kind === 'caution' ? 'note' : null">
+          @if (b.kind !== 'quote') {
+            <div class="ans-callout-head"><ng-icon [name]="calloutIcon[b.kind]" size="14" />{{ T.chat.callout[b.kind] }}</div>
+          }
+          <div class="space-y-2"><ng-container *ngTemplateOutlet="rich; context: { $implicit: b.body, ink, top: false }" /></div>
+        </div>
+      }
+      @case ('pre') {
+        <div class="ans-pre">
+          <div class="ans-pre-head">
+            <span>{{ b.lang || T.chat.code }}</span>
+            <button hlmBtn size="xs" variant="ghost" class="h-6" (click)="copyText(b.v)"><ng-icon [name]="copiedText() === b.v ? 'lucideCheck' : 'lucideCopy'" />{{ copiedText() === b.v ? T.chat.adjust.copied : T.chat.adjust.copy }}</button>
+          </div>
+          <pre>{{ b.v }}</pre>
+        </div>
+      }
+      @case ('hr') { <hr class="ans-hr" /> }
+    }
+  }
+</ng-template>
+<!-- One line: each word its own piece while it is being written, so new words glow in. -->
+<ng-template #line let-v let-ink="ink">@for (s of segments(v); track $index) {@switch (s.t) {@case ('code') {<code class="ans-code" [class.loom-ink]="ink">{{ s.v }}</code>}@case ('link') {<a class="ans-link" [href]="s.href" [attr.target]="s.internal ? null : '_blank'" [attr.rel]="s.internal ? null : 'noopener'" [attr.title]="s.href">@if (s.src && s.src !== s.v) {<span class="ans-link-src">{{ s.src }}</span>}<span class="ans-link-text">{{ s.v }}</span>@if (!s.internal) {<ng-icon name="lucideArrowUpRight" size="12" class="ans-link-icon" />}</a>}@case ('bold') {<strong class="ans-strong">@if (ink) {@for (w of words(s.v); track $index) {<span class="loom-ink">{{ w }}</span>}} @else {{{ s.v }}}</strong>}@case ('em') {<em class="ans-em">{{ s.v }}</em>}@default {@if (ink) {@for (w of words(s.v); track $index) {<span class="loom-ink">{{ w }}</span>}} @else {<span>{{ s.v }}</span>}}}}</ng-template>
+
+@if (bar(); as b) {
+  <!-- Adjust only the highlighted words, right where they are -->
+  <div class="loom-pop bg-popover absolute z-30 flex w-max max-w-full flex-col gap-2 rounded-xl border p-1 shadow-lg" [style.top.px]="b.top" [style.left.px]="b.left"
+    (mousedown)="!barTyping() && $event.preventDefault()" role="dialog" [attr.aria-label]="T.chat.adjust.partOnly">
+    <div class="flex items-center gap-0.5 whitespace-nowrap">
+      <ng-icon name="lucideSparkles" size="13" class="mx-2 text-indigo-500" />
+      @for (q of quickPart(); track q) {
+        <button hlmBtn size="xs" variant="ghost" class="rounded-full" (click)="runBar(q)">{{ q }}</button>
+      }
+      <button hlmBtn size="xs" variant="outline" class="rounded-full" (click)="barTyping.set(true)">{{ T.chat.adjust.sayHow }}</button>
+      <button hlmBtn size="icon-xs" variant="ghost" (click)="closeBar()" [attr.aria-label]="T.chat.adjust.dismiss"><ng-icon name="lucideX" /></button>
+    </div>
+    @if (barTyping()) {
+      <input class="placeholder:text-muted-foreground focus-visible:ring-ring/30 h-8 w-full rounded-md border bg-transparent px-2 text-sm outline-none focus-visible:ring-4" autofocus
+        [placeholder]="T.chat.adjust.placeholderPart" [value]="barHow()" (input)="barHow.set($any($event.target).value)" (keydown)="barKey($event)" />
+    }
+  </div>
+}
+
+<div class="relative -mx-2 rounded-lg px-2" [class.loom-pass]="flash()">
+  <div class="loom-size overflow-hidden" [style.height.px]="sized() ? height() : null">
+    <div #inner>
+      <div #body class="ans" (mouseup)="select()">
+        @for (vv of [v()]; track vv) {
+          <div [class.loom-fade]="count() > 1 && !adj()">
+            @if (split(); as sp) {
+              <div class="ans-flow"><ng-container *ngTemplateOutlet="rich; context: { $implicit: sp.before, ink: false, top: true }" /></div>
+              <loom-figma-plan [plan]="sp.plan" [roomId]="roomId()" />
+              <div class="ans-flow"><ng-container *ngTemplateOutlet="rich; context: { $implicit: sp.after, ink: false, top: false }" /></div>
+            } @else {
+              <div class="ans-flow" [class.loom-sweep]="view().sweep"><ng-container *ngTemplateOutlet="rich; context: { $implicit: view().main, ink: view().ink, top: true }" /></div>
+            }
+            @if (view().tail.length) {
+              <!-- The rest of the old version waits under the new words, still lit. -->
+              <div class="ans-flow loom-sweep loom-sweep-dim mt-3"><ng-container *ngTemplateOutlet="rich; context: { $implicit: view().tail, ink: false, top: false }" /></div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>
+
+@if (adj(); as a) {
+  @if (a.error) {
+    <div class="mt-2 flex items-center gap-2 rounded-md border border-red-200 bg-red-50/70 px-3 py-2 text-xs text-red-900">
+      <span class="min-w-0 flex-1">{{ T.chat.adjust.failed }} {{ errorText(a.error) }}</span>
+      <button hlmBtn size="xs" variant="outline" (click)="again()">{{ T.chat.retry }}</button>
+      <button hlmBtn size="icon-xs" variant="ghost" (click)="agent.clearAdjustError(roomId(), index())" [attr.aria-label]="T.chat.adjust.dismiss"><ng-icon name="lucideX" /></button>
+    </div>
+  } @else {
+    <div class="mt-2 flex items-center gap-2 text-xs" aria-live="polite">
+      <ng-icon name="lucideSparkles" size="13" class="loom-twinkle text-indigo-500" />
+      <span class="loom-sweep min-w-0 flex-1 truncate font-medium">{{ a.chunks.length ? T.chat.adjust.writing : T.chat.adjust.thinking }}: {{ a.part ? T.chat.adjust.partOnly + ', ' : '' }}{{ a.how }}</span>
+      <button hlmBtn size="xs" variant="ghost" (click)="agent.stopAdjust(roomId(), index())"><ng-icon name="lucideSquare" />{{ T.chat.stop }}</button>
+    </div>
+  }
+} @else if (!writing()) {
+  <!-- What you can do with an answer -->
+  <div class="text-muted-foreground mt-2 flex h-6 items-center gap-0.5 text-xs transition-opacity duration-200"
+    [class]="open() || count() > 1 || latest() ? 'opacity-100' : 'opacity-0 group-hover/answer:opacity-100 focus-within:opacity-100'">
+    <button hlmBtn size="xs" variant="ghost" (click)="copy()" [attr.aria-label]="T.chat.adjust.copy">
+      <ng-icon [name]="copied() ? 'lucideCheck' : 'lucideCopy'" />{{ copied() ? T.chat.adjust.copied : T.chat.adjust.copy }}
+    </button>
+    <button hlmBtn size="xs" [variant]="open() ? 'secondary' : 'ghost'" (click)="toggle()" [attr.aria-expanded]="open()">
+      <ng-icon name="lucideSparkles" />{{ T.chat.adjust.label }}
+    </button>
+    <span class="ml-1 truncate opacity-70">{{ agent.modelName(item().model) }}</span>
+    @if (count() > 1) {
+      <div class="ml-auto flex items-center gap-0.5" role="group" [attr.aria-label]="T.chat.adjust.versions">
+        <span class="bg-muted text-foreground mr-1 max-w-[120px] truncate rounded-md px-2 py-0.5 text-xs" [attr.title]="how()">{{ how() }}</span>
+        <button hlmBtn size="icon-xs" variant="ghost" [disabled]="v() === 0" (click)="step(-1)" [attr.aria-label]="T.chat.adjust.prev"><ng-icon name="lucideChevronLeft" /></button>
+        <span class="text-foreground w-9 text-center tabular-nums">{{ v() + 1 }} / {{ count() }}</span>
+        <button hlmBtn size="icon-xs" variant="ghost" [disabled]="v() === count() - 1" (click)="step(1)" [attr.aria-label]="T.chat.adjust.next"><ng-icon name="lucideChevronRight" /></button>
+      </div>
+    }
+  </div>
+
+  <div #drawer class="loom-drawer scroll-mb-3" [class.loom-drawer-open]="open()">
+    <div class="min-h-0 overflow-hidden">
+      <div class="bg-background mt-2 space-y-2 rounded-xl border p-3 shadow-sm">
+        @if (part()) {
+          <div class="flex items-start gap-2 text-xs">
+            <span class="text-muted-foreground shrink-0">{{ T.chat.adjust.partOnly }}:</span>
+            <span class="line-clamp-2 min-w-0 flex-1 italic">"{{ part() }}"</span>
+            <button hlmBtn size="icon-xs" variant="ghost" (click)="part.set('')" [attr.aria-label]="T.chat.adjust.wholeAnswer"><ng-icon name="lucideX" /></button>
+          </div>
+        }
+        <div class="flex flex-wrap gap-1">
+          @for (q of quick(); track q) {
+            <button hlmBtn size="xs" variant="outline" class="rounded-full" (click)="run(q)" [tabindex]="open() ? 0 : -1">{{ q }}</button>
+          }
+        </div>
+        <input #field class="placeholder:text-muted-foreground focus-visible:ring-ring/40 w-full rounded-lg border bg-transparent px-3 py-2 text-sm outline-none focus-visible:ring-2"
+          [placeholder]="T.chat.adjust.placeholder" [attr.aria-label]="T.chat.adjust.placeholder" [value]="how2()" (input)="how2.set($any($event.target).value)" (keydown)="key2($event)" [tabindex]="open() ? 0 : -1" />
+        <p class="text-muted-foreground text-xs">{{ part() ? T.chat.adjust.hintPart : T.chat.adjust.hint }}</p>
+      </div>
+    </div>
+  </div>
+}

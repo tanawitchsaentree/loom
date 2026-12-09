@@ -1,0 +1,98 @@
+<div #root [class]="full() ? 'fixed inset-0 m-0 h-screen w-screen max-h-none max-w-none overflow-hidden border-0 bg-[#f7f7f8] p-0' : 'relative h-[72vh] min-h-[520px] overflow-hidden rounded-xl border bg-[#f7f7f8]'">
+  <!-- The board: dotted like FigJam, moves with the view -->
+  <div #board class="absolute inset-0 cursor-grab touch-none select-none active:cursor-grabbing"
+    [style.background-image]="'radial-gradient(#c9c9cf 1px, transparent 1.2px)'"
+    [style.background-size]="(22 * k()) + 'px ' + (22 * k()) + 'px'"
+    [style.background-position]="tx() + 'px ' + ty() + 'px'"
+    (pointerdown)="down($event)" (pointermove)="move($event)" (pointerup)="up()" (pointercancel)="up()" (wheel)="wheel($event)">
+    <div class="absolute top-0 left-0 origin-top-left" [style.transform]="'translate(' + tx() + 'px,' + ty() + 'px) scale(' + k() + ')'">
+      <svg class="pointer-events-none absolute top-0 left-0 overflow-visible" [attr.width]="extent().w" [attr.height]="extent().h" aria-hidden="true">
+        <defs>
+          <marker id="fc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#8b8b94" /></marker>
+          <marker id="fc-arrow-lit" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#4f46e5" /></marker>
+        </defs>
+        @for (e of edges(); track trackE(e)) {
+          <path [attr.d]="e.d" fill="none" [attr.stroke]="lit(e) ? '#4f46e5' : '#8b8b94'" [attr.stroke-width]="lit(e) ? 2.5 : 1.75"
+            [attr.stroke-dasharray]="e.loop || e.dotted ? '6 5' : null" [attr.marker-end]="lit(e) ? 'url(#fc-arrow-lit)' : 'url(#fc-arrow)'" />
+        }
+      </svg>
+
+      @for (n of nodes(); track trackN(n)) {
+        <div class="absolute" [style.left.px]="n.x" [style.top.px]="n.y" [style.width.px]="n.w" [style.height.px]="n.h"
+          (pointerdown)="down($event, n.id)" (mouseenter)="hover.set(n.id)" (mouseleave)="hover.set(null)" [attr.data-node]="n.id">
+          @if (n.folded) {
+            <!-- A whole flow, folded: press to open it -->
+            <div class="flex h-full cursor-pointer flex-col gap-1 rounded-xl border-2 border-indigo-300 bg-white p-3 shadow-sm transition-shadow hover:shadow-md" role="button" [attr.aria-label]="'Open flow ' + n.node.text">
+              <div class="flex items-center gap-2"><span class="grid size-6 shrink-0 place-items-center rounded-md bg-indigo-600 text-xs font-semibold text-white">{{ n.id }}</span><span class="line-clamp-2 text-sm font-semibold text-zinc-900">{{ n.node.text }}</span></div>
+              @if (n.where) { <span class="w-fit rounded bg-zinc-100 px-1.5 text-xs text-zinc-600">{{ n.where }}</span> }
+              <span class="mt-auto flex items-center gap-1 text-xs text-zinc-500">{{ n.steps }} steps · {{ n.ways }} way{{ n.ways === 1 ? '' : 's' }}<ng-icon name="lucideChevronRight" size="12" class="ml-auto text-indigo-600" /></span>
+            </div>
+          } @else if (n.node.shape === 'decision') {
+            <div class="relative grid h-full place-items-center">
+              <svg class="absolute inset-0" [attr.width]="n.w" [attr.height]="n.h"><polygon [attr.points]="diamond(n.w, n.h)" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.75" stroke-linejoin="round" /></svg>
+              <span class="relative max-w-[62%] text-center text-[13px] leading-4 font-medium text-amber-950">{{ text(n.node) }}</span>
+            </div>
+          } @else if (n.node.shape === 'terminal') {
+            <div class="flex h-full flex-col justify-center gap-1 rounded-full border-2 px-5 text-[13px] leading-4 shadow-sm" [class]="starts().has(n.id) ? 'border-emerald-400 bg-emerald-50 text-emerald-950' : 'border-zinc-300 bg-white text-zinc-900'">
+              <span class="line-clamp-3">{{ text(n.node) }}</span>
+              @if (n.node.acs.length) { <span class="flex gap-1">@for (a of n.node.acs; track a) { <button class="rounded bg-zinc-900 px-1.5 text-[11px] leading-4 text-white hover:bg-indigo-600" (click)="tryAc.emit(a)" [attr.aria-label]="'Try ' + a">▶ {{ a }}</button> }</span> }
+            </div>
+          } @else if (n.node.shape === 'point') {
+            <div class="h-full rounded-full border-2 border-zinc-400 bg-white"></div>
+          } @else {
+            <div class="flex h-full flex-col justify-center gap-1 rounded-lg border border-zinc-300 bg-white px-3 py-2 text-[13px] leading-4 text-zinc-900 shadow-sm">
+              <span class="line-clamp-4">{{ text(n.node) }}</span>
+              @if (n.node.acs.length) { <span class="flex gap-1">@for (a of n.node.acs; track a) { <button class="rounded bg-zinc-900 px-1.5 text-[11px] leading-4 text-white hover:bg-indigo-600" (click)="tryAc.emit(a)" [attr.aria-label]="'Try ' + a">▶ {{ a }}</button> }</span> }
+            </div>
+          }
+        </div>
+      }
+
+      <!-- Labels on the ways out, above the lines -->
+      @for (e of edges(); track trackE(e)) {
+        @if (e.label) {
+          <span class="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full border bg-white px-2 py-0.5 text-[12px] leading-4 whitespace-nowrap shadow-sm"
+            [class]="lit(e) ? 'border-indigo-400 text-indigo-900' : 'border-zinc-200 text-zinc-700'" [style.left.px]="e.lx" [style.top.px]="e.ly">{{ e.label }}</span>
+        }
+      }
+    </div>
+  </div>
+
+  <!-- Where you are, and how many ways there are -->
+  @if (!listOpen()) {
+    <button hlmBtn variant="outline" size="sm" class="absolute top-3 left-3 z-10 bg-white shadow-sm" (pointerdown)="$event.stopPropagation()" (click)="listOpen.set(true); fit()">{{ focusTitle() ?? 'Big picture' }} · {{ ways() }} way{{ ways() === 1 ? '' : 's' }}</button>
+  }
+  <div class="absolute top-3 left-3 z-10 w-72 rounded-xl border bg-white/95 p-2 text-sm shadow-sm backdrop-blur" [class.hidden]="!listOpen()" (pointerdown)="$event.stopPropagation()">
+    <button class="mb-1 ml-auto block px-2 text-xs text-zinc-500 hover:text-zinc-900" (click)="listOpen.set(false); fit()">Hide list</button>
+    <button class="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left" [class]="!focus() ? 'bg-zinc-900 text-white' : 'hover:bg-zinc-100'" (click)="open(null)">
+      <span class="font-medium">Big picture</span><span class="ml-auto text-xs" [class]="!focus() ? 'text-zinc-300' : 'text-zinc-500'">{{ flows().length }} flows</span>
+    </button>
+    @for (f of flows(); track f.id) {
+      <button class="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left" [class]="focus() === f.id ? 'bg-indigo-600 text-white' : 'hover:bg-zinc-100'" (click)="open(f.id)">
+        <span class="w-4 shrink-0 text-xs font-semibold">{{ f.id }}</span><span class="truncate">{{ f.title }}</span>
+        <span class="ml-auto shrink-0 text-xs" [class]="focus() === f.id ? 'text-indigo-100' : 'text-zinc-500'">{{ f.ways }} way{{ f.ways === 1 ? '' : 's' }}</span>
+      </button>
+    }
+    <p class="mt-1 border-t px-2 pt-2 text-xs text-zinc-600"><span class="font-semibold text-zinc-900">{{ ways() }} way{{ ways() === 1 ? '' : 's' }} through</span> {{ focus() ? 'this flow' : 'the whole ticket' }}. Loops back (dashed) are not new ways.</p>
+  </div>
+
+  <!-- View tools -->
+  <div class="absolute top-3 right-3 z-10 flex items-center gap-1 rounded-xl border bg-white/95 p-1 shadow-sm" (pointerdown)="$event.stopPropagation()">
+    <button hlmBtn variant="ghost" size="icon-sm" (click)="zoom(1 / 1.2)" aria-label="Zoom out" title="Zoom out"><ng-icon name="lucideMinus" /></button>
+    <span class="w-12 text-center text-xs tabular-nums text-zinc-600">{{ (k() * 100).toFixed(0) }}%</span>
+    <button hlmBtn variant="ghost" size="icon-sm" (click)="zoom(1.2)" aria-label="Zoom in" title="Zoom in"><ng-icon name="lucidePlus" /></button>
+    <button hlmBtn variant="ghost" size="sm" (click)="fit()" title="Show everything"><ng-icon name="lucideScan" />Fit</button>
+    <button hlmBtn variant="ghost" size="sm" (click)="tidy()" title="Put every box back where Loom placed it"><ng-icon name="lucideRotateCcw" />Tidy</button>
+    <button hlmBtn [variant]="full() ? 'default' : 'ghost'" size="sm" (click)="full.set(!full())"><ng-icon [name]="full() ? 'lucideMinimize2' : 'lucideMaximize2'" />{{ full() ? 'Exit full screen' : 'Full screen' }}</button>
+  </div>
+
+  <!-- What the shapes mean -->
+  <div class="absolute bottom-3 left-3 z-10 flex items-center gap-3 rounded-lg border bg-white/95 px-3 py-1.5 text-xs text-zinc-600 shadow-sm" (pointerdown)="$event.stopPropagation()">
+    <span class="flex items-center gap-1"><span class="inline-block h-3 w-5 rounded-full border-2 border-emerald-400 bg-emerald-50"></span>Start</span>
+    <span class="flex items-center gap-1"><span class="inline-block h-3 w-5 rounded-full border-2 border-zinc-300 bg-white"></span>End</span>
+    <span class="flex items-center gap-1"><span class="inline-block h-3 w-4 rounded-sm border border-zinc-300 bg-white"></span>Step</span>
+    <span class="flex items-center gap-1"><span class="inline-block size-3 rotate-45 border border-amber-500 bg-amber-50"></span>Decision</span>
+    <span class="flex items-center gap-1"><svg width="22" height="6"><path d="M0 3 H22" stroke="#8b8b94" stroke-width="1.75" stroke-dasharray="6 5" /></svg>Loop back</span>
+    <span>Drag the board to move, drag a box to place it, Ctrl + wheel to zoom</span>
+  </div>
+</div>

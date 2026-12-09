@@ -1,0 +1,41 @@
+{
+  "note": "What each tool call is spent on. The first rule that matches the tool name (and the input, when a rule has one) wins. Edit freely; the labels show in Loom.",
+  "categories": {
+    "figma-write": { "label": "Figma, drawing", "group": "figma" },
+    "figma-read": { "label": "Figma, looking", "group": "figma" },
+    "code": { "label": "Changing prototype code" },
+    "read": { "label": "Reading and searching" },
+    "checks": { "label": "Commands and checks" },
+    "jira": { "label": "Jira and Confluence" },
+    "web": { "label": "Web" },
+    "helpers": { "label": "Helpers" },
+    "prompt": { "label": "Your message and setup" },
+    "answer": { "label": "Thinking and answering" },
+    "context": { "label": "Carrying context" },
+    "other": { "label": "Other tools" },
+    "unallocated": { "label": "Unallocated" }
+  },
+  "rules": [
+    { "cat": "figma-write", "tool": "^mcp__figma__(use_figma|create_new_file|generate_figma_design|upload_assets|add_code_connect_map|send_code_connect_mappings|create_branch|generate_diagram|generate_image|generate_vector_illustration|create_shader|update_shader|create_generative_plugin|update_generative_plugin)$" },
+    { "cat": "figma-write", "tool": "^mcp__figma-console__figma_(execute|set_|create_|clone_|delete_|move_|rename_|resize_|instantiate_|bind_|batch_|setup_|update_)" },
+    { "cat": "figma-read", "tool": "^mcp__figma(-console)?__" },
+    { "cat": "jira", "tool": "^mcp__(confluence|atlassian|jira)" },
+    { "cat": "jira", "tool": "^Bash$", "input": "jira|confluence|jmp\\.|wiki\\." },
+    { "cat": "code", "tool": "^(Edit|Write|NotebookEdit|MultiEdit)$" },
+    { "cat": "read", "tool": "^(Read|Grep|Glob|LS|ToolSearch|ListMcpResourcesTool|ReadMcpResourceTool)$" },
+    { "cat": "checks", "tool": "^(Bash|Monitor)$" },
+    { "cat": "web", "tool": "^(WebFetch|WebSearch)$" },
+    { "cat": "helpers", "tool": "^(Task|Agent|SendMessage|Workflow)$" },
+    { "cat": "answer", "tool": "^(TodoWrite|AskUserQuestion|ExitPlanMode|EnterPlanMode|Skill)$" }
+  ],
+  "screenshot": "screenshot|capture",
+  "kinds": {
+    "figma-build": "Figma build",
+    "figma-check": "Figma check",
+    "prototype-code": "Prototype code",
+    "review": "Review",
+    "adjust": "Adjust an answer",
+    "ask": "Question",
+    "other": "Other"
+  }
+}

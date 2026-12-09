@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Loom: system</title>
+<style>
+  :root {
+    --ink: #17171c; --muted: #6b6b76; --line: #d9d9e0; --bg: #fbfbfc;
+    --you: #eef2ff; --you-b: #6366f1;
+    --app: #f0f7ff; --app-b: #3b82f6;
+    --bridge: #fff7e6; --bridge-b: #f59e0b;
+    --main: #ecfdf3; --main-b: #16a34a;
+    --mac: #f4f4f6; --mac-b: #71717a;
+    --out: #fff1f1; --out-b: #e11d48;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 13px/1.45 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+  .page { position: relative; width: 1990px; padding: 40px 48px 36px; }
+  h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 0 0 28px; font-size: 14px; max-width: 1100px; }
+  .cols { display: grid; grid-template-columns: 150px 360px 190px 320px 300px 240px; gap: 60px; align-items: start; }
+  .zone { border-radius: 16px; padding: 14px 14px 16px; border: 1.5px solid; position: relative; }
+  .zone > .zt { font-weight: 700; font-size: 13px; letter-spacing: 0.02em; text-transform: uppercase; margin-bottom: 2px; }
+  .zone > .zs { color: var(--muted); font-size: 12px; margin-bottom: 12px; }
+  .z-you { background: var(--you); border-color: var(--you-b); }
+  .z-app { background: var(--app); border-color: var(--app-b); }
+  .z-bridge { background: var(--bridge); border-color: var(--bridge-b); }
+  .z-main { background: var(--main); border-color: var(--main-b); }
+  .z-mac { background: var(--mac); border-color: var(--mac-b); }
+  .z-out { background: var(--out); border-color: var(--out-b); border-style: dashed; }
+  .group { margin-top: 10px; }
+  .group > .gt { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin: 0 2px 6px; }
+  .box { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; position: relative; z-index: 2; }
+  .box b { display: block; font-size: 13px; }
+  .box span { display: block; color: var(--muted); font-size: 11.5px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .chip { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; font-size: 11.5px; position: relative; z-index: 2; }
+  .person { text-align: center; padding: 18px 6px; }
+  .person .face { width: 54px; height: 54px; border-radius: 50%; background: #fff; border: 1.5px solid var(--you-b); margin: 0 auto 8px; display: grid; place-items: center; font-size: 22px; }
+  .layers { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; font-size: 11.5px; margin-top: 4px; }
+  .layers i { font-style: normal; font-weight: 700; }
+  svg#wires { position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: visible; }
+  .lbl { font-size: 11px; fill: #3f3f46; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+  .legend { display: flex; gap: 22px; margin-top: 30px; color: var(--muted); font-size: 12px; align-items: center; flex-wrap: wrap; }
+  .legend .k { display: inline-flex; align-items: center; gap: 7px; }
+  .legend svg { overflow: visible; }
+  .rules { margin-top: 22px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .rule { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .rule b { display: block; margin-bottom: 3px; }
+  .rule span { color: var(--muted); font-size: 12px; }
+  .flow { margin-top: 26px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .flow .ft { font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.02em; margin-bottom: 10px; }
+  .flow ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 0; counter-reset: s; }
+  .flow li { counter-increment: s; position: relative; padding: 0 18px 0 34px; }
+  .flow li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 11px; font-weight: 700; display: grid; place-items: center; }
+  .flow li:not(:last-child)::after { content: ''; position: absolute; right: 4px; top: 10px; width: 10px; height: 2px; background: var(--line); }
+  .flow li b { display: block; }
+  .flow li span { color: var(--muted); font-size: 12px; }
+  .num { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 10.5px; font-weight: 700; margin-right: 6px; vertical-align: 1px; }
+</style>
+</head>
+<body>
+<div class="page" id="page">
+  <h1>Loom: how it is built</h1>
+  <p class="sub">A desktop console for designers. It shows the real prototype, the state of every ticket and who owns each part of a screen, and it lets the designer ask Claude in context. Read left to right: what the designer touches, how a request crosses into the machine, and what leaves the machine (only with a button).</p>
+
+  <div class="cols">
+    <!-- 1 -->
+    <div class="zone z-you">
+      <div class="zt">Designer</div>
+      <div class="zs">One person or a team</div>
+      <div class="person" id="you"><div class="face">✎</div><b>Designer</b><span style="display:block;color:var(--muted);font-size:12px">clicks, points, asks</span></div>
+      <div class="box" id="ba"><b>BA, PO</b><span>outside Loom: they open the shared link and its workspace page</span></div>
+    </div>
+
+    <!-- 2 -->
+    <div class="zone z-app">
+      <div class="zt">Loom window</div>
+      <div class="zs">Angular 22, signals, spartan/ui. A labelled rail, a panel per space, the work area. No access to files or the network by itself.</div>
+      <div class="group">
+        <div class="gt">Pages</div>
+        <div class="box" id="today"><b>Today</b><span>what changed, what waits on you, streams of work</span></div>
+        <div class="box" id="tickets"><b>Tickets</b><span>needs a decision, versions, what changed</span></div>
+        <div class="box" id="screens"><b>Screens</b><span>every route of the prototype, which tickets touch it</span></div>
+        <div class="box" id="preview"><b>Preview</b><span>the real prototype 1:1, case and persona picker, Show owners</span></div>
+        <div class="box" id="compare"><b>Compare</b><span>pictures of a screen between versions</span></div>
+        <div class="box" id="learn"><b>Learn</b><span>what repeats, what you correct, pages nobody opens; turns them into rules for Claude</span></div>
+        <div class="box" id="figmap"><b>Figma</b><span>what is in the Kit, where a new thing goes, check links, check Figma, plan a change</span></div>
+        <div class="box" id="check"><b>Check machine</b><span>is everything Loom needs here and working</span></div>
+      </div>
+      <div class="group">
+        <div class="gt">Claude panel</div>
+        <div class="box" id="rooms"><b>Rooms</b><span>one per ticket, screen, part or stream; carries its context into every message</span></div>
+        <div class="box" id="answers"><b>Answers</b><span>Adjust in place, versions, words glow in; cards for permission, plan, question</span></div>
+        <div class="chips"><span class="chip">Ask / Build</span><span class="chip">Model per room</span><span class="chip">Screenshots</span><span class="chip">Waiting on you</span></div>
+      </div>
+      <div class="group">
+        <div class="gt">What every page knows</div>
+        <div class="box" id="owners"><b>Owner layers</b>
+          <div class="layers"><i>L1</i>NDBX library, locked<i>L2</i>Team kit, via its owner<i>L3</i>CHAMP shell, a copy<i>L4</i>Other teams, a copy<i>L5</i>Ours, may change<i>L6</i>Prototype tools<i>?</i>Not known, never guessed</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="zone z-bridge">
+      <div class="zt">Bridge</div>
+      <div class="zs">preload.cjs: named calls only, no raw access</div>
+      <div class="box" id="b-read"><b>Read</b><span>info, workspace, repoStatus, fetchJson, doctor, shot</span></div>
+      <div class="box" id="b-agent"><b>agent</b><span>start, answer, stop, adjust, models, saveImage, onEvent</span></div>
+      <div class="box" id="b-web"><b>Webview</b><span>prototype-probe: measures parts, finds the login gate</span></div>
+    </div>
+
+    <!-- 4 -->
+    <div class="zone z-main">
+      <div class="zt">Electron main</div>
+      <div class="zs">The only part that touches files, git and processes</div>
+      <div class="box" id="guard"><b>Window guard</b><span>one window, navigation locked, webview only to the prototype's own addresses</span></div>
+      <div class="box" id="readers"><b>Readers</b><span>workspace data, versions, jira.json (never as names), git history, deploy date</span></div>
+      <div class="box" id="doctor"><b>Machine check</b><span>git, Claude Code, chat package, repo, workspace, shared link, token file, localhost</span></div>
+      <div class="box" id="agent"><b>Agent manager</b><span>Claude Agent SDK. One session per room, resumes it. Streams every step in plain words.</span></div>
+      <div class="box" id="gate"><b>Gate</b><span>every change asks first; anything leaving the machine needs a press, typed yes does not count</span></div>
+      <div class="box" id="gatebox"><b>After work</b><span>a Build that changed files runs the repo's own checks (npm run pre-commit); a failure goes back to Claude with what failed</span></div>
+      <div class="box" id="adjust"><b>Adjust runner</b><span>separate one-turn run with no tools; the kept version is told to the room next time</span></div>
+    </div>
+
+    <!-- 5 -->
+    <div class="zone z-mac">
+      <div class="zt">This machine</div>
+      <div class="zs">Already here before Loom</div>
+      <div class="box" id="cc"><b>Claude Code</b><span>~/.local/bin/claude, company gateway login, no API key</span></div>
+      <div class="box" id="mcp"><b>MCP servers</b><span>Figma and others, from Claude Code's own settings</span></div>
+      <div class="box" id="repo"><b>Prototype repo</b><span>claim-management: CLAUDE.md and rules, skills, scripts, audits</span></div>
+      <div class="box" id="hook"><b>git hook</b><span>.githooks/pre-commit: every commit passes the same checks</span></div>
+      <div class="box" id="ws"><b>/workspace data</b><span>data.json, versions.json, jira.json. Written only by the workspace scripts</span></div>
+      <div class="box" id="dev"><b>Dev server</b><span>localhost:4200 (npm start)</span></div>
+      <div class="box" id="ent"><b>Enterprise repos</b><span>production sources, read only</span></div>
+    </div>
+
+    <!-- 6 -->
+    <div class="zone z-out">
+      <div class="zt">Outside</div>
+      <div class="zs">Company and team services</div>
+      <div class="box" id="gw"><b>Claude gateway</b><span>Opus, Sonnet, Haiku 5.5</span></div>
+      <div class="box" id="pages"><b>Shared link</b><span>GitHub Pages build of the prototype</span></div>
+      <div class="box" id="figma"><b>Figma</b><span>our Kit and cookbook; team files read only</span></div>
+      <div class="box" id="jira"><b>Jira, Confluence</b><span>tickets and pages</span></div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span class="k"><svg width="42" height="10"><path d="M0 5 H34" stroke="#3b82f6" stroke-width="1.6" fill="none" marker-end="url(#a-blue)"/></svg>asks or reads</span>
+    <span class="k"><svg width="42" height="10"><path d="M0 5 H34" stroke="#16a34a" stroke-width="1.6" fill="none" marker-end="url(#a-green)"/></svg>runs or changes (asks first)</span>
+    <span class="k"><svg width="42" height="10"><path d="M0 5 H34" stroke="#e11d48" stroke-width="1.6" stroke-dasharray="5 4" fill="none" marker-end="url(#a-red)"/></svg>leaves the machine, only with a button</span>
+    <span class="k"><svg width="42" height="10"><path d="M0 5 H34" stroke="#a1a1aa" stroke-width="1.4" fill="none" marker-end="url(#a-grey)"/></svg>events back to the window</span>
+  </div>
+
+  <div class="flow">
+    <div class="ft">One request, start to end</div>
+    <ol>
+      <li><b>Ask</b><span>The designer points at a part in Preview and asks in its room.</span></li>
+      <li><b>Context</b><span>The room adds ticket, case, part and owner layer, and sends it over the bridge.</span></li>
+      <li><b>Session</b><span>The agent manager starts or resumes Claude Code in the prototype repo.</span></li>
+      <li><b>Work</b><span>Claude reads and searches; each step shows in plain words.</span></li>
+      <li><b>Ask first</b><span>Before a change the gate shows a card; the designer allows or says no.</span></li>
+      <li><b>See it</b><span>The change runs on localhost; Preview shows it, Compare shows the difference.</span></li>
+      <li><b>Share</b><span>Deploy, Jira or Figma only after a press on the outside card.</span></li>
+    </ol>
+  </div>
+
+  <div class="rules">
+    <div class="rule"><b><span class="num">1</span>Context travels, not the designer</b><span>A room adds the page, ticket, case and the part pointed at (with its owner layer) to every message.</span></div>
+    <div class="rule"><b><span class="num">2</span>Owners decide what Claude may do</b><span>L5 can change. L2 goes through the kit owner. L1, L3, L4 become a proposal to their owner.</span></div>
+    <div class="rule"><b><span class="num">3</span>Loom reads, the scripts write</b><span>Saving a version or marking Final stays with the workspace scripts; Loom shows and copies the command.</span></div>
+    <div class="rule"><b><span class="num">4</span>Nothing leaves by accident</b><span>Deploy, push, Jira, Confluence and PRs always stop at a card that needs a press.</span></div>
+  </div>
+
+  <svg id="wires">
+    <defs>
+      <marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3b82f6"/></marker>
+      <marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#16a34a"/></marker>
+      <marker id="a-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#e11d48"/></marker>
+      <marker id="a-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#a1a1aa"/></marker>
+    </defs>
+  </svg>
+</div>
+<script>
+  // Wires are drawn from the boxes' real positions, so the picture stays right when a box moves.
+  const W = [
+    ['you', 'today', 'blue'], ['you', 'rooms', 'blue'],
+    ['tickets', 'b-read', 'blue'], ['preview', 'b-web', 'blue'], ['rooms', 'b-agent', 'blue'],
+    ['b-read', 'readers', 'blue'], ['b-web', 'guard', 'blue'], ['b-agent', 'agent', 'blue'],
+    ['agent', 'answers', 'grey'],
+    ['guard', 'dev', 'blue'], ['readers', 'ws', 'blue'], ['agent', 'cc', 'green'],
+    ['cc', 'gw', 'blue'], ['mcp', 'figma', 'red'], ['repo', 'pages', 'red'], ['cc', 'jira', 'red'],
+  ];
+  const page = document.getElementById('page');
+  const svg = document.getElementById('wires');
+  const P = page.getBoundingClientRect();
+  const r = (id) => { const b = document.getElementById(id).getBoundingClientRect(); return { l: b.left - P.left, r: b.right - P.left, t: b.top - P.top, b: b.bottom - P.top, cx: (b.left + b.right) / 2 - P.left, cy: (b.top + b.bottom) / 2 - P.top }; };
+  const color = { blue: '#3b82f6', green: '#16a34a', red: '#e11d48', grey: '#a1a1aa' };
+  for (const [f, t, c, label] of W) {
+    const a = r(f), b = r(t);
+    let x1, y1, x2, y2, d;
+    if (b.l > a.r) { x1 = a.r; y1 = a.cy; x2 = b.l; y2 = b.cy; const m = (x2 - x1) / 2; d = `M${x1} ${y1} C${x1 + m} ${y1} ${x2 - m} ${y2} ${x2} ${y2}`; }
+    else if (a.l > b.r) { x1 = a.l; y1 = a.cy; x2 = b.r; y2 = b.cy; const m = (x1 - x2) / 2; d = `M${x1} ${y1} C${x1 - m} ${y1} ${x2 + m} ${y2} ${x2} ${y2}`; }
+    else { // same column: loop out on the right side
+      x1 = a.r; y1 = a.cy; x2 = b.r; y2 = b.cy; const o = 26; d = `M${x1} ${y1} C${x1 + o} ${y1} ${x2 + o} ${y2} ${x2} ${y2}`;
+    }
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', d); p.setAttribute('fill', 'none'); p.setAttribute('stroke', color[c]);
+    p.setAttribute('stroke-width', c === 'grey' ? '1.4' : '1.6'); if (c === 'red') p.setAttribute('stroke-dasharray', '6 4');
+    p.setAttribute('marker-end', `url(#a-${c})`); p.setAttribute('opacity', '0.9');
+    svg.appendChild(p);
+    if (label) {
+      const L = p.getTotalLength(), pt = p.getPointAtLength(L / 2);
+      const tx = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      tx.setAttribute('x', pt.x); tx.setAttribute('y', pt.y - 5); tx.setAttribute('text-anchor', 'middle'); tx.setAttribute('class', 'lbl'); tx.textContent = label;
+      svg.appendChild(tx);
+    }
+  }
+  svg.setAttribute('width', page.scrollWidth); svg.setAttribute('height', page.scrollHeight);
+  document.body.dataset.ready = '1';
+</script>
+</body>
+</html>

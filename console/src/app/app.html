@@ -1,0 +1,167 @@
+<!-- Shell (docs/shell.md): the top bar and the menu sit on the grey chrome; the work sits on one white
+     surface that floats on it. Cards inside the surface, inset rows inside the cards. -->
+<div class="loom-chrome flex h-svh flex-col overflow-hidden">
+  <header class="loom-top">
+    <!-- Where you are: Loom / project / page / what is open -->
+    <nav class="flex min-w-0 items-center gap-2" aria-label="Where you are">
+      <a href="#/today" class="loom-logo" title="Loom"><ng-icon name="lucideWaypoints" size="16" /></a>
+      <button class="loom-top-icon" (click)="toggleSide()" [attr.aria-label]="folded() ? T.shell.unfold : T.shell.fold" [attr.title]="folded() ? T.shell.unfold : T.shell.fold" [attr.aria-pressed]="!folded()">
+        <ng-icon [name]="folded() ? 'lucidePanelLeft' : 'lucidePanelLeftClose'" size="16" />
+      </button>
+      <span class="loom-slash" aria-hidden="true">/</span>
+      <hlm-popover align="start" sideOffset="6">
+        <button hlmPopoverTrigger class="loom-pill" [attr.aria-label]="T.rail.project">
+          <ng-icon name="lucideFolderGit2" size="14" class="loom-icon" />
+          <span class="font-medium">{{ projectName() }}</span>
+          <span class="loom-pill-tag">{{ T.rail.local }}</span>
+          <ng-icon name="lucideChevronDown" size="14" class="loom-icon" />
+        </button>
+        <hlm-popover-content *hlmPopoverPortal="let ctx" class="w-[352px] !p-3" data-projects>
+          <!-- Projects on this machine: the current one first, then the others; then how to add one -->
+          <div class="loom-side-label !mt-0 !px-1 !pb-2">{{ G.projects }}</div>
+          <div class="space-y-1">
+            <div class="loom-project-row" aria-current="true" [attr.title]="setup.state()?.repo">
+              <ng-icon name="lucideFolderGit2" size="16" class="loom-icon shrink-0" />
+              <span class="min-w-0 flex-1"><span class="block truncate text-sm font-medium">{{ projectName() }}</span><span class="loom-hint block truncate text-xs tabular-nums">{{ shortPath(setup.state()?.repo ?? '') }}@if (git.brief(); as g) { · {{ G.menuRow(g.branch) }} }</span></span>
+              <ng-icon name="lucideCheck" size="15" class="shrink-0" style="color: var(--accent)" />
+            </div>
+            @for (p of otherProjects(); track p.path) {
+              <button class="loom-project-row" (click)="git.useProject(p.path); ctx.close()" [attr.title]="p.path">
+                <ng-icon name="lucideFolderGit2" size="16" class="loom-icon shrink-0" />
+                <span class="min-w-0 flex-1 text-left"><span class="block truncate text-sm font-medium">{{ p.path.split('/').pop() }}</span><span class="loom-hint block truncate text-xs tabular-nums">{{ shortPath(p.path) }}</span></span>
+              </button>
+            }
+          </div>
+          <div class="my-2" style="border-top: 0.5px solid var(--hair)"></div>
+          <div class="space-y-1">
+            <a class="loom-project-action is-primary" href="#/sync/clone" (click)="ctx.close()" data-clone-from-github>
+              <ng-icon name="lucideCloudDownload" size="16" class="shrink-0" /><span class="min-w-0 flex-1">{{ G.cl.fromGithub }}</span>
+            </a>
+            <button class="loom-project-action" (click)="setup.pick(); ctx.close()">
+              <ng-icon name="lucideFolderOpen" size="16" class="loom-icon shrink-0" /><span class="min-w-0 flex-1 text-left">{{ G.openFolderMac }}</span>
+            </button>
+          </div>
+        </hlm-popover-content>
+      </hlm-popover>
+      <span class="loom-slash" aria-hidden="true">/</span>
+      <a class="loom-pill" [href]="'#/' + route().page">
+        <ng-icon [name]="pageIcon()" size="14" class="loom-icon" />{{ title() }}
+      </a>
+      @if (sub(); as s) {
+        <span class="loom-slash" aria-hidden="true">/</span>
+        <span class="loom-hint max-w-56 truncate tabular-nums text-xs">{{ s.startsWith('point-') ? T.rail.planPoint : s }}</span>
+      }
+    </nav>
+    <span class="flex-1"></span>
+    <!-- The machine, at a glance: green when every check passes -->
+    <a class="loom-pill" href="#/doctor" [attr.title]="T.nav.doctor">
+      <span class="loom-status-dot" [class]="navState.machineProblems() === null ? 'is-wait' : navState.machineProblems() ? 'is-bad' : 'is-ok'"></span>
+      {{ navState.machineProblems() === null ? T.shell.checking : navState.machineProblems() ? T.shell.problems(navState.machineProblems()!) : T.shell.allOk }}
+    </a>
+    <button class="loom-pill" [class.is-on]="terminal.open()" (click)="terminal.toggle()" [attr.aria-pressed]="terminal.open()" [attr.title]="T.term.open + ' (⌃`)'" [disabled]="!terminal.available()">
+      <ng-icon name="lucideSquareTerminal" size="14" />{{ T.term.open }}
+    </button>
+    <button class="loom-pill" [class.is-on]="store.chatOpen()" (click)="store.chatOpen.set(!store.chatOpen())" [attr.aria-pressed]="store.chatOpen()">
+      <ng-icon name="lucideBot" size="14" />{{ T.chat.open }}
+      @if (claudeWaits()) { <span class="loom-count-pill is-you" [attr.aria-label]="claudeWaits() + ' waiting'">{{ claudeWaits() }}</span> }
+    </button>
+  </header>
+
+  <div class="flex min-h-0 flex-1">
+    <!-- Menu: words with their icons, in sections. Folds to icons when the window is narrow. -->
+    <nav class="loom-side" [class.is-folded]="folded()" [attr.aria-label]="T.nav.main">
+      <div class="relative">
+        @if (!folded()) {
+          <label class="loom-find">
+            <ng-icon name="lucideSearch" size="15" class="loom-icon" />
+            <input #find id="loom-find" type="search" [placeholder]="T.shell.search" [attr.aria-label]="T.side.find" [value]="q()" (input)="q.set($any($event.target).value)" (keydown)="findKey($event, find)" />
+            <kbd class="loom-kbd">/</kbd>
+          </label>
+        } @else {
+          <button class="loom-side-row" (click)="unfoldAndFind()" [attr.aria-label]="T.side.find" [attr.title]="T.side.find"><ng-icon name="lucideSearch" size="16" /></button>
+        }
+        @if (found(); as list) {
+          <div class="bg-popover absolute top-11 right-0 left-0 z-50 w-72 rounded-xl border p-1 shadow-lg">
+            <div class="loom-group">{{ T.side.results(list.length) }}</div>
+            @for (r of list; track r.href; let n = $index) {
+              <a class="loom-row-2" [href]="r.href" (click)="go(r.href)" (mouseenter)="active.set(n)" [attr.aria-current]="n === active() ? 'true' : null"><span class="min-w-0 flex-1"><span class="block truncate text-sm">{{ r.title }}</span><span class="loom-hint block">{{ r.kind }}</span></span></a>
+            } @empty {
+              <p class="loom-hint px-2 py-2">{{ T.side.noResults }}</p>
+            }
+          </div>
+        }
+      </div>
+      @for (g of sections; track g.label) {
+        @if (!folded()) { <div class="loom-side-label">{{ g.label }}</div> } @else { <div class="loom-side-gap" aria-hidden="true"></div> }
+        @for (n of g.items; track n.page) {
+          <a class="loom-side-row" [href]="'#/' + n.page" [attr.aria-current]="route().page === n.page ? 'page' : null"
+            [attr.title]="counts()[n.page] ? n.label + ': ' + T.side.badge[n.page](counts()[n.page]) : n.label">
+            <ng-icon [name]="n.icon" size="16" />
+            <span class="loom-side-word">{{ n.short }}</span>
+            @if (counts()[n.page]) { <span class="loom-count-pill" [class.is-you]="n.page === 'today' || n.page === 'tickets'">{{ counts()[n.page] }}</span> }
+          </a>
+        }
+      }
+      <span class="flex-1"></span>
+      <!-- This machine and the shared link: real state, one look -->
+      @if (!folded()) {
+        <div class="loom-side-card">
+          <a class="loom-side-card-row" href="#/doctor" [attr.aria-current]="route().page === 'doctor' ? 'page' : null">
+            <ng-icon name="lucideMonitor" size="15" class="loom-icon" />
+            <span class="min-w-0 flex-1"><span class="block font-medium">{{ T.rail.machine }}</span>
+              <span class="loom-hint block truncate text-xs">{{ navState.machineProblems() === null ? T.shell.checking : navState.machineProblems() ? T.side.machineBad(navState.machineProblems()!) : T.side.machineOk }}</span></span>
+            <span class="loom-status-dot" [class]="navState.machineProblems() === null ? 'is-wait' : navState.machineProblems() ? 'is-bad' : 'is-ok'"></span>
+          </a>
+          @if (git.brief(); as g) {
+            <a class="loom-side-card-row" href="#/sync" [attr.aria-current]="route().page === 'sync' ? 'page' : null" data-side-sync>
+              <ng-icon name="lucideGitBranch" size="15" class="loom-icon" />
+              <span class="min-w-0 flex-1"><span class="block truncate font-medium">{{ G.menuRow(g.branch) }}</span>
+                <span class="loom-hint block truncate text-xs">{{ G.side(g.ahead, g.behind, g.changes) }}</span></span>
+              @if (g.behind) { <span class="loom-status-dot is-need"></span> } @else if (g.ahead) { <span class="loom-count-pill is-you">{{ g.ahead }}</span> }
+            </a>
+          }
+          <a class="loom-side-card-row" href="#/today">
+            <ng-icon name="lucideShare2" size="15" class="loom-icon" />
+            <span class="min-w-0 flex-1"><span class="block font-medium">{{ T.shell.shareTitle }}</span>
+              <span class="loom-hint block truncate text-xs">{{ repo.unshared() ? T.side.notShared(repo.unshared()!) : T.shell.upToDate }}</span></span>
+            @if (repo.unshared()) { <span class="loom-status-dot is-need"></span> }
+          </a>
+        </div>
+      } @else {
+        <a class="loom-side-row" href="#/doctor" [attr.aria-current]="route().page === 'doctor' ? 'page' : null" [attr.title]="T.nav.doctor">
+          <ng-icon name="lucideMonitor" size="16" />
+          @if (navState.machineProblems()) { <span class="loom-count-pill is-bad">{{ navState.machineProblems() }}</span> }
+        </a>
+      }
+    </nav>
+
+    <main class="loom-surface">
+    <div class="relative flex min-h-0 flex-1" [class.loom-collapsed]="terminal.open() && terminal.maximized()">
+    <div [class]="(route().page === 'screens' || route().page === 'tickets' || route().page === 'compare' || route().page === 'figma' ? 'flex min-h-0 flex-1 flex-col overflow-auto lg:overflow-hidden' : route().page === 'preview' ? 'flex min-h-0 flex-1 flex-col overflow-hidden' : 'min-h-0 flex-1 overflow-auto') + ' min-w-0'">
+      @switch (route().page) {
+        @case ('screens') { <loom-screens [id]="route().id" /> }
+        @case ('compare') { <loom-compare [id]="route().id" /> }
+        @case ('tickets') { <loom-tickets [id]="route().id" /> }
+        @case ('preview') { <loom-preview [ticket]="route().id" /> }
+        @case ('doctor') { <loom-doctor /> }
+        @case ('figma') { <loom-figma /> }
+        @case ('learn') { <loom-learn /> }
+        @case ('cost') { <loom-cost /> }
+        @case ('sync') { <loom-sync [sheet]="route().id" /> }
+        @default { <loom-today /> }
+      }
+    </div>
+    @if (store.chatOpen()) {
+      @if (chatOverlay()) {
+        <!-- Below the page's own tool line, so its buttons stay reachable -->
+        <div animate.enter="loom-slide-in" animate.leave="loom-slide-out" class="right-0 bottom-0 shadow-2xl" [class]="(store.focus() ? 'fixed z-[60] ' : 'absolute z-40 ') + (route().page === 'preview' ? 'top-12' : 'top-0')"><loom-chat-panel /></div>
+      } @else {
+        <loom-chat-panel animate.enter="loom-slide-in" animate.leave="loom-slide-out" />
+      }
+    }
+    </div>
+    <loom-terminal-dock />
+    </main>
+  </div>
+</div>
+<hlm-toaster position="bottom-right" />
