@@ -4,12 +4,15 @@ A desktop console for designers working on a prototype with Claude Code.
 
 ## Install (once)
 
-1. You need: a Mac, [Node.js 22+](https://nodejs.org), and [Claude Code](https://claude.com/claude-code) signed in (run `claude` once in Terminal).
-2. Get Loom: `git clone https://github.com/tanawitchsaentree/loom.git` (or Download ZIP and unzip it).
-3. Double-click **Install Loom.command** and wait until it says Done.
-4. Double-click **Loom.command** to open Loom. On first open it asks for your prototype folder; pick it, or use **Clone from GitHub** in the project menu.
+1. Install **Node.js**: go to [nodejs.org](https://nodejs.org), download the **LTS** version and run the installer.
+2. Get Loom: on this GitHub page press **Code > Download ZIP**, then unzip it in Downloads.
+3. Open the Loom folder, **right-click Install Loom.command > Open** (the first time macOS asks; press Open again).
 
-To update later: `git pull` in the Loom folder, then double-click **Install Loom.command** again.
+That's it. The installer adds Git and Claude Code if they are missing, installs Loom and opens it. The first time, Loom asks you to sign in to Claude Code and to pick your prototype folder.
+
+Next time: double-click **Loom.command**.
+
+To update: download the ZIP again (or `git pull` if you cloned) and run **Install Loom.command** once more.
 
 ## Add a project from GitHub
 
