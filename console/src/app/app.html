@@ -4,7 +4,7 @@
   <header class="loom-top">
     <!-- Where you are: Loom / project / page / what is open -->
     <nav class="flex min-w-0 items-center gap-2" aria-label="Where you are">
-      <a href="#/today" class="loom-logo" title="Loom"><ng-icon name="lucideWaypoints" size="16" /></a>
+      <a href="#/today" class="loom-logo" title="Loom"><img src="loom-logo.png" alt="Loom" width="32" height="32" /></a>
       <button class="loom-top-icon" (click)="toggleSide()" [attr.aria-label]="folded() ? T.shell.unfold : T.shell.fold" [attr.title]="folded() ? T.shell.unfold : T.shell.fold" [attr.aria-pressed]="!folded()">
         <ng-icon [name]="folded() ? 'lucidePanelLeft' : 'lucidePanelLeftClose'" size="16" />
       </button>

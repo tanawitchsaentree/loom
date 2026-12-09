@@ -42,6 +42,7 @@ function createWindow() {
     height: 900,
     minWidth: 390,
     title: 'Loom',
+    icon: path.join(__dirname, '..', 'build', 'icon.png'),
     backgroundColor: '#ffffff',
     show: false,
     webPreferences: {
@@ -486,7 +487,10 @@ function buildMenu() {
   ]));
 }
 
+app.setName('Loom');
 app.whenReady().then(() => {
+  // The Loom mark in the Dock (an unpackaged Electron app shows Electron's own otherwise).
+  if (process.platform === 'darwin') app.dock?.setIcon(path.join(__dirname, '..', 'build', 'icon.png'));
   buildMenu();
   createWindow();
   sync.start();
