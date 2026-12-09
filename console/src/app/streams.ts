@@ -20,7 +20,7 @@ export interface Stream {
 export const STREAMS: Stream[] = [
   {
     id: 'workspace', name: 'Workspace for BA and design', where: 'Prototype, /workspace page', session: 'claim-management-c9', room: 'workspace',
-    check: { label: 'Open on your machine', url: 'http://localhost:4200/workspace' },
+    check: { label: 'Open in Loom', url: '#/workspace' },
     paths: /^(src\/app\/features\/workspace\/|src\/app\/core\/models\/workspace|scripts\/(workspace|proto-version|version-build|proto-announce)|public\/workspace\/|docs\/ux\/prototype-versions)/,
   },
   {

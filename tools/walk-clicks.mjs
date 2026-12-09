@@ -23,7 +23,7 @@ const alive = async (what, expect) => {
   if (!fine) problems.push(`${what}: app=${ok} url=${url} hash=${hash} expected=${expect}`);
 };
 let clicks = 0;
-for (const page of ['Today', 'Tickets', 'Screens', 'Preview', 'Compare', 'Sync', 'Figma', 'Learn', 'Cost', 'Machine']) {
+for (const page of ['Today', 'Tickets', 'Screens', 'Preview', 'Compare', 'Workspace', 'Sync', 'Figma', 'Learn', 'Cost', 'Machine']) {
   await p.locator('nav.loom-side a', { hasText: page }).first().click();
   await alive(`menu ${page}`);
   if (page === 'Preview') continue; // links there leave to the prototype on purpose

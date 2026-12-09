@@ -1,7 +1,7 @@
 // All on-screen text, English only. Words a designer uses: no branch, commit or "problems" up front.
 export const T = {
   sample: 'Sample data',
-  nav: { today: 'Today', tickets: 'Tickets', screens: 'Screens', preview: 'Preview', compare: 'Compare', figma: 'Figma', learn: 'Learn', cost: 'Cost', sync: 'Sync', doctor: 'Check machine', setup: 'Setup', work: 'Work', main: 'Main menu' },
+  nav: { today: 'Today', tickets: 'Tickets', screens: 'Screens', preview: 'Preview', compare: 'Compare', figma: 'Figma', learn: 'Learn', cost: 'Cost', sync: 'Sync', workspace: 'Workspace', doctor: 'Check machine', setup: 'Setup', work: 'Work', main: 'Main menu' },
 
   doc_copied: 'Command copied',
   side: {
@@ -52,6 +52,37 @@ export const T = {
     note: 'Token files are only checked for being there. Loom never reads or shows a token.',
   },
 
+  /** The prototype's workspace, shown inside Loom from the dev server on this machine. */
+  ws: {
+    back: 'Back',
+    reload: 'Reload',
+    openBrowser: 'Open in browser',
+    allTickets: 'All tickets',
+    checking: 'Looking for the prototype on this machine',
+    starting: 'Starting the prototype, about 20 s',
+    startingWhy: 'The workspace only runs on your own machine: its data comes from Jira and is never put on the shared link.',
+    seconds: (n: number) => `${n} s`,
+    failed: 'The prototype did not start',
+    retry: 'Try again',
+    showTerminal: 'Show the terminal',
+    noRepo: 'Pick the prototype folder first, in the project menu at the top.',
+    stop: 'Stop the prototype',
+    runningOurs: 'Started by Loom, stops when Loom quits',
+    runningYours: 'Your own npm start',
+    dataFrom: (t: string) => `Workspace data is from ${t}`,
+    dataMissing: 'There is no workspace data on this machine yet',
+    dataChanged: (f: string) => `Workspace data is older than the latest change to ${f}`,
+    dataOld: 'It is more than a day old.',
+    sync: 'Sync from Jira',
+    syncHint: 'Gets the tickets and the PI plan again from Jira and Confluence. About a minute.',
+    needToken: 'Sync needs your Jira token on this Mac',
+    tokenStep: 'Create a personal access token in Jira (your profile, Personal Access Tokens), copy it, then run this once:',
+    tokenCmd: 'pbpaste > ~/.jira_pat && chmod 600 ~/.jira_pat',
+    copy: 'Copy',
+    copied: 'Copied',
+    checkAgain: 'Check again',
+    dismiss: 'Hide for now',
+  },
   shell: {
     work: 'Work', kit: 'Kit', insight: 'Insight',
     search: 'Search...',
@@ -59,7 +90,7 @@ export const T = {
     allOk: 'All OK', checking: 'Checking', problems: (n: number) => `${n} to fix`,
     shareTitle: 'Shared link', upToDate: 'The team sees the latest',
   },
-  rail: { project: 'Project', projects: 'Projects on this machine', local: 'Local', pickProject: 'Open another prototype folder', noProject: 'No project', planPoint: 'Plan point', today: 'Today', tickets: 'Tickets', screens: 'Screens', preview: 'Preview', compare: 'Compare', figma: 'Figma', learn: 'Learn', cost: 'Cost', sync: 'Sync', machine: 'Machine', share: 'Share' },
+  rail: { project: 'Project', projects: 'Projects on this machine', local: 'Local', pickProject: 'Open another prototype folder', noProject: 'No project', planPoint: 'Plan point', today: 'Today', tickets: 'Tickets', screens: 'Screens', preview: 'Preview', compare: 'Compare', figma: 'Figma', learn: 'Learn', cost: 'Cost', sync: 'Sync', workspace: 'Workspace', machine: 'Machine', share: 'Share' },
   learn: {
     title: 'Learn',
     sub: 'What goes wrong again and again, and what you keep correcting. From this machine and the repo history.',
@@ -316,7 +347,7 @@ export const T = {
     noBlocking: 'Nothing blocks Final',
     noIdeasShort: 'None open',
     updated: 'Last change',
-    tab: { flow: 'User flow', decide: 'Decisions', versions: 'Versions', ideas: 'Ideas', changes: 'Changes', cost: 'Cost' } as Record<string, string>,
+    tab: { flow: 'User flow', decide: 'Decisions', versions: 'Versions', ideas: 'Ideas', changes: 'Changes', docs: 'Docs', cost: 'Cost' } as Record<string, string>,
     // The next step for this ticket, by where it stands (f2, 2026-12-01).
     nextPlan: 'Plan the first case',
     nextPlanHint: 'Nothing is built yet. Claude reads the ticket and plans the first case. It changes nothing.',
@@ -745,7 +776,7 @@ export const T = {
     } as Record<string, string>,
     kinds: {
       'figma-build': 'Figma build', 'figma-check': 'Figma check', brief: 'Room brief', 'prototype-code': 'Prototype code', review: 'Review',
-      adjust: 'Adjust an answer', ask: 'Question', other: 'Other',
+      adjust: 'Adjust an answer', flow: 'User flow analysis', ask: 'Question', other: 'Other',
     } as Record<string, string>,
   },
   result: { pass: 'Pass', fail: 'To fix', unknown: 'Could not check', pending: 'Not checked' },

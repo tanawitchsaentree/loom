@@ -75,8 +75,19 @@ export class GitService {
   readonly brief = computed(() => {
     const s = this.snap();
     if (!s?.ok) return null;
-    const r = this.primary();
+    const r = this.pushTarget();
     return { branch: s.branch ?? '', ahead: r?.current?.ahead ?? 0, behind: r?.current?.behind ?? 0, changes: s.changes?.length ?? 0, remote: r?.label ?? '' };
+  });
+  /**
+   * The remote the designer pushes to, for the menu's count: the last destination they pushed to,
+   * else origin, else the tracked one. The gap to every other remote (Company GitHub can be hundreds
+   * behind) stays on the Sync page, so the menu never reads as an alarm.
+   */
+  readonly pushTarget = computed<Remote | null>(() => {
+    const s = this.snap();
+    const rs = s?.remotes ?? [];
+    const last = s?.lastPush?.remote;
+    return rs.find((r) => last && r.name === last) ?? rs.find((r) => r.name === 'origin') ?? this.primary();
   });
   /** The remote this branch tracks, else the company one, else the first. */
   readonly primary = computed<Remote | null>(() => {

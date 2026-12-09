@@ -1,0 +1,28 @@
+{
+  "_note": "Your cookbook: reviewed text, Figma pages are generated from this file by cli.mjs. Start empty, or point project.config.json cookbook.recipes at a knowledge pack (npm run knowledge). No em dash in any text.",
+  "start": {
+    "page": "📕 Cookbook · Start here",
+    "divider": "---   ",
+    "title": "Cookbook",
+    "lead": "One way to do each thing. A recipe says the rule, shows it built from Kit components, and points at the code.",
+    "how": [
+      {
+        "type": "Note",
+        "title": "Find a recipe",
+        "body": "Recipes are grouped by what the user is doing. The table below is generated, so it is always complete."
+      },
+      {
+        "type": "Decision",
+        "title": "Status",
+        "body": "Draft = proposed, not agreed. Presented = shown to the team. Final = agreed, follow it. Superseded = replaced, kept for history. Only Final is binding."
+      },
+      {
+        "type": "Do",
+        "title": "Change a rule",
+        "body": "Comment on the recipe. The owner updates recipes.json and regenerates the page; the change log says what changed and why. Nobody edits a recipe page by hand."
+      }
+    ]
+  },
+  "chapters": [],
+  "recipes": []
+}

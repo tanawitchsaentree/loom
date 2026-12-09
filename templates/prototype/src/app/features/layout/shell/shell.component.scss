@@ -1,0 +1,83 @@
+// BLESSED: page shell. Every value is a token so the NDBX / A1 switch follows (.claude/THEMING.md).
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--page-content-bg);
+}
+
+.shell-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  height: 56px;
+  padding: 0 var(--space-xl);
+  background: var(--ui-01);
+  border-bottom: 1px solid var(--ui-03);
+
+  &__product {
+    font-size: var(--paragraph-02-font-size);
+    font-weight: 600;
+    color: var(--text-01);
+  }
+
+  &__spacer {
+    flex: 1;
+  }
+
+  &__persona {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: var(--paragraph-03-font-size);
+    color: var(--text-muted);
+  }
+}
+
+.shell-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.shell-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  width: 240px;
+  padding: var(--space-base) var(--space-sm);
+  background: var(--ui-01);
+  border-right: 1px solid var(--ui-03);
+
+  &--collapsed {
+    width: 64px;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    min-height: 48px;
+    padding: 0 var(--space-base);
+    border-radius: var(--radius-s);
+    font-size: var(--paragraph-03-font-size);
+    color: var(--text-01);
+    text-decoration: none;
+
+    &:hover {
+      background: var(--app-overlay-nav-hover);
+    }
+
+    &--active {
+      color: var(--interactive-primary);
+      font-weight: 600;
+      background: var(--app-overlay-hover);
+    }
+  }
+}
+
+.shell-content {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-xl);
+}

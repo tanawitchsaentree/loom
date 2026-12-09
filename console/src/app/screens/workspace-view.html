@@ -1,0 +1,115 @@
+<div class="space-y-6 px-8 pt-6 pb-10" data-ws-native>
+  <header class="flex flex-wrap items-end gap-x-6 gap-y-2">
+    <div class="min-w-0 flex-1 space-y-1">
+      <h1 class="loom-title">Workspace</h1>
+      <p class="text-[15px] text-[var(--ink-2)]">{{ pi() || 'This PI' }} · {{ counts().all }} design tickets, from the design ticket to the dev work</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <loom-refresh-chip />
+      <button class="ws-link" (click)="openPrototypePage()" title="The prototype's own workspace page, in Preview" data-ws-prototype-page><ng-icon name="lucideExternalLink" size="12" />Open the prototype's workspace page</button>
+    </div>
+  </header>
+
+  @if (data(); as d) {
+    @if (d.stale && !hideData()) {
+      <div class="ws-data loom-inset !rounded-xl items-center" data-ws-stale>
+        <ng-icon [name]="d.jiraToken ? 'lucideCloudDownload' : 'lucideKeyRound'" size="15" class="shrink-0 text-[var(--ink-3)]" />
+        <span class="flex min-w-0 flex-1 items-baseline gap-2 truncate"><span class="font-medium text-[var(--ink)]">{{ dataText() }}</span><span class="loom-hint truncate">{{ d.jiraToken ? T.ws.syncHint : T.ws.needToken }}</span></span>
+        @if (d.jiraToken) { <button hlmBtn size="sm" variant="outline" class="h-8" (click)="sync()" [disabled]="syncing()" data-ws-sync><ng-icon name="lucideCloudDownload" />{{ T.ws.sync }}</button> }
+        <button hlmBtn size="sm" variant="ghost" class="h-8" (click)="hideData.set(true)" [attr.aria-label]="T.ws.dismiss"><ng-icon name="lucideX" /></button>
+      </div>
+    }
+  }
+
+  <!-- The chain, once: what each step of a card means -->
+  <div class="ws-legend" aria-label="How to read a card">
+    @for (s of stages; track s.id; let last = $last) {
+      <span>{{ s.name }}</span>@if (!last) { <ng-icon name="lucideChevronRight" size="12" class="text-[var(--ink-3)]" /> }
+    }
+    <span class="loom-hint ml-2 !text-xs">Red marks where the chain breaks.</span>
+  </div>
+
+  <!-- Counts that are filters, one way to slice, one team menu -->
+  <div class="flex flex-wrap items-center gap-3">
+    <div class="loom-seg" role="radiogroup" aria-label="Show">
+      <button role="radio" [attr.aria-checked]="slice() === 'needs'" (click)="slice.set('needs')" data-ws-slice="needs">Needs you <span class="tabular-nums">{{ counts().needs }}</span></button>
+      <button role="radio" [attr.aria-checked]="slice() === 'breaks'" (click)="slice.set('breaks')" data-ws-slice="breaks"><span [class.text-red-700]="counts().breaks">Breaks</span> <span class="tabular-nums" [class.text-red-700]="counts().breaks">{{ counts().breaks }}</span></button>
+      <button role="radio" [attr.aria-checked]="slice() === 'ok'" (click)="slice.set('ok')" data-ws-slice="ok">On track <span class="tabular-nums">{{ counts().ok }}</span></button>
+      <button role="radio" [attr.aria-checked]="slice() === 'all'" (click)="slice.set('all')" data-ws-slice="all">All <span class="tabular-nums">{{ counts().all }}</span></button>
+    </div>
+    <span class="flex-1"></span>
+    <div class="loom-seg" role="radiogroup" aria-label="Group by">
+      <button role="radio" [attr.aria-checked]="by() === 'sprint'" (click)="by.set('sprint')">By sprint</button>
+      <button role="radio" [attr.aria-checked]="by() === 'epic'" (click)="by.set('epic')">By epic</button>
+    </div>
+    <hlm-popover align="end" sideOffset="6">
+      <button hlmPopoverTrigger class="loom-pill" data-ws-team>{{ team() || 'All teams' }}<ng-icon name="lucideChevronDown" size="14" class="text-[var(--ink-3)]" /></button>
+      <hlm-popover-content *hlmPopoverPortal="let ctx" class="w-56 p-1">
+        <button class="loom-row" (click)="team.set(''); ctx.close()">All teams</button>
+        @for (tm of teams(); track tm) { <button class="loom-row" (click)="team.set(tm); ctx.close()">{{ tm }}</button> }
+      </hlm-popover-content>
+    </hlm-popover>
+  </div>
+
+  <div class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_300px]">
+    <div class="min-w-0 space-y-8">
+      @for (g of groups(); track g.name) {
+        <section class="space-y-3">
+          <h2 class="flex items-baseline gap-2 text-[15px] font-semibold text-[var(--ink)]">{{ g.name }}<span class="loom-hint !text-[13px] tabular-nums">{{ g.rows.length }}</span></h2>
+          @for (r of g.rows; track r.t.key) {
+            <article class="ws-card" [class.is-marked]="ticket() === r.t.key" [attr.data-ws-row]="r.t.key" (click)="openTicket(r.t)" (keydown.enter)="openTicket(r.t)" tabindex="0" role="link" [attr.aria-label]="r.t.key + ' ' + r.title">
+              <div class="flex items-start gap-3">
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-baseline gap-x-2"><span class="loom-hint !text-xs tabular-nums">{{ r.t.key }}</span><span class="truncate text-[15px] font-medium text-[var(--ink)]">{{ r.title }}</span></div>
+                </div>
+                @for (b of r.breaks; track b.text) { <span class="ws-break-chip" data-ws-break>{{ b.text }}</span> }
+                @if (r.needsYou && !r.breaks.length) { <span class="loom-chip loom-tone-need">Needs you</span> }
+                <button hlmBtn size="sm" variant="ghost" class="h-7 shrink-0" (click)="tryIt(r.t, $event)" [attr.title]="'Try ' + r.t.key + ' in Preview'"><ng-icon name="lucidePlay" />Try it</button>
+              </div>
+              <!-- The chain, left to right -->
+              <div class="ws-track">
+                <div class="ws-cell"><span class="ws-cell-name">Epic</span><span class="ws-cell-value truncate" [attr.title]="r.epic?.title">{{ r.epic?.title ?? 'No epic' }}</span></div>
+                <div class="ws-cell"><span class="ws-cell-name">Design ticket</span><span class="ws-cell-value">{{ r.t.jira?.status ?? 'Not in Jira' }}</span></div>
+                <div class="ws-cell" [class.is-break]="!!breakAt(r, 'prototype')" [attr.data-tone]="r.proto.tone"><span class="ws-cell-name">Prototype</span><span class="ws-cell-value">{{ r.proto.label }}</span></div>
+                <div class="ws-cell" [attr.data-tone]="r.decisions.tone"><span class="ws-cell-name">Decisions</span><span class="ws-cell-value">{{ r.decisions.label }}</span></div>
+                <div class="ws-cell" [class.is-break]="!!breakAt(r, 'dev')"><span class="ws-cell-name">Dev tickets</span>
+                  <span class="ws-cell-value">@if (r.dev.total) { {{ r.dev.done }} of {{ r.dev.total }} done } @else { None yet }</span>
+                  @if (r.dev.byTeam.length) { <span class="ws-teams">@for (tm of r.dev.byTeam; track tm.team) { @if (tm.team !== 'No team') { <span>{{ tm.team }} {{ tm.done }}/{{ tm.total }}</span> } }</span> }
+                </div>
+              </div>
+              @if (r.dev.total) {
+                <button class="ws-link mt-1" (click)="toggle(r.t.key, $event)" [attr.aria-expanded]="!!open()[r.t.key]">
+                  {{ r.dev.total }} dev ticket{{ r.dev.total === 1 ? '' : 's' }}, {{ r.dev.done }} done<ng-icon [name]="open()[r.t.key] ? 'lucideChevronDown' : 'lucideChevronRight'" size="12" />
+                </button>
+                @if (open()[r.t.key]) {
+                  <ul class="ws-dev" (click)="$event.stopPropagation()">
+                    @for (i of r.dev.list; track i.key) {
+                      <li><span class="tabular-nums text-[var(--ink-3)]">{{ i.key }}</span><span class="min-w-0 flex-1 truncate">{{ i.title }}</span><span class="text-[var(--ink-3)]">{{ i.team ?? '' }}</span><span class="loom-chip" [class.loom-tone-need]="i.statusCategory === 'indeterminate'">{{ i.status }}</span></li>
+                    }
+                  </ul>
+                }
+              }
+            </article>
+          }
+        </section>
+      } @empty {
+        <p class="text-sm text-[var(--ink-2)]">Nothing here with this filter.</p>
+      }
+    </div>
+
+    @if (plan(); as p) {
+      <!-- The PI plan, reduced to design tickets and their priority -->
+      <aside class="loom-card h-fit space-y-3 p-4" data-ws-plan>
+        <div class="flex items-baseline gap-2"><h2 class="text-[15px] font-semibold text-[var(--ink)]">PI plan priority</h2><span class="loom-hint !text-xs">{{ p.pi }}</span></div>
+        <ul class="space-y-1.5">
+          @for (it of p.items; track it.key) {
+            <li class="flex items-baseline gap-2 text-[13px]">
+              <span class="loom-chip shrink-0" [class.loom-tone-need]="it.priority === 'High'">{{ it.priority ?? 'No priority' }}</span>
+              @if (it.has) { <a class="min-w-0 flex-1 truncate text-[var(--ink)] hover:underline" [href]="'#/workspace/' + it.key">{{ it.title }}</a> } @else { <span class="min-w-0 flex-1 truncate text-[var(--ink-2)]">{{ it.title }}</span> }
+            </li>
+          }
+        </ul>
+      </aside>
+    }
+  </div>
+</div>

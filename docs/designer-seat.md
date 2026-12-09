@@ -1,45 +1,45 @@
-# Loom Console: นั่งที่ของ designer (2026-11-26)
+# Loom Console: the designer's seat (2026-11-26)
 
-แทน `shell-spec.md` เดิม (ลบแล้ว) ซึ่งเป็นโครง IDE (activity bar, explorer ต้นไม้, แท็บ, แผง Problems/Output, status bar) โครงนั้นวัด px ได้ครบแต่ไม่มีบรรทัดไหนบอกว่า designer เปิดมาแล้วจะทำอะไร
+Replaces the old `shell-spec.md` (deleted), which was an IDE layout (activity bar, explorer tree, tabs, Problems/Output panels, status bar). That layout had every px measured, but not one line said what a designer would do after opening it.
 
-**2026-11-26 เปลี่ยน design system จาก Pane เป็น shadcn/ui** (Radix + Tailwind v4, preset Nova) และวันเดียวกันย้ายเป็น **Electron + Angular 22** ตามที่ผู้ใช้สั่ง หน้าตายังเป็น shadcn ผ่าน spartan/ui (shadcn ฉบับ Angular) ผู้ใช้ไม่เอา Pane และไม่เอาหน้าที่มีแต่การ์ดรูปใหญ่ ต้องการ hybrid: ข้อมูลแน่นเหมือนเครื่องมือ แต่ยังมีรูปช่วยจำ เอกสาร `console-ux.md` และ `design-system-pane.md` ที่อ้าง component ของ Pane ถือว่าเลิกใช้ในส่วนนั้น เหลือไว้เป็นประวัติ
+**2026-11-26 the design system changed from Pane to shadcn/ui** (Radix + Tailwind v4, preset Nova), and the same day it moved to **Electron + Angular 22** as the user asked. The look is still shadcn through spartan/ui (the Angular version of shadcn). The user does not want Pane and does not want a page of only big picture cards. He wants a hybrid: dense data like a tool, but still with pictures to help memory. The docs `console-ux.md` and `design-system-pane.md` that refer to Pane components are retired for those parts and kept as history.
 
-## คนที่นั่ง
+## Who sits here
 
-Designer 1 ทีมเล็ก 3 ถึง 5 คน ทำงานใน Figma ทั้งวัน เปิด Loom ไม่กี่ครั้งต่อวัน: ตอนเช้า, ก่อนแตะของที่ใช้ร่วมกัน, และตอนจะส่งงาน ไม่คล่อง git และไม่อยากเห็นมัน จำงานจากภาพ ไม่ได้จำจากชื่อหรือ branch
+Designer 1 in a small team of 3 to 5 people, working in Figma all day. Opens Loom a few times a day: in the morning, before touching something shared, and when about to hand in work. Not fluent in git and does not want to see it. Remembers work by picture, not by name or branch.
 
-## สิ่งที่ต้องได้ทุกครั้งที่เปิด
+## What every opening must give
 
-1. งานของฉันอยู่ตรงไหน และต้องทำอะไรต่อ (หนึ่งปุ่ม)
-2. มีใครรอฉันอยู่ไหม
-3. ของที่ฉันจะแตะ มีคนอื่นแตะอยู่ไหม
-4. ทุกการกดมีสัญญาณกลับ (toast หรือสถานะเปลี่ยนให้เห็น) และอะไรที่ส่งออกไปหาคนอื่นต้องยืนยันก่อน
+1. Where my work is and what to do next (one button)
+2. Is anyone waiting for me
+3. Is anyone else touching the thing I am about to touch
+4. Every click gets a signal back (a toast or a visible status change), and anything sent out to other people must be confirmed first
 
-## สิ่งที่ซ่อน
+## What is hidden
 
-ชื่อ branch และ commit อยู่ใน "Technical details" ที่ปิดไว้ คำว่า Problems, Output, Explorer ไม่ใช้ ผลตรวจพูดเป็น "สิ่งที่เหลือต้องแก้" และบอกวิธีแก้ ผลที่วัดไม่ได้บอกว่าเพราะอะไร ไม่ทำให้ดูเป็นความผิดของคนทำ
+Branch names and commits are in a closed "Technical details". The words Problems, Output, Explorer are not used. Check results are phrased as "what is left to fix" and say how to fix it. Results that cannot be measured say why, and are not made to look like the maker's fault.
 
-## โครง (hybrid สามช่อง)
+## Layout (hybrid, three columns)
 
-- ซ้าย: Sidebar ของ spartan ตามงาน Today, Map, To review (ตัวเลขคนรอ), Versions และกลุ่ม Setup: Check machine ย่อเป็นไอคอนได้ บนจอแคบเปิดเป็น sheet
-- กลาง (Map): รายการแน่น แถวละงาน รูปเล็ก 64x40 ชื่อ สิ่งที่ต้องทำต่อ คนถือ และป้ายเตือน กรองและค้นได้
-- ขวา: รายละเอียดงานที่เลือก รูปพอดี ปุ่มหลักหนึ่งปุ่ม สิ่งที่ต้องแก้ ขั้นที่อยู่ เวลาที่เหลือ ประวัติและ technical details พับไว้ ลากปรับความกว้างได้ ไม่เคยว่าง (เริ่มที่งานของฉัน) จอต่ำกว่า 1024px แผงนี้เปิดเป็น sheet
-- รูปใหญ่มีที่เดียวคือหน้ารีวิว เพราะงานตรงนั้นคือการเทียบภาพ
+- Left: spartan Sidebar by job: Today, Map, To review (count of people waiting), Versions, and a Setup group: Check machine. Can collapse to icons. On a narrow screen it opens as a sheet.
+- Middle (Map): a dense list, one job per row: small picture 64x40, name, next thing to do, holder, and warning badges. Can filter and search.
+- Right: details of the selected job: picture at a fitting size, one main button, things to fix, current stage, time left; history and technical details folded. Width can be dragged. Never empty (starts on my work). Below 1024px this panel opens as a sheet.
+- Big pictures have one place only, the review page, because the work there is comparing pictures.
 
-## Scenario
+## Scenarios
 
-- **S1 เช้ามา:** เปิด Today เห็นการ์ดงานของฉันพร้อมภาพ ขั้นที่อยู่ และ "1 thing to fix" ปุ่มหลัก Open in Figma
-- **S2 มีคนรอ:** Today มีส่วน Waiting for you บอกว่า Designer 2 ขอให้ดู Edit loss information และ Sidebar ที่ To review มีเลข 1
-- **S3 ของใช้ร่วม:** Today มี Banner เตือนว่า Dashboard (Designer 2) กับ Claim overview ของฉันแตะ Card ตัวเดียวกัน
-- **S4 ใครถืออะไร:** Map เป็นการ์ดมีภาพ ชื่อคนถือ สถานะ กรองได้ All / Mine / Free / Frozen และค้นด้วยชื่องานหรือชื่อคน
-- **S5 จองงานว่าง:** เปิด Save confirmation dialog (ว่าง ยังไม่มีภาพ) กด Claim for 8 hours ได้ toast และสถานะเป็น Held by you การ์ดย้ายไปอยู่ใน Mine
-- **S6 component กลาง:** เปิด Card บอกว่าใช้ใน 14 หน้า ปุ่มหลัก Ask the owner ได้ toast ว่าส่งคำขอแล้ว
-- **S7 แก้แล้วส่ง:** Claim overview มีหนึ่งข้อไม่ผ่าน (ขาด empty state) พร้อมวิธีแก้ กด Check again เมื่อแก้ใน Figma แล้ว ผ่านครบ ปุ่มหลักเปลี่ยนเป็น Send for review เปิด Dialog ยืนยันว่าส่งให้ใคร และบอกว่ามีหนึ่งข้อที่วัดไม่ได้ ผู้รีวิวจะเห็น ส่งแล้วได้ toast ขั้นเลื่อนเป็น In review
-- **S8 รีวิวงานคนอื่น:** To review เปิดงานของ Designer 2 เห็นภาพก่อนและหลังข้างกัน โน้ตของเจ้าของ และผลตรวจ ปุ่มหลัก Approve (ยืนยันก่อน) ปุ่มรอง Ask for changes ต้องกรอกเหตุผล ถ้าว่างขึ้น error เสร็จแล้วได้ toast และเลขใน Sidebar หายไป
-- **S9 เวอร์ชันเก่า:** Versions เป็นตารางเวอร์ชันที่แช่แข็ง สถานะ และลิงก์ที่ไม่เปลี่ยน
-- **S10 เครื่องมีปัญหา:** Check machine บอกว่าติดตรงไหนและคำสั่งที่ต้องรัน
-- **S11 จอแคบ:** ที่ 390px เมนูซ้ายเปิดจากปุ่มบนหัว รายการเต็มจอ เลือกงานแล้วรายละเอียดเปิดเป็น sheet เต็มจอ ไม่มี scroll แนวนอน ภาพก่อนหลังเรียงบนล่าง
+- **S1 Morning:** open Today, see my work card with its picture, current stage and "1 thing to fix". Main button Open in Figma.
+- **S2 Someone is waiting:** Today has a Waiting for you section saying Designer 2 asks me to look at Edit loss information, and the Sidebar shows 1 at To review.
+- **S3 Shared things:** Today has a warning Banner that Dashboard (Designer 2) and my Claim overview touch the same Card.
+- **S4 Who holds what:** Map is cards with pictures, holder name, status. Filter All / Mine / Free / Frozen and search by job name or person name.
+- **S5 Claim a free job:** open Save confirmation dialog (free, no picture yet), click Claim for 8 hours, get a toast and the status becomes Held by you. The card moves into Mine.
+- **S6 Shared component:** open Card, it says it is used on 14 pages. Main button Ask the owner, toast says the request was sent.
+- **S7 Fix then send:** Claim overview has one failing item (missing empty state) with how to fix it. Click Check again after fixing in Figma, all pass, the main button changes to Send for review. A Dialog confirms who it goes to and says one item could not be measured and the reviewer will see it. After sending, a toast, and the stage moves to In review.
+- **S8 Review someone else's work:** To review opens Designer 2's work, showing before and after pictures side by side, the owner's note and the check results. Main button Approve (confirm first). Secondary button Ask for changes requires a reason; if empty, an error shows. When done, a toast, and the count in the Sidebar disappears.
+- **S9 Old versions:** Versions is a table of frozen versions, status and links that do not change.
+- **S10 Machine has a problem:** Check machine says where it is stuck and the command to run.
+- **S11 Narrow screen:** at 390px the left menu opens from a button in the header, the list is full screen, choosing a job opens details as a full-screen sheet, no horizontal scroll, before and after pictures stack top and bottom.
 
-## ภาพ
+## Pictures
 
-ภาพของงานมาจาก `.theme-snapshots` ของ claim app (final2 เป็นปัจจุบัน, a1-before เป็นก่อนแก้) ใน `app/public/thumbs/` งานที่ยังไม่มีภาพแสดงว่า "No picture yet" ไม่วาดภาพปลอม
+Job pictures come from the claim app's `.theme-snapshots` (final2 is current, a1-before is before the fix) in `app/public/thumbs/`. Jobs with no picture yet show "No picture yet". No fake pictures are drawn.

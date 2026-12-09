@@ -282,7 +282,8 @@ export class AgentService {
 
   /** Send a line. A short yes or no while something waits answers that instead. */
   setSelfCheck(id: string, on: boolean): void { this.patch(id, (r) => ({ ...r, selfCheck: on })); }
-  async send(id: string, text: string, shots: string[] = [], auto?: string): Promise<void> {
+  /** task: Loom's instructions for a button's job, sent in front of what the designer wrote; the room shows only their words. */
+  async send(id: string, text: string, shots: string[] = [], auto?: string, task?: string): Promise<void> {
     const room = this.rooms().find((r) => r.id === id);
     const b = bridge();
     if (!room || !b) return;
@@ -301,7 +302,7 @@ export class AgentService {
     const kept = this.takeKept(id);
     this.insights.log('send', { room: room.key.split(':')[0], mode: room.mode, model: room.model ?? 'default', shots: shots.length, length: text.length, first: !room.items.length, auto: !!auto });
     this.patch(id, (r) => ({ ...r, live: 0, liveCap: this.capOf(r), pendingCost: undefined }));
-    await b.start(id, { text, mode: 'build', context: room.context, shots, sessionId: room.sessionId, model: room.model, kept, rules: this.insights.rules(), go: !!auto, cap: this.capOf(room), title: room.title, roomKey: room.key });
+    await b.start(id, { text: task ? `${task}\n\n${text}` : text, mode: 'build', context: room.context, shots, sessionId: room.sessionId, model: room.model, kept, rules: this.insights.rules(), go: !!auto, cap: this.capOf(room), title: room.title, roomKey: room.key });
   }
 
   async decide(id: string, reqId: string, allow: boolean, message?: string): Promise<void> {

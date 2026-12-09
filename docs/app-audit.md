@@ -1,159 +1,159 @@
-# Loom ตรวจทุกส่วน: มีไว้ทำอะไร ตอบงานแค่ไหน (2026-11-26)
+# Loom, every part checked: what it is for and how well it does the job (2026-11-26)
 
-ตัดสินจาก flow จริง (`real-flow.md`), งานของ designer (`designer-jobs.md` A ถึง G) และหลัก 10 ข้อ (`principles.md`) ทุกส่วนได้ผลหนึ่งในสี่: **ใช้ได้จริง**, **ครึ่งทาง**, **ยังเป็นของตัวอย่าง** (ยังไม่ผิด แต่ยังไม่ช่วย), **ขัดกับของจริง** (ทำให้เข้าใจผิด ต้องแก้ก่อน)
+Judged against the real flow (`real-flow.md`), the designer's jobs (`designer-jobs.md` A to G) and the 10 principles (`principles.md`). Every part gets one of four results: **really works**, **halfway**, **still a sample** (not wrong yet, but not helping yet), **contradicts reality** (misleading, must be fixed first).
 
-## 1. ทีละส่วน
+## 1. Part by part
 
-**เมนูซ้ายและหัวหน้าจอ**: ครึ่งทาง
-- มีไว้: พาไปทุกงาน และเปิด Claude ได้จากทุกที่
-- ดี: เมนูตามงาน ไม่ใช่ตามระบบ, ปุ่ม Claude อยู่ที่เดิมทุกหน้า, ป้าย Sample data บอกหน้าที่ยังปลอม
-- ไม่ดี: หน้าจริง (Today, Tickets, Preview) ปนกับหน้าตัวอย่าง (Map, To review, Check machine) ในระดับเดียวกัน ลำดับเมนูไม่ตาม flow จริง (เริ่ม > ดู > ตัดสิน > ส่ง)
+**Left menu and screen header**: halfway
+- For: takes you to every job, and opens Claude from anywhere
+- Good: menu by job, not by system; the Claude button sits in the same place on every page; the Sample data label marks pages that are still fake
+- Not good: real pages (Today, Tickets, Preview) are mixed with sample pages (Map, To review, Check machine) at the same level. The menu order does not follow the real flow (start > look > decide > send)
 
-**Today**: ใช้ได้จริง
-- มีไว้: A1 เช้ามา, รู้ว่ารันอะไรอยู่ อะไรรอเรา
-- ดี: ข้อมูลจริงจาก git และ workspace, แถบเตือนลิงก์ที่แชร์เก่า, เริ่มงานแบบที่เริ่มจริง
-- ขาด: (1) คำถามที่ Claude session แต่ละตัว**ถามค้างไว้** ซึ่งเป็นสิ่งที่ "รอเรา" มากที่สุดในชีวิตจริง (2) ชื่อ session เป็นค่าคงที่ ไม่ใช่ของสด (3) ไม่มีบันทึกว่าวันนี้ตัดสินอะไรไปแล้ว
+**Today**: really works
+- For: A1 morning arrival, knowing what is running and what is waiting for us
+- Good: real data from git and the workspace, a warning bar for stale shared links, starting work the way work really starts
+- Missing: (1) the questions each Claude session **has left waiting**, which is the biggest thing "waiting for us" in real life (2) session names are fixed values, not live (3) no record of what was decided today
 
-**Map (งานทีละหน้าจอ + การจอง)**: ขัดกับของจริง
-- มีไว้: G ทีมหลายคน, ใครถืออะไร, ของกลางชนกัน (E1, E3)
-- ปัญหา: ข้อมูลทั้งหมดแต่งขึ้น (Designer 2, การจอง 8 ชั่วโมง, Card ใช้ 14 หน้า) และโมเดลไม่ตรงความจริงวันนี้: คนเดียวกับหลาย session ไม่มีใครจองอะไร หน่วยงานจริงคือ ticket ไม่ใช่หน้าจอ ทำให้มีหน่วยงานสองแบบในแอปเดียว (Work กับ Ticket)
-- งานของมันยังจริงเมื่อทีมโต แต่ตอนนี้ควรเป็น **Screens** ที่สร้างจากของจริง: หน้าทุกหน้าของ prototype, ticket ไหนแตะหน้านั้น, ชั้นเจ้าของ, แก้ล่าสุดเมื่อไร การจองค่อยเพิ่มเมื่อมีคนที่สอง
+**Map (work per screen + claims)**: contradicts reality
+- For: G team of several people, who holds what, shared pieces colliding (E1, E3)
+- Problem: all the data is made up (Designer 2, an 8 hour claim, Card used on 14 pages) and the model does not match today's reality: one person with many sessions, nobody claims anything, and the real unit of work is the ticket, not the screen. That gives two units of work in one app (Work and Ticket)
+- Its job is still real once the team grows, but for now it should be **Screens** built from real data: every page of the prototype, which tickets touch that page, the owner layer, when it was last changed. Add claims when there is a second person
 
-**Tickets**: ใช้ได้จริง
-- มีไว้: A2 รับ ticket, F ตรวจและส่ง, สถานะ, เรื่องที่ต้องตัดสิน, version, idea
-- ดี: ข้อมูลจริงทั้งหมด กฎ Final บังคับตามของจริง ไม่แสดงชื่อคนจาก Jira
-- ไม่ดี: (1) ตัดสิน note ไม่ได้จากที่นี่ (ต้องแก้ไฟล์เอง) จึงเป็นแค่หน้าอ่าน (2) ไม่มี "ถูกไหม" ราย AC (built as written หรือ deviation) ซึ่ง workspace มีข้อมูลอยู่แล้ว (3) เสี่ยงซ้ำกับหน้าตั๋วของ workspace ที่ทำให้ BA อ่าน Loom ต้องเป็นมุมของคนลงมือ (ตัดสิน, save, เทียบ, สั่ง Claude) ไม่ใช่มุมคนอ่าน
+**Tickets**: really works
+- For: A2 take a ticket, F check and send, status, things to decide, version, idea
+- Good: all real data, the Final rule enforced as in reality, no people's names from Jira shown
+- Not good: (1) notes cannot be decided from here (you have to edit the file yourself), so it is only a reading page (2) no "is it right" per AC (built as written or deviation), even though the workspace already has the data (3) risk of duplicating the workspace's ticket page, which is made for the BA to read. Loom must be the view of the person doing the work (decide, save, compare, instruct Claude), not the view of the reader
 
-**Preview**: ใช้ได้จริง
-- มีไว้: B เปิด case จริง, ดูในฐานะใคร, ขนาดจอ, B6 ใครเป็นเจ้าของส่วนไหน
-- ดี: prototype ตัวจริง, ซื่อตรงเรื่อง persona, ป้ายชั้นทับจอ
-- ขาด: (1) ชี้ส่วนไหนแล้วสั่ง Claude ไม่ได้ (D1 หัวใจของการสั่งงาน) ทั้งที่มีกล่องของแต่ละส่วนอยู่แล้ว (2) ไม่มี Figma คู่ (C1, C2) (3) ไม่มีเทียบสองจอ
+**Preview**: really works
+- For: B open a real case, view as whom, screen size, B6 who owns which part
+- Good: the real prototype, honest about persona, layer labels over the screen
+- Missing: (1) you cannot point at a part and instruct Claude (D1, the heart of giving instructions), even though the box for each part is already there (2) no matching Figma (C1, C2) (3) no two-screen compare
 
-**To review**: ขัดกับของจริง
-- มีไว้: รีวิวงานคนอื่น
-- ปัญหา: ข้อมูลแต่ง ("Designer 2 ขอให้รีวิว") แต่การรีวิวจริงของผู้ใช้คือ**เทียบภาพ**: working copy กับ idea แต่ละอัน ราย AC แล้วเลือก และ workspace ถ่ายภาพจริงไว้แล้ว (BMPCC-22666 มี 4 ชุด x 11 AC พร้อม md5 บอกว่าเหมือนหรือเปลี่ยน)
-- ควรเป็น **Compare**: เลือก ticket, เห็นภาพราย AC ข้างกัน, Same / Changed, แล้วตัดสิน idea (merge หรือ reject ผ่านคำสั่งของ workspace)
+**To review**: contradicts reality
+- For: reviewing other people's work
+- Problem: made-up data ("Designer 2 asked for a review"), but the user's real review is **comparing pictures**: the working copy against each idea, per AC, then choosing. The workspace already takes real screenshots (BMPCC-22666 has 4 sets x 11 AC with md5 saying same or changed)
+- It should be **Compare**: pick a ticket, see the pictures per AC side by side, Same / Changed, then decide the idea (merge or reject through the workspace's commands)
 
-**Check machine**: ยังเป็นของตัวอย่าง
-- งานจริง (ติดตั้งครั้งแรก) แต่ไม่บ่อย ตรวจของจริงได้ง่ายแล้วตอนนี้ (git, node, repo path, ไฟล์ workspace, gh-pages) ควรทำให้เป็นของจริง เพราะเป็นด่านแรกของ designer คนที่สอง
+**Check machine**: still a sample
+- A real job (first install) but not frequent. Checking the real thing is easy now (git, node, repo path, workspace files, gh-pages). It should be made real, because it is the first gate for the second designer
 
-**แผง Claude**: ขัดกับของจริง (ในแง่โมเดล)
-- เป็นแชทเดียวทั่วไป กับโหมด Ask / Propose / Build ที่ตั้งจากมุมระบบ ไม่ใช่จากงาน ชีวิตจริงคือหลาย session ต่อหลายเรื่อง และส่วนใหญ่ของการคุยคือ Claude **ถามเขา** หรือ**รายงานกลับ** ไม่ใช่เขาถาม ดูข้อ 4
+**Claude panel**: contradicts reality (in its model)
+- It is one generic chat with Ask / Propose / Build modes set from the system's view, not from the job. Real life is many sessions on many topics, and most of the talking is Claude **asking him** or **reporting back**, not him asking. See section 4
 
-## 2. ภาพรวมตอบงานได้แค่ไหน
+## 2. Overall, how well the jobs are covered
 
-- A รู้ว่าต้องทำอะไร: ได้ส่วนใหญ่ (Today, Tickets) ขาดคำถามค้างจาก session
-- B ดู prototype: ได้ดี (Preview)
-- C ดู Figma: ยังไม่มีเลย
-- D สั่ง Claude: ยังไม่มีของจริง และแผงจำลองยังผิดโมเดล
-- E ของที่กระทบกัน: ได้แค่ป้ายชั้นใน Preview, Impact ยังเป็นของแต่ง
-- F ตรวจและส่ง: อ่านได้ครบ ทำเองยังไม่ได้ (แค่คัดลอกคำสั่ง), เทียบภาพยังไม่มี
-- G หลายคน: มีแต่ของแต่ง
+- A know what to do: mostly (Today, Tickets), missing the waiting questions from sessions
+- B look at the prototype: good (Preview)
+- C look at Figma: nothing yet
+- D instruct Claude: nothing real yet, and the sample panel has the wrong model
+- E things that affect each other: only the layer labels in Preview; Impact is still made up
+- F check and send: can read everything, cannot act yet (only copy commands), no picture compare yet
+- G several people: only made-up data
 
-สรุป: โครงถูก (ส่วนที่เป็นของจริงตอบได้ดี) แต่**แกนกลางคือการสั่ง Claude และการตัดสินยังไม่มี** และมีสองหน้า (Map, To review) ที่ทำให้เข้าใจผิดเพราะเล่าเรื่องที่ไม่ได้เกิด
+Summary: the structure is right (the real parts do their job well), but **the core, instructing Claude and deciding, is not there yet**, and two pages (Map, To review) mislead because they tell a story that did not happen.
 
-## 3. โครง scenario: กว้างไปแคบ
+## 3. Scenario structure: wide to narrow
 
-ทุก scenario อธิบายด้วย 7 มิติ เพื่อไม่ให้ตกหล่น:
-1. **ใคร**: คนเดียวกับหลาย session / ทีม 2 ถึง 5 / ผู้รีวิว / BA ที่รับ
-2. **เริ่มจาก**: ภาพหน้าจอ / ลิงก์ (Confluence, Jira, Figma) / ticket / ปัญหาในแอปจริง / คำถามความหมาย
-3. **ขอบเขต**: ชิ้นเดียว / หนึ่งจอ / หนึ่ง flow / หนึ่ง ticket / หนึ่ง epic หรือ PI / ข้ามทีม
-4. **ชั้น**: ของเรา / kit / shell / ทีมอื่น / library / ไม่รู้
-5. **ขั้น**: สำรวจ / สร้าง / ตรวจ / ตัดสิน / save / แชร์ / แก้หลัง Final
-6. **ที่มาความจริง**: prototype / Figma / Jira และ Confluence / git
-7. **ความเสี่ยง**: ถอยได้ในเครื่อง / เขียน repo / ออกนอก (deploy, Jira, Confluence)
+Every scenario is described in 7 dimensions so nothing is missed:
+1. **Who**: one person with many sessions / team of 2 to 5 / reviewer / the BA who receives
+2. **Starts from**: a screenshot / a link (Confluence, Jira, Figma) / a ticket / a problem in the real app / a question about meaning
+3. **Scope**: one piece / one screen / one flow / one ticket / one epic or PI / across teams
+4. **Layer**: ours / kit / shell / another team / library / unknown
+5. **Stage**: explore / build / check / decide / save / share / change after Final
+6. **Source of truth**: prototype / Figma / Jira and Confluence / git
+7. **Risk**: undoable on the machine / writes to the repo / goes outside (deploy, Jira, Confluence)
 
-**กว้าง (journey ตั้งแต่ต้นจนจบ)**
+**Wide (journey from start to end)**
 
-- **W1 จากภาพหน้าจอถึง version ที่ตกลง** (คนเดียว, ภาพ, หนึ่ง ticket, ของเรา, ทุกขั้น)
-- **W2 comment หลัง Final** (BA, Jira, หนึ่ง ticket, แก้หลัง Final, ออกนอก)
-- **W3 อยากเปลี่ยน shell ของ CHAMP** (คนเดียว, ภาพ, หนึ่งจอ, shell, สำรวจถึงส่งคำขอ)
-- **W4 PI ใหม่ จาก open points ถึง ticket** (คนเดียว, ลิงก์ Confluence, PI, หลายชั้น, สำรวจ)
-- **W5 ทำความเข้าใจคำ dev** (คนเดียว, คำถาม, ไม่มีขอบเขต, ไม่แก้อะไร)
-- **W6 designer คนที่สองเข้าร่วม** (ทีม 2, ติดตั้ง, ทุกขอบเขต, ของกลางชน)
+- **W1 From a screenshot to an agreed version** (one person, screenshot, one ticket, ours, every stage)
+- **W2 Comment after Final** (BA, Jira, one ticket, change after Final, goes outside)
+- **W3 Wanting to change the CHAMP shell** (one person, screenshot, one screen, shell, explore up to sending a request)
+- **W4 New PI, from open points to tickets** (one person, Confluence link, PI, several layers, explore)
+- **W5 Understanding a dev word** (one person, question, no scope, changes nothing)
+- **W6 A second designer joins** (team of 2, install, every scope, shared pieces collide)
 
-**แคบ (ทดสอบได้ทีละข้อ, ใต้แต่ละ W)**
+**Narrow (testable one at a time, under each W)**
 
 W1
-- W1.1 วางภาพหน้าจอ + "ไม่เป็นระเบียบ" ใน Claude แล้ว Claude บอกว่าภาพนี้คือหน้าไหน ticket ไหน stream ไหน ก่อนทำอะไร
-- W1.2 Claude เสนอแผนพร้อมชั้นที่แตะ ผู้ใช้ตอบ "เออ" แล้วแผนถูกทำ (คำว่าเออนับเป็นอนุมัติเฉพาะตอนมีแผนรออยู่)
-- W1.3 ผลกลับมาเป็นภาพก่อนหลังราย AC ไม่ใช่ diff
-- W1.4 ตัวเลขในจอขัดกัน (เช่น 11 of 12 กับ 12 ACs) Claude ต้องจับได้เองตอนตรวจ
-- W1.5 save เป็น Presented ได้ Final ไม่ได้เพราะ note ค้าง บอกว่าค้างข้อไหน
-- W1.6 ตัดสิน note ทีละข้อ (ยืนยัน / ไม่เอา) พร้อมชื่อ แล้ว Final เปิด
-- W1.7 แชร์: Loom แสดงสิ่งที่จะออกไปทั้งหมด (ลิงก์, ข้อความ Jira) แล้วรอคำว่าไป
-- ขอบ: ลิงก์หลักเก่า, prototype ในเครื่องไม่รัน, ข้อมูล workspace เก่า (บอกเวลา), เน็ตช้า
+- W1.1 Paste a screenshot + "ไม่เป็นระเบียบ" ["it's messy"] into Claude, and Claude says which page, ticket and stream this picture is before doing anything
+- W1.2 Claude proposes a plan with the layers it touches, the user answers "เออ" ["yeah"], and the plan is carried out (yeah counts as approval only when a plan is waiting)
+- W1.3 The result comes back as before and after pictures per AC, not a diff
+- W1.4 Numbers on the screen contradict each other (for example 11 of 12 and 12 ACs): Claude must catch it by itself while checking
+- W1.5 Can save as Presented, cannot save as Final because a note is open, and it says which one
+- W1.6 Decide notes one by one (confirm / reject) with a name, and Final opens
+- W1.7 Share: Loom shows everything that will go out (link, Jira text) and waits for the word go
+- Edges: stale main link, the local prototype is not running, stale workspace data (show the time), slow network
 
 W2
-- W2.1 comment ใน Jira บน v1 Final กลายเป็นเรื่องรอตัดสินของ ticket นั้น
-- W2.2 ลองบน idea branch ไม่แตะลิงก์หลัก
-- W2.3 เทียบภาพ idea กับ v1 ราย AC (Same / Changed)
-- W2.4 merge แล้ว save v2, v1 กลายเป็น Superseded และบอกว่ามี v2
-- ขอบ: idea สองอันแก้จุดเดียวกัน, BA ไม่ตอบ
+- W2.1 A Jira comment on v1 Final becomes a pending decision on that ticket
+- W2.2 Try it on an idea branch, without touching the main link
+- W2.3 Compare the idea pictures with v1 per AC (Same / Changed)
+- W2.4 Merge then save v2; v1 becomes Superseded and says there is a v2
+- Edges: two ideas change the same spot, the BA does not answer
 
 W3
-- W3.1 คลิก header ใน Preview แล้วสั่ง Claude บอกว่าเป็น CHAMP shell (L3) ทำได้แค่ข้อเสนอ
-- W3.2 ข้อเสนอมีป้ายบนจอว่ายังไม่มีในของจริง
-- W3.3 ร่างคำขอหนึ่งหน้าให้ทีม CHAMP (preview, ไม่ส่งเอง)
-- W3.4 version ที่ save ระบุว่าส่วนนี้ยังรอทีมอื่น
-- ขอบ: ไม่รู้เจ้าของ (เมนูซ้าย), ของจำลองเก่ากว่าของจริง
+- W3.1 Click the header in Preview and instruct Claude; it says this is the CHAMP shell (L3) and only a proposal is possible
+- W3.2 The proposal has a label on the screen saying it does not exist in the real app yet
+- W3.3 Draft a one-page request for the CHAMP team (preview, not sent by itself)
+- W3.4 The saved version states that this part is still waiting on another team
+- Edges: owner unknown (left menu), the mock is older than the real thing
 
 W4
-- W4.1 วางลิงก์ Confluence open points แล้ว Claude อ่านทั้งหน้า (ไม่หยุดที่ timeout) สรุปตาม priority
-- W4.2 open point ไหนยังไม่มี ticket บอกเป็นรายการ
-- W4.3 แต่ละข้อแตะชั้นไหน หน้าไหน
-- ขอบ: หน้า Confluence ใหญ่, MCP หลุด, ข้อมูลบริษัทห้ามออกลิงก์สาธารณะ
+- W4.1 Paste the Confluence open points link and Claude reads the whole page (does not stop at a timeout), summarised by priority
+- W4.2 Lists which open points have no ticket yet
+- W4.3 Which layer and which page each one touches
+- Edges: big Confluence page, MCP drops, company data must never go to a public link
 
 W5
-- W5.1 ถาม "MFE คืออะไร" ได้คำตอบเทียบกับ Figma พร้อมชี้ของจริงในจอ (เปิด Show owners)
-- W5.2 ไม่มีไฟล์ไหนถูกแก้
+- W5.1 Ask "MFE คืออะไร" ["what is an MFE"] and get an answer compared with Figma, pointing at the real thing on the screen (turn on Show owners)
+- W5.2 No file is changed
 
 W6
-- W6.1 Check machine ตรวจของจริงแล้วผ่าน
-- W6.2 เห็นว่าใครถืออะไร (ตอนนี้ถึงจะต้องมีการจอง)
-- W6.3 สองคนแตะ Card เดียวกัน
+- W6.1 Check machine checks the real thing and passes
+- W6.2 See who holds what (only now are claims needed)
+- W6.3 Two people touch the same Card
 
-## 4. Claude ใน Loom ต้องไม่ใช่แชททั่วไป: แบ่งตามงาน
+## 4. Claude in Loom must not be a generic chat: split by job
 
-จาก flow จริง การคุยกับ Claude ของ designer มี 8 แบบ แต่ละแบบต้องการสิ่งที่กลับมาไม่เหมือนกัน
+From the real flow, the designer talks to Claude in 8 ways, and each needs something different back
 
-1. **ชี้แล้วบอก (แก้สิ่งที่เห็น)**: เข้ามาเป็นภาพหรือส่วนที่เลือกใน Preview + หนึ่งบรรทัด ต้องได้: "นี่คืออะไร" (หน้า, ticket, ชั้น) แล้วแผนสั้น แล้วภาพก่อนหลัง
-2. **นี่คืออะไร (อธิบายคำ)**: ต้องได้คำตอบเทียบกับ Figma และชี้ของจริงบนจอ ไม่แก้อะไร
-3. **หาให้กว้าง (research)**: ลิงก์หรือคำถาม ต้องได้รายงานที่มีที่มาทุกข้อ ตัวเลขรวมกันลงตัว บอกว่าอ่านครบไหม
-4. **ตัดสินให้ (ตอบตรง)**: "คิดว่าตอบโจทย์ไหม" ต้องได้คำตัดสินหนึ่งบรรทัด + เหตุผล ยอมพูดว่า "ยัง"
-5. **เทียบแล้วเลือก**: ต้องได้บอร์ดภาพ ราย AC ไม่ใช่ข้อความ
-6. **ตัดสิน note หรือ idea**: ต้องได้การ์ดยืนยันก่อนบันทึก พร้อมชื่อคนตัดสิน
-7. **save และแชร์ (ออกนอก)**: ต้องได้ preview ของทุกอย่างที่จะออกไป และรอคำว่าไปเท่านั้น
-8. **Claude ถามกลับ / รายงานกลับ**: session ทำงานไปแล้วต้องให้ตัดสิน ต้องได้คำถามที่มีตัวเลือกชัดและคำแนะนำ ตอบได้คลิกเดียว จากที่เดียว ไม่ต้องตามหาว่า session ไหนถาม
+1. **Point and tell (fix what you see)**: comes in as a picture or a part selected in Preview + one line. Must get: "what is this" (page, ticket, layer), then a short plan, then before and after pictures
+2. **What is this (explain a word)**: must get an answer compared with Figma, pointing at the real thing on the screen, changes nothing
+3. **Search wide (research)**: a link or a question. Must get a report with a source for every point, totals that add up, and whether it read everything
+4. **Decide for me (straight answer)**: "คิดว่าตอบโจทย์ไหม" ["do you think it does the job?"] must get a one-line verdict + reason, willing to say "not yet"
+5. **Compare and choose**: must get a picture board per AC, not text
+6. **Decide a note or an idea**: must get a confirm card before saving, with the name of the person deciding
+7. **Save and share (goes outside)**: must get a preview of everything that will go out, and wait only for the word go
+8. **Claude asks back / reports back**: a session has done work and needs a decision. Must get a question with clear options and a recommendation, answerable in one click, from one place, without hunting for which session asked
 
-โครงของแผง Claude ที่ตามมา:
-- **ห้องตาม stream และ ticket** ไม่ใช่แชทเดียว เลือกห้องได้ ห้องรู้บริบทเอง (หน้า, ticket, case, ส่วนที่เลือก, ภาพที่วาง)
-- **กล่องรวมสิ่งที่ Claude รอเรา** (แบบ 8) ขึ้นบนสุด และนับไปที่ Today
-- **ข้อความไม่ใช่แค่ตัวหนังสือ**: การ์ดแผน, การ์ดภาพก่อนหลัง, การ์ดรายงานพร้อมที่มา, การ์ดตัดสิน, การ์ดสิ่งที่จะออกนอก, การ์ด "ทำไม่ได้ / ไม่รู้" แต่ละการ์ดมีปุ่มของมันเอง
-- **ภาษาตามผู้ใช้**: พิมพ์ไทยตอบไทย สั้น ไม่มี em dash
-- **อนุมัติด้วยคำสั้น**: "เออ", "เอาเลย", "go" นับเฉพาะตอนมีการ์ดรออนุมัติ ไม่งั้นถือเป็นข้อความธรรมดา
-- **ของที่ออกนอกต้องกดเอง** ทุกครั้ง แม้จะพิมพ์ว่าเอาเลย
+The Claude panel structure that follows:
+- **Rooms per stream and ticket**, not one chat. Rooms can be chosen, and a room knows its own context (page, ticket, case, selected part, pasted picture)
+- **A box collecting what Claude is waiting on us for** (type 8) at the very top, and counted on Today
+- **Messages are not just text**: plan card, before and after card, report card with sources, verdict card, card of what will go outside, "cannot / don't know" card. Each card has its own buttons
+- **Language follows the user**: type Thai, get Thai, short, no em dash
+- **Approve with a short word**: "เออ" ["yeah"], "เอาเลย" ["go ahead"], "go" count only when a card is waiting for approval, otherwise they are ordinary messages
+- **Anything going outside must be clicked by hand** every time, even if he typed go ahead
 
-## 5. ที่เสนอให้ทำต่อ (เรียงตามผลต่องานจริง)
+## 5. Proposed next (ordered by effect on real work)
 
-1. แผง Claude ใหม่ตามข้อ 4 (จำลองก่อน ด้วยตัวอย่างจริงของวันนี้ทั้ง 8 แบบ)
-2. To review เปลี่ยนเป็น Compare จากภาพจริงของ workspace
-3. Map เปลี่ยนเป็น Screens จากของจริง (ถอดการจองออกจนกว่าจะมีคนที่สอง)
-4. Today เพิ่มกล่อง "Claude รอคุณ" (คำถามค้างจาก session)
-5. Preview เพิ่ม "ถาม Claude เรื่องส่วนนี้" บนแถวของ Show owners
-6. Check machine ตรวจของจริง
+1. New Claude panel as in section 4 (sample first, using real examples from today for all 8 types)
+2. To review becomes Compare, from the workspace's real pictures
+3. Map becomes Screens, from real data (remove claims until there is a second person)
+4. Today adds a "Claude is waiting on you" box (waiting questions from sessions)
+5. Preview adds "Ask Claude about this part" on the Show owners rows
+6. Check machine checks the real thing
 
-## 6. ทำแล้ว 2026-11-26 (ผู้ใช้ตอบ "All 6 in order")
+## 6. Done 2026-11-26 (the user answered "All 6 in order")
 
-1. แผง Claude ใหม่: ห้องตาม stream และ ticket, แท็บ Waiting on you รวมคำถามทุก session, การ์ดตามงานครบ 8 แบบ (what, plan, result, explain, report, verdict, compare, ask, outward, cannot) สร้างจากงานจริงวันนี้ (commit 2c97ec8b, d6dc8a57, 2a9b6a98) ติดป้าย Not connected yet ทุกที่
-2. To review เป็น Compare: ภาพจริงจาก workspace (BMPCC-22666, working copy + 3 ideas x 11 AC) เทียบ md5 เป็น Same / Changed, เปิดภาพใหญ่ข้างกัน, Take this idea / Not this one แสดงคำสั่ง merge / reject ของ workspace
-3. Map เป็น Screens: 23 หน้าจริงจากเส้นทางของ AC ทุก ticket, ชั้นเจ้าของ, ticket ที่แตะ, เปิดใน Preview, ถาม Claude การจองถอดออกจนมีคนที่สอง
-4. Today: กล่อง Claude waits on you และตัวเลขบนปุ่ม Claude
-5. Preview: ปุ่ม Ask Claude บนทุกแถวของ Show owners ส่งส่วนนั้น ชั้น หน้า และ case ไปเป็นบริบท
-6. Check machine ตรวจของจริง 8 ข้อ (git, Node, Claude Code, repo, workspace data, shared link, company token มีไหม, prototype ในเครื่อง) ไม่อ่าน token
+1. New Claude panel: rooms per stream and ticket, a Waiting on you tab collecting questions from every session, cards per job for all 8 types (what, plan, result, explain, report, verdict, compare, ask, outward, cannot) built from today's real work (commit 2c97ec8b, d6dc8a57, 2a9b6a98), labelled Not connected yet everywhere
+2. To review became Compare: real pictures from the workspace (BMPCC-22666, working copy + 3 ideas x 11 AC), md5 compared as Same / Changed, open large pictures side by side, Take this idea / Not this one shows the workspace's merge / reject command
+3. Map became Screens: 23 real pages from the AC routes of every ticket, owner layer, tickets that touch them, open in Preview, ask Claude. Claims removed until there is a second person
+4. Today: the Claude waits on you box and the count on the Claude button
+5. Preview: an Ask Claude button on every Show owners row, sending that part, layer, page and case as context
+6. Check machine checks 8 real things (git, Node, Claude Code, repo, workspace data, shared link, whether a company token exists, local prototype), does not read the token
 
-ลบแล้ว: ข้อมูลตัวอย่างทั้งหมด (Designer 1/2, การจอง, รูป thumbnail), หน้า Map, To review, รายละเอียดงานตัวอย่าง, `tools/walk.mjs` ทุกหน้าตอนนี้เป็นข้อมูลจริง ยกเว้นแผง Claude ที่ติดป้ายว่าเป็นตัวอย่าง
+Removed: all sample data (Designer 1/2, claims, thumbnail pictures), the Map page, To review, sample work details, `tools/walk.mjs`. Every page now has real data, except the Claude panel, which is labelled as a sample
 
-## 7. เมนูซ้าย (2026-11-26)
+## 7. Left menu (2026-11-26)
 
-ทุกส่วนบอกสิ่งที่รออยู่ข้างหลัง ไม่ใช่แค่ลิงก์: Find (ticket และหน้าจอ, Enter เปิดตัวแรก), ตัวเลขบน Today (Claude รอ), Tickets (ticket ที่มี note บล็อก Final), Compare (idea ที่ยังเปิด) แต่ละตัวมีคำอธิบายเมื่อชี้, case ล่าสุดใต้ Preview (เปิดตรง case เดิม #/preview/KEY:AC), Streams พร้อมจุดว่าเปลี่ยนวันนี้ไหม กดแล้วเข้าห้อง Claude, Recent tickets 5 ใบ, footer: งานที่ยังไม่แชร์ และสถานะเครื่อง ตอนพับเป็นไอคอน ตัวเลขกลายเป็นจุด ความจำของเมนูเก็บใน localStorage ของเครื่องนี้เท่านั้น
+Every part says what is waiting behind it, not just a link: Find (tickets and screens, Enter opens the first one), the count on Today (Claude waiting), Tickets (tickets with a note blocking Final), Compare (ideas still open), each with a description on hover, the last case under Preview (opens straight on the same case #/preview/KEY:AC), Streams with a dot showing whether it changed today, click to enter the Claude room, Recent tickets (5), footer: work not shared yet and machine status. When collapsed to icons, counts become dots. The menu's memory is kept in this machine's localStorage only

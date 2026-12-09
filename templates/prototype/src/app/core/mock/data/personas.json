@@ -1,0 +1,5 @@
+[
+  { "id": "per-handler", "label": "Handler", "role": "Works the records day to day", "canEdit": true },
+  { "id": "per-lead", "label": "Team lead", "role": "Reviews and reassigns", "canEdit": true },
+  { "id": "per-viewer", "label": "Viewer", "role": "Reads only", "canEdit": false }
+]

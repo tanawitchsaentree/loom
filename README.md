@@ -8,9 +8,9 @@ A desktop console for designers working on a prototype with Claude Code.
 2. Get Loom: on this GitHub page press **Code > Download ZIP**, then unzip it in Downloads.
 3. Open the Loom folder, **right-click Install Loom.command > Open** (the first time macOS asks; press Open again).
 
-That's it. The installer adds Git and Claude Code if they are missing, installs Loom and opens it. The first time, Loom asks you to sign in to Claude Code and to pick your prototype folder.
+That's it. The installer adds Git and Claude Code if they are missing, builds **Loom.app** into your Applications folder (`~/Applications`) and opens it. The first time, Loom asks you to sign in to Claude Code and to pick your prototype folder.
 
-Next time: double-click **Loom.command**.
+Next time: open Loom from the Dock, Launchpad or Spotlight like any app (right-click its Dock icon, **Options > Keep in Dock**). **Loom.command** works too, and rebuilds the app first when Loom's code has changed.
 
 To update: download the ZIP again (or `git pull` if you cloned) and run **Install Loom.command** once more.
 
@@ -24,6 +24,7 @@ To update: download the ZIP again (or `git pull` if you cloned) and run **Instal
 ## What is in Loom
 
 - **Today, Tickets, Screens, Preview, Compare:** the prototype's tickets, screens and cases, read from the project.
+- **User flow:** in a ticket, Analyse the flow places it on the project's map of the work (`docs/ux/flows/`): the steps it changes, its own flows, before and after, gaps with the question to ask. The Tickets overview shows every analysed ticket on the same map.
 - **Claude:** one room per task. Ask anything or say what to change; the first change shows one Go card, and anything that leaves the machine always asks.
 - **Figma:** the project's Kit. "Match the prototype" measures the running prototype and updates the Kit without Claude turns.
 - **Cost:** what every command cost and what it was spent on.
@@ -39,6 +40,7 @@ The app lives in `console/`: Electron 45 + Angular 22 (standalone, zoneless, sig
 | `npm run app` | build, then open the app |
 | `npm run app:dev` | open the app on `ng serve` (port 4300), changes show at once |
 | `npm run build` | build only, to `dist/console/browser` |
+| `npm run pack` | build Loom.app and put it in `~/Applications` (`docs/shell.md`) |
 
 Checks (from the Loom folder, after a build):
 
@@ -49,7 +51,14 @@ Checks (from the Loom folder, after a build):
 | `node tools/walk-git.mjs` | clone, push, pull and the public guard against throwaway repos in /tmp |
 | `node tools/walk-cost.mjs`, `node tools/test-cost.mjs` | the cost ledger (walk-cost spends a few cents) |
 | `node tools/walk-cheap.mjs` | Figma "Match the prototype" and small rooms |
+| `node tools/walk-pack.mjs` | Loom.app opened like a Dock click: name, icon, PATH, terminal, window back after closing |
 | `node tools/rhythm.mjs` | spacing, text and radius stay on the scale |
+| `node tools/test-flow-v2.mjs` | User flow checks and states, no Claude |
+| `node tools/walk-flow-v2.mjs` | User flow for real: the map and 3 analyses (about $0.60) |
+| `node tools/walk-outward.mjs` | Paste feedback, Deploy and Publish for real, on a throwaway clone whose origin is a folder (about $2) |
+| `node tools/walk-header.mjs`, `node tools/test-proto-port.mjs` | the ticket header, and My machine on any port |
+
+A new prototype starts from `templates/prototype/` (its `SETUP.md`), with knowledge packs from `knowledge/`. The Commercial Claims pack is Allianz-internal and is not in the GitHub copy.
 
 Where things are:
 

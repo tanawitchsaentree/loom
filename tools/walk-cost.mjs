@@ -102,7 +102,8 @@ ok(await p.locator('[data-cost-figma]').isVisible(), 'the Figma card is there');
 await p.screenshot({ path: `${shots}CO4-cost-page.png` });
 await p.locator('[data-cost-figma]').scrollIntoViewIfNeeded();
 await p.screenshot({ path: `${shots}CO5-cost-figma.png` });
-await p.locator('[data-cost-table] button', { hasText: 'Cost' }).click(); // sort by cost
+// sort by cost: the column header, not a row whose prompt happens to say "cost"
+await p.locator('[data-cost-table]').getByRole('button', { name: 'Cost', exact: true }).click();
 await p.locator('[data-cost-row]').first().click();
 await p.waitForTimeout(400);
 ok(await p.locator('[data-cost-table] loom-cost-strip ul li').count() > 0, 'a row opens into its split');

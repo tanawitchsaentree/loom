@@ -1,0 +1,33 @@
+# Build output and caches
+/dist
+/tmp
+/out-tsc
+/.angular/cache
+/coverage
+.sass-cache/
+
+# Node
+/node_modules
+npm-debug.log
+
+# Editors (shared VS Code settings stay)
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/mcp.json
+.DS_Store
+
+# Registry credentials (copy .npmrc.example to .npmrc and fill it in)
+.npmrc
+
+# Claude Code local-only state
+.claude/settings.local.json
+
+# Project data that must never be committed: Jira snapshot, raw scrapes, screenshots, theme snapshots
+public/workspace/jira.json
+.agents/jira-clone/
+/review
+.theme-snapshots/
+__screenshots__/
+docs/ux/measure/

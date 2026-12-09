@@ -1,173 +1,175 @@
-# Loom: journey, state และ scenario (ร่าง v0.1, ยังไม่ได้ build อะไร)
+# Loom: journeys, states and scenarios (draft v0.1, nothing built yet)
 
-สถานะ: เอกสารวางแผน เขียนเพื่อให้ตัดสินใจก่อนสร้าง ไม่มีโค้ดและไม่มี UI จริง รายละเอียดหน้าจอแบบเป๊ะรอ design system ที่ผู้ใช้จะส่งมา
+Status: a planning document, written so decisions can be made before building. There is no code and no real UI. Exact screen details wait for the design system the user will send.
 
-## 0. สมมติฐานที่ใช้ (ถ้าข้อไหนผิด แผนต้องแก้)
+## 0. Assumptions used (if any of these is wrong, the plan has to change)
 
-- A-1: การทำงานร่วมกันอาศัย git เป็นหลัก ไม่มีเซิร์ฟเวอร์กลางของ Loom
-- A-2: ไม่เชื่อมกับ Azimuth ในรุ่นแรก
-- A-3: ไม่ใช้ CI บนเซิร์ฟเวอร์ ตามที่ repo นี้ทำอยู่ (deploy จากเครื่อง, ไม่ผ่าน CI เพราะ Nexus) "CI/CD" ของ Loom จึงเป็นขั้นตอนที่รันในเครื่องแล้วบันทึกผลลง git
-- A-4: ผู้ใช้หลักคือ designer ที่ใช้ Claude Code ของตัวเอง ไม่ใช่ dev
-- A-5: ผมเคยพูดถึง Supabase เพราะเห็นใน CLAUDE.md ว่า tracker ใช้มัน ผู้ใช้บอกว่าไม่มี แผนนี้ไม่พึ่งมัน
-- A-6: Loom เป็นผลิตภัณฑ์แยก ไม่ใช่ส่วนหนึ่งของ prototype claim management (ต้องตัดสินที่อยู่ของ repo ในข้อ 10)
+- A-1: Collaboration relies mainly on git. There is no central Loom server.
+- A-2: No connection to Azimuth in the first version.
+- A-3: No server-side CI, as this repo already works (deploy from the machine, not through CI because of Nexus). Loom's "CI/CD" is therefore steps that run on the machine and record their results in git.
+- A-4: The main user is a designer using their own Claude Code, not a dev.
+- A-5: I mentioned Supabase because I saw in CLAUDE.md that the tracker uses it. The user said there is none. This plan does not depend on it.
+- A-6: Loom is a separate product, not part of the claim management prototype (where the repo lives must be decided in section 10).
 
-## 1. หลักการ
+## 1. Principles
 
-1. **เห็นแล้วเข้าใจ ไม่ต้องอ่านคู่มือ** ทุกสถานะใช้ภาษาคน ไม่ใช้ศัพท์ pipeline
-2. **ไม่มีอะไรเกิดโดยไม่เห็น** ทุกครั้งที่ Loom จะเขียนลง git มันบอกก่อนว่าจะทำอะไร และถอยกลับได้
-3. **เล็กตอนอยู่คนเดียว ขยายเมื่อคนเพิ่ม** ทีม 1 คนไม่ต้องเจอพิธีของทีม 10 คน
-4. **บล็อกเฉพาะเมื่อมีเหตุผลที่อธิบายได้** ถ้าบล็อก ต้องบอกว่าทำไมและทำอะไรต่อ และข้ามได้พร้อมเหตุผลที่ถูกบันทึก
-5. **ไม่เก็บโปรไฟล์คน** รู้แค่ว่าตอนนี้ใครถืออะไร และการถือหมดอายุ
+1. **Understood on sight, no manual needed.** Every status uses plain human language, not pipeline terms.
+2. **Nothing happens unseen.** Every time Loom is about to write to git, it says first what it will do, and it can be undone.
+3. **Small when alone, grows as people join.** A team of 1 does not go through the rituals of a team of 10.
+4. **Block only for a reason that can be explained.** If it blocks, it must say why and what to do next, and it can be skipped with a recorded reason.
+5. **No profiles of people.** It only knows who holds what right now, and holds expire.
 
-## 2. State ของงานหนึ่งชิ้น (เรียกว่า "unit": หน้า, component กลาง, หรือชุด token)
+## 2. States of one piece of work (called a "unit": a page, a shared component, or a token set)
 
-เส้นทางที่ผู้ใช้เห็น (หนึ่งแถบต่อ unit):
+The path the user sees (one bar per unit):
 
 ```
 คิด  >  จอง  >  ทำ  >  ตรวจ  >  ให้คนดู  >  พร้อม  >  แช่แข็ง vN
 ```
 
-ความหมายแต่ละขั้น และสิ่งที่เกิดใน git:
+(Think > Claim > Make > Check > Show people > Ready > Freeze vN)
 
-- **คิด:** unit อยู่ในแผนที่ ยังไม่มีใครถือ ไม่มีอะไรใน git นอกจากรายการ
-- **จอง:** มีคนถือ Loom เขียนไฟล์การจอง (ชื่อ unit, ใคร, หมดอายุเมื่อไร) ลง branch พิเศษชื่อ `loom/claims` แล้ว push ถ้า push ถูกปฏิเสธ แปลว่ามีคนจองตัดหน้า ให้ดึงมาดูแล้วบอกผู้ใช้ว่าใครถือ นี่คือกลไกล็อกที่ git ให้ฟรีและไม่เกิดการจองซ้อน
-- **ทำ:** งานอยู่บน branch ของ unit นั้น (`loom/<unit>/<ผู้ทำ>`)
-- **ตรวจ:** Loom รันชุดตรวจในเครื่อง แล้วบันทึกผลพร้อม commit ที่ตรวจ (ผลล้าสมัยทันทีถ้ามี commit ใหม่)
-- **ให้คนดู:** เปิด PR พร้อมสรุปที่ Loom เขียนให้ รวมหลักฐาน
-- **พร้อม:** ผ่านรีวิวและผ่านการตรวจ ยังไม่เผยแพร่
-- **แช่แข็ง vN:** ติด tag (แนวเดียวกับ `proto-version.mjs` ที่ repo นี้มี: Draft, Presented, Final, Superseded) และเผยแพร่ลิงก์ที่ไม่เปลี่ยน
+What each step means, and what happens in git:
 
-ขั้นที่ย้อนได้: ทุกขั้นก่อน "แช่แข็ง" ถอยหลังได้ การแช่แข็งไม่ลบ แต่ถูกแทนที่ด้วย vN+1 (Superseded)
+- **Think:** the unit is on the map, nobody holds it yet. Nothing is in git except the list.
+- **Claim:** someone holds it. Loom writes a claim file (unit name, who, when it expires) to a special branch named `loom/claims` and pushes. If the push is rejected, someone else claimed it first: pull, then tell the user who holds it. This is the locking mechanism git gives for free, and claims never overlap.
+- **Make:** the work lives on that unit's branch (`loom/<unit>/<ผู้ทำ>`, the last part being the maker).
+- **Check:** Loom runs the check set on the machine and records the result with the commit it checked (the result goes stale as soon as there is a new commit).
+- **Show people:** opens a PR with a summary Loom writes, including the evidence.
+- **Ready:** passed review and passed the checks. Not published yet.
+- **Freeze vN:** adds a tag (same approach as `proto-version.mjs` in this repo: Draft, Presented, Final, Superseded) and publishes a link that does not change.
 
-## 3. "CI/CD" ที่เข้าใจง่าย: ตรวจ, ส่ง, แช่แข็ง
+Steps that can go back: every step before "Freeze" can step back. Freezing does not delete; a freeze is replaced by vN+1 (Superseded).
 
-เรียกด้วยคำของคนทำงานออกแบบ ไม่ใช้คำว่า pipeline หน้าจอ:
+## 3. "CI/CD" that is easy to understand: check, send, freeze
 
-- **ตรวจ (แทน CI):** ชุดคำถามที่ Loom ตอบจากไฟล์จริง ตั้งชื่อเป็นประโยค เช่น "ใช้แต่ชิ้นส่วนของ design system ไหม", "สีและระยะผูกกับ token ไหม", "ครบทุก state ไหม (ว่าง, กำลังโหลด, ผิดพลาด)", "ผ่านเกณฑ์การเข้าถึงไหม", "Figma กับโค้ดตรงกันไหม", "หลักฐานยังสดอยู่ไหม" ชุดเริ่มต้นหกข้อ ทีมเพิ่มเองได้ แต่ละข้อมี: ผ่าน, ไม่ผ่านพร้อมวิธีแก้ในประโยคเดียว, หรือ "ไม่รู้" (วัดไม่ได้) ห้ามเดาว่าผ่าน
-- **ส่ง (แทนขั้น review):** Loom เปิด PR ให้และรวมหลักฐานไว้ในหน้าเดียว
-- **แช่แข็ง (แทน CD):** ติด tag, สร้างลิงก์ที่ไม่เปลี่ยน, บอกสถานะ คำสั่งเดียว ผลที่เห็นคือลิงก์
-- ผลการตรวจเก็บเป็นไฟล์ในโฟลเดอร์ `.loom/runs/` ผูกกับ commit ที่ตรวจ ข้อจำกัดที่ยอมรับ: ผลที่รันในเครื่องปลอมได้ รุ่นแรกยอมรับเพราะเป็นความไว้ใจในทีม ไม่ใช่ระบบความปลอดภัย
+Named in the words of people who do design work, not with the word pipeline on screen:
 
-## 4. ขนาดทีม: กฎขยายตามจำนวนคน
+- **Check (instead of CI):** a set of questions Loom answers from the real files, named as sentences, for example "Does it use only design system parts?", "Are colours and spacing bound to tokens?", "Are all states there (empty, loading, error)?", "Does it pass the accessibility criteria?", "Do Figma and the code match?", "Is the evidence still fresh?". The starting set has six. The team can add more. Each one gives: pass, fail with a one-sentence fix, or "don't know" (cannot be measured). Never guess a pass.
+- **Send (instead of the review step):** Loom opens the PR and gathers the evidence on one page.
+- **Freeze (instead of CD):** adds a tag, creates a link that does not change, states the status. One command; the visible result is a link.
+- Check results are stored as files in the `.loom/runs/` folder, tied to the commit checked. Accepted limitation: results run on a machine can be faked. The first version accepts this because it is trust within the team, not a security system.
 
-Loom นับ author ใน git ช่วง 30 วัน เสนอระดับให้ ผู้ใช้เปลี่ยนเองได้
+## 4. Team size: rules that grow with the number of people
 
-- **เดี่ยว (1 คน):** จองเป็นแค่โน้ตเตือนตัวเอง รีวิวคือรายการเช็กตัวเองหลังพัก (ไม่บังคับคนที่สอง) ไม่มีการอนุมัติ component กลาง
-- **คู่ (2 คน):** เห็นการจองของกันและกัน เตือนเมื่อชน ไม่บล็อก รีวิวไขว้เป็นค่าเริ่มต้น
-- **ทีมเล็ก (3 ถึง 5 คน):** การจองถูกบังคับด้วย hook (กันการแก้ไฟล์ของ unit ที่คนอื่นถืออยู่) ผู้ทำกับผู้รีวิวต้องเป็นคนละคน component กลางต้องให้เจ้าของเห็นชอบ
-- **สตูดิโอ (6 ถึง 10 คน):** แบ่ง "พื้นที่" (area) แต่ละพื้นที่มีเจ้าของ การเปลี่ยน component กลางต้องผ่านเจ้าของ มีคิวแช่แข็งไม่ให้สองคนปล่อยเวอร์ชันพร้อมกัน และมีหน้าสรุปประจำวัน
+Loom counts git authors over 30 days and suggests a level. The user can change it.
 
-## 5. ผู้ใช้และความรู้สึก (empathy)
+- **Solo (1 person):** a claim is just a reminder note to yourself. Review is a self-check list after a break (no second person required). No approval for shared components.
+- **Pair (2 people):** see each other's claims, warn on clashes, do not block. Cross review is the default.
+- **Small team (3 to 5 people):** claims are enforced by a hook (prevents editing files of a unit someone else holds). The maker and the reviewer must be different people. Shared components need the owner's agreement.
+- **Studio (6 to 10 people):** split into "areas", each area has an owner. Changes to shared components go through the owner. There is a freeze queue so two people cannot release versions at the same time, and there is a daily summary page.
 
-- **คนเริ่มโปรเจกต์ใหม่:** กลัวตั้งค่าผิดตั้งแต่ต้น และอยากได้ชัยชนะแรกเร็ว ต้องได้หน้าแรกที่ผ่านการตรวจภายในประมาณสิบนาที
-- **คนนำเข้าโปรเจกต์ที่ทำไปแล้ว:** กลัวว่า Loom จะตัดสินว่างานเดิมห่วย และกลัวมันไปแก้ของเดิม ต้องเห็นเป็น "แผนที่" ไม่ใช่ "เกรด" และไม่มีอะไรเปลี่ยนจนกว่าจะยืนยัน
-- **คนที่เพิ่งเข้าทีม:** รู้สึกตามไม่ทัน ต้องรู้ว่าอะไรคือของฉัน ใครถืออะไร เหตุผลที่ตัดสินไปแล้วมีอะไร
-- **ผู้รีวิว:** เวลาน้อย ต้องการหลักฐานในหน้าเดียวและคำถามที่ต้องตัดสินจริงๆ
-- **หัวหน้าสตูดิโอ:** ต้องการเห็นภาพรวมโดยไม่ถามใคร และไม่อยากถูกมองว่าสอดส่อง
-- **คนดูภายนอก (BA, ผู้บริหาร):** ไม่ใช้ Loom เลย เห็นแต่ลิงก์ที่แช่แข็งกับสถานะ และไม่เห็นข้อมูลจาก Jira (ตามที่ตกลงไว้แล้วในโปรเจกต์ versions)
-- **ความเจ็บที่เจอจริงวันนี้:** การเข้า GitHub ของบริษัทติดหลายชั้น (token, SSO, Xcode license, VS Code เด้งถามรหัส) ถ้า Loom ต้องใช้ git แล้ว designer ติดตั้งแรกก็ล้ม จึงต้องมีคำสั่ง **`loom doctor`** ที่ตรวจ git, สิทธิ์เข้า repo, token, license แล้วบอกวิธีแก้เป็นภาษาคน ทีละข้อ นี่ไม่ใช่ของเสริม เป็นด่านแรกของ journey ทุกเส้น
+## 5. Users and how they feel (empathy)
 
-## 6. Journey และ scenario
+- **Someone starting a new project:** afraid of setting things up wrong from the start, and wants a first win fast. Must get a first page that passes the checks in about ten minutes.
+- **Someone bringing in a project already under way:** afraid Loom will judge the existing work as bad, and afraid it will change existing things. Must see it as a "map", not a "grade", and nothing changes until they confirm.
+- **Someone who just joined the team:** feels behind. Needs to know what is mine, who holds what, and what reasons have already been decided.
+- **Reviewer:** has little time. Wants the evidence on one page and only the questions that really need a decision.
+- **Studio lead:** wants to see the overall picture without asking anyone, and does not want to be seen as watching people.
+- **Outside viewers (BA, management):** do not use Loom at all. They only see frozen links and the status, and never see Jira data (as already agreed in the versions project).
+- **Real pain seen today:** getting into the company GitHub is blocked at several layers (token, SSO, Xcode license, VS Code popping up for a password). If Loom needs git, the designer fails at the first install. So there must be a **`loom doctor`** command that checks git, repo access, token and license, and says how to fix each one in plain language, one at a time. This is not an extra; it is the first gate of every journey.
 
-แต่ละข้อ: ตัวกระตุ้น, สิ่งที่ผู้ใช้เห็น, กรณีผิดปกติ
+## 6. Journeys and scenarios
 
-**J1 เริ่มโปรเจกต์ใหม่ (คนเดียว)**
-- กระตุ้น: ผู้ใช้สั่ง `loom init` ในโฟลเดอร์ใหม่
-- เห็น: ถามน้อยที่สุด (ชื่อ, design system, stack) เรียก `loom doctor` เงียบๆ ก่อน สร้าง `.loom/` สร้างแผนที่ว่าง เสนอ unit แรก
-- ผิดปกติ: git ใช้ไม่ได้ หรือไม่มี remote: บอกตรงๆ ว่าตอนนี้ทำงานเดี่ยวในเครื่องได้ แต่ยังจองกับคนอื่นไม่ได้ และบอกวิธีต่อ remote
+Each one: trigger, what the user sees, unusual cases.
 
-**J2 นำเข้าโปรเจกต์ที่ทำไปแล้ว (brownfield)**
-- กระตุ้น: `loom adopt`
-- เห็น: รายงานการเข้าใจ (อ่านอย่างเดียว) ว่าพบกี่หน้า component อะไรที่ตรงกับ design system ไฟล์กฎเดิม (เช่น CLAUDE.md) branch และ author ทุกอย่างระบุ "รู้" หรือ "ไม่รู้" ห้ามเดา แล้วเสนอ: ถ่ายสถานะปัจจุบันเป็น **v0 สภาพเดิม (Inherited)** และให้ unit ถูกติดตามแบบ "ทีละชิ้นเมื่อมีคนแตะครั้งแรก" ไม่บังคับย้ายทั้งหมดทีเดียว
-- โหมดทดลอง (dry run) เป็นค่าเริ่มต้น ไม่เขียนอะไรลง repo จนกว่าจะยืนยัน
-- ผิดปกติ: โปรเจกต์ไม่มี design system ที่รู้จัก: ใช้ได้ แต่ข้อตรวจเรื่อง design system แสดง "ไม่รู้" ทั้งหมด ไม่ใช่ "ไม่ผ่าน"
+**J1 Start a new project (solo)**
+- Trigger: the user runs `loom init` in a new folder.
+- Sees: as few questions as possible (name, design system, stack). Runs `loom doctor` quietly first, creates `.loom/`, creates an empty map, suggests the first unit.
+- Unusual: git does not work, or there is no remote: say plainly that solo work on the machine works now, but claiming with others does not yet, and say how to connect a remote.
 
-**J3 คนที่สองเข้าร่วม**
-- เห็น: หน้า "เริ่มที่นี่" สามบรรทัด: งานของฉันตอนนี้, ใครถืออะไร, เหตุผลสำคัญล่าสุดที่ตัดสินไปแล้ว (การ์ดเทคนิคที่ยืนยันแล้ว)
-- ผิดปกติ: ยังต่อ git ไม่ได้ ส่งไป `loom doctor`
+**J2 Bring in a project already under way (brownfield)**
+- Trigger: `loom adopt`
+- Sees: an understanding report (read only): how many pages were found, which components match the design system, existing rule files (such as CLAUDE.md), branches and authors. Everything is marked "known" or "don't know", never guessed. Then it suggests: take the current state as **v0 as found (Inherited)**, and track units "one at a time, the first time someone touches them". It does not force moving everything at once.
+- Trial mode (dry run) is the default. Nothing is written to the repo until confirmed.
+- Unusual: the project has no known design system: it still works, but the design system checks all show "don't know", not "fail".
 
-**J4 สองคนอยากได้ unit เดียวกัน**
-- เห็น: การจองถูกปฏิเสธพร้อมข้อมูล: ใครถือ เหลือเวลาเท่าไร ตัวเลือก: ขอให้ปล่อย, แยก unit ย่อย, รอ, หรือยึดต่อได้เมื่อหมดอายุ
-- ผิดปกติ: ออฟไลน์ ทำจองได้แบบ "ชั่วคราว" และยืนยันเมื่อ push ได้ ถ้าชนจะบอกทันทีตอนต่อเน็ต
+**J3 A second person joins**
+- Sees: a three-line "Start here" page: my work right now, who holds what, the latest important reasons already decided (confirmed technique cards).
+- Unusual: cannot connect to git yet: send them to `loom doctor`.
 
-**J5 เปลี่ยน component กลาง**
-- เห็น: ขอบเขตผลกระทบ (กี่หน้าใช้) และชื่อคนที่ถือหน้าเหล่านั้นตอนนี้ ระดับทีมเล็กขึ้นไปต้องได้ความเห็นชอบจากเจ้าของ component
-- ผิดปกติ: เจ้าของไม่อยู่: ผู้นำพื้นที่อนุมัติแทน และบันทึก
+**J4 Two people want the same unit**
+- Sees: the claim is rejected with details: who holds it, how much time is left. Options: ask them to release it, split off a sub-unit, wait, or take over when it expires.
+- Unusual: offline: a "temporary" claim can be made and is confirmed when a push works. If it clashes, it says so as soon as the connection is back.
 
-**J6 ชุดตรวจไม่ผ่าน**
-- เห็น: ข้อที่ไม่ผ่านเป็นประโยค พร้อมที่ที่ผิดและวิธีแก้หนึ่งบรรทัด ข้ามได้พร้อมเหตุผลที่บันทึก (เทียบกับ `ASSUMPTION` ของ repo นี้)
-- ผิดปกติ: ข้อตรวจวัดไม่ได้: แสดง "ไม่รู้" ไม่ใช่ผ่าน
+**J5 Change a shared component**
+- Sees: the impact scope (how many pages use it) and the names of the people holding those pages now. From small team up, the component owner's agreement is required.
+- Unusual: the owner is away: the area lead approves instead, and it is recorded.
 
-**J7 รีวิว**
-- เห็น: หน้าเดียว: ภาพต่อ AC, ผลตรวจ, ความต่างจากเวอร์ชันก่อน, คำถามที่ต้องตัดสิน ผู้รีวิวตอบ: ผ่าน, ขอแก้พร้อมเหตุผล, หรือถาม
-- เดี่ยว: ใช้รายการเช็กตัวเองหลังพัก และบันทึกว่ารีวิวตัวเอง
+**J6 The check set fails**
+- Sees: each failed check as a sentence, with where it is wrong and a one-line fix. Can be skipped with a recorded reason (compare with this repo's `ASSUMPTION`).
+- Unusual: a check cannot be measured: shows "don't know", not pass.
 
-**J8 แช่แข็งและแชร์**
-- เห็น: ลิงก์ที่ไม่เปลี่ยน สถานะ (Draft, Presented, Final) และเวอร์ชันก่อนหน้า
-- ผิดปกติ: สองคนกดแช่แข็งพร้อมกัน: คิว ใครมาก่อนได้ก่อน อีกคนเห็นว่ารออยู่
+**J7 Review**
+- Sees: one page: screenshot per AC, check results, the difference from the previous version, questions that need a decision. The reviewer answers: pass, request changes with a reason, or ask.
+- Solo: use the self-check list after a break, and record that it was a self-review.
 
-**J9 git ชน (merge conflict)**
-- ป้องกัน: การจองกันได้ส่วนใหญ่ ถ้ายังชน: Loom อธิบายเป็นภาพ (สองเวอร์ชันของการ์ดเดียวกัน ภาพคู่กัน) แทนที่จะโชว์เครื่องหมาย `<<<<`
+**J8 Freeze and share**
+- Sees: a link that does not change, the status (Draft, Presented, Final) and the previous versions.
+- Unusual: two people press freeze at the same time: a queue, first come first served, the other sees that they are waiting.
 
-**J10 คนหายหรือลาออกกลางงาน**
-- การจองหมดอายุเอง หน้าแผนที่ขึ้น "การจองค้าง" ให้ผู้ดูแลยึดต่อ พร้อมโน้ตส่งมอบที่ผู้ทำทิ้งไว้ (ถ้ามี)
+**J9 git clash (merge conflict)**
+- Prevention: claims prevent most of them. If there is still a clash: Loom explains it visually (two versions of the same card, side by side) instead of showing `<<<<` markers.
 
-**J11 Figma เปลี่ยนไปจากโค้ด (drift)**
-- เห็น: รายการที่ไม่ตรง (tag ใหม่ที่ catalog ไม่รู้จัก, component ที่ถูกสลับ) แยกว่าฝั่งไหนใหม่กว่า ไม่เลือกให้เอง
+**J10 Someone disappears or leaves mid-work**
+- The claim expires by itself. The map page shows "stale claim" so a maintainer can take over, with the handover note the maker left (if any).
 
-**J12 ย้อนกลับ**
-- เห็น: เลือกเวอร์ชันที่แช่แข็งไว้ แล้วสร้างงานใหม่จากมัน ไม่ลบอะไร
+**J11 Figma moves away from the code (drift)**
+- Sees: a list of what does not match (new tags the catalog does not know, swapped components), split by which side is newer. It does not choose for you.
 
-## 7. หน้าจอ (รายการ ยังไม่ใช่ pixel)
+**J12 Roll back**
+- Sees: pick a frozen version, then start new work from it. Nothing is deleted.
 
-1. เริ่มที่นี่ (ต่างกันตามระดับทีม)
-2. แผนที่ (unit, สถานะ, ผู้ถือ, หมดอายุ)
-3. หน้า unit (แถบเส้นทางเจ็ดขั้น, ผลตรวจ, หลักฐาน, ประวัติเหตุผล)
-4. ขอบเขตผลกระทบของ component กลาง
-5. หน้ารีวิว
-6. ห้องแช่แข็ง (เวอร์ชัน, ลิงก์, คิว)
-7. รายงานการนำเข้า (adopt)
-8. `doctor` (ผลตรวจเครื่องและสิทธิ์)
-9. ตั้งค่า (ระดับทีม, ชุดตรวจ, ค่าหมดอายุ)
-10. หน้าอ่านอย่างเดียวสำหรับคนดูภายนอก (เผยแพร่เป็นหน้าคงที่)
+## 7. Screens (a list, not pixels yet)
 
-ทุกหน้าต้องออกแบบครบ 6 state: ว่าง, กำลังโหลด, ผิดพลาด, ข้อมูลบางส่วน, ออฟไลน์, ชนกัน (conflict) และต้องมีเกณฑ์การเข้าถึงที่ระบุเป็นตัวเลข
+1. Start here (differs by team level)
+2. Map (units, status, holder, expiry)
+3. Unit page (seven-step path bar, check results, evidence, history of reasons)
+4. Impact scope of a shared component
+5. Review page
+6. Freeze room (versions, links, queue)
+7. Adopt report
+8. `doctor` (machine and access check results)
+9. Settings (team level, check set, expiry values)
+10. Read-only page for outside viewers (published as a static page)
 
-## 8. สิ่งที่ต้องการจาก design system ตอนส่งมา
+Every screen must be designed in all 6 states: empty, loading, error, partial data, offline, conflict. Each must also have accessibility criteria stated as numbers.
 
-- ชื่อและเวอร์ชันระบบ, theme, ความหนาแน่น (density), โหมดสว่าง/มืด
-- รายการ component จริง และไฟล์ Figma (ถ้ามี) เพื่อสร้าง catalog แบบที่ a9 ทำ
-- token สี, ระยะ, ตัวอักษร, ไอคอน, ฟอนต์ และสิทธิ์ใช้งานฟอนต์
-- กฎการเข้าถึงที่ทีมถือ (ระดับ WCAG, ขนาดเป้าสัมผัส)
-- Angular หรือเฟรมเวิร์กอื่น (UI ของ Loom ต้องเลือกให้เข้ากัน) และข้อห้าม
-- ตัวอย่างหน้าที่ "ถูกต้อง" สองสามหน้า เพื่อเป็นตัวอย่างอ้างอิง
+## 8. What is needed from the design system when it is sent
 
-## 9. ลำดับสร้าง (แกนก่อน UI)
+- System name and version, theme, density, light/dark mode
+- The real component list, and the Figma file (if any) to build a catalog the way a9 does
+- Tokens for colour, spacing, type, icons, fonts, and font licences
+- The accessibility rules the team holds (WCAG level, touch target size)
+- Angular or another framework (Loom's UI must be chosen to fit) and what is not allowed
+- Two or three examples of "correct" pages, as reference examples
 
-เหตุผล: UI ที่เป๊ะต้องมีโมเดล state ที่นิ่งก่อน ไม่งั้นแก้หน้าจอซ้ำทุกรอบ
+## 9. Build order (core before UI)
 
-- **P0 เอกสารนี้ + ตัดสินใจข้อ 10**
-- **P1 แกนสถานะ (ไม่มี UI):** รูปแบบไฟล์ `.loom/`, การจองผ่าน branch `loom/claims`, คำสั่ง `status`, `claim`, `release`, `doctor` ทดสอบด้วย clone สองสำเนาในเครื่องเดียวจำลองคนสองคน
-- **P2 ชุดตรวจและแช่แข็ง:** ตัวรันชุดตรวจ, บันทึกผลผูก commit, แช่แข็งโดยยืมแนวจาก `proto-version.mjs`
-- **P3 หน้าแผนที่และหน้า unit แบบอ่านอย่างเดียว** บน design system ที่ส่งมา แล้วค่อยเพิ่มการกระทำ
-- **P4 adopt:** นำเข้าโปรเจกต์เดิมแบบ dry run ทดสอบกับ repo claim management นี้ ซึ่งเป็นกรณีทดสอบจริงที่ซับซ้อน
-- **P5 ระดับทีมและ hook บังคับ**
-- **P6 นำร่องกับ designer 2 ถึง 3 คน วัดผล** (รอบแก้ซ้ำ จำนวนการชน เวลาจนผ่าน)
+Reason: an exact UI needs a stable state model first, otherwise the screens get reworked every round.
 
-วิธีทดสอบหลายคนโดยไม่ต้องมีหลายคน: clone repo สองถึงสิบสำเนา แต่ละสำเนาใช้ git identity คนละชื่อ สั่งผ่านสคริปต์ ใช้จำลอง J4, J5, J9, J10 ซ้ำได้
+- **P0 This document + the decisions in section 10**
+- **P1 State core (no UI):** the `.loom/` file format, claims through the `loom/claims` branch, the commands `status`, `claim`, `release`, `doctor`. Tested with two clones on one machine simulating two people.
+- **P2 Check set and freeze:** the check runner, results recorded and tied to a commit, freezing that borrows the approach from `proto-version.mjs`.
+- **P3 Map page and unit page, read only**, on the design system that is sent, then add actions later.
+- **P4 adopt:** bring in an existing project as a dry run. Test it on this claim management repo, which is a real and complex test case.
+- **P5 Team levels and enforcing hooks**
+- **P6 Pilot with 2 to 3 designers, measure results** (rework rounds, number of clashes, time until passing)
 
-## 10. ต้องตัดสินใจ และความเสี่ยง
+How to test many people without having many people: clone the repo two to ten times, each clone with a different git identity, driven by a script. Use it to replay J4, J5, J9, J10 as often as needed.
 
-ต้องตัดสินใจ:
-1. Loom อยู่ repo ไหน (แยกใหม่ตาม A-6 หรืออยู่ในนี้)
-2. `.loom/` อยู่ใน repo ของโปรเจกต์ หรือแยก (ผมเสนออยู่ในโปรเจกต์ เพื่อให้ clone ครั้งเดียวได้ครบ)
-3. จำกัดสิทธิ์ push ของ branch `loom/claims` ของ GitHub บริษัทได้ไหม (ต้องไปถามผู้ดูแล)
-4. ใช้ PR ของ enterprise GitHub หรือรีวิวในแอป
-5. คนดูภายนอกใช้ GitHub Pages เหมือนตอนนี้ได้ไหมสำหรับโปรเจกต์ที่ไม่ใช่ prototype นี้
+## 10. Decisions needed, and risks
 
-ความเสี่ยง:
-- ด่านแรก (git, สิทธิ์, license) ทำให้ผู้ใช้ล้มก่อนเห็นประโยชน์ จึงต้องทำ `doctor` ก่อนทุกอย่าง
-- การล็อกด้วย git ใช้ได้เมื่อมีเน็ต ออฟไลน์ได้แค่การจองชั่วคราว
-- ผลการตรวจที่รันในเครื่องเชื่อถือได้เท่าความไว้ใจในทีม
-- ข้อตรวจหลายข้อพึ่ง catalog ของ design system ซึ่งต้องมีคนดูแล ถ้าไม่มี ข้อตรวจจะกลายเป็น "ไม่รู้" ทั้งหมด
-- ยังไม่มีผู้ใช้คนที่สอง ระดับการจองและขนาดทีมที่เสนอยังเป็นสมมติฐาน รอรายงานจาก designer
+Decisions needed:
+1. Which repo Loom lives in (a new separate one per A-6, or in this one)
+2. Whether `.loom/` lives in the project repo or separately (I suggest in the project, so one clone gets everything)
+3. Can push rights on the `loom/claims` branch be restricted on the company GitHub (need to ask the admins)
+4. Use enterprise GitHub PRs, or review in the app
+5. Can outside viewers use GitHub Pages as they do now, for projects other than this prototype
+
+Risks:
+- The first gate (git, access, license) makes users fail before they see any value, so `doctor` must be built before anything else.
+- Locking with git works when online. Offline only allows temporary claims.
+- Check results run on a machine are only as trustworthy as the trust within the team.
+- Many checks depend on the design system catalog, which needs someone to maintain it. Without that, the checks all become "don't know".
+- There is no second user yet. The proposed claim levels and team sizes are still assumptions, waiting for reports from designers.

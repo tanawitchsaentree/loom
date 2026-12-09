@@ -1,43 +1,46 @@
 <!-- Today reads top to bottom in order of how much it needs the designer: what waits on you, what is moving,
      where to start, then what keeps the team in step. Colour follows the same order (see docs/color.md). -->
-<div class="w-full max-w-5xl space-y-6 px-8 pt-6 pb-10">
-  <div class="space-y-2">
-    <h1 class="text-lg font-semibold">{{ T.now.title }}</h1>
+<div class="w-full max-w-[1320px] space-y-8 px-8 pt-8 pb-12">
+  <div class="space-y-3">
+    <h1 class="loom-title">{{ T.now.title }}</h1>
     <!-- The whole page in one line -->
-    <div class="flex flex-wrap items-center gap-2 text-xs">
+    <div class="flex flex-wrap items-center gap-2">
       @if (!setup.ready()) {
-        <span class="inline-flex items-center gap-2 rounded-full bg-amber-500 px-3 py-1 font-semibold text-white"><span class="size-1.5 rounded-full bg-white"></span>{{ T.now.setupChip }}</span>
+        <span class="loom-chip loom-tone-need">{{ T.now.setupChip }}</span>
       } @else if (needCount()) {
-        <span class="inline-flex items-center gap-2 rounded-full bg-amber-500 px-3 py-1 font-semibold text-white"><span class="size-1.5 rounded-full bg-white"></span>{{ T.now.needYou(needCount()) }}</span>
+        <span class="loom-chip loom-tone-need">{{ T.now.needYou(needCount()) }}</span>
       } @else {
-        <span class="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 font-medium text-emerald-800"><ng-icon name="lucideCircleCheck" size="12" />{{ T.now.nothingWaits }}</span>
+        <span class="loom-chip loom-tone-ok"><ng-icon name="lucideCircleCheck" size="12" />{{ T.now.nothingWaits }}</span>
       }
       @if (moving()) {
-        <span class="inline-flex items-center gap-2 rounded-full bg-indigo-50 px-3 py-1 font-medium text-indigo-800"><span class="size-1.5 animate-pulse rounded-full bg-indigo-500"></span>{{ T.now.movingToday(moving()) }}</span>
+        <span class="loom-chip loom-tone-live">{{ T.now.movingToday(moving()) }}</span>
       }
       @if (cost.week() > 0) {
-        <a href="#/cost" class="text-muted-foreground inline-flex items-center gap-2 rounded-full border px-3 py-1 tabular-nums transition-colors hover:bg-zinc-50" data-cost-week><ng-icon name="lucideCircleDollarSign" size="12" />{{ T.cost.week(usd(cost.week())) }}</a>
+        <a href="#/cost" class="loom-chip tabular-nums" data-cost-week><ng-icon name="lucideCircleDollarSign" size="12" />{{ T.cost.week(usd(cost.week())) }}</a>
       }
       @if (repo.unshared()) {
-        <span class="text-muted-foreground inline-flex items-center gap-2 rounded-full border px-3 py-1"><ng-icon name="lucideTriangleAlert" size="12" class="text-amber-600" />{{ T.now.linkOld(linkAge()) }}</span>
+        <span class="loom-chip"><ng-icon name="lucideTriangleAlert" size="12" class="text-amber-600" />{{ T.now.linkOld(linkAge()) }}</span>
       }
     </div>
   </div>
 
+  <!-- Two columns when there is room: what needs you and what moves on the left, what keeps the team in step on the right. -->
+  <div class="grid items-start gap-8 xl:grid-cols-[minmax(0,1fr)_360px]">
+  <div class="min-w-0 space-y-8">
   <!-- 0. A new machine: setup comes before anything else, and says plainly what is missing -->
   @if (setup.state(); as st) {
     @if (!setup.ready()) {
-      <section class="space-y-2">
-        <div class="flex items-baseline gap-2">
-          <h2 class="text-sm font-semibold">{{ T.now.setupTitle }}</h2>
-          <span class="text-muted-foreground text-xs">{{ T.now.setupHint(setup.missing()) }}</span>
+      <section class="space-y-3">
+        <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+          <h2 class="loom-section-title">{{ T.now.setupTitle }}</h2>
+          <span class="loom-sub text-[13px]">{{ T.now.setupHint(setup.missing()) }}</span>
         </div>
-        <ol class="overflow-hidden rounded-xl border border-amber-200 bg-white shadow-sm">
-          <li class="flex items-start gap-3 border-b border-l-[1.5px] px-4 py-3" [class]="st.claude ? 'border-l-emerald-400' : 'border-l-amber-500'">
+        <ol class="loom-card divide-y divide-[var(--hair)] overflow-hidden">
+          <li class="flex items-start gap-3 px-5 py-4">
             <ng-icon [name]="st.claude ? 'lucideCircleCheck' : 'lucideCircleDashed'" size="18" class="mt-0.5 shrink-0" [class]="st.claude ? 'text-emerald-600' : 'text-amber-600'" />
             <div class="min-w-0 flex-1"><div class="text-sm font-semibold">1. {{ T.now.sClaude }}</div><div class="text-muted-foreground text-xs">{{ st.claude ? T.now.sClaudeOk : T.now.sClaudeFix }}</div></div>
           </li>
-          <li class="flex items-start gap-3 border-b border-l-[1.5px] px-4 py-3" [class]="setup.repoOk() ? 'border-l-emerald-400' : 'border-l-amber-500'">
+          <li class="flex items-start gap-3 px-5 py-4">
             <ng-icon [name]="setup.repoOk() ? 'lucideCircleCheck' : 'lucideCircleDashed'" size="18" class="mt-0.5 shrink-0" [class]="setup.repoOk() ? 'text-emerald-600' : 'text-amber-600'" />
             <div class="min-w-0 flex-1">
               <div class="text-sm font-semibold">2. {{ T.now.sRepo }}</div>
@@ -53,14 +56,14 @@
               <button hlmBtn size="sm" [variant]="setup.repoOk() ? 'ghost' : 'default'" class="shrink-0" (click)="setup.pick()"><ng-icon name="lucideFolderOpen" />{{ setup.repoOk() ? T.now.changeFolder : T.now.pickFolder }}</button>
             }
           </li>
-          <li class="flex items-start gap-3 border-l-[1.5px] px-4 py-3" [class]="st.workspace ? 'border-l-emerald-400' : setup.repoOk() ? 'border-l-amber-500' : 'border-l-transparent opacity-60'">
+          <li class="flex items-start gap-3 px-5 py-4" [class.opacity-60]="!st.workspace && !setup.repoOk()">
             <ng-icon [name]="st.workspace ? 'lucideCircleCheck' : 'lucideCircleDashed'" size="18" class="mt-0.5 shrink-0" [class]="st.workspace ? 'text-emerald-600' : 'text-amber-600'" />
             <div class="min-w-0 flex-1">
               <div class="text-sm font-semibold">3. {{ T.now.sData }}</div>
               @if (st.workspace) { <div class="text-muted-foreground text-xs">{{ T.now.sDataOk }}</div> }
               @else {
                 <div class="text-muted-foreground text-xs">{{ T.now.sDataFix }}</div>
-                <div class="bg-muted mt-1 flex items-center gap-2 rounded-md px-3 py-2"><code class="min-w-0 flex-1 tabular-nums text-xs">{{ T.now.sDataCmd }}</code>
+                <div class="loom-inset mt-2 flex items-center gap-2 px-3 py-2"><code class="min-w-0 flex-1 tabular-nums text-xs">{{ T.now.sDataCmd }}</code>
                   <button hlmBtn variant="ghost" size="icon-xs" (click)="copy(T.now.sDataCmd)" [attr.aria-label]="T.tickets.copy"><ng-icon name="lucideCopy" /></button></div>
               }
             </div>
@@ -73,15 +76,15 @@
 
   <!-- 1. Needs you: the only loud colour on the page -->
   @if (needCount()) {
-    <section class="space-y-2">
-      <div class="flex items-baseline gap-2">
-        <h2 class="text-sm font-semibold">{{ T.now.needsYou }}</h2>
-        <span class="text-muted-foreground text-xs">{{ T.now.needsYouHint }}</span>
+    <section class="space-y-3">
+      <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+        <h2 class="loom-section-title">{{ T.now.needsYou }}</h2>
+        <span class="loom-sub text-[13px]">{{ T.now.needsYouHint }}</span>
       </div>
-      <div class="overflow-hidden rounded-xl border border-amber-200 bg-white shadow-sm">
+      <div class="loom-card divide-y divide-[var(--hair)] overflow-hidden">
         @for (w of agent.waiting(); track $index) {
-          <button class="group flex w-full items-center gap-3 border-b border-l-[1.5px] border-l-amber-500 px-4 py-3 text-left last:border-b-0 hover:bg-amber-50/60" (click)="openWaiting()">
-            <span class="grid size-8 shrink-0 place-items-center rounded-full bg-amber-100 text-amber-800"><ng-icon name="lucideBot" size="16" /></span>
+          <button class="group flex w-full items-center gap-4 px-5 py-4 text-left transition-colors hover:bg-[var(--inset)]" (click)="openWaiting()">
+            <span class="loom-tone-need grid size-9 shrink-0 place-items-center rounded-full"><ng-icon name="lucideBot" size="16" /></span>
             <span class="min-w-0 flex-1">
               <span class="block truncate text-sm font-semibold">{{ waitText(w.item) }}</span>
               <span class="text-muted-foreground block truncate text-xs">{{ w.room.title }}</span>
@@ -90,13 +93,13 @@
           </button>
         }
         @for (t of blockedTickets(); track t.key) {
-          <a class="flex items-center gap-3 border-b border-l-[1.5px] border-l-amber-300 px-4 py-3 last:border-b-0 hover:bg-amber-50/40" [href]="'#/tickets/' + t.key">
-            <span class="grid size-8 shrink-0 place-items-center rounded-full bg-amber-50 text-amber-700"><ng-icon name="lucideTriangleAlert" size="15" /></span>
+          <a class="flex items-center gap-4 px-5 py-4 transition-colors hover:bg-[var(--inset)]" [href]="'#/tickets/' + t.key">
+            <span class="loom-tone-need grid size-9 shrink-0 place-items-center rounded-full"><ng-icon name="lucideTriangleAlert" size="15" /></span>
             <span class="min-w-0 flex-1">
-              <span class="block truncate text-sm font-medium"><span class="font-mono text-xs">{{ t.key }}</span> {{ t.title }}</span>
-              <span class="block truncate text-xs text-amber-800">{{ T.now.blocksFinal(t.blocking.length) }}@if (t.ideasOpen.length) { <span class="text-muted-foreground"> · {{ T.now.ticketLine(0, t.ideasOpen.length) }}</span> }</span>
+              <span class="block truncate text-[14px] font-medium" style="color: var(--ink)"><span class="mr-1 tabular-nums" style="color: var(--ink-3)">{{ t.key }}</span>{{ t.title }}</span>
+              <span class="mt-0.5 block truncate text-[13px] text-amber-800">{{ T.now.blocksFinal(t.blocking.length) }}@if (t.ideasOpen.length) { <span class="text-muted-foreground"> · {{ T.now.ticketLine(0, t.ideasOpen.length) }}</span> }</span>
             </span>
-            <span class="text-sm font-medium text-amber-900">{{ T.now.decide }}</span>
+            <span class="inline-flex h-8 shrink-0 items-center rounded-full px-3 text-[13px] font-medium" style="color: var(--ink); background: var(--raised); box-shadow: inset 0 0 0 0.5px var(--hair-strong), var(--edge-light)">{{ T.now.decide }}</span>
           </a>
         }
       </div>
@@ -105,21 +108,21 @@
 
   @if (setup.repoOk()) {
   <!-- 2. Streams: moving ones lead, quiet ones step back -->
-  <section class="space-y-2">
-    <div class="flex items-baseline gap-2">
-      <h2 class="text-sm font-semibold">{{ T.now.streamsTitle }}</h2>
-      <span class="text-muted-foreground text-xs">{{ T.now.runningHint }}</span>
+  <section class="space-y-3">
+    <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+      <h2 class="loom-section-title">{{ T.now.streamsTitle }}</h2>
+      <span class="loom-sub text-[13px]">{{ T.now.runningHint }}</span>
     </div>
-    <div class="bg-card overflow-hidden rounded-xl border">
+    <div class="loom-card divide-y divide-[var(--hair)] overflow-hidden">
       @for (s of streams(); track s.id) {
-        <div class="flex flex-col gap-2 border-b border-l-[1.5px] px-4 py-3 last:border-b-0 sm:flex-row sm:items-center" [class]="s.today ? 'border-l-indigo-500' : 'border-l-transparent'">
-          <div class="min-w-0 flex-1 space-y-0.5">
+        <div class="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center">
+          <div class="min-w-0 flex-1 space-y-1">
             <div class="flex flex-wrap items-center gap-2">
               <span class="text-sm font-semibold" [class.text-muted-foreground]="!s.today">{{ s.name }}</span>
               @if (s.today) {
-                <span class="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2 py-px text-xs font-semibold text-indigo-700"><span class="size-1.5 animate-pulse rounded-full bg-indigo-500"></span>{{ T.now.todayCount(s.today) }}</span>
+                <span class="loom-chip loom-tone-live h-5">{{ T.now.todayCount(s.today) }}</span>
               } @else {
-                <span class="text-muted-foreground rounded-full border px-2 py-px text-xs">{{ T.now.quiet }}</span>
+                <span class="loom-chip h-5">{{ T.now.quiet }}</span>
               }
             </div>
             @if (s.last; as c) {
@@ -130,7 +133,7 @@
             }
             <p class="text-muted-foreground flex items-center gap-1 text-xs"><ng-icon name="lucideBot" size="12" />{{ s.session ? T.now.session(s.session) : T.now.noSession }} · {{ s.where }}</p>
           </div>
-          <button hlmBtn size="sm" [variant]="s.today ? 'outline' : 'ghost'" class="shrink-0" (click)="open(s)">
+          <button hlmBtn size="sm" variant="outline" class="shrink-0 rounded-full" (click)="open(s)">
             {{ s.check.label }}@if (!s.check.url.startsWith('#')) { <ng-icon name="lucideExternalLink" /> }
           </button>
         </div>
@@ -143,26 +146,28 @@
   }
 
   <!-- 3. Start: looks like the box you type in, because that is what it is -->
-  <button class="bg-card hover:border-ring/60 group flex w-full items-center gap-3 rounded-xl border px-4 py-3 text-left shadow-sm transition-colors" (click)="startClaude()">
+  <button class="loom-card group flex w-full items-center gap-3 px-5 py-4 text-left" (click)="startClaude()">
     <ng-icon name="lucideImagePlus" size="18" class="text-muted-foreground shrink-0" />
     <span class="text-muted-foreground min-w-0 flex-1 truncate text-sm">{{ T.now.startLine }}</span>
     <span class="bg-primary text-primary-foreground grid size-7 shrink-0 place-items-center rounded-full opacity-70 transition-opacity group-hover:opacity-100"><ng-icon name="lucideArrowUp" size="14" /></span>
   </button>
 
+  </div>
+  <div class="min-w-0 space-y-8">
   @if (setup.repoOk()) {
   <!-- 4. Keep in step: worth knowing, not urgent -->
-  <section class="space-y-2">
-    <h2 class="text-sm font-semibold">{{ T.now.keepInStep }}</h2>
-    <div class="bg-card overflow-hidden rounded-xl border">
+  <section class="space-y-3">
+    <h2 class="loom-section-title">{{ T.now.keepInStep }}</h2>
+    <div class="loom-card divide-y divide-[var(--hair)] overflow-hidden">
       @if (repo.unshared(); as n) {
-        <div class="flex items-center gap-3 border-b px-4 py-3">
-          <ng-icon name="lucideTriangleAlert" size="16" class="shrink-0 text-amber-600" />
+        <div class="flex items-start gap-3 px-5 py-4">
+          <ng-icon name="lucideTriangleAlert" size="16" class="mt-0.5 shrink-0 text-amber-600" />
           <div class="min-w-0 flex-1">
             <div class="text-sm font-medium">{{ T.now.shareTitle(deployedOn()) }}</div>
             <div class="text-muted-foreground text-xs">{{ T.now.unseen(n) }}</div>
           </div>
           <hlm-dialog>
-            <button hlmBtn size="sm" variant="outline" hlmDialogTrigger>{{ T.now.shareHow }}</button>
+            <button hlmBtn size="sm" variant="outline" class="rounded-full" hlmDialogTrigger>{{ T.now.shareHow }}</button>
             <hlm-dialog-content *hlmDialogPortal="let ctx">
               <hlm-dialog-header>
                 <h3 hlmDialogTitle>{{ T.now.shareDialog }}</h3>
@@ -179,18 +184,18 @@
           </hlm-dialog>
         </div>
       }
-      <div class="border-b px-4 py-3">
-        <div class="text-muted-foreground mb-2 text-xs">{{ T.now.openDecisions }}</div>
-        <p class="text-sm font-medium">{{ T.now.d1 }}</p>
-        <p class="text-muted-foreground mb-2 text-xs">{{ T.now.d1Text }}</p>
-        <p class="text-sm font-medium">{{ T.now.d2 }}</p>
-        <p class="text-muted-foreground text-xs">{{ T.now.d2Text }}</p>
+      <div class="space-y-3 px-5 py-4">
+        <div class="loom-eyebrow">{{ T.now.openDecisions }}</div>
+        <div class="loom-inset space-y-0.5"><p class="text-[14px] font-medium" style="color: var(--ink)">{{ T.now.d1 }}</p><p class="text-[13px]" style="color: var(--ink-2)">{{ T.now.d1Text }}</p></div>
+        <div class="loom-inset space-y-0.5"><p class="text-[14px] font-medium" style="color: var(--ink)">{{ T.now.d2 }}</p><p class="text-[13px]" style="color: var(--ink-2)">{{ T.now.d2Text }}</p></div>
       </div>
-      <a href="#/doctor" class="hover:bg-muted/50 flex items-center gap-3 px-4 py-3">
+      <a href="#/doctor" class="flex items-center gap-3 px-5 py-4 transition-colors hover:bg-[var(--inset)]">
         <ng-icon name="lucideMonitor" size="16" class="text-muted-foreground shrink-0" />
         <span class="min-w-0 flex-1"><span class="block text-sm font-medium">{{ T.doctor.title }}</span><span class="text-muted-foreground block text-xs">{{ T.now.machineText }}</span></span>
       </a>
     </div>
   </section>
   }
+  </div>
+  </div>
 </div>

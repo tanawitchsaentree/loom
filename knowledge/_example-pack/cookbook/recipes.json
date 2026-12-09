@@ -1,0 +1,6 @@
+{
+  "_note": "Reviewed cookbook text. Figma pages are generated from this file by scripts/cookbook/cli.mjs. No em dash in any text.",
+  "start": { "page": "📕 Cookbook · Start here", "divider": "---   ", "title": "Cookbook", "lead": "One way to do each thing." },
+  "chapters": [],
+  "recipes": []
+}

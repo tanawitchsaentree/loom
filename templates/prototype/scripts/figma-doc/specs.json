@@ -1,0 +1,18 @@
+{
+  "_note": "Reviewed text for the generated doc pages and screen notes. Everything else (description, properties, variants, anatomy) is read from the master at generation time. Order = order on the page. Add one docs[] entry per Kit master and one screens[] entry per screen drawn from the prototype (route, frameName, notes).",
+  "pages": [
+    "📘 Cover",
+    "📖 Read me",
+    "🎨 Foundations",
+    "⚛️ Atoms",
+    "🧬 Molecules",
+    "🧩 Organisms",
+    "🖼 Templates",
+    "📄 Screens",
+    "🧪 Playground",
+    "🛠 Doc kit",
+    "🗄 Archive"
+  ],
+  "docs": [],
+  "screens": []
+}

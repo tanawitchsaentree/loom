@@ -1,0 +1,3 @@
+# Kept out of the GitHub copy (loom-share is made with git archive): Allianz-internal knowledge
+# stays in this private repo only. Decided 2026-12-09 as the safe default; see docs/TEMPLATE_DECISIONS.md.
+knowledge/commercial-claims export-ignore

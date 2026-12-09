@@ -1,0 +1,322 @@
+{
+ "_note": "search_design_system style queries scoped to NDBX Theme, 2026-11-25. Results cap at ~14 per query, so the list is the brand colours the components use plus what came back. No TEXT styles exist in NDBX Theme (Paragraph/Display/Heading return nothing).",
+ "results": [
+  {
+   "query": "NDBX Theme styles",
+   "styles": [
+    {
+     "name": "Greyscale/025",
+     "key": "29ec02d5ef8b480988098b226899390a6ec62507",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Greyscale/050",
+     "key": "4c5813cb3fbd5f12f4b302fac3324c7457a48503",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Greyscale/100",
+     "key": "7a899f50bd84e7831c8f217be92fb70624fd00eb",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Greyscale/200",
+     "key": "8acaf42937cea1756062cae691cd58eb32cca67c",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Greyscale/300",
+     "key": "9d1bd1d093abe1fd726c6817da3b8b585b41aa84",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Greyscale/350",
+     "key": "625784790a9a97a576c7dcd5fc2875e1f912ba1d",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Greyscale/450",
+     "key": "cf20fd2e98818efa3980058a4b66128af1cba817",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Greyscale/500",
+     "key": "49b96d2f6324e1ab1d780715046fa847b32a61c4",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Greyscale/White",
+     "key": "721338e17e2099ccc4bc543a63e0636368dd606f",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Primary/Action/450",
+     "key": "cd5765ad18edab80b0c334bc46c09aea4dc12f16",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Primary/Action/500",
+     "key": "a1e02d89e309430626504ca9d466572b1ff6f435",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Primary/Action/600",
+     "key": "d3b9cfaaab0bea4963f6649115b51879908129be",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Primary/Action/650",
+     "key": "193c0ca5d6a27ba5b741a37320a1397fead5492b",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Primary/Action/700",
+     "key": "e6e4796fee3cc6b81e6ca7eb780b915922b62fda",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Primary/Brand/Allianz Blue",
+     "key": "adbb9f0a856214e25025f10d6a27f16810b76b28",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Primary/Direct/Green/500",
+     "key": "cb3f1724b055fdb2f695eb360b11c8f0d638d58c",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Primary/Direct/Orange/500",
+     "key": "bb7dd25343d1c845b0e3893f1dc44dfcbabb5d7b",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Primary/Extra Action/CTA/800",
+     "key": "49d4e9306462a91d2f10dc7ee9376e82855b2161",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Primary/Extra Action/CTA/900",
+     "key": "a3955c5a03c6910cfa9a573641bc8ad27eab279e",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Signal/Info/050",
+     "key": "d923422217b1739afd6a0929285f4cc67184821d",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Signal/Info/500",
+     "key": "533615124634a92ba1a42b95aa5b56239a981b40",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Signal/Success/050",
+     "key": "9dff75d720afc0a1839882bdc132a3fb4ac0226e",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Signal/Success/500",
+     "key": "ebe271ea14842f0954fc38b96202e1a45d2a3dd4",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Signal/Success/600",
+     "key": "7e04c24ea24c5fe2314e8b5739210957c4372c00",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Signal/Success/650",
+     "key": "794f80dc42d164e68f7d8b87c8c2e1206ca6e1d9",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Signal/Warning/050",
+     "key": "67c807fbcdfd4890cfc44b543b075efe25f18a84",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Signal/Warning/500",
+     "key": "cd8fd6c30f8ad37edf1ff505725f58768b9caa12",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Signal/Warning/600",
+     "key": "9cdb7e8e2c7fe0d359cc7681cb24651966b4550f",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Signal/Warning/650",
+     "key": "b9736999ae6b947681f9f6c839e9c5696efb0b64",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Signal/Warning/700",
+     "key": "8ff48403b959e864b2f0ccdf00b18e21655be1f2",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Signal/Critical/050",
+     "key": "6f27faf7e2e1b46344360f9ef9dcc1bb459888d7",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Signal/Critical/500",
+     "key": "dd0c425d8e053c609403ddb71c747810ad5d513c",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Signal/Critical/600",
+     "key": "ca6963cd730945a6803d1fe10e50c7571ee1a1d2",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Secondary/Rich/Red 500",
+     "key": "a255f0214a1241018908765bb1737942e6486beb",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Secondary/Soft/Blue 150",
+     "key": "8bbb18a9ad28562cecdc68697920be86d0a5bb56",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Secondary/Soft/Blue 500",
+     "key": "cfbc92bf1f291c0b9155c7e7d2ee592b41c59dc4",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Secondary/Soft/Grey 300",
+     "key": "ba4f56301dfc090399281b386b0cdc914d0cd2cb",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Shadows/Bottom/400",
+     "key": "3aa40b207e3dbeb82e7947cc955316d69a750a41",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "EFFECT"
+    },
+    {
+     "name": "Shadows/Bottom/800",
+     "key": "5441fef660cc1dda31ed62f4847b72942e1d4adc",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "EFFECT"
+    },
+    {
+     "name": "Shadows/Left/400",
+     "key": "a2d27558b4975fb78636cc192e85c57758bf2926",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "EFFECT"
+    },
+    {
+     "name": "Shadows/Right/400",
+     "key": "61877f057d4aceb6b116d2062682ff2b8655d3b1",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "EFFECT"
+    },
+    {
+     "name": "Secondary/Soft/Beige 150",
+     "key": "545de1d14113d97885b5e76e679ced8e2d7da9dc",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Secondary/Vibrant/Blue 300",
+     "key": "78b96c6246b1db70f4957d972112d500d14f0fed",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Secondary/Vibrant/Purple 500",
+     "key": "551b9a1c1089bd4f88ee42813f711837ed18d83e",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Secondary/Vibrant/Blue 500",
+     "key": "fee06ed3ceeea815d51106c0f99013c7a093a6b3",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Secondary/Vibrant/Red 500",
+     "key": "6f3a46eb65f23b7d821860982603959e152ec426",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Secondary/Vibrant/Green 500",
+     "key": "32ab9651d01e76fd3807a31486b7cd706273422b",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Secondary/Vibrant/Orange 500",
+     "key": "069a2ae9140314825ba62f06e1b4e77143bf3cc5",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Secondary/Vibrant/Yellow 500",
+     "key": "d83379f03755b7e9a672a6c6ee828f0f2c801c2d",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Secondary/Vibrant/Turquoise 500",
+     "key": "086f7394a2a479930f2675a8a1dba7c0af93eef0",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Secondary/Soft/Green 150",
+     "key": "f93a19a8a3778a976052dad799bf391fd431620a",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    },
+    {
+     "name": "Secondary/Rich/Red 150",
+     "key": "78fb235e90702b3b0a08b22722c31f66193a10c1",
+     "libraryName": "NDBX 🌎 Theme",
+     "styleType": "FILL"
+    }
+   ]
+  }
+ ]
+}

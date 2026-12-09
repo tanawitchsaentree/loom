@@ -1,0 +1,32 @@
+<app-page-header
+  [title]="project.productName"
+  [eyebrow]="project.productArea"
+  subtitle="A blank prototype. The example pages show every pattern the rules expect."
+/>
+
+<section class="home-grid">
+  <article class="home-card">
+    <h2 class="home-card__title">See the patterns</h2>
+    <p class="home-card__text">
+      A list with an empty state, a detail page with cards and fields, an edit that saves through a
+      confirm window. {{ openCount() }} sample records are not done yet.
+    </p>
+    <a nxButton="secondary small" routerLink="/records">Open the example</a>
+  </article>
+
+  <article class="home-card">
+    <h2 class="home-card__title">Build your first screen</h2>
+    <p class="home-card__text">
+      Start from the same page in production or in Figma, answer the pre-build checklist, then copy
+      the closest blessed pattern. CLAUDE.md is the entry point for Claude.
+    </p>
+  </article>
+
+  <article class="home-card">
+    <h2 class="home-card__title">Turn a ticket into a runnable spec</h2>
+    <p class="home-card__text">
+      Each acceptance criterion becomes a card in the DEV banner: Apply sets the mock state and
+      opens the page. The schema is in PROJECT.md.
+    </p>
+  </article>
+</section>

@@ -1,48 +1,48 @@
-# จังหวะและโครงหน้า (2026-11-29)
+# Rhythm and page frame (2026-11-29)
 
-ที่มา: ผู้ใช้ส่งภาพเครื่องมือดู schema (ต้นไม้ + แผง) กับ Activity stream (kanban) ให้ดูว่าทำไมสบายตา นับของเราก่อนแก้: padding 39 ค่า, gap 16 ค่า, ตัวหนังสือ 10 ขนาด (6 ขนาดเป็น px เขียนเอง), มุมโค้ง 8 แบบ ทุกจุดคิดใหม่ทุกที่ จึงไม่มีจังหวะ
+Background: the user sent pictures of a schema viewer (tree + panel) and an Activity stream (kanban) to show why they are easy on the eye. We counted ours before fixing: 39 padding values, 16 gap values, 10 text sizes (6 of them hand-written px), 8 kinds of corner radius. Every spot was decided fresh in every place, so there was no rhythm.
 
-## จังหวะ (บังคับด้วย tools/rhythm.mjs)
+## Rhythm (enforced by tools/rhythm.mjs)
 
-- ระยะ: 4 / 8 / 12 / 16 / 24 (2 ได้ในชิป, 32 สำหรับไอคอนในช่องค้นหา)
-- ตัวหนังสือ: 12 ข้อมูลรอง, 14 เนื้อหา, 18 หัวหน้า
-- มุมโค้ง: md (ปุ่ม, ชิป, แถว), lg (กล่องใน), xl (การ์ด), full (จุด, pill)
-- `node tools/rhythm.mjs` ตรวจ, `--fix` ย้ายค่าที่หลุดไปขั้นที่ใกล้สุด (ครั้งแรกย้าย 215 ค่า)
+- Spacing: 4 / 8 / 12 / 16 / 24 (2 allowed in chips, 32 for the icon in the search field)
+- Text: 12 secondary info, 14 body, 18 page heading
+- Corner radius: md (buttons, chips, rows), lg (inner boxes), xl (cards), full (dots, pills)
+- `node tools/rhythm.mjs` checks, `--fix` moves stray values to the nearest step (the first run moved 215 values)
 
-## ชิ้นส่วนกลาง (styles.css, @layer components)
+## Shared pieces (styles.css, @layer components)
 
-- `loom-rail`, `loom-rail-item`, `loom-rail-badge`: แถบซ้าย ไอคอนบนคำ
-- `loom-panel`, `loom-panel-head`, `loom-panel-body`, `loom-group`, `loom-row` (32px), `loom-row-2` (สองบรรทัด), `loom-meta` (ข้อมูลรองชิดขวา), `loom-tree` (เส้นบอกชั้น), `loom-dot`
-- `loom-page`, `loom-card`, `loom-inset`, `loom-facts` (ป้าย 112px + ค่า), `loom-fact-label`, `loom-section-title`, `loom-hint`
-- `loom-chip` + `loom-tone-need | live | ok | quiet | bad` (ความหมายตาม docs/color.md)
+- `loom-rail`, `loom-rail-item`, `loom-rail-badge`: left rail, icon above the word
+- `loom-panel`, `loom-panel-head`, `loom-panel-body`, `loom-group`, `loom-row` (32px), `loom-row-2` (two lines), `loom-meta` (secondary info aligned right), `loom-tree` (lines showing the levels), `loom-dot`
+- `loom-page`, `loom-card`, `loom-inset`, `loom-facts` (112px label + value), `loom-fact-label`, `loom-section-title`, `loom-hint`
+- `loom-chip` + `loom-tone-need | live | ok | quiet | bad` (meanings as in docs/color.md)
 - `loom-tabs`, `loom-tab`
 
-## โครงหน้า
+## Page frame
 
-- แถบซ้าย 64px: Today, Tickets, Screens, Preview, Compare, Figma, Learn; ล่างสุด Share (ถ้ามีงานไม่แชร์) และ Machine ตัวเลขส้ม = รอคุณ, เทา = ข้อมูล
-- หัว: breadcrumb, ช่องค้นหากลาง (กด / ได้ทุกที่), ปุ่ม Claude
-- แผงของหน้าเอง 288px แทนคอลัมน์ list เดิม (ไม่ได้เพิ่ม): Tickets (ล่าสุด + กลุ่มตาม module, ตัวกรองเป็นชิปพร้อมตัวนับ, List/Board), Screens (ต้นไม้ตามส่วนของแอป, จุดสีชั้นเจ้าของ), Figma (หน้าใน Kit ไปถึง part)
-- ไม่มีแผง: Today, Preview, Compare, Learn, Machine
-- พื้นที่ทำงานที่ 1440 เปิดแชท: จากราว 150px เป็นราว 650px
+- Left rail 64px: Today, Tickets, Screens, Preview, Compare, Figma, Learn; at the bottom Share (if there is unshared work) and Machine. Orange number = waiting for you, grey = information
+- Header: breadcrumb, search field in the middle (press / from anywhere), Claude button
+- Each page's own panel is 288px and replaces the old list column (it is not an addition): Tickets (recent + grouped by module, filters as chips with counts, List/Board), Screens (tree by app area, coloured dot for the owner layer), Figma (pages in the Kit down to the part)
+- No panel: Today, Preview, Compare, Learn, Machine
+- Working area at 1440 with chat open: from about 150px to about 650px
 
-## หน้าที่เปลี่ยน
+## Pages that changed
 
-- Ticket: หัว + การ์ดข้อมูล (สถานะ, การตัดสินใจ, case ที่สร้าง + แถบ, version, ไอเดีย, Jira, เปลี่ยนล่าสุด) + tab Decisions / Versions / Ideas / Changes; การ์ดโน้ตขาวมีแถบส้มแทนพื้นเหลือง
-- Board: คอลัมน์ No version / Draft / Presented / Final พร้อมตัวนับ การ์ดมีกล่องข้อมูลด้านใน
-- Screen: การ์ดข้อมูล (ชั้นเจ้าของ, แก้ได้ไหม, เจ้าของ, มาจาก, case) + รายการ ticket แบบแถวเดียว
-- Figma part: การ์ดข้อมูล + ภาพ "ทำจากอะไร > ชิ้นนี้ > ใครใช้" บนพื้นจุดแบบ canvas
-- Compare: ปุ่ม Take this idea เป็นแบบเส้น ป้าย Changed สีม่วง (ปุ่มทึบจุดเดียวต่อหน้า)
+- Ticket: header + facts card (status, decisions, cases built + bar, version, ideas, Jira, latest change) + tabs Decisions / Versions / Ideas / Changes; note cards are white with an orange bar instead of a yellow background
+- Board: columns No version / Draft / Presented / Final with counts. Cards have an inner facts box
+- Screen: facts card (owner layer, editable or not, owner, comes from, cases) + list of tickets as single rows
+- Figma part: facts card + a "made from what > this piece > who uses it" picture on a dotted canvas-style background
+- Compare: the Take this idea button is outlined, the Changed label is purple (one filled button per page)
 
-## Micro-interaction และตัวถ่วง (วัด 2026-11-29)
+## Micro-interactions and drags (measured 2026-11-29)
 
-วัดด้วยสคริปต์ที่จับเวลาจากการกดจนหน้าจอเปลี่ยนครั้งแรก (tmp friction.mjs): คลิกทั่วไปตอบภายใน 80ms ไม่ถ่วง ตัวถ่วงจริงและที่แก้:
+Measured with a script that times from the press to the first screen change (tmp friction.mjs): ordinary clicks respond within 80ms, no drag. The real drags and their fixes:
 
-1. รอคำแรก 2 ถึง 6 วินาที ห้องว่างเปล่า: ตอนนี้มีแถบเทาที่มีแสงวิ่งตรงที่คำตอบจะมา + บอกว่ากำลังทำอะไร + นับวินาที เกิน 4 วินาทีบอกว่าห้องแรกช้าสุดเพราะเปิด session
-2. Copy และ Adjust ซ่อนจนกว่าจะชี้ (opacity 0): คำตอบล่าสุดโชว์ตลอด อันเก่าโชว์ตอนชี้
-3. ค้นหากดลูกศรไม่ได้: ↑ ↓ เลือก, Enter เปิด, Esc ออก, ชี้เมาส์ก็เลือก
-4. แชทเปิดปิดแบบโผล่: เลื่อนเข้า 220ms, ออก 160ms
-5. เปลี่ยน tab หรือ ticket แล้วเนื้อหาสลับทันที: จางเข้า 350ms
-6. การ์ดขออนุญาตมาเงียบๆ: มีวงแสงหนึ่งครั้งตอนมาถึง, ⌘↵ = Allow (ยกเว้นของที่ออกนอกเครื่อง ต้องคลิก)
-7. อ่านข้างบนระหว่างที่คำตอบไหล แล้วโดนดึงลงล่าง: ตามลงเฉพาะตอนอยู่ล่างสุด ถ้าเลื่อนขึ้นไป ขึ้นปุ่ม "New below"
+1. Waiting 2 to 6 seconds for the first word with an empty room: now there is a grey bar with a moving shine where the answer will appear + it says what it is doing + counts seconds. Past 4 seconds it says the first room is the slowest because it opens a session
+2. Copy and Adjust hidden until hover (opacity 0): the latest answer shows them all the time, older ones show them on hover
+3. Search could not be used with arrow keys: ↑ ↓ select, Enter opens, Esc leaves, mouse hover also selects
+4. Chat opened and closed by popping: slides in 220ms, out 160ms
+5. Switching tab or ticket swapped content instantly: fades in 350ms
+6. Permission cards arrived silently: one ring of light when they arrive, ⌘↵ = Allow (except things that leave the machine, which need a click)
+7. Reading above while the answer streams, then getting pulled down: follows down only when at the bottom. If you scrolled up, a "New below" button appears
 
-prefers-reduced-motion ปิด animation ทั้งหมด
+prefers-reduced-motion turns off all animation

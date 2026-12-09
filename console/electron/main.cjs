@@ -12,13 +12,29 @@ const { Worker } = require('node:worker_threads');
 const os = require('node:os');
 let mainWindow = null;
 
+// Opened from the Dock or Finder (Loom.app), a Mac app gets PATH=/usr/bin:/bin:/usr/sbin:/sbin, so node, npm,
+// claude and Homebrew git are not found. Take the PATH the person's own login shell builds, plus a floor.
+(function fullPath() {
+  if (process.platform !== 'darwin') return;
+  let fromShell = '';
+  try {
+    const sh = process.env.SHELL || os.userInfo().shell || '/bin/zsh';
+    fromShell = require('node:child_process').execFileSync(sh, ['-ilc', 'printf "%s" "$PATH"'], { encoding: 'utf8', timeout: 4000, stdio: ['ignore', 'pipe', 'ignore'] });
+  } catch { /* the floor below still applies */ }
+  const home = os.homedir();
+  const floor = [`${home}/.local/bin`, '/opt/homebrew/bin', '/opt/homebrew/sbin', '/usr/local/bin', '/usr/bin', '/bin', '/usr/sbin', '/sbin'];
+  process.env.PATH = [...new Set([...(process.env.PATH ?? '').split(':'), ...fromShell.split(':'), ...floor].filter(Boolean))].join(':');
+})();
+
 const DEV_URL = process.env.LOOM_DEV_URL; // set by `npm run app:dev`, points at ng serve
 const INDEX = path.join(__dirname, '..', 'dist', 'console', 'browser', 'index.html');
 
 // The only places the Preview may open, and the only places Loom may read ticket data from.
 // localhost:4310 is Loom's own idea server on this machine (electron/ideas.cjs): one dev server for every idea.
 const PROTOTYPE_ORIGINS = ['https://tanawitchsaentree.github.io/claim-management-prototype/', 'http://localhost:4200/', 'http://localhost:4310/'];
-const allowed = (url) => PROTOTYPE_ORIGINS.some((o) => String(url).startsWith(o));
+// Plus the prototype's dev server on whatever port it really runs (electron/proto-server.cjs).
+const protoOrigin = () => (protoServer?.state.status === 'up' && protoServer.state.url ? `${protoServer.state.url}/` : '');
+const allowed = (url) => [...PROTOTYPE_ORIGINS, protoOrigin()].filter(Boolean).some((o) => String(url).startsWith(o));
 // The real app (Commercial Claims on DEV or TEST) opens only in its own webview, with its own cookies,
 // and may only go to its own hosts and the company login. Nothing from it is saved by Loom.
 const REAL_URL = 'https://foundation.dev.cc.commercial.allianz/';
@@ -33,7 +49,7 @@ const realAllowed = (url) => {
 };
 const openOutside = (url) => {
   const u = String(url);
-  if (u.startsWith('https://') || u.startsWith('http://localhost:4200/')) shell.openExternal(u);
+  if (u.startsWith('https://') || u.startsWith('http://localhost:4200/') || (protoOrigin() && u.startsWith(protoOrigin()))) shell.openExternal(u);
 };
 
 function createWindow() {
@@ -202,7 +218,8 @@ ipcMain.handle('loom:doctor', async () => {
     exists(path.join(home, '.github_enterprise_pat')),
   ]);
   const sdk = (() => { try { require.resolve('@anthropic-ai/claude-agent-sdk'); return true; } catch { return false; } })();
-  const local = await fetch('http://localhost:4200/', { signal: AbortSignal.timeout(3000) }).then((r) => r.ok, () => false);
+  const localUrl = await protoServer.find(); // whatever port it really runs on, never assumed
+  const local = !!localUrl;
   return [
     { id: 'git', ok: !!gitV, detail: gitV ?? 'git does not run' },
     { id: 'node', ok: true, detail: `Node ${process.versions.node} inside Loom` },
@@ -212,7 +229,7 @@ ipcMain.handle('loom:doctor', async () => {
     { id: 'workspace', ok: !!data, detail: data ? `workspace data from ${data}` : 'No workspace data yet' },
     { id: 'shared', ok: !!ghPages, detail: ghPages ? `shared link deployed ${ghPages}` : 'No deploy branch found' },
     { id: 'token', ok: token, detail: token ? 'Company GitHub token file is there (not read)' : 'No company GitHub token file' },
-    { id: 'local', ok: local, warn: !local, detail: local ? 'Prototype runs on localhost:4200' : 'Prototype is not running on your machine (npm start)' },
+    { id: 'local', ok: local, warn: !local, detail: local ? `Prototype runs on ${localUrl.replace(/^https?:\/\//, '')}` : 'Prototype is not running on your machine (npm start)' },
   ];
 });
 
@@ -227,6 +244,41 @@ ipcMain.handle('loom:ideas-show', (_e, branch) => ideas().show(repoPath(), branc
 ipcMain.handle('loom:ideas-state', () => ({ ...ideas().state }));
 ipcMain.handle('loom:ideas-stop', () => { ideas().stop(); return true; });
 app.on('will-quit', () => ideaRunner?.stop());
+
+// Workspace: the prototype's own dev server, found or started (electron/proto-server.cjs).
+const { ProtoServer } = require('./proto-server.cjs');
+var protoServer = new ProtoServer((state) => {
+  if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('loom:proto', state);
+});
+ipcMain.handle('loom:proto-state', () => ({ ...protoServer.state }));
+ipcMain.handle('loom:proto-look', () => protoServer.look());
+ipcMain.handle('loom:proto-ensure', () => protoServer.ensure(repoPath()));
+ipcMain.handle('loom:proto-stop', () => { protoServer.stop(); return { ...protoServer.state }; });
+ipcMain.handle('loom:proto-data', () => ProtoServer.data(repoPath()));
+ipcMain.handle('loom:proto-open', (_e, url) => { openOutside(String(url)); return true; });
+app.on('will-quit', () => protoServer.stop());
+
+// Refresh: the latest tickets and PI plan into the workspace snapshot, and a ticket's Confluence docs (electron/refresh.cjs).
+const { Refresh } = require('./refresh.cjs');
+const refresh = new Refresh(app.getPath('userData'), (state) => {
+  if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('loom:refresh', state);
+});
+ipcMain.handle('loom:refresh-state', () => refresh.status(repoPath()));
+ipcMain.handle('loom:refresh-run', (_e, key) => refresh.run(repoPath(), { key: key ? String(key).toUpperCase() : '' }));
+ipcMain.handle('loom:refresh-auto', () => refresh.autoRun(repoPath()) ?? refresh.status(repoPath()));
+ipcMain.handle('loom:docs-list', (_e, key) => refresh.listDocs(repoPath(), String(key)));
+ipcMain.handle('loom:docs-refresh', (_e, key) => refresh.refreshDocs(repoPath(), String(key)));
+ipcMain.handle('loom:docs-open', async (_e, id) => { const url = await refresh.opened(String(id)); if (url) openOutside(url); return !!url; });
+app.on('will-quit', () => refresh.stop());
+
+// Versions and ideas through proto:version (electron/versions.cjs). Publishing and deploying are not here.
+const { Versions } = require('./versions.cjs');
+const versions = new Versions();
+ipcMain.handle('loom:version-freeze', (_e, a) => versions.freeze(repoPath(), a ?? {}));
+ipcMain.handle('loom:idea-propose', (_e, a) => versions.propose(repoPath(), a ?? {}));
+ipcMain.handle('loom:idea-preview', (_e, id) => versions.mergePreview(repoPath(), String(id)));
+ipcMain.handle('loom:idea-merge', (_e, a) => versions.merge(repoPath(), a ?? {}));
+ipcMain.handle('loom:idea-reject', (_e, a) => versions.reject(repoPath(), a ?? {}));
 // The UX doc of a ticket (docs/ux/<key>.md): its Journey is the ticket's user flow. Read only.
 ipcMain.handle('loom:ux-doc', async (_e, key) => {
   const k = String(key ?? '').toLowerCase();
@@ -307,6 +359,17 @@ ipcMain.handle('loom:agent-answer', (_e, reqId, decision) => agents.answer(Strin
 ipcMain.handle('loom:agent-models', () => agents.models().then((list) => ({ list }), (err) => ({ list: [], error: String(err?.message ?? err) })));
 ipcMain.handle('loom:agent-adjust', (_e, roomId, adjId, payload) => { void agents.adjust(String(roomId), String(adjId), payload ?? {}); return true; });
 ipcMain.handle('loom:agent-review', (_e, roomId, reviewId, payload) => { void agents.review(String(roomId), String(reviewId), payload ?? {}); return true; });
+
+// User flow v2 (electron/flow-analysis.cjs, docs/user-flow-v2.md): the map of the work and one analysis per ticket.
+const flowMod = require('./flow-analysis.cjs');
+const flowJobs = new flowMod.FlowAnalysis(agents, (event) => { if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('loom:flow', event); });
+const flowKey = (k) => { const s = String(k ?? '').toUpperCase(); return /^[A-Z]+-\d+$/.test(s) ? s : null; };
+ipcMain.handle('loom:flow-status', (_e, key) => (flowKey(key) ? flowMod.status(repoPath(), flowKey(key)) : null));
+ipcMain.handle('loom:flow-all', () => ({ domain: flowMod.status(repoPath(), 'X-0').domain, analyses: repoPath() ? flowMod.all(repoPath()) : {} }));
+ipcMain.handle('loom:flow-domain', () => (flowJobs.running ? { ok: false, message: 'Another analysis is running.' } : repoPath() ? flowJobs.buildDomain(repoPath()) : { ok: false, message: 'No prototype folder picked yet.' }));
+ipcMain.handle('loom:flow-analyse', (_e, key) => (flowJobs.running ? { ok: false, message: 'Another analysis is running.' } : flowKey(key) && repoPath() ? flowJobs.analyse(repoPath(), flowKey(key)) : { ok: false, message: 'No prototype folder picked yet.' }));
+ipcMain.handle('loom:flow-stop', () => { flowJobs.stop(); return true; });
+ipcMain.handle('loom:flow-overrides', (_e, key, overrides) => (flowKey(key) && repoPath() ? flowMod.saveOverrides(repoPath(), flowKey(key), overrides) : false));
 ipcMain.handle('loom:agent-adjust-stop', (_e, adjId) => agents.stopAdjust(String(adjId)));
 ipcMain.handle('loom:agent-undo', (_e, undoId) => agents.undo(String(undoId)));
 ipcMain.handle('loom:agent-stop', (_e, roomId) => agents.stop(String(roomId)));

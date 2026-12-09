@@ -1,0 +1,10 @@
+// Global stylesheet entry. Order matters: a theme layer must come after
+// _tokens.scss so its re-mapping wins at equal specificity.
+// Which file owns what, and how to debug "X doesn't follow the theme":
+// .claude/THEMING.md
+@use 'styles/tokens';
+@use 'styles/status-tokens';
+@use 'styles/themes/ndbx';
+@use 'styles/themes/a1';
+@use 'styles/globals';
+@use 'styles/overlays';

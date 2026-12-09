@@ -33,7 +33,12 @@ p.on('pageerror', (e) => problems.push(`pageerror: ${String(e).slice(0, 200)}`))
 p.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource|net::ERR/.test(m.text())) problems.push(`console: ${m.text().slice(0, 200)}`); });
 await p.waitForSelector('loom-root main');
 await p.setViewportSize({ width: 1600, height: 1000 }).catch(() => {});
-const panelOpen = async (open) => { const is = await p.locator('loom-chat-panel').count() > 0; if (is !== open) await p.locator('header button', { hasText: 'Claude' }).click(); };
+// The panel can stay in the page while it slides away, so ask whether it is on screen, then let it settle.
+const panelOpen = async (open) => {
+  const is = await p.locator('loom-chat-panel').first().isVisible().catch(() => false);
+  if (is !== open) await p.locator('header button', { hasText: 'Claude' }).click();
+  await p.waitForTimeout(500);
+};
 
 if (only !== 'room') {
   await p.locator('nav.loom-side a', { hasText: 'Figma' }).click();
@@ -74,7 +79,8 @@ if (only !== 'figma') {
   await p.locator('nav.loom-side a', { hasText: 'Today' }).click();
   await panelOpen(true);
   await p.waitForSelector('loom-chat-panel');
-  await p.locator('loom-chat-panel button', { hasText: 'New conversation' }).first().click();
+  // The header's new-room button (icon with a label) is there whether a room is open or not.
+  await p.locator('loom-chat-panel').getByRole('button', { name: 'New conversation' }).first().click();
   const box = p.locator('loom-chat-panel textarea');
   const commands = () => ledger().filter((r) => r.kind !== 'brief' && r.kind !== 'figma-build');
   const say = async (text) => {

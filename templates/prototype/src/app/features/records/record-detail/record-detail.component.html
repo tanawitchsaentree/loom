@@ -1,0 +1,52 @@
+@if (record(); as r) {
+  <app-page-header [title]="r.title" [eyebrow]="r.reference" [showBack]="true" backLabel="Records" (back)="back()">
+    <button
+      actions
+      nxButton="primary small"
+      type="button"
+      (click)="edit()"
+      [disabled]="!canEdit()"
+      [attr.title]="canEdit() ? null : 'Your role can only read records'"
+    >
+      Edit
+    </button>
+  </app-page-header>
+
+  <div class="rd-cards">
+    <section class="rd-card" aria-labelledby="rd-details">
+      <h2 class="rd-card__title" id="rd-details">Details</h2>
+      <dl class="rd-fields">
+        <div class="rd-field">
+          <dt>Status</dt>
+          <dd><app-status-chip [label]="status[r.status].label" [tone]="status[r.status].tone" /></dd>
+        </div>
+        <div class="rd-field">
+          <dt>Team</dt>
+          <dd>{{ r.team }}</dd>
+        </div>
+        <div class="rd-field">
+          <dt>Created</dt>
+          <dd>{{ r.createdOn | appDate }}</dd>
+        </div>
+        <div class="rd-field">
+          <dt>Amount</dt>
+          <dd class="rd-num">{{ r.amount | number: '1.2-2' }} {{ r.currency }}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="rd-card" aria-labelledby="rd-notes">
+      <h2 class="rd-card__title" id="rd-notes">Notes</h2>
+      @if (r.notes) {
+        <p class="rd-notes">{{ r.notes }}</p>
+      } @else {
+        <app-empty-state message="No notes yet." />
+      }
+    </section>
+  </div>
+} @else {
+  <app-empty-state message="This record does not exist." hint="It may have been removed by a ticket scenario.">
+    <!-- audit-exempt: full-size CTA inside an empty state -->
+    <button action nxButton="secondary" type="button" (click)="back()">Back to records</button>
+  </app-empty-state>
+}

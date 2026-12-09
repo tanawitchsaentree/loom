@@ -74,6 +74,9 @@ export class ChatPanel {
   protected readonly roomId = signal<string | null>(null);
   protected readonly room = computed(() => this.agent.rooms().find((r) => r.id === this.roomId()) ?? null);
   protected readonly draft = signal('');
+  /** A task's instructions waiting in front of the designer's next message, per room (Paste feedback). */
+  private readonly prefixes = new Map<string, string>();
+  protected readonly hasPrefix = signal(false);
   protected readonly shots = signal<string[]>([]);
   protected readonly openSteps = signal<Set<number>>(new Set());
   protected readonly picks = signal<Record<string, string>>({});
@@ -108,7 +111,9 @@ export class ChatPanel {
         this.tab.set('rooms');
         this.roomId.set(r.id);
         this.store.chatContext.set(null);
-        if (c.send && !['starting', 'working', 'waiting'].includes(r.state)) void this.agent.send(r.id, c.send);
+        if (c.draft !== undefined) this.draft.set(c.draft);
+        if (c.send && !['starting', 'working', 'waiting'].includes(r.state)) void this.agent.send(r.id, c.send, [], undefined, c.task);
+        else if (c.task) { this.prefixes.set(r.id, c.task); this.hasPrefix.set(true); }
         setTimeout(() => this.box()?.nativeElement.focus(), 50);
       });
     });
@@ -163,10 +168,12 @@ export class ChatPanel {
     const r = this.room();
     if (!r || !this.canSend()) return;
     const text = this.draft().trim() || 'Look at the screenshot.';
+    const task = this.prefixes.get(r.id);
+    if (task) { this.prefixes.delete(r.id); this.hasPrefix.set(false); }
     const shots = this.shots();
     this.draft.set('');
     this.shots.set([]);
-    await this.agent.send(r.id, text, shots);
+    await this.agent.send(r.id, text, shots, undefined, task);
   }
   protected key(e: KeyboardEvent): void {
     // Cmd+Enter answers a waiting change with Allow. Never for what leaves the machine: that needs a click.

@@ -1,0 +1,64 @@
+<div class="db" [class.db--open]="open()" role="region" aria-label="DEV tools">
+  <div class="db-bar">
+    <button nxPlainButton type="button" class="db-toggle" (click)="toggle()" [attr.aria-expanded]="open()">
+      <nx-icon [name]="open() ? 'chevron-up' : 'chevron-down'" size="s"></nx-icon>
+      DEV
+    </button>
+    <span class="db-hint">Prototype tools. Not part of the product.</span>
+  </div>
+
+  @if (open()) {
+    <div class="db-panel">
+      <nx-formfield label="Ticket" class="db-field">
+        <nx-dropdown
+          [value]="tickets.current()?.ticketId"
+          (selectionChange)="pickTicket($event.value)"
+          placeholder="No tickets yet"
+          [disabled]="!tickets.index().length"
+        >
+          @for (t of tickets.index(); track t.ticketId) {
+            <nx-dropdown-item [value]="t.ticketId">{{ t.ticketId }} · {{ t.title }}</nx-dropdown-item>
+          }
+        </nx-dropdown>
+      </nx-formfield>
+
+      <nx-formfield label="View as" class="db-field">
+        <nx-dropdown [value]="persona().id" (selectionChange)="setPersona($event.value)">
+          @for (p of personas; track p.id) {
+            <nx-dropdown-item [value]="p.id">{{ p.label }}</nx-dropdown-item>
+          }
+        </nx-dropdown>
+      </nx-formfield>
+
+      <nx-formfield label="Theme" class="db-field">
+        <nx-dropdown [value]="theme()" (selectionChange)="setTheme($event.value)">
+          @for (t of themes; track t.value) {
+            <nx-dropdown-item [value]="t.value">{{ t.label }}</nx-dropdown-item>
+          }
+        </nx-dropdown>
+      </nx-formfield>
+
+      <button nxButton="secondary small" type="button" class="db-reset" (click)="reset()">Reset data</button>
+    </div>
+
+    @if (tickets.current(); as t) {
+      <ul class="db-acs">
+        @for (ac of t.acceptanceCriteria; track ac.id) {
+          <li class="db-ac">
+            <span class="db-ac__id">{{ ac.id }}</span>
+            <span class="db-ac__text">{{ ac.statement }}</span>
+            <button
+              nxButton="primary small"
+              type="button"
+              (click)="apply(ac)"
+              [disabled]="ac.buildStatus !== 'done'"
+              [attr.title]="ac.buildStatus === 'done' ? null : 'Not built yet (' + ac.buildStatus + ')'"
+            >
+              Apply
+            </button>
+          </li>
+        }
+      </ul>
+    }
+  }
+</div>

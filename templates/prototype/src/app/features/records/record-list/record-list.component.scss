@@ -1,0 +1,40 @@
+.rl-toolbar {
+  display: flex;
+  margin-bottom: var(--space-base);
+}
+
+.rl-search {
+  width: 360px;
+}
+
+.rl-table-card {
+  background: var(--ui-01);
+  border: 1px solid var(--ui-03);
+  border-radius: var(--radius-s);
+  overflow: hidden;
+}
+
+.rl-table {
+  width: 100%;
+}
+
+.rl-row {
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--app-overlay-hover);
+  }
+}
+
+.rl-ref {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.rl-title {
+  max-width: 420px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

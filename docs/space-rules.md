@@ -1,21 +1,21 @@
-# หลักแบ่งพื้นที่ของ Loom (2026-11-26)
+# Loom's rules for dividing space (2026-11-26)
 
-ที่มา: ผู้ใช้ส่งภาพหน้า Preview ที่ prototype ถูกย่อจนอ่านไม่ออก เพราะทุกอย่างกางพร้อมกัน (เมนู Loom, แถบ case สองบรรทัด + ข้อความ AC, DEV banner ของ prototype, แผง Why you're here, แผง Claude) "ไม่ใช่กางออกมาหมดก็มองไม่เห็นอะไรเลย"
+Origin: the user sent a picture of the Preview page where the prototype was shrunk until it could not be read, because everything was open at once (Loom menu, a two-line case bar + AC text, the prototype's DEV banner, the Why you're here panel, the Claude panel). "ไม่ใช่กางออกมาหมดก็มองไม่เห็นอะไรเลย" [Not opening everything at once so you can't see anything at all]
 
-## หน้าแบ่งเป็นสามแบบ ตามว่าอะไรเป็นพระเอก
+## Pages come in three kinds, by what the star is
 
-1. **เนื้อหาเป็นพระเอก** (Preview, Compare): ของที่ดูต้องได้พื้นที่ก่อน
-   - เมนูซ้ายพับเป็นไอคอนเองเมื่อเข้า และกางกลับเป็นแบบเดิมเมื่อออก (ถ้าผู้ใช้กางเองระหว่างนั้น ก็ปล่อยตามนั้น)
-   - เครื่องมือของหน้าเหลือบรรทัดเดียว ตัวเลือกอยู่หลังปุ่มเดียว
-   - แผงเสริม (Claude, Owners) ลอยทับจากขวา ไม่บีบเนื้อหา
-   - มีโหมดเต็มจอ: ซ่อน Loom ทั้งหมด เหลือแถบลอยเล็ก Esc ออก
-2. **รายการกับรายละเอียด** (Tickets, Screens): แบ่งสองช่องลากปรับได้ แผง Claude ต่อข้างเมื่อจอกว้างตั้งแต่ 1500 px ถ้าแคบกว่าลอยทับ
-3. **หน้าอ่าน** (Today, Check machine): คอลัมน์กลาง แผง Claude ต่อข้างได้เสมอ
+1. **Content is the star** (Preview, Compare): the thing being viewed gets space first.
+   - The left menu collapses to icons on its own on entry, and opens back to how it was on exit (if the user opens it in the meantime, leave it that way).
+   - The page's tools fit on one line, with options behind a single button.
+   - Side panels (Claude, Owners) float over from the right and do not squeeze the content.
+   - There is a full-screen mode: hide all of Loom, leave a small floating bar, Esc to leave.
+2. **List and detail** (Tickets, Screens): two panes with a draggable divider. The Claude panel docks at the side when the screen is at least 1500 px wide; narrower than that, it floats over.
+3. **Reading pages** (Today, Check machine): a centre column. The Claude panel can always dock at the side.
 
-## กติกาที่ใช้ทุกหน้า
+## Rules for every page
 
-- เห็นพร้อมกันได้มากสุด: เมนู + สองช่อง ช่องที่สามต้องลอยทับ
-- แผงเสริมเปิดทีละอัน: เปิด Claude แล้วรายการ Owners ปิด และกลับกัน (กรอบ Owners บนจอยังอยู่)
-- ของที่ดูแสดงขนาดจริง 1:1 ไม่ย่อเอง ค่าเริ่มต้น "Fill" = กว้างเท่าพื้นที่ที่มี ขนาดตายตัวที่ใหญ่กว่าพื้นที่ให้เลื่อน ย่อเฉพาะเมื่อสั่ง Fit และบอกเปอร์เซ็นต์
-- ของที่ซ้ำกับ Loom ในตัว prototype (DEV banner, แผง Why you're here) ซ่อนไว้ก่อน เปิดได้ด้วยสวิตช์ "Prototype tools" ไม่แก้โค้ด prototype (ฉีด CSS เข้า webview เท่านั้น)
-- ข้อความยาว (AC) ไม่วางถาวร อยู่ใน popover ของปุ่ม case
+- The most visible at once: menu + two panes. A third pane must float over.
+- Side panels open one at a time: opening Claude closes the Owners list, and the other way round (the Owners frames on the screen stay).
+- The thing being viewed shows at real size 1:1 and never shrinks on its own. The default "Fill" = as wide as the space available. A fixed size larger than the space scrolls. It shrinks only when Fit is chosen, and shows the percentage.
+- Things in the prototype that duplicate Loom (DEV banner, Why you're here panel) are hidden by default and can be shown with the "Prototype tools" switch. The prototype code is not changed (CSS is only injected into the webview).
+- Long text (AC) is never placed permanently. It lives in the popover of the case button.

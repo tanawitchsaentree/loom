@@ -1,214 +1,214 @@
-# ทำให้ Figma ถูกที่สุด และให้การอ่าน context ซ้ำลดลงมาก โดยผู้ใช้ไม่ต้องเริ่มห้องใหม่เอง (แผน 2026-12-09)
+# Make Figma work as cheap as possible, and cut repeated context reading by a lot, without the user having to start a new room (plan 2026-12-09)
 
-คำสั่ง: "ทำไงให้การทำ figma ถูกที่สุด แล้วก็อ่าน context ซ้ำลดลงมหาศาล แบบไม่ต้องคอยให้ user มาเริ่มใหม่"
+Instruction: "ทำไงให้การทำ figma ถูกที่สุด แล้วก็อ่าน context ซ้ำลดลงมหาศาล แบบไม่ต้องคอยให้ user มาเริ่มใหม่" (How do we make Figma work as cheap as possible, and cut repeated context reading massively, without the user having to keep starting over?)
 
-## 1. เงินหายไปตรงไหนจริงๆ (วัดจาก session Claim overview วันนี้, 32de2cde)
+## 1. Where the money really goes (measured from today's Claim overview session, 32de2cde)
 
-งานเดียว: "สร้างหน้า claim overview ใน figma ขอเหมือน prototype เป๊ะ" รันบน Sonnet 5.5
+One job: "สร้างหน้า claim overview ใน figma ขอเหมือน prototype เป๊ะ" (Build the claim overview page in Figma, exactly like the prototype), run on Sonnet 5.5.
 
-| ตัววัด | ค่า |
+| Measure | Value |
 |---|---|
-| จำนวนตา (model request) | 118 |
-| context ตาแรก | 43,065 token (ยังไม่ได้ทำอะไรเลย) |
-| context ตาสุดท้าย | 355,607 token |
-| อ่าน context ซ้ำรวม (cache read) | 22.1 ล้าน token |
-| เขียน cache รวม | 0.51 ล้าน token |
-| output รวม | 0.2 ล้าน token |
-| ราคาโดยประมาณ (ราคาบริษัท) | ประมาณ $6.8: อ่านซ้ำ 40%, output 36%, เขียน cache 23% |
+| Number of turns (model requests) | 118 |
+| Context on the first turn | 43,065 tokens (before doing anything) |
+| Context on the last turn | 355,607 tokens |
+| Total repeated context reading (cache read) | 22.1 million tokens |
+| Total cache writes | 0.51 million tokens |
+| Total output | 0.2 million tokens |
+| Estimated price (company price) | About $6.8: repeated reading 40%, output 36%, cache writes 23% |
 
-ของที่ไหลผ่าน context (ตัวอักษร):
-- `use_figma`: ส่งเข้า 100k (Claude พิมพ์สคริปต์ทั้งก้อนเป็น output) รับกลับ 229k
-- `Read`: 122k ส่วนใหญ่คืออ่าน `/tmp/fit-body.js` แค่เพื่อจะพิมพ์ซ้ำลง `use_figma`
+What flowed through the context (characters):
+- `use_figma`: 100k sent in (Claude typed the whole script as output), 229k back
+- `Read`: 122k, mostly reading `/tmp/fit-body.js` only to type it again into `use_figma`
 - `Write` 73k, `Bash` 67k/87k, MCP resource 41k, `search_design_system` 36k
 
-ข้อสรุป 4 ข้อ:
-1. **สคริปต์วิ่งผ่าน Claude สองรอบ** อ่านเข้า (input) แล้วพิมพ์ออก (output แพงสุด) แล้วค้างใน context ทุกตาที่เหลือ ทั้งที่ Claude ไม่ได้ต้องคิดอะไรกับมันเลย
-2. **ตาเยอะเพราะงานเป็นกลไก** วัด, สร้าง, รัน, อ่านกลับ, เทียบ เป็นสคริปต์ที่มีอยู่แล้ว แต่ Claude ทำทีละขั้นด้วยมือ
-3. **context โตไม่หยุด** จาก 43k เป็น 355k ราคาต่อตาจึงแพงขึ้นเรื่อยๆ โมเดล 1M context ไม่บีบอัดเองจนกว่าจะใหญ่มาก
-4. **ฐานตั้งต้น 43k ก่อนทำอะไร** system prompt, CLAUDE.md, memory, รายชื่อ skill ทั้งเครื่อง (รวม skill เรื่องสมัครงาน, Cloudflare) และ schema ของเครื่องมือ ทุกตาจ่ายซ้ำ
+4 conclusions:
+1. **The script passes through Claude twice.** It is read in (input), then typed out (output, the most expensive), then stays in the context for every remaining turn, even though Claude does not need to think about it at all.
+2. **Many turns because the work is mechanical.** Measure, build, run, read back, compare are scripts that already exist, but Claude does them one step at a time by hand.
+3. **Context keeps growing.** From 43k to 355k, so each turn costs more and more. A 1M context model does not compact by itself until it is very large.
+4. **A 43k base before doing anything.** System prompt, CLAUDE.md, memory, the list of every skill on the machine (including job application and Cloudflare skills) and tool schemas. Every turn pays for it again.
 
-ภาพรวม 30 วัน: $3,362, อ่าน context ซ้ำ 64%, งาน Figma $247 ส่วนใหญ่เป็น session ยาวบน Opus ที่ context หลายแสน token
+30-day picture: $3,362, repeated context reading 64%, Figma work $247, mostly long sessions on Opus with contexts of several hundred thousand tokens.
 
-## 2. หลัก 5 ข้อ
+## 2. 5 principles
 
-1. **งานกลไกไม่ต้องใช้ Claude** สิ่งที่สคริปต์ทำได้ Loom ทำเองใน main process ราคา $0
-2. **ของใหญ่ไม่เข้า context** สคริปต์, node tree, screenshot, log ไหลระหว่าง Loom กับ Figma โดยตรง Claude เห็นแค่สรุปสั้นๆ
-3. **context มีเพดาน** ไม่ว่าห้องจะคุยนานแค่ไหน ราคาต่อตาต้องคงที่ ไม่ใช่โตตามเวลา
-4. **งานถูกใช้โมเดลถูก** Haiku 5.5 ถูกกว่า Sonnet 5.5 ประมาณ 20 เท่า (in $0.1 / out $0.5 ต่อล้าน) ใช้กับงานที่เป็นการทำตามขั้น
-5. **ผู้ใช้เห็นห้องเดียวต่อเนื่อง** การตัด session, สรุป, ส่งต่อ ทำเบื้องหลังทั้งหมด ไม่มีปุ่ม "เริ่มใหม่"
+1. **Mechanical work does not need Claude.** What a script can do, Loom does itself in the main process, at $0.
+2. **Big things do not go into the context.** Scripts, node trees, screenshots and logs flow directly between Loom and Figma. Claude only sees a short summary.
+3. **The context has a ceiling.** However long a room talks, the price per turn must stay flat, not grow over time.
+4. **Cheap work uses a cheap model.** Haiku 5.5 is about 20 times cheaper than Sonnet 5.5 (in $0.1 / out $0.5 per million). Use it for step-by-step work.
+5. **The user sees one continuous room.** Cutting sessions, summarising and handing over all happen in the background. There is no "start over" button.
 
-## 3. Flow A: งาน Figma ที่ Loom รู้จัก (หน้าจอหรือ component ที่มีใน specs.json)
+## 3. Flow A: Figma work Loom already knows (a screen or component in specs.json)
 
-### A0. รู้ว่าเป็นงานแบบไหน (ไม่ใช้ Claude)
-คำสั่งที่มีชื่อหน้าจอ/component ที่อยู่ใน `scripts/figma-doc/specs.json` และคำว่า Figma, Kit, สร้าง, อัปเดต, ให้ตรง ถูกจับเป็น **Figma job** ด้วยการเทียบข้อความ ถ้าไม่ชัดใช้ Haiku จัดประเภทครั้งเดียว (ข้อความสั้น ราคาต่ำกว่า $0.001)
-ปุ่มตรงๆ ก็มี: หน้า Figma ของ Loom ทุกหน้าจอมีปุ่ม "Match the prototype"
+### A0. Know what kind of job it is (no Claude)
+An instruction with a screen/component name that is in `scripts/figma-doc/specs.json` and the words Figma, Kit, สร้าง (build), อัปเดต (update), ให้ตรง (make it match) is caught as a **Figma job** by text matching. If unclear, Haiku classifies it once (short message, under $0.001).
+There is also a direct button: every screen on Loom's Figma page has a "Match the prototype" button.
 
-### A1. การ์ดเดียว
-"Update Claim overview in the Claims Kit to match the prototype · usually $0.00, up to $0.30 if a fix is needed" กด Go ครั้งเดียว (หรือพิมพ์ เอาเลย)
+### A1. One card
+"Update Claim overview in the Claims Kit to match the prototype · usually $0.00, up to $0.30 if a fix is needed". Press Go once (or type เอาเลย (go ahead)).
 
-### A2. Loom ทำเองทั้งหมด ไม่มี token
-แสดงทีละขั้นในห้อง เป็นแถวกิจกรรมเหมือนตอน Claude ทำ:
-1. prototype ในเครื่องเปิดอยู่ไหม ถ้าไม่ เปิดและเก็บไว้อุ่น (ใช้ server เดียวกับ Ideas ที่ 4310 หรือของ repo เอง)
-2. `npm run figma:measure` วัดหน้าจริง
-3. `fit-run.mjs` สร้างสคริปต์จากตัวเลขที่วัด
-4. **Loom ส่งสคริปต์เข้า Figma เอง** ผ่าน Figma executor (ข้อ 5) ไม่ผ่าน Claude
-5. อ่านหน้า Figma กลับ (`measure-frame.js`) แล้ว `figma:verify` เทียบ
-6. ตีตรา (stamp) และ `audit:figma-fit`
+### A2. Loom does it all itself, no tokens
+Shown step by step in the room, as activity rows like when Claude works:
+1. Is the local prototype open? If not, open it and keep it warm (uses the same server as Ideas on 4310, or the repo's own).
+2. `npm run figma:measure` measures the real page.
+3. `fit-run.mjs` builds the script from the measured numbers.
+4. **Loom sends the script into Figma itself** through the Figma executor (section 5), not through Claude.
+5. Read the Figma page back (`measure-frame.js`), then `figma:verify` compares.
+6. Stamp and `audit:figma-fit`.
 
-### A3. ผ่าน: จบ
-การ์ดผล: ภาพหน้าจอ Figma (Loom ถ่ายเอง ไม่ส่งให้ Claude ดู), ลิงก์เปิดใน Figma, "3 mismatches left, at the baseline", ราคา $0.00 (Loom only)
+### A3. Pass: done
+Result card: a Figma screenshot (Loom takes it itself and does not send it to Claude), a link to open in Figma, "3 mismatches left, at the baseline", price $0.00 (Loom only).
 
-### A4. ไม่ผ่าน: ส่งให้ช่างซ่อมที่ตัวเล็ก
-Loom เริ่ม session ใหม่สำหรับซ่อมเท่านั้น:
-- **โมเดล:** Haiku 5.5 ก่อน ถ้า 2 รอบไม่ลด ขยับเป็น Sonnet 5.5 (บอกในห้อง)
-- **context ตั้งต้นประมาณ 6k ไม่ใช่ 43k:** system prompt สั้นของ Loom, ไม่โหลด skill ของผู้ใช้, ไม่โหลด MCP ภายนอก, มีแค่ Read/Edit กับเครื่องมือของ Loom 3 ตัว
-- **สิ่งที่ส่งให้:** รายการ mismatch แบบโครงสร้าง (10 อันดับแรก: node, property, ค่าที่ควรเป็น, ค่าที่เป็น) และชื่อไฟล์ generator ที่เกี่ยว
-- **เครื่องมือของ Loom (in-process MCP ผ่าน `createSdkMcpServer`):**
-  - `figma_run(script, target)`: Loom อ่านไฟล์สคริปต์จากดิสก์แล้วรันใน Figma คืนผลเป็นบรรทัดเดียว ("ok, 12 nodes changed" หรือ error ที่ตัดแล้ว)
-  - `figma_verify(target)`: วัดแล้วเทียบ คืนจำนวนกับ mismatch ที่เหลือ 10 อันดับ
-  - `figma_inspect(nodeId, props)`: อ่านเฉพาะ property ที่ขอ ไม่ใช่ทั้ง tree
-- **กติกา:** แก้ generator แล้ว run และ verify ซ้ำ ไม่เกิน 4 รอบ, หยุดเมื่อถึง baseline, เพดาน $0.50
-- **ที่ซ่อมไม่ได้** (ต้องเพิ่ม component ใน Kit, เรื่องที่ต้องตัดสินใจ) กลายเป็นรายการ "Needs the Kit owner" ไม่ไล่ต่อ
+### A4. Fail: hand to a small fixer
+Loom starts a new session for fixing only:
+- **Model:** Haiku 5.5 first. If 2 rounds do not reduce the count, step up to Sonnet 5.5 (said in the room).
+- **Starting context about 6k, not 43k:** Loom's short system prompt, no user skills loaded, no outside MCP loaded, only Read/Edit and 3 Loom tools.
+- **What it gets:** a structured mismatch list (top 10: node, property, expected value, actual value) and the names of the related generator files.
+- **Loom's tools (in-process MCP through `createSdkMcpServer`):**
+  - `figma_run(script, target)`: Loom reads the script file from disk and runs it in Figma, returns one line ("ok, 12 nodes changed" or a trimmed error)
+  - `figma_verify(target)`: measures and compares, returns the count and the top 10 remaining mismatches
+  - `figma_inspect(nodeId, props)`: reads only the requested properties, not the whole tree
+- **Rules:** fix the generator, then run and verify again, at most 4 rounds, stop at the baseline, ceiling $0.50.
+- **What cannot be fixed** (a component must be added to the Kit, something needs a decision) becomes a "Needs the Kit owner" list, not chased further.
 
-### A5. ประมาณราคา (จากตัวเลขในข้อ 1)
-- ผ่านในรอบเดียว: $0
-- ต้องซ่อม (Haiku, 15 ตา, context ประมาณ 15k): ไม่ถึง $0.01
-- ต้องซ่อม (Sonnet, 15 ตา, context ประมาณ 20k): ประมาณ $0.3
-- เทียบกับวันนี้ $6.8 คือถูกลง 20 ถึงหลายร้อยเท่า และเร็วขึ้นเพราะไม่มี 118 ตา
+### A5. Price estimate (from the numbers in section 1)
+- Passes in one round: $0
+- Needs a fix (Haiku, 15 turns, context about 15k): under $0.01
+- Needs a fix (Sonnet, 15 turns, context about 20k): about $0.3
+- Compared with today's $6.8, that is 20 to several hundred times cheaper, and faster because there are no 118 turns.
 
-## 4. Flow B: งาน Figma ที่ยังไม่มีสูตร (หน้าจอใหม่, ไอเดีย, concept)
+## 4. Flow B: Figma work with no recipe yet (new screen, idea, concept)
 
-1. **Scout (Haiku, อ่านอย่างเดียว):** หา route ของ prototype, หน้าจอที่ใกล้ที่สุดใน specs.json, component ใน Kit คืนสรุปไม่เกิน 300 คำ
-2. **Planner (Sonnet, context เล็ก):** เขียน spec ใหม่ลง `specs.json` (screens[]) จากสรุปของ scout และผลวัด ไม่ใช่วาดใน Figma เอง
-3. **ต่อด้วย Flow A** spec ใหม่ถูกวาดด้วย pipeline เดียวกัน
-4. ผลคือหน้าจอใหม่กลายเป็นงานที่ Loom รู้จัก รอบต่อไปราคาเป็น $0
+1. **Scout (Haiku, read only):** finds the prototype route, the closest screen in specs.json, and the components in the Kit. Returns a summary of at most 300 words.
+2. **Planner (Sonnet, small context):** writes a new spec into `specs.json` (screens[]) from the scout's summary and the measurements. It does not draw in Figma itself.
+3. **Continue with Flow A.** The new spec is drawn by the same pipeline.
+4. The result is that the new screen becomes a job Loom knows, and the next round costs $0.
 
-กฎ: Claude ไม่เขียนสคริปต์ Plugin API ยาวๆ ด้วยมือ ถ้าจำเป็นต้องเขียน ให้เขียนลงไฟล์ใน `scripts/figma-doc/` แล้วรันผ่าน `figma_run` ไม่พิมพ์ลง `use_figma`
+Rule: Claude does not write long Plugin API scripts by hand. If one must be written, write it to a file in `scripts/figma-doc/` and run it through `figma_run`, never type it into `use_figma`.
 
-## 5. Figma executor: Loom คุยกับ Figma เอง
+## 5. Figma executor: Loom talks to Figma itself
 
-ตอนนี้ทางเดียวที่สคริปต์ไปถึง Figma คือ Claude พิมพ์ลง `use_figma` นั่นคือต้นเหตุข้อ 1.1
+Right now the only way a script reaches Figma is Claude typing it into `use_figma`. That is the cause of point 1.1.
 
-- **ทางที่เลือก:** figma-console MCP ที่ติดตั้งอยู่แล้ว (user scope ใน `~/.claude.json`) ใช้ Desktop Bridge plugin ใน Figma desktop คุยผ่าน WebSocket ในเครื่อง ไม่ต้อง OAuth Loom main process เปิดเป็น MCP client ของตัวเอง (stdio) แล้วเรียก `figma_execute` ด้วยโค้ดจากไฟล์
-- **ทางสำรอง:** ถ้า bridge ไม่ได้เปิด ใช้ Claude เป็นท่อแต่บังคับให้เรียก `use_figma` ด้วยโค้ดที่ Loom ใส่ให้ผ่าน hook `PreToolUse` (`updatedInput`): Claude ส่งแค่ `{"script":"fit-run","target":"Claim overview"}` แล้ว Loom แทนด้วยโค้ดเต็มก่อนส่งจริง output ของ Claude จึงสั้น ส่วนผลที่กลับมาตัดด้วย `PostToolUse` (`updatedMCPToolOutput`) ให้เหลือบรรทัดสรุป
-- **ต้องลองก่อน (ASSUMPTION X1, X2):** `figma_execute` รันโค้ดแบบเดียวกับ `use_figma` (top-level await, return) ได้ไหม และ figma-console สองตัว (ของ Loom กับของ Claude Code ข้างนอก) แย่ง port กันไหม (figma-console ไล่ port 9223 ขึ้นไป)
-- **กันพลาด:** executor เขียนได้เฉพาะไฟล์ Claims Kit เหมือนกฎเดิม เช็ก fileKey ของไฟล์ที่เปิดใน bridge ก่อนทุกครั้ง
+- **Chosen way:** the figma-console MCP that is already installed (user scope in `~/.claude.json`). It uses the Desktop Bridge plugin in Figma desktop and talks over a local WebSocket, no OAuth needed. The Loom main process opens its own MCP client (stdio) and calls `figma_execute` with code from a file.
+- **Fallback:** if the bridge is not open, use Claude as a pipe but force it to call `use_figma` with code Loom fills in through the `PreToolUse` hook (`updatedInput`): Claude sends only `{"script":"fit-run","target":"Claim overview"}` and Loom replaces it with the full code before it is really sent. So Claude's output is short. The result that comes back is trimmed by `PostToolUse` (`updatedMCPToolOutput`) to a summary line.
+- **Must try first (ASSUMPTION X1, X2):** can `figma_execute` run code the same way as `use_figma` (top-level await, return)? And do two figma-console instances (Loom's and the outside Claude Code's) fight over the port (figma-console tries port 9223 and up)?
+- **Safety:** the executor can write only to the Claims Kit file, like the existing rule. It checks the fileKey of the file open in the bridge every time first.
 
-## 6. Flow C: ห้องคุยยาว โดยไม่ต้องเริ่มใหม่ (ใช้กับทุกห้อง ไม่ใช่แค่ Figma)
+## 6. Flow C: long rooms without starting over (for every room, not only Figma)
 
-### C1. ฐานบาง (ลด 43k ให้เหลือประมาณ 12 ถึง 18k)
-- `settingSources: ['project']` ไม่โหลด skill และ plugin ระดับผู้ใช้ทั้งเครื่อง (job application, Cloudflare ฯลฯ ไม่เกี่ยวกับ Loom) skill ที่ห้องต้องใช้ใส่ผ่าน `plugins` ของ Loom
-- MCP ต่อเฉพาะที่ประเภทงานต้องใช้: ห้อง ticket ได้ Jira/Confluence, ห้อง Figma ได้เครื่องมือ Figma ของ Loom
-- วัดจริงก่อนและหลังด้วย `usage` ของตาแรก แสดงในหน้า Cost ("Base context")
+### C1. Thin base (cut 43k to about 12 to 18k)
+- `settingSources: ['project']` does not load user-level skills and plugins from the whole machine (job application, Cloudflare and so on, not related to Loom). Skills a room needs are added through Loom's `plugins`.
+- Connect only the MCP the job type needs: ticket rooms get Jira/Confluence, Figma rooms get Loom's Figma tools.
+- Measure before and after with the first turn's `usage`, shown on the Cost page ("Base context").
 
-### C2. พับห้องอัตโนมัติ (rolling brief)
-หลังทุกคำสั่ง Loom อัปเดต **brief** ของห้อง:
-- เป้าหมายของห้อง, การตัดสินใจ, ไฟล์ที่แก้ (จาก ledger), ผลล่าสุด, สิ่งที่ยังค้าง
-- เขียนด้วย Haiku จากผลลัพธ์ของคำสั่งนั้น (ข้อความสั้น ราคาต่ำกว่า $0.001) ไม่ใช่จากบทสนทนาทั้งหมด
-- ยาวไม่เกิน 1,500 token
+### C2. Fold the room automatically (rolling brief)
+After every command, Loom updates the room's **brief**:
+- the room's goal, decisions, files changed (from the ledger), latest result, what is still open
+- written by Haiku from that command's result (short message, under $0.001), not from the whole conversation
+- at most 1,500 tokens
 
-เมื่อผู้ใช้ส่งข้อความถัดไป Loom เลือกเอง:
-- **ต่อ session เดิม (resume)** เมื่อ context ยังเล็ก (ต่ำกว่า 60k), ส่งมาภายใน 5 นาที (cache ยังอุ่น) และเป็นงานเดียวกัน
-- **เริ่ม session ใหม่พร้อม brief** เมื่อข้อใดข้อหนึ่ง:
-  - context เกิน 60k
-  - เงียบเกิน 5 นาที: cache หมดอายุแล้ว การ resume เท่ากับเขียน cache ใหม่ทั้งก้อนที่ราคา 1.25 เท่า การเริ่มใหม่พร้อม brief ถูกกว่ามาก
-  - งานใหม่: ticket ต่าง, ประเภทงานต่าง หรือคำสั่งแรกหลังการ์ดผลที่จบงาน
-- ผู้ใช้เห็นห้องเดิม ข้อความเดิม มีแค่เส้นบางๆ "Picked up from the brief" ที่กดดูได้ว่าส่งอะไรต่อไป
-- ข้อความที่อ้างของเก่าชัดๆ ("อันเมื่อกี้", "ที่บอกตอนแรก") ไม่ทำให้ต้อง resume เพราะ Claude มีเครื่องมือ `room_history(query)` ค้น transcript เก่าของห้องแล้วคืนเฉพาะท่อนที่เกี่ยว ไม่มีอะไรหาย
+When the user sends the next message, Loom chooses by itself:
+- **Continue the same session (resume)** when the context is still small (under 60k), the message comes within 5 minutes (cache still warm) and it is the same job.
+- **Start a new session with the brief** when any one of these is true:
+  - context over 60k
+  - silent for more than 5 minutes: the cache has expired, so resuming means writing the whole cache again at 1.25 times the price. Starting fresh with the brief is much cheaper.
+  - a new job: a different ticket, a different job type, or the first command after a result card that ended the job
+- The user sees the same room and the same messages, with only a thin line "Picked up from the brief" that can be clicked to see what was passed on.
+- Messages that clearly refer to older things ("อันเมื่อกี้" (the one just now), "ที่บอกตอนแรก" (what I said at the start)) do not force a resume, because Claude has a `room_history(query)` tool that searches the room's old transcript and returns only the related parts. Nothing is lost.
 
-### C3. กันโตระหว่างคำสั่ง
-- **ผลของเครื่องมือมีเพดาน:** hook `PostToolUse` ตัดผลของ MCP ที่เกิน 4k token เหลือหัวและท้ายพร้อมบอกว่าตัดไปเท่าไหร่ ผลของ Bash ใช้ `PreToolUse` เติม `| head -c 16000` ให้คำสั่งที่ไม่มีตัวจำกัด
-- **screenshot:** Claude ได้ภาพย่อกว้าง 1,000px เฉพาะเมื่อขอดู ภาพเต็มไปที่จอของผู้ใช้
-- **สำรวจผ่าน scout:** การค้นหลายไฟล์ไปที่ subagent Haiku ที่คืนสรุป ตัวหลักไม่ต้องเก็บไฟล์ที่อ่าน
-- **บีบอัดก่อนโต:** ถ้าคำสั่งเดียวยาวจน context เกิน 120k Loom สั่ง compact กลางทาง (ใช้กลไกของ Claude Code) ไม่รอถึงหลักแสนปลาย
+### C3. Stop growth within a command
+- **Tool results have a ceiling:** the `PostToolUse` hook trims MCP results over 4k tokens to the head and tail and says how much was cut. For Bash, `PreToolUse` adds `| head -c 16000` to commands with no limit.
+- **Screenshots:** Claude gets a thumbnail 1,000px wide only when it asks to see one. The full image goes to the user's screen.
+- **Explore through a scout:** searches across many files go to a Haiku subagent that returns a summary. The main one does not need to keep the files it read.
+- **Compact before it grows:** if a single command runs so long that the context goes over 120k, Loom orders a compact midway (using Claude Code's mechanism), not waiting until it reaches hundreds of thousands at the end.
 
-### C4. cache ไม่แตกโดยไม่จำเป็น
-- ของที่เปลี่ยนบ่อย (Context from Loom, กฎจาก Learn) อยู่ในข้อความผู้ใช้ ไม่อยู่ใน system prompt
-- system prompt ของ Loom เหมือนเดิมทุกห้องทุกวัน จึงใช้ cache ร่วมกันได้
+### C4. Do not break the cache for no reason
+- Things that change often (Context from Loom, rules from Learn) go in the user message, not the system prompt.
+- Loom's system prompt is the same for every room every day, so the cache can be shared.
 
-## 7. เลือกโมเดลอัตโนมัติ
+## 7. Automatic model choice
 
-| งาน | โมเดล |
+| Job | Model |
 |---|---|
-| จัดประเภท, เขียน brief, scout | Haiku 5.5 |
-| ช่างซ่อม Figma (A4) | Haiku 5.5 แล้วขยับเป็น Sonnet เมื่อไม่คืบ |
-| คุยงานออกแบบ, เขียน spec, แก้โค้ด prototype | Sonnet 5.5 (ค่าเริ่ม) |
-| ตัดสินเรื่องยาก, รีวิว | ตามที่ผู้ใช้เลือก |
+| Classifying, writing the brief, scout | Haiku 5.5 |
+| Figma fixer (A4) | Haiku 5.5, then step up to Sonnet when it stalls |
+| Design conversation, writing specs, editing prototype code | Sonnet 5.5 (default) |
+| Hard decisions, review | Whatever the user chooses |
 
-ผู้ใช้เลือกโมเดลของห้องเองได้เหมือนเดิม Loom แค่ไม่ใช้โมเดลแพงกับงานกลไก และบอกในการ์ดผลว่าส่วนไหนใช้โมเดลอะไร
+The user can still choose the room's model as before. Loom only avoids expensive models for mechanical work, and the result card says which part used which model.
 
-## 8. วัดว่าได้ผลจริง
+## 8. Measure that it really works
 
-เพิ่มในหน้า Cost:
-- **Base context:** context ของตาแรก
-- **Context per turn:** ค่ากลางกับค่าสูงสุดต่อคำสั่ง
+Add to the Cost page:
+- **Base context:** context of the first turn
+- **Context per turn:** median and maximum per command
 - **Turns per command**
-- **Figma per screen:** ราคาต่อการอัปเดตหน้าจอหนึ่งครั้ง แยกส่วน Loom ($0) กับส่วนช่างซ่อม
+- **Figma per screen:** price per screen update, split into the Loom part ($0) and the fixer part
 
-เป้า (เทียบกับวันนี้):
-- Figma per screen: จาก $6.8 เหลือต่ำกว่า $0.3, ส่วนใหญ่ $0
-- Base context: จาก 43k เหลือต่ำกว่า 18k
-- ค่าสูงสุดต่อตา: ไม่เกิน 60k ในห้องปกติ
-- สัดส่วนอ่าน context ซ้ำ: จาก 64% เหลือต่ำกว่า 30%
+Targets (compared with today):
+- Figma per screen: from $6.8 to under $0.3, mostly $0
+- Base context: from 43k to under 18k
+- Maximum per turn: at most 60k in a normal room
+- Share of repeated context reading: from 64% to under 30%
 
-walk test ใหม่ `tools/walk-cheap.mjs`: สั่ง "match Claim overview" แล้วตรวจว่าไม่มีตาของ Claude เลยเมื่อผ่าน, ห้องที่คุยยาว 10 ข้อความ context ของตาแรกในแต่ละคำสั่งไม่เกินเพดาน, brief ถูกส่งต่อเมื่อเริ่มใหม่
+New walk test `tools/walk-cheap.mjs`: order "match Claim overview" and check there are no Claude turns at all when it passes; in a room with a 10-message conversation, the first turn's context of each command stays under the ceiling; the brief is passed on when starting fresh.
 
-## 9. ที่เดาไว้ (ASSUMPTION)
+## 9. Guesses (ASSUMPTION)
 
-- X1: `figma_execute` ของ figma-console รันสคริปต์ของ figma-doc ได้โดยแก้น้อย (ห่อ async และ return)
-- X2: figma-console สองตัวอยู่ด้วยกันได้ ถ้าไม่ได้ Loom จะเป็นเจ้าของ bridge ตัวเดียวและ Claude Code ข้างนอกใช้ `use_figma` แทน
-- X3: เพดาน 60k และเงียบ 5 นาที เป็นค่าเริ่ม ปรับจากตัวเลขในหน้า Cost หลังใช้จริงหนึ่งสัปดาห์
-- X4: brief 1,500 token พอสำหรับงานออกแบบหนึ่ง ticket ถ้า Claude เรียก `room_history` บ่อย แปลว่า brief สั้นไป
-- X5: Haiku 5.5 พอสำหรับช่างซ่อมที่มี mismatch แบบโครงสร้างให้ ถ้าไม่พอ ขยับเป็น Sonnet อัตโนมัติ
+- X1: figma-console's `figma_execute` can run figma-doc scripts with small changes (wrap in async and return).
+- X2: two figma-console instances can live together. If not, Loom owns the single bridge and the outside Claude Code uses `use_figma` instead.
+- X3: the 60k ceiling and 5 minutes of silence are defaults, to be tuned from the Cost page numbers after one week of real use.
+- X4: a 1,500 token brief is enough for design work on one ticket. If Claude calls `room_history` often, the brief is too short.
+- X5: Haiku 5.5 is enough for a fixer given structured mismatches. If not, it steps up to Sonnet automatically.
 
-## 10. ลำดับทำ
+## 10. Build order
 
-1. **Figma executor** (ข้อ 5) และเครื่องมือ `figma_run`, `figma_verify`, `figma_inspect` ใน Loom ลอง X1 กับ X2 ก่อนอย่างอื่น เพราะทุกอย่างใน Flow A ขึ้นกับมัน
-2. **Flow A** ปุ่ม "Match the prototype", การ์ดเดียว, รันเองทั้งหมด, ช่างซ่อมตัวเล็ก
-3. **ฐานบาง** (C1) วัด base context ก่อนและหลัง
-4. **rolling brief และพับห้องอัตโนมัติ** (C2) กับ `room_history`
-5. **เพดานผลเครื่องมือ, screenshot ย่อ, scout** (C3)
-6. **Flow B** และตัวเลขใหม่ในหน้า Cost
+1. **Figma executor** (section 5) and the `figma_run`, `figma_verify`, `figma_inspect` tools in Loom. Try X1 and X2 before anything else, because everything in Flow A depends on it.
+2. **Flow A:** the "Match the prototype" button, one card, runs everything itself, small fixer.
+3. **Thin base** (C1): measure base context before and after.
+4. **Rolling brief and automatic room folding** (C2) with `room_history`.
+5. **Tool result ceiling, small screenshots, scout** (C3).
+6. **Flow B** and the new numbers on the Cost page.
 
-## 11. สร้างแล้ว และวัดจริง (2026-12-09)
+## 11. Built, and measured for real (2026-12-09)
 
-### ตัวเลขก่อนและหลัง
+### Numbers before and after
 
-| ตัววัด | ก่อน | หลัง |
+| Measure | Before | After |
 |---|---|---|
-| อัปเดตหน้า Claim overview ใน Kit | 118 ตา, ประมาณ 40 นาที, ประมาณ $6.8 | 0 ตาของ Claude, 85 วินาที, $0.0136 (walk-cheap, กดจริงในแอป) |
-| ช่างซ่อม (ถ้าเกิน baseline) | ไม่มี ใช้ห้องหลักไล่เอง | context ตาแรก 5.4k, ใหญ่สุด 34.9k, Haiku แล้ว Sonnet หนึ่งครั้ง รวม $0.08 (dry run) |
-| base context ของห้องปกติ | 40.6k (settingSources user, project, local) | 26.1k ในแอป (23.5k ตอนวัดเปล่า) |
-| context ต่อตาในห้องคุย 10 ข้อความ | ไม่ได้วัด (session เช้า: ค่ากลาง 35k ใหญ่สุด 356k) | 26k ถึง 27k ทุกคำสั่ง ไม่โต |
-| ราคาต่อคำสั่งสั้นในห้องเดิม | | $0.0035 ถึง $0.004 (หลังคำสั่งแรก $0.08 ที่ต้องเขียน cache) |
-| brief | | 540 ตัวอักษร, Haiku, รวม $0.0086 ต่อ 11 คำสั่ง |
+| Update the Claim overview page in the Kit | 118 turns, about 40 minutes, about $6.8 | 0 Claude turns, 85 seconds, $0.0136 (walk-cheap, pressed for real in the app) |
+| Fixer (if over the baseline) | None, the main room chased it by itself | First-turn context 5.4k, largest 34.9k, Haiku then Sonnet once, total $0.08 (dry run) |
+| Base context of a normal room | 40.6k (settingSources user, project, local) | 26.1k in the app (23.5k measured empty) |
+| Context per turn in a 10-message room | Not measured (morning session: median 35k, largest 356k) | 26k to 27k for every command, no growth |
+| Price per short command in the same room | | $0.0035 to $0.004 (after the first command at $0.08, which has to write the cache) |
+| brief | | 540 characters, Haiku, total $0.0086 for 11 commands |
 
-### ที่พบ (FINDING)
+### Findings (FINDING)
 
-- F1: **ถ้า `tools` ไม่มี ToolSearch ทุก schema ของ MCP ถูกโหลดตั้งแต่ตาแรก** วัดได้ 88.7k token ห้องของ Loom จึงต้องมี ToolSearch ในรายการเสมอ
-- F2: **Figma MCP มี 51 เครื่องมือ** relay ที่เปิดไว้ทั้งหมดมี context 53k ($0.0095 ต่อครั้ง) พอปิดทุกตัวยกเว้นตัวที่ใช้ เหลือประมาณ 4k ($0.001) Loom จำรายชื่อจาก init ของ relay ครั้งแรก
-- F3: `get_screenshot` ของ Figma MCP ตอบเป็น URL ชั่วคราว ไม่ใช่รูป Loom ดาวน์โหลดเอง (เฉพาะ `https://www.figma.com/`)
-- F4: `use_figma` ไม่ต้องมี `sessionId` จาก `create_session` สคริปต์รันได้เลย
-- F5: Haiku 5.5 ยังคิด (thinking) ราว 300 ถึง 500 token ต่อ relay แม้ตั้ง `thinking: disabled` และ `effort: low` ไม่แพง แต่ยังตัดไม่ได้
-- F6: รัน measure ซ้ำเปลี่ยนแค่เวลาใน `claim-overview.json` Loom เก็บไฟล์เดิมไว้เมื่อข้อมูลเหมือนกัน repo จึงสะอาดหลังรัน
+- F1: **If `tools` does not include ToolSearch, every MCP schema is loaded from the first turn.** Measured at 88.7k tokens. So Loom's rooms must always have ToolSearch in the list.
+- F2: **Figma MCP has 51 tools.** A relay with all of them on has a 53k context ($0.0095 per call). With all off except the one used, it is about 4k ($0.001). Loom remembers the list from the relay's first init.
+- F3: Figma MCP's `get_screenshot` answers with a temporary URL, not an image. Loom downloads it itself (only `https://www.figma.com/`).
+- F4: `use_figma` does not need a `sessionId` from `create_session`. The script runs right away.
+- F5: Haiku 5.5 still thinks about 300 to 500 tokens per relay even with `thinking: disabled` and `effort: low`. Not expensive, but it cannot be cut yet.
+- F6: Running measure again only changes the time in `claim-overview.json`. Loom keeps the old file when the data is the same, so the repo is clean after a run.
 
-### ที่เดาหรือยังไม่ได้ลอง (ASSUMPTION ต่อจากข้อ 9)
+### Guessed or not tried yet (ASSUMPTION, continued from section 9)
 
-- X1 (ยังไม่ได้ลอง): Desktop Bridge ไม่ได้เปิดใน Figma ตลอดวันนี้ (ทุก instance ของ figma-console ขึ้นว่า no plugin connected) Loom มีทาง bridge พร้อม probe ว่ารัน top-level await และ return ได้ไหม แต่ทุกงานวันนี้วิ่งผ่าน relay ที่ $0.001 ต่อครั้ง ถ้าเปิด plugin ใหม่ (มันหา server ตอนเริ่มเท่านั้น) Loom จะใช้ bridge เองโดยไม่มี token
-- X2 (ตอบแล้ว): figma-console หลายตัวอยู่ด้วยกันได้ เห็น 5 instance บน port 9223 ถึง 9227 และ plugin ต่อกับทุกตัวตามเอกสาร
-- X6: ช่างซ่อมยังไม่เคยแก้ของจริง วันนี้ Claim overview อยู่ที่ baseline (3) จึงลองแบบ dry run (ห้ามแก้ ห้ามส่ง) ด้วย baseline สมมติ 2 วัดได้แค่ context และราคา
-- X7: Flow B ยังเป็นกฎใน system prompt (scout หา route, เขียน screens[] ใน specs.json, บอกว่าขาด fit part กับ baseline) ยังไม่มี generator ต่อหน้าจอ เพราะ `fit-run.mjs` วันนี้รู้จักแค่ Claim overview
-- X8: ห้องที่เริ่มใหม่หลังเงียบ 5 นาทีราคาเท่ากับ resume ในห้องเล็ก (ต้องเขียน base ลง cache ใหม่ทั้งคู่) ได้เปรียบเมื่อบทสนทนายาว
-- X9: งาน Figma ไม่ส่งต่อให้ด่านตรวจของ repo (pre-commit) เพราะไม่ได้แก้โค้ด ไฟล์ measure ที่เปลี่ยนจริงจะขึ้นในการ์ดผลให้ commit ตามปกติ
-- X10: `LOOM_IDLE_MS` มีไว้ให้ walk test เท่านั้น
-- X11: Opus ยังเป็นโมเดลที่ใช้เงินมากที่สุดในประวัติ ($30 จาก $58 ใน 7 วัน) Loom ยังไม่เปลี่ยนโมเดลให้เอง ผู้ใช้ยังเลือกเองในห้อง
+- X1 (not tried yet): the Desktop Bridge was not open in Figma all day today (every figma-console instance said no plugin connected). Loom has the bridge path ready, with a probe for whether top-level await and return work, but every job today ran through the relay at $0.001 per call. If the plugin is opened again (it only looks for servers when it starts), Loom will use the bridge itself with no tokens.
+- X2 (answered): several figma-console instances can live together. 5 instances seen on ports 9223 to 9227, and the plugin connects to all of them, as documented.
+- X6: the fixer has never fixed anything real yet. Today Claim overview is at the baseline (3), so it was tried as a dry run (no edits, no sending) with a made-up baseline of 2. Only context and price were measured.
+- X7: Flow B is still a rule in the system prompt (scout finds the route, writes screens[] in specs.json, says when a fit part and baseline are missing). There is no per-screen generator yet, because `fit-run.mjs` today only knows Claim overview.
+- X8: a room started fresh after 5 minutes of silence costs the same as a resume in a small room (both must write the base to the cache again). The gain comes when the conversation is long.
+- X9: Figma jobs are not passed to the repo's gate (pre-commit) because no code is changed. Measure files that really changed show in the result card to commit as usual.
+- X10: `LOOM_IDLE_MS` exists for walk tests only.
+- X11: Opus is still the model that spent the most in the history ($30 of $58 in 7 days). Loom does not switch models by itself yet; the user still chooses in the room.
 
-### โค้ด
+### Code
 
 - `console/electron/figma-exec.cjs`: executor (bridge, relay, screenshot)
-- `console/electron/figma-job.cjs`: Flow A ทีละขั้นด้วยสคริปต์ของ repo
-- `console/electron/figma-fixer.cjs`: ช่างซ่อม และเครื่องมือ `figma_run`, `figma_verify`, `figma_inspect`
-- `console/electron/figma-room.cjs`: การ์ด Go เดียว, ledger, ผลในห้อง
-- `console/electron/room-brief.cjs`: brief, decide, `room_history`, ตัดผลเครื่องมือ, ย่อรูป, scout
-- `console/src/app/screens/figma-job.*`: การ์ดผล, ปุ่ม Match the prototype ในหน้า Figma, "Picked up from the brief" ในห้อง, ส่วน Context kept small ในหน้า Cost
-- ทดสอบ: `node tools/walk-cheap.mjs [figma|room]`
+- `console/electron/figma-job.cjs`: Flow A step by step with the repo's scripts
+- `console/electron/figma-fixer.cjs`: the fixer, and the `figma_run`, `figma_verify`, `figma_inspect` tools
+- `console/electron/figma-room.cjs`: the single Go card, ledger, results in the room
+- `console/electron/room-brief.cjs`: brief, decide, `room_history`, tool result trimming, image shrinking, scout
+- `console/src/app/screens/figma-job.*`: result card, the Match the prototype button on the Figma page, "Picked up from the brief" in the room, the Context kept small section on the Cost page
+- Test: `node tools/walk-cheap.mjs [figma|room]`

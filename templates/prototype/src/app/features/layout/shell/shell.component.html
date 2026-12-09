@@ -1,0 +1,40 @@
+<header class="shell-header">
+  <button
+    nxIconButton="tertiary small"
+    type="button"
+    class="shell-header__menu"
+    (click)="toggle()"
+    [attr.aria-label]="collapsed() ? 'Show menu' : 'Hide menu'"
+    [attr.aria-expanded]="!collapsed()"
+  >
+    <nx-icon name="bars"></nx-icon>
+  </button>
+  <span class="shell-header__product">{{ product }}</span>
+  <span class="shell-header__spacer"></span>
+  <span class="shell-header__persona" [attr.title]="persona().role">
+    <nx-icon name="user-o" size="s"></nx-icon>
+    {{ persona().label }}
+  </span>
+</header>
+
+<div class="shell-body">
+  <nav class="shell-nav" [class.shell-nav--collapsed]="collapsed()" aria-label="Main">
+    @for (item of nav; track item.path) {
+      <a
+        class="shell-nav__item"
+        [routerLink]="item.path"
+        routerLinkActive="shell-nav__item--active"
+        [attr.title]="collapsed() ? item.label : null"
+      >
+        <nx-icon [name]="item.icon" size="s"></nx-icon>
+        @if (!collapsed()) {
+          <span>{{ item.label }}</span>
+        }
+      </a>
+    }
+  </nav>
+
+  <main class="shell-content">
+    <router-outlet />
+  </main>
+</div>

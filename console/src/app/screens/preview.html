@@ -144,7 +144,10 @@
             <div hlmAlertDescription>{{ err }}</div>
             <div hlmAlertAction class="flex gap-2">
               <button hlmBtn size="sm" variant="outline" (click)="pickSource(proto.sourceId())">{{ T.preview.retry }}</button>
-              @if (proto.sourceId() === 'local') { <button hlmBtn size="sm" (click)="pickSource('main')">{{ T.preview.useMain }}</button> }
+              @if (proto.sourceId() === 'local') {
+                <button hlmBtn size="sm" (click)="startLocal()" [disabled]="starting()" data-start-local>{{ starting() ? 'Starting the prototype' : 'Start the prototype' }}</button>
+                <button hlmBtn size="sm" variant="outline" (click)="pickSource('main')">{{ T.preview.useMain }}</button>
+              }
             </div>
           </div>
         </div>

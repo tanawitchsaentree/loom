@@ -1,0 +1,1485 @@
+{
+"_note": "use_figma probe output (node scripts/figma-catalog.mjs probe 0..3), 2026-11-25, 57 components, 0 errors.",
+"components": [
+{
+"key": "163b75417dea9630e4bd7e591863b5889c519824",
+"props": {
+"Size": [
+"Large 🛍",
+"Medium 🛍",
+"Small Medium 👔",
+"Small",
+"Plain"
+],
+"Type": [
+"Primary",
+"Secondary",
+"Tertiary",
+"Emphasis",
+"CTA",
+"Attention"
+],
+"State": [
+"Default",
+"Hover",
+"Active",
+"Disabled"
+],
+"Icon": [
+"None",
+"Left",
+"Right",
+"Only"
+],
+"Indicator": [
+"None",
+"Binary",
+"Numeric"
+],
+"Danger": [
+"False",
+"True"
+],
+"Inverted": [
+"False",
+"True"
+]
+},
+"texts": [
+"Label: Label"
+],
+"fillStyles": [
+"Primary/Action/500",
+"Greyscale/White"
+],
+"variants": 652
+},
+{
+"key": "5394af1ef848fa0b4c0be57e77fe239f5f298c82",
+"props": {
+"Size": [
+"Small",
+"Large 🛍"
+],
+"Screen Size": [
+"Large Screen",
+"Small Screen"
+],
+"Disabled": [
+"False",
+"True"
+],
+"Readonly": [
+"False",
+"True"
+]
+},
+"texts": [
+"Label: Label",
+"Label: Label",
+"Label: Label",
+"Label: Label",
+"Label: Label"
+],
+"fillStyles": [
+"Primary/Action/500"
+],
+"variants": 10
+},
+{
+"key": "8e39a525379d405bf7fd39dc90ae09273e4effcb",
+"props": {
+"Filled": [
+"False",
+"True"
+],
+"Optional": [
+"False",
+"True"
+],
+"Hint": [
+"False",
+"True"
+],
+"Prefix": [
+"None",
+"Text",
+"Dropdown"
+],
+"Postfix": [
+"None",
+"Text",
+"Icon"
+],
+"Appendix": [
+"False",
+"True"
+],
+"State": [
+"Default",
+"Active",
+"Error",
+"Disabled",
+"Readonly"
+]
+},
+"texts": [
+"Label: Label",
+"Prefix: +49"
+],
+"fillStyles": [
+"Greyscale/500",
+"Greyscale/White"
+],
+"variants": 504
+},
+{
+"key": "8cdcdae786c90ece4228db7b4ccd2b7d7160e7b1",
+"props": {},
+"texts": [
+"Message: Place your message here."
+],
+"fillStyles": [
+"Signal/Critical/500",
+"Greyscale/White"
+],
+"variants": 1
+},
+{
+"key": "edf951fb554212b98a684f46ebda6d7cd8b85309",
+"props": {},
+"texts": [
+"Label: Label",
+"Message: Place your message here."
+],
+"fillStyles": [
+"Greyscale/500",
+"Greyscale/White",
+"Signal/Critical/500"
+],
+"variants": 1
+},
+{
+"key": "47c18dcc9aec6d5f27d456b823c721cbaa27ea3f",
+"props": {
+"Filled": [
+"False",
+"True"
+],
+"Optional": [
+"False",
+"True"
+],
+"Appendix": [
+"False",
+"True"
+],
+"State": [
+"Default",
+"Active",
+"Readonly",
+"Error",
+"Disabled"
+],
+"Multiselect": [
+"False",
+"True"
+]
+},
+"texts": [
+"Label: Label"
+],
+"fillStyles": [
+"Greyscale/500",
+"Greyscale/White",
+"Primary/Action/600"
+],
+"variants": 56
+},
+{
+"key": "52c9f98171bb2d155996aaf6ea92871691f5c9fe",
+"props": {
+"Multiselect": [
+"False",
+"True"
+],
+"↪️ Select All": [
+"False",
+"True"
+],
+"↪️ Selection": [
+"None",
+"Some Selected",
+"Not Selected"
+],
+"↪️ Reopened State": [
+"Same",
+"No",
+"Yes"
+],
+"Filter": [
+"False",
+"True"
+],
+"Groups": [
+"False",
+"True"
+]
+},
+"texts": [
+"Label: Item"
+],
+"fillStyles": [
+"Greyscale/White",
+"Greyscale/500"
+],
+"variants": 11
+},
+{
+"key": "e3e50b5e8ae24220cde00dbd52c905119d1ed16b",
+"props": {
+"Selection": [
+"Single",
+"Multiple",
+"Multiple Draggable 🔭"
+],
+"Header": [
+"True",
+"False"
+]
+},
+"texts": [
+"Label: Label",
+"Label: Item"
+],
+"fillStyles": [
+"Greyscale/White",
+"Greyscale/050",
+"Greyscale/500"
+],
+"variants": 6
+},
+{
+"key": "6aec4674ab8a3ee8492afa967a0ed88ddc0f9a70",
+"props": {},
+"texts": [
+"Label: Label",
+"Hint: YYYY-MM-DD"
+],
+"fillStyles": [
+"Greyscale/500",
+"Greyscale/White"
+],
+"variants": 1
+},
+{
+"key": "93ed6bb46445f1083e12a3812852b4dd526e712c",
+"props": {
+"Type": [
+"Day",
+"Month",
+"Year"
+],
+"Today": [
+"True",
+"False"
+]
+},
+"texts": [
+"Label: 4"
+],
+"fillStyles": [
+"Greyscale/White",
+"Greyscale/500",
+"Primary/Action/500",
+"Greyscale/350",
+"Primary/Action/600"
+],
+"variants": 6
+},
+{
+"key": "f85c2927b6a160a399b716bae098a7fa454335d0",
+"props": {
+"Optional#19527:0": "BOOLEAN=false",
+"AM PM#19527:7": "BOOLEAN=false",
+"Hint#19527:13": "BOOLEAN=false",
+"State": [
+"Default",
+"Active",
+"Disabled",
+"Error"
+],
+"↪️ Error": [
+"None",
+"Both",
+"Minutes",
+"Hour",
+"Empty"
+],
+"Filled": [
+"True",
+"False"
+]
+},
+"texts": [
+"Label: Time",
+"Hours: 21",
+"Colon: :",
+"Minutes: 59"
+],
+"fillStyles": [
+"Greyscale/500",
+"Greyscale/White"
+],
+"variants": 8
+},
+{
+"key": "df6100fe2d8b942b4f5fcbdd9a824ca8a5fc8278",
+"props": {
+"Label": [
+"Large 🛍",
+"None",
+"Small"
+],
+"Checked": [
+"False",
+"True"
+],
+"Indeterminate": [
+"False",
+"True"
+],
+"State": [
+"Default",
+"Hover",
+"Active",
+"Disabled",
+"Readonly",
+"Error",
+"Error Hover",
+"Error Active"
+]
+},
+"texts": [
+"Label: Label"
+],
+"fillStyles": [
+"Greyscale/500"
+],
+"variants": 69
+},
+{
+"key": "9aebb41bafd78bdf3fce0784413056aa4bd2a98e",
+"props": {
+"Label": [
+"Large 🛍",
+"None",
+"Small"
+],
+"Selected": [
+"False",
+"True"
+],
+"State": [
+"Default",
+"Hover",
+"Active",
+"Disabled",
+"Readonly",
+"Error",
+"Error Hover",
+"Error Active"
+]
+},
+"texts": [
+"Label: Label"
+],
+"fillStyles": [
+"Greyscale/500"
+],
+"variants": 46
+},
+{
+"key": "cb6692332e4c30d5ce57db07d9592d58fee25601",
+"props": {},
+"texts": [
+"Label: Label"
+],
+"fillStyles": [
+"Greyscale/500"
+],
+"variants": 1
+},
+{
+"key": "e2082e54b2cb9da10a217b0dcd06db65b3330a12",
+"props": {},
+"texts": [
+"Label: Label"
+],
+"fillStyles": [
+"Greyscale/500"
+],
+"variants": 1
+},
+{
+"key": "859ef35a6469d05587bf037955315536d6f4d862",
+"props": {
+"Size": [
+"Small",
+"Large 🛍"
+],
+"Label": [
+"Small",
+"Large 🛍",
+"None"
+],
+"Selected": [
+"False",
+"True"
+],
+"State": [
+"Default",
+"Disabled",
+"Error",
+"Readonly"
+]
+},
+"texts": [],
+"fillStyles": [
+"Primary/Action/500",
+"Greyscale/White",
+"Primary/Action/600",
+"Greyscale/500"
+],
+"variants": 40
+},
+{
+"key": "1324b24f1c7a3352c193ed161fd3606360bbcc4d",
+"props": {},
+"texts": [
+"Heading: Header",
+"Text: Content"
+],
+"fillStyles": [
+"Greyscale/White",
+"Greyscale/100",
+"Greyscale/500"
+],
+"variants": 1
+},
+{
+"key": "b3cd385ab4f2690ffc1a9546b8e0fe2b6d0880d6",
+"props": {},
+"texts": [
+"Heading: Header",
+"Text: Content"
+],
+"fillStyles": [
+"Greyscale/White",
+"Greyscale/100",
+"Greyscale/500"
+],
+"variants": 1
+},
+{
+"key": "488d86114dc10966b2771db16a4bfb3f479af1f7",
+"props": {
+"Content Type": [
+"Text",
+"Link",
+"Badge",
+"Badge Text",
+"Button",
+"Input",
+"Dropdown",
+"Signal Input"
+]
+},
+"texts": [
+"Text: Content"
+],
+"fillStyles": [
+"Greyscale/500"
+],
+"variants": 8
+},
+{
+"key": "8203cd4af333739f7492e71b86be7a432ad92656",
+"props": {},
+"texts": [
+"Heading: Header",
+"Text: Content"
+],
+"fillStyles": [
+"Greyscale/White",
+"Greyscale/100",
+"Greyscale/500"
+],
+"variants": 1
+},
+{
+"key": "9ee1e20c1a6c0f467bd024aac28b54d87934173c",
+"props": {
+"Type": [
+"Simple",
+"Advanced",
+"Slider 👔"
+],
+"Screen Size": [
+"Small Screen",
+"Large Screen"
+]
+},
+"texts": [
+"Page: 1",
+"Page: of",
+"Page: 32"
+],
+"fillStyles": [
+"Primary/Action/600",
+"Greyscale/500"
+],
+"variants": 6
+},
+{
+"key": "3e37861ca6507a9530c5898e5a0bd5efacc3ee39",
+"props": {
+"Intent": [
+"Info",
+"Success",
+"Warning",
+"Error"
+],
+"Screen Size": [
+"Small Screen",
+"Large Screen"
+],
+"Headline": [
+"False",
+"True"
+],
+"Closable": [
+"False",
+"True"
+],
+"Link": [
+"False",
+"True"
+]
+},
+"texts": [
+"Headline: Headline",
+"Message: Place your message here."
+],
+"fillStyles": [
+"Signal/Info/050",
+"Signal/Info/500",
+"Greyscale/White",
+"Greyscale/500"
+],
+"variants": 64
+},
+{
+"key": "e080ece5de7d79c0c1d3ca4c62cae9f63c72503e",
+"props": {
+"Screen Size": [
+"Small Screen",
+"Large Screen"
+],
+"Intent": [
+"Info",
+"Warning",
+"Error"
+],
+"Link": [
+"False",
+"True"
+],
+"Headline": [
+"True",
+"False"
+]
+},
+"texts": [
+"Message: Place your message here."
+],
+"fillStyles": [
+"Signal/Info/050",
+"Signal/Info/500",
+"Greyscale/White",
+"Greyscale/500",
+"Primary/Action/600"
+],
+"variants": 24
+},
+{
+"key": "0f25eb9d25159cf317d49f806da946eca057971a",
+"props": {
+"Group": [
+"False",
+"True"
+],
+"↪️ Group Header": [
+"False",
+"True"
+]
+},
+"texts": [
+"Label: Label"
+],
+"fillStyles": [
+"Greyscale/White",
+"Greyscale/500"
+],
+"variants": 3
+},
+{
+"key": "1b85d443a5d88d68ebcd2fcc688de5190aac9318",
+"props": {
+"Nested": [
+"False",
+"True"
+],
+"Icon": [
+"False",
+"True"
+],
+"Indicator": [
+"None",
+"Numeric",
+"Binary"
+],
+"State": [
+"Default",
+"Hover",
+"Active",
+"Disabled"
+]
+},
+"texts": [
+"Label: Label"
+],
+"fillStyles": [
+"Greyscale/500"
+],
+"variants": 48
+},
+{
+"key": "265c8ff5a8ac1b3cc64d3fcf696dc2c30ade34b7",
+"props": {},
+"texts": [
+"Header: Header"
+],
+"fillStyles": [
+"Greyscale/500"
+],
+"variants": 1
+},
+{
+"key": "f76d9091c753054d6f4be4fd0c9c61436685df10",
+"props": {
+"Screen Size": [
+"Large Screen",
+"Small Screen"
+],
+"Flush": [
+"False",
+"True"
+]
+},
+"texts": [
+"Title: Item title"
+],
+"fillStyles": [
+"Greyscale/025",
+"Greyscale/300",
+"Greyscale/500"
+],
+"variants": 4
+},
+{
+"key": "ffa2e6366f42eb6fe7d3e8f2af04107187926209",
+"props": {
+"Screen Size": [
+"Large Screen",
+"Small Screen"
+],
+"Flush": [
+"False",
+"True"
+]
+},
+"texts": [
+"Title: Item title"
+],
+"fillStyles": [
+"Greyscale/100",
+"Greyscale/500"
+],
+"variants": 4
+},
+{
+"key": "c6cc348689863b90ccf78ffd9c0b0417cb514b25",
+"props": {
+"Overflow": [
+"Both  🔭",
+"Left 🔭",
+"None",
+"Right  🔭"
+]
+},
+"texts": [
+"Label: Label"
+],
+"fillStyles": [
+"Primary/Action/600",
+"Greyscale/500",
+"Greyscale/100"
+],
+"variants": 4
+},
+{
+"key": "1802d026d74a240f39922cf43a7146bf68b6d9c2",
+"props": {
+"Selected": [
+"False",
+"True"
+],
+"Icon": [
+"False",
+"True"
+],
+"Indicator": [
+"Binary",
+"None",
+"Numeric"
+],
+"State": [
+"Active",
+"Default",
+"Disabled",
+"Hover"
+]
+},
+"texts": [
+"Label: Label"
+],
+"fillStyles": [
+"Greyscale/500"
+],
+"variants": 48
+},
+{
+"key": "203473c8e0d559d99c39a39ef8dc223a19667379",
+"props": {
+"Clickable🔭": [
+"False",
+"True"
+],
+"State": [
+"Default",
+"Hover",
+"Active",
+"Disabled",
+"Focus"
+],
+"Error": [
+"False",
+"True"
+],
+"Highlight": [
+"False",
+"True"
+]
+},
+"texts": [
+"Text: Place your content by replacin"
+],
+"fillStyles": [
+"Greyscale/White",
+"Secondary/Vibrant/Blue 300",
+"Signal/Info/500"
+],
+"variants": 22
+},
+{
+"key": "a69fc58f9b1dffb9dbb67e45c1d9d1755f98b6d2",
+"props": {
+"Colorscheme": [
+"Soft",
+"Vibrant"
+],
+"Shape": [
+"Pill",
+"Circle"
+],
+"Intent": [
+"Default",
+"Active",
+"Positive",
+"Warning",
+"Critical"
+]
+},
+"texts": [
+"Label: Label"
+],
+"fillStyles": [
+"Greyscale/100",
+"Greyscale/500"
+],
+"variants": 20
+},
+{
+"key": "0f7a542ad2bb107f6823dd38fb2132c4521046a1",
+"props": {
+"Size": [
+"X-Small 🔭",
+"Small",
+"Small Caps 🛍️🔭",
+"Large 🛍"
+],
+"Icon": [
+"None",
+"Left",
+"Right"
+],
+"Color Scheme": [
+"Action",
+"Neutral"
+],
+"Resizing": [
+"Auto Width",
+"Auto Height"
+],
+"State": [
+"Default",
+"Hover",
+"Active",
+"Disabled"
+]
+},
+"texts": [
+"Label: Label"
+],
+"fillStyles": [
+"Primary/Action/600",
+"Greyscale/500"
+],
+"variants": 192
+},
+{
+"key": "7bc7072b2d461faca9a6483d6a5e44086f047844",
+"props": {
+"Condensed": [
+"False",
+"True"
+],
+"Layout": [
+"Vertical",
+"Horizontal Inline",
+"Horizontal Column"
+],
+"Content": [
+"Text",
+"Link",
+"List"
+]
+},
+"texts": [
+"Label: Label",
+"Value: Value"
+],
+"fillStyles": [
+"Greyscale/500"
+],
+"variants": 18
+},
+{
+"key": "37c62afc670df65be83ba5ba82674324f56a60f6",
+"props": {
+"Position": [
+"12 o'clock",
+"11 o'clock",
+"10 o'clock",
+"9 o'clock",
+"8 o'clock",
+"7 o'clock",
+"6 o'clock",
+"5 o'clock",
+"4 o'clock",
+"3 o'clock",
+"2 o'clock",
+"1 o'clock"
+]
+},
+"texts": [
+"Text: Content"
+],
+"fillStyles": [
+"Greyscale/500",
+"Greyscale/White"
+],
+"variants": 12
+},
+{
+"key": "7506620d57548cc527c1a8ccf067d3615a8ce356",
+"props": {
+"Closeable": [
+"True",
+"False"
+],
+"Pointer": [
+"1 o'clock",
+"2 o'clock",
+"3 o'clock",
+"4 o'clock",
+"5 o'clock",
+"6 o'clock",
+"7 o'clock",
+"8 o'clock",
+"9 o'clock",
+"10 o'clock",
+"11 o'clock",
+"12 o'clock"
+]
+},
+"texts": [
+"Lorem ipsum: Lorem ipsum"
+],
+"fillStyles": [
+"Greyscale/White",
+"Greyscale/500",
+"Primary/Action/600"
+],
+"variants": 24
+},
+{
+"key": "b56a97508dda26c1f5c483a1ec2380a7e042e636",
+"props": {
+"Size": [
+"S",
+"M",
+"L"
+],
+"Dark Mode 🔭": [
+"False",
+"True"
+],
+"Rotation": [
+"0°",
+"90°",
+"180°",
+"270°"
+]
+},
+"texts": [],
+"fillStyles": [
+"Greyscale/050",
+"Primary/Action/500"
+],
+"variants": 24
+},
+{
+"key": "eb634dd94f36db536336c3684ddbf5dfab90537d",
+"props": {
+"Color Scheme": [
+"Neutral",
+"Action"
+],
+"Inverted": [
+"False",
+"True"
+]
+},
+"texts": [
+"Label: Home",
+"Label: Page",
+"Label: Current"
+],
+"fillStyles": [
+"Greyscale/500"
+],
+"variants": 3
+},
+{
+"key": "baccd70d53057b72e624923b811287ae5da8009e",
+"props": {
+"Footer": [
+"Default",
+"None",
+"Sticky"
+],
+"Notification": [
+"False",
+"True"
+]
+},
+"texts": [
+"Headline Text: Headline",
+"Text: Place your content by replacin",
+"Label: Label"
+],
+"fillStyles": [
+"Greyscale/White",
+"Primary/Action/600",
+"Greyscale/500",
+"Secondary/Vibrant/Blue 300",
+"Signal/Info/500",
+"Primary/Action/500"
+],
+"variants": 6
+},
+{
+"key": "e5834f0127a783a0e84faf40021f98dcf2a52b88",
+"props": {
+"Focus#51004:2": "BOOLEAN=false",
+"Text#51004:4": "TEXT=Label",
+"Selected": [
+"False",
+"True"
+],
+"Deletable": [
+"True",
+"False"
+],
+"Keyword": [
+"False",
+"True"
+],
+"State": [
+"Default",
+"Hover",
+"Active",
+"Disable",
+"Readonly"
+]
+},
+"texts": [
+"Label: Label"
+],
+"fillStyles": [
+"Greyscale/050",
+"Greyscale/450",
+"Greyscale/500"
+],
+"variants": 30
+},
+{
+"key": "ae223b3117dbe4ed3adecd881d4b8ca55c8bbb69",
+"props": {},
+"texts": [
+"Label: Item"
+],
+"fillStyles": [
+"Greyscale/White",
+"Greyscale/500"
+],
+"variants": 1
+},
+{
+"key": "1f10992a30c97daa2e7b0f34d9c1f12b078454d5",
+"props": {},
+"texts": [
+"Label: Label",
+"Input: c",
+"Label: Cicada"
+],
+"fillStyles": [
+"Greyscale/500",
+"Greyscale/White",
+"Primary/Action/600"
+],
+"variants": 1
+},
+{
+"key": "2d24f749e2ff7cffdc772f5aca662e9a8db8a818",
+"props": {},
+"texts": [],
+"fillStyles": [
+"Primary/Action/500",
+"Greyscale/050"
+],
+"variants": 1
+},
+{
+"key": "2b9377b068c00d65d8387d1a0dde9e8b1d156e6a",
+"props": {},
+"texts": [
+"Label: Label"
+],
+"fillStyles": [
+"Primary/Action/500",
+"Greyscale/500",
+"Greyscale/White"
+],
+"variants": 1
+},
+{
+"key": "960f5e92718c8e0e901a30f894e8fffe80d2cfe6",
+"props": {
+"Rating": [
+"1 Star",
+"2 Stars",
+"3 Stars",
+"4 Stars",
+"5 Stars",
+"Untouched"
+]
+},
+"texts": [
+"poor: poor",
+"great: great"
+],
+"fillStyles": [
+"Primary/Action/500",
+"Greyscale/500"
+],
+"variants": 6
+},
+{
+"key": "6a2b9fac46e57074e6095d83f7bc2bc12acc5909",
+"props": {
+"Type": [
+"Default",
+"Hover",
+"Active",
+"Disabled",
+"Focus"
+]
+},
+"texts": [],
+"fillStyles": [
+"Signal/Success/500",
+"Greyscale/White"
+],
+"variants": 5
+},
+{
+"key": "9f47b2c8755b727d38ee8c1954a15131a4120925",
+"props": {
+"State": [
+"Default",
+"Hover",
+"Active",
+"Disabled",
+"Focus"
+]
+},
+"texts": [],
+"fillStyles": [
+"Signal/Warning/500",
+"Greyscale/500"
+],
+"variants": 5
+},
+{
+"key": "39905adaec9cab2820d3ebf56d72a4c99a90cb9d",
+"props": {
+"State": [
+"Default",
+"Hover",
+"Active",
+"Disabled",
+"Focus"
+]
+},
+"texts": [],
+"fillStyles": [
+"Signal/Critical/500",
+"Greyscale/White"
+],
+"variants": 5
+},
+{
+"key": "255f9e48443006829dda3caccb61cec89dcd269f",
+"props": {
+"Context": [
+"Error",
+"Warning",
+"Success"
+],
+"Open": [
+"False",
+"True"
+],
+"Direction": [
+"Top",
+"Bottom",
+"Right",
+"Left"
+]
+},
+"texts": [],
+"fillStyles": [
+"Signal/Critical/500",
+"Greyscale/White"
+],
+"variants": 15
+},
+{
+"key": "52b03c983c1a36ff9036f96d50756e7851acb7aa",
+"props": {
+"Size": [
+"XS",
+"S",
+"SM",
+"M",
+"L",
+"XL"
+],
+"Type": [
+"Monogram",
+"Image",
+"Icon"
+],
+"State": [
+"Default",
+"Hover",
+"Active",
+"Focus"
+]
+},
+"texts": [
+"Text: AB"
+],
+"fillStyles": [
+"Secondary/Vibrant/Purple 500",
+"Greyscale/White"
+],
+"variants": 72
+},
+{
+"key": "4a663f77c4990402b06f90b31db258884c4978e1",
+"props": {
+"Type": [
+"Numeric",
+"Binary"
+]
+},
+"texts": [
+"Count: 1"
+],
+"fillStyles": [
+"Signal/Critical/500",
+"Greyscale/White"
+],
+"variants": 2
+},
+{
+"key": "90d28502c5a7c9e9f8fef91bc33373c09d91ed02",
+"props": {
+"Actions": [
+"False",
+"True"
+],
+"Icons": [
+"Monochrome",
+"Multicolor"
+],
+"Empty": [
+"False",
+"True"
+]
+},
+"texts": [
+"Headline: Unread",
+"Label: Mark all as read",
+"Text: File lock release · 16:53",
+"Content: The file A534758345 is now ava"
+],
+"fillStyles": [
+"Greyscale/500",
+"Primary/Action/600",
+"Secondary/Soft/Beige 150",
+"Greyscale/White"
+],
+"variants": 5
+},
+{
+"key": "d9daaea2b908cfd1d1b62d7a618497bfb9eed7d9",
+"props": {
+"Type": [
+"Read",
+"Unread"
+],
+"State": [
+"Default",
+"Hover",
+"Active"
+],
+"Button": [
+"False",
+"True"
+],
+"Deletable": [
+"False",
+"True"
+],
+"Meta Information": [
+"Icon & Text",
+"Text"
+]
+},
+"texts": [
+"Text: File lock release · 16:53",
+"Content: The file A534758345 is now ava"
+],
+"fillStyles": [
+"Greyscale/White",
+"Greyscale/500"
+],
+"variants": 24
+},
+{
+"key": "19cd62ca24bd3b9458fb7297658da8f2a3b9cd72",
+"props": {
+"Size": [
+"Default",
+"Small",
+"Large"
+],
+"Type": [
+"Bullets",
+"Number",
+"Number-Circle",
+"Check",
+"Custom Icon"
+]
+},
+"texts": [
+"Label: Content"
+],
+"fillStyles": [
+"Greyscale/500"
+],
+"variants": 15
+},
+{
+"key": "f440f35f0bbbe0cc9d59dd718b051125cf54985a",
+"props": {
+"Login#47354:21": "BOOLEAN=true",
+"Navigation#47701:3": "BOOLEAN=true",
+"Screen Size": [
+"Large Screen",
+"Medium Screen 🔭"
+],
+"Rows": [
+"1 Row",
+"2 Rows"
+],
+"Actions": [
+"Icons",
+"Inline Search",
+"None"
+]
+},
+"texts": [
+"Application Title: Application Title",
+"Label: Nav item",
+"Label: Login"
+],
+"fillStyles": [
+"Greyscale/White",
+"Primary/Brand/Allianz Blue",
+"Greyscale/100",
+"Greyscale/500",
+"Primary/Action/600"
+],
+"variants": 12
+},
+{
+"key": "c81e6e32c7c607bdc0c191c05f11b45565d8b93e",
+"props": {
+"Type": [
+"Static",
+"Expandable"
+],
+"Collapsed": [
+"false",
+"true"
+],
+"With Icons": [
+"false",
+"true"
+],
+"Drag Handle": [
+"false",
+"true"
+]
+},
+"texts": [
+"Label: Item 1"
+],
+"fillStyles": [
+"Greyscale/025",
+"Greyscale/500",
+"Primary/Action/500",
+"Greyscale/White",
+"Greyscale/200"
+],
+"variants": 13
+},
+{
+"key": "df2be74fa93289c6be3bdd718dda757c8506c149",
+"props": {
+"Type": [
+"Actions Left",
+"Actions Right",
+"Actions Left Right",
+"Placeholder"
+]
+},
+"texts": [
+"Label: Label"
+],
+"fillStyles": [
+"Greyscale/025",
+"Primary/Action/600",
+"Greyscale/500",
+"Primary/Action/500",
+"Greyscale/White",
+"Greyscale/100"
+],
+"variants": 4
+},
+{
+"key": "e246f64e8ca662d78562c8477ea1b0eafda0ebad",
+"props": {
+"Level": [
+"1",
+"2",
+"3"
+],
+"Type": [
+"Static",
+"Expandable",
+"Expanded"
+],
+"State": [
+"Default",
+"Hover",
+"Active"
+]
+},
+"texts": [
+"Label: Label "
+],
+"fillStyles": [],
+"variants": 19
+},
+{
+"key": "09e6d2d43a89cf402bdabccc75007376868e2c31",
+"props": {
+"Type": [
+"Expand",
+"Settings",
+"Settings & Expand"
+]
+},
+"texts": [],
+"fillStyles": [],
+"variants": 3
+}
+]
+}

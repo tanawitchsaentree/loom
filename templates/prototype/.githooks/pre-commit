@@ -1,0 +1,14 @@
+#!/bin/sh
+# Every commit runs the same gate the rules ask for (npm run pre-commit). A gate that only lives in
+# the docs gets skipped: audits once sat red for days unnoticed. Switched on by `npm install`
+# (the prepare script). Never skip it with --no-verify; fix what it reports, or say in the commit
+# why a check is wrong and fix the check.
+LOG="${TMPDIR:-/tmp}/prototype-pre-commit.log"
+npm run --silent pre-commit > "$LOG" 2>&1
+status=$?
+if [ $status -ne 0 ]; then
+  grep -E "FAIL|NEW|GREW|CHANGED|WHITE|READS|ERROR" "$LOG" | head -30
+  echo ""
+  echo "Commit stopped by the pre-commit gate. Full log: $LOG"
+  exit 1
+fi

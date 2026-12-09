@@ -1,0 +1,58 @@
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-base);
+  margin-bottom: var(--space-2xl);
+}
+
+.page-header__main {
+  min-width: 0;
+}
+
+.page-header__back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-ndbx-6);
+  color: var(--interactive-primary);
+  font-size: var(--paragraph-03-font-size);
+  font-weight: 500;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0 0 var(--space-sm);
+  cursor: pointer;
+}
+
+// Underline on the label only — set on the shared button, it painted
+// straight across the icon too, which has no text baseline to draw against.
+.page-header__back:hover .page-header__back-label {
+  text-decoration: underline;
+}
+
+.page-header__eyebrow {
+  font-size: var(--paragraph-03-font-size);
+  color: var(--text-muted);
+  margin: 0 0 var(--space-xs);
+}
+
+.page-header__title {
+  font-size: var(--heading-04-font-size);
+  font-weight: 400;
+  color: var(--text-01);
+  line-height: 1.2;
+  margin: 0;
+}
+
+.page-header__subtitle {
+  font-size: var(--paragraph-03-font-size);
+  color: var(--text-muted);
+  margin: var(--space-sm) 0 0;
+}
+
+.page-header__actions {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}

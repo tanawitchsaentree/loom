@@ -371,6 +371,10 @@
           <div class="flex px-3 pt-3"><span class="inline-flex max-w-full items-center gap-1 truncate rounded-md border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-xs text-indigo-900" [attr.title]="pt.label">Claude sees: {{ pt.label }}</span></div>
         }
       }
+      @if (hasPrefix()) {
+        <!-- A button's job waits for the designer's words (Paste feedback) -->
+        <div class="flex px-3 pt-3"><span class="loom-chip loom-tone-need max-w-full truncate" data-task-waiting>Paste the feedback (text, a Jira comment or a screenshot), then send</span></div>
+      }
       @if (shots().length) {
         <div class="flex flex-wrap gap-2 px-3 pt-3">
           @for (p of shots(); track p) {

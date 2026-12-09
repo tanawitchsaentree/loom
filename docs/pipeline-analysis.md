@@ -1,165 +1,165 @@
-# เราเทียบกับ closed-loop pipeline ของ poteto (2026-11-27)
+# How we compare with poteto's closed-loop pipeline (2026-11-27)
 
-ที่มา: แนวคิด Inverted Trust Pyramid และ pipeline 5 ด่านที่ผู้ใช้ส่งมา ฉบับนี้เทียบกับของที่มีอยู่จริงใน 3 ที่ คือ repo prototype `claim-management`, repo ย่อย `scripts/figma-pipeline` และ Loom ตัวเลขทุกตัวนับจาก repo วันนี้
+Source: the Inverted Trust Pyramid idea and the 5-stage pipeline the user sent. This document compares it with what really exists in 3 places: the prototype repo `claim-management`, the sub-repo `scripts/figma-pipeline`, and Loom. Every number is counted from the repo today.
 
-## สรุปในย่อหน้าเดียว
+## Summary in one paragraph
 
-เราเป็น pipeline ที่ **คนเป็นเจ้าของด่าน 1 และ 5 ส่วน AI ทำด่าน 2 ถึง 4** ทำงานคนเดียวแต่มี Claude หลาย session ขนานกัน ด่านที่แข็งที่สุดของเราคือ **วงจรอัปเกรดสายพาน (ด่าน 5)**: แทบทุกกฎและ audit เกิดจากเหตุการณ์จริงที่เคยพัง ด่านที่อ่อนที่สุดคือ **ด่าน 3 ที่ไม่มีใครบังคับ** (ไม่มี CI ไม่มี git hook การรัน pre-commit เป็นแค่กติกาใน CLAUDE.md) และ **ด่าน 1 ที่ไม่แยกพื้นที่** (ทุก session เขียนลง working tree เดียวกันบน main) จุดที่ต่างจาก poteto โดยตั้งใจคือ เราไม่ได้วัดกันที่จำนวน PR แต่วัดที่ "ไอเดียกลายเป็นของที่ถูกระบบและคนอื่นในทีมใช้ต่อได้เร็วแค่ไหน" ซึ่งตรงกับฉบับที่ปรับให้ designer
+We are a pipeline where **a person owns stages 1 and 5 and AI does stages 2 to 4**. One person works alone, but with several Claude sessions in parallel. Our strongest stage is **the pipeline upgrade loop (stage 5)**: almost every rule and audit came from a real incident where something broke. Our weakest stages are **stage 3, which nobody enforces** (no CI, no git hook, running pre-commit is only a rule in CLAUDE.md), and **stage 1, which has no isolation** (every session writes to the same working tree on main). Where we differ from poteto on purpose: we do not measure by number of PRs, but by "how fast an idea becomes something the system and others on the team can use". This matches the version adapted for designers.
 
-## สิ่งที่เราเป็น
+## What we are
 
-- **ผู้ใช้:** designer ที่เป็น system architect และ art director ของงานตัวเอง ไม่ใช่ dev ตัดสินเรื่อง intent, UX และ taste อนุมัติด้วยคำสั้นๆ ("เอาเลย")
-- **Agent:** Claude Code หลาย session ขนานกัน แบ่งตามเรื่อง ไม่ได้แบ่งตาม task ย่อย:
+- **User:** a designer who is the system architect and art director of his own work, not a dev. He decides intent, UX and taste, and approves with short words ("เอาเลย" [go ahead]).
+- **Agent:** several Claude Code sessions in parallel, split by topic, not by small task:
   - c9: /workspace
-  - a4: Kit, cookbook และ figma-pipeline
+  - a4: Kit, cookbook and figma-pipeline
   - 7d: Loom
-  - cb: เรื่องประวัติและ bio
-  - แต่ละ session คุยกันเองผ่าน cross-session message เช่น วันนี้ 7d กับ a4 ตกลง pipeline ของ Figma กันเองสามรอบ
-- **Harness:** ประกอบด้วย
-  - กฎใน CLAUDE.md, PROJECT.md และ `.claude/*.md` 9 ไฟล์ รวม 3,402 บรรทัด
-  - script 51 ตัวใน package.json
-  - audit 23 ตัวใน `npm run pre-commit`
-  - ticket 46 ใบที่มี AC ตรวจกับ mock data
-  - CONVERSIONS.md 89 บันทึก
-- **ปลายทางสองช่อง:**
-  - prototype: localhost และลิงก์ที่แชร์บน GitHub Pages
-  - Figma: Claims Kit ที่สร้างจาก generator เท่านั้น
-- **Loom:** ห้องควบคุมที่รวมทั้งหมดไว้ที่เดียว อ่านสถานะ ชี้ส่วนของจอ สั่ง Claude ในบริบท และกั้นทุกอย่างที่ออกนอกเครื่อง
+  - cb: history and bio
+  - Sessions talk to each other through cross-session messages. For example, today 7d and a4 agreed on the Figma pipeline between themselves in three rounds.
+- **Harness:** made of
+  - rules in CLAUDE.md, PROJECT.md and 9 `.claude/*.md` files, 3,402 lines in total
+  - 51 scripts in package.json
+  - 23 audits in `npm run pre-commit`
+  - 46 tickets with ACs checked against mock data
+  - 89 entries in CONVERSIONS.md
+- **Two outputs:**
+  - prototype: localhost and the shared link on GitHub Pages
+  - Figma: the Claims Kit, built only from generators
+- **Loom:** the control room that holds everything in one place. It reads status, points at parts of the screen, gives Claude instructions in context, and gates everything that leaves the machine.
 
-## ด่าน 1: รับงานและแยกพื้นที่
+## Stage 1: take in work and isolate it
 
-มีแล้ว:
-- **แหล่งงาน:**
-  - ticket tracker ใน Supabase (`ticket` / `ticket_state`)
+Already have:
+- **Work sources:**
+  - ticket tracker in Supabase (`ticket` / `ticket_state`)
   - Jira (`jira.json`)
-  - คำขอในแชท
-  - CLAUDE.md RULE -2 บอกชัดว่าอะไรนับเป็นงาน และอะไรไม่นับ (scrape เก่าใน `.agents/`)
-- **งานขนาน:** 4 ถึง 6 session พร้อมกัน แต่ละห้องใน Loom มีบริบทของตัวเอง (ticket, case, ส่วนที่ชี้, ชั้นเจ้าของ)
-- **worktree:** มีอยู่ 3 ตัวใน `.proto-builds/` แต่ใช้เก็บ build ของ version ที่บันทึกไว้ (`p-bmpcc-22666-1..3`) ไม่ได้ใช้แยกงานของ agent
-- **งานชิ้นเล็ก:** commit ทีละขั้นตาม RULE -2 ข้อความ commit ยาวและบอกเหตุผล แต่ commit ตรงเข้า main ไม่มี PR และไม่มี stack
+  - requests in chat
+  - CLAUDE.md RULE -2 says clearly what counts as work and what does not (old scrapes in `.agents/`)
+- **Parallel work:** 4 to 6 sessions at once. Each room in Loom has its own context (ticket, case, the part pointed at, owner layer).
+- **worktree:** there are 3 in `.proto-builds/`, but they hold builds of saved versions (`p-bmpcc-22666-1..3`), not to isolate agent work.
+- **Small pieces of work:** commit step by step per RULE -2. Commit messages are long and give reasons, but commits go straight into main, with no PR and no stack.
 
-ช่องโหว่:
-- ทุก session เขียนลง tree เดียวกัน ถ้าสองห้องแก้ไฟล์เดียวกัน จะชนกันโดยไม่มีใครรู้ ประวัติ 2026-11-20 เรื่องไฟล์ค้างเกิน 10 feature ที่ไม่มีใคร commit คืออาการของข้อนี้
-- ห้องใน Loom ยังรันใน repo หลักโดยตรง
+Gaps:
+- Every session writes to the same tree. If two rooms edit the same file, they collide and nobody knows. The 2026-11-20 history of uncommitted files across more than 10 features is a symptom of this.
+- Rooms in Loom still run directly in the main repo.
 
-## ด่าน 2: เขียนภายใต้กรอบที่ทำให้ผิดไม่ได้
+## Stage 2: write inside a frame that makes mistakes impossible
 
-มีแล้ว:
-- **ชนิดข้อมูลเข้ม:** TypeScript strict + Angular strictTemplates, strictInjectionParameters, strictInputAccessModifiers
-- **กรอบของ UI:**
-  - ใช้ component จาก NDBX เท่านั้น
-  - token อยู่ที่ `_tokens.scss` และ map เป็น A1
-  - ห้ามสีดิบ, px และ `appearance="outline"`
-  - ทั้งหมดนี้ audit บังคับ
-- **pattern ที่ต้องลอก:** BLESSED.md และ `docs/NDBX_RECIPES.md` ก่อนเขียน UI ต้องตอบ PRE_BUILD Q1 ถึง Q5 ว่าลอกจากไฟล์ไหน
+Already have:
+- **Strict types:** TypeScript strict + Angular strictTemplates, strictInjectionParameters, strictInputAccessModifiers
+- **UI frame:**
+  - NDBX components only
+  - tokens live in `_tokens.scss` and map to A1
+  - no raw colours, px or `appearance="outline"`
+  - all of this enforced by audits
+- **Patterns to copy:** BLESSED.md and `docs/NDBX_RECIPES.md`. Before writing UI, answer PRE_BUILD Q1 to Q5 with which file the pattern is copied from.
 - **Figma:**
-  - หน้าจอสร้างจาก CO/* master เท่านั้น
-  - master สร้างจาก catalog ของ library
-  - ทุกการเขียนผ่าน generator
-  - router R1 ถึง R11 ตัดสินว่าของใหม่ไปลงตรงไหน
-- **ระดับ design (ส่วนที่ poteto ไม่มี):** ชั้นเจ้าของ L1 ถึง L6 ทำให้ "แก้ของคนอื่น" เป็นไปไม่ได้ในทางปฏิบัติ L1, L3 และ L4 แก้ไม่ได้ ได้แค่ทำข้อเสนอ ส่วนชั้นที่ไม่รู้เจ้าของจะขึ้น "?" และห้ามเดา
+  - screens are built only from CO/* masters
+  - masters are built from the library catalog
+  - every write goes through a generator
+  - router R1 to R11 decides where new things go
+- **Design level (the part poteto does not have):** owner layers L1 to L6 make "editing someone else's work" impossible in practice. L1, L3 and L4 cannot be edited, only proposed. A layer with an unknown owner shows "?" and must not be guessed.
 
-ช่องโหว่:
-- **context ไม่สั้น:** กฎรวม 3,402 บรรทัด ตรงข้ามกับหลัก "AGENTS.md สั้นแต่คม" กฎส่วนหนึ่งเป็นแค่ข้อความ ไม่มีตัวตรวจ (เช่น RULE 0 ต้องรอคำว่า go, RULE 1 ต้อง verify:live หลัง deploy)
-- **โค้ดกับ Figma ยังไม่ได้ผูกกันด้วยชนิดข้อมูล:** variant ใน Angular กับ variant ของ CO master ยังเทียบกันไม่ได้ a4 บอกเองว่า count-mismatch ยังไม่มีวิธีอ่านฝั่ง Angular
+Gaps:
+- **Context is not short:** the rules total 3,402 lines, the opposite of "AGENTS.md short but sharp". Some rules are only text, with no checker (for example RULE 0 must wait for the word go, RULE 1 must run verify:live after deploy).
+- **Code and Figma are not yet tied by types:** variants in Angular and variants of CO masters cannot be compared yet. a4 said itself that count-mismatch has no way to read the Angular side yet.
 
-## ด่าน 3: ด่านตรวจที่ไม่ใช้ AI ตัดสิน
+## Stage 3: checks that do not use AI to judge
 
-มีแล้ว:
-- **audit ใน pre-commit 23 ตัว:**
-  - สี, ขนาด radio, error ของ formfield, imports, `any`, `subscribe`, ข้อมูล hardcode, สีสถานะ, รูปแบบวันที่, ขนาดปุ่ม, ตารางว่าง, padding ของ modal, การแสดงผลของ host, theme
-  - AC logic, การ override route ของ AC, ลิงก์ prototype, stage pattern, appearance, wrapper ของ NDBX, footer ของ wizard, em dash และขนาดไฟล์
-  - `run-audits.mjs` รันครบทุกตัวแล้วล้มถ้าตัวใดตัวหนึ่งไม่ผ่าน
-- **ratchet:** ไฟล์ที่ใหญ่เกินมีอยู่แล้วราว 40 ไฟล์ แช่ไว้ใน `file-size-baseline.json` ไฟล์เหล่านี้หดได้อย่างเดียว ไม่เพิ่ม
-- **ticket ตรวจกับข้อมูล:** `audit:ac-logic` ไว้จับ ticket JSON ที่ค้างหลังข้อมูล mock เปลี่ยน
+Already have:
+- **23 audits in pre-commit:**
+  - colour, radio size, formfield errors, imports, `any`, `subscribe`, hardcoded data, status colours, date format, button size, empty tables, modal padding, host display, theme
+  - AC logic, AC route overrides, prototype links, stage pattern, appearance, NDBX wrappers, wizard footer, em dash and file size
+  - `run-audits.mjs` runs them all and fails if any one fails
+- **ratchet:** about 40 files are already oversized, frozen in `file-size-baseline.json`. These files can only shrink, never grow.
+- **Tickets checked against data:** `audit:ac-logic` catches ticket JSON that went stale after mock data changed.
 - **Figma:**
-  - `cli.mjs check` ตรวจว่าลิงก์ใน manifest ชี้ถึงจริง กดได้จากหน้า Figma ใน Loom วันนี้ผล `ok: 21 artifacts`
-  - `cli.mjs audit` เทียบ hash ของ property กับตราประทับ จะเห็นทันทีถ้ามีคนแก้มือ baseline คือ `drift: []` บน 21 ชิ้น
-  - `figma-doc.mjs audit` ตรวจว่าหน้าเอกสารยังตรงกับ master
+  - `cli.mjs check` checks that links in the manifest really resolve. It can be clicked from the Figma page in Loom. Today's result: `ok: 21 artifacts`
+  - `cli.mjs audit` compares property hashes with the stamp, so a hand edit shows at once. Baseline is `drift: []` on 21 pieces
+  - `figma-doc.mjs audit` checks that doc pages still match the master
 - **Loom:**
-  - ทุกการแก้ไฟล์ต้องผ่านการ์ด
-  - การเขียนลงไฟล์ทีมหรือ library ถูกปฏิเสธอัตโนมัติ
-  - คำสั่งที่ออกนอกเครื่องต้องกดเท่านั้น พิมพ์ yes ไม่นับ
+  - every file edit must go through a card
+  - writes to the team file or library are rejected automatically
+  - commands that leave the machine need a click. Typing yes does not count.
 
-ช่องโหว่ (ใหญ่ที่สุดของเรา):
-- **ไม่มีใครบังคับ:** ไม่มี CI (Nexus ใช้ไม่ได้) และไม่มี git hook (`.git/hooks` มีแต่ sample) ด่าน 3 จึงทำงานเฉพาะตอนที่ Claude จำได้ว่าต้องรัน
-- **unit test บาง:** มี spec 8 ไฟล์ต่อ source 417 ไฟล์ ไม่มี property-based test
-- **ไม่มีลูปแก้เองที่มีเพดาน:** agent รัน audit เองแล้วแก้เอง แต่ไม่มีตัวนับรอบ ไม่มีจุดส่งต่อให้คน
-- **ไม่มี a11y อัตโนมัติ:** ไม่มี axe-core ใน scripts มีแค่ agent accessibility-guardian ที่ต้องเรียกเอง
+Gaps (our biggest):
+- **Nobody enforces it:** no CI (Nexus cannot be used) and no git hook (`.git/hooks` has only samples). So stage 3 only works when Claude remembers to run it.
+- **Thin unit tests:** 8 spec files for 417 source files, no property-based tests.
+- **No self-fix loop with a cap:** the agent runs audits and fixes on its own, but there is no round counter and no hand-off point to a person.
+- **No automatic a11y:** no axe-core in scripts, only the accessibility-guardian agent, which must be called by hand.
 
-## ด่าน 4: รันจริงและเก็บหลักฐาน
+## Stage 4: run for real and keep evidence
 
-มีแล้ว:
+Already have:
 - **prototype:**
   - `npm run smoke` (smoke-sweep)
-  - `npm run verify:live` หลัง deploy ทุกครั้ง (RULE 1 มาจากเหตุที่ทีมเสียการสลับคนไป 10 วัน)
-  - FORM_RHYTHM บังคับ screenshot ทุก state ก่อนพูดว่าเสร็จ
+  - `npm run verify:live` after every deploy (RULE 1 came from the incident where the team lost user switching for 10 days)
+  - FORM_RHYTHM requires a screenshot of every state before saying done
 - **Loom:**
-  - `tools/walk-clicks.mjs` กดลิงก์จริงทุกหน้า
-  - test Playwright แบบ Electron ครอบทุก state ของแชท: ว่าง, กำลังเริ่ม, ทำงาน, รอ, เสร็จ, หยุด, ผิดพลาด, Adjust, version และ plan card
-  - ทุกครั้งที่ส่งงาน Claude เปิดภาพดูเอง กฎนี้มาจากที่ผู้ใช้จับได้ว่า test ที่ตั้ง hash เองไม่เหมือนการกดจริง
-- **หลักฐานด้วยภาพ:** /workspace เก็บภาพของแต่ละ version หน้า Compare ใน Loom เทียบด้วย md5 ว่าเหมือนหรือเปลี่ยน
-- **usability:** tester เห็นแค่ screenshot และ persona pack ไม่เห็นโค้ด
-- **Figma:** ทุก generator ถ่ายภาพหลังสร้าง ตามกฎ VISUAL VALIDATION
+  - `tools/walk-clicks.mjs` clicks real links on every page
+  - Electron Playwright tests cover every chat state: empty, starting, working, waiting, done, stopped, error, Adjust, version and plan card
+  - every time work is handed in, Claude opens the images and looks itself. This rule came from the user catching that a test that sets the hash itself is not the same as a real click.
+- **Visual evidence:** /workspace keeps images of each version. The Compare page in Loom uses md5 to say same or changed.
+- **usability:** the tester sees only screenshots and the persona pack, never code.
+- **Figma:** every generator takes a screenshot after building, per the VISUAL VALIDATION rule.
 
-ช่องโหว่:
-- **หลักฐานไม่ได้ติดไปกับงาน:** ภาพและผล test อยู่ใน `/tmp` หรือในแชท ไม่ได้แนบกับ commit หรือ version การ์ด "Done" ใน Loom บอกว่าแก้ไฟล์ไหน แต่ไม่ได้บอกว่าด่าน 3 กับด่าน 4 ผ่านหรือเปล่า
-- **ข้อมูลสุดขั้วยังไม่เป็นระบบ:** state ว่าง, โหลด และ error มีใน ticket หลายใบแล้ว แต่ชื่อยาวสามบรรทัด, ตัวเลขหลักล้าน และจอแคบยังไม่มีชุด test กลาง
+Gaps:
+- **Evidence does not travel with the work:** images and test results sit in `/tmp` or in chat, not attached to a commit or version. The "Done" card in Loom says which files changed, but not whether stage 3 and stage 4 passed.
+- **Extreme data is not systematic yet:** empty, loading and error states exist in many tickets, but three-line names, numbers in the millions and narrow screens have no shared test set yet.
 
-## ด่าน 5: ส่งขึ้นและอัปเกรดสายพาน
+## Stage 5: ship and upgrade the pipeline
 
-มีแล้ว:
-- **แบ่งระดับ:**
-  - ทุกอย่างที่ออกนอกเครื่อง (deploy, push, Jira, Confluence, เขียนลง Figma) เป็นระดับ 2 เสมอ คือต้องให้คนกด
-  - งานในเครื่องเป็นระดับ 1 แต่ไม่ได้ merge อัตโนมัติ เพราะ commit เข้า main ตรงอยู่แล้ว
-  - Final ทำได้เฉพาะเมื่อมี `--decided-by` และไม่มีโน้ต assumed หรือ open ค้าง
-- **วงจรอัปเกรด (จุดแข็งที่สุด):** แทบทุกกฎมีเหตุการณ์ต้นทาง
-  - `closedSections` ค้าง ทำให้เกิด `audit:ac-logic`
-  - ไฟล์ค้างไม่มีใคร commit ทำให้เกิด RULE -2
-  - Persona strip หาย 10 วัน ทำให้เกิด RULE 1
-  - em dash หลุดเข้าหน้าจอ ทำให้เกิด `audit:emdash-copy`
-  - ไฟล์บวม ทำให้เกิด ratchet ของขนาดไฟล์
-  - จอขาวใน Loom เพราะ test ตั้ง hash เอง ทำให้เกิด walk-clicks
-  - error "still working" ปลอม ทำให้เกิดแถว "Claude inside Loom" ใน Check machine
-  - CONVERSIONS.md มี 89 บันทึก และ memory ของผู้ใช้เก็บบทเรียนเป็น feedback
+Already have:
+- **Levels:**
+  - everything that leaves the machine (deploy, push, Jira, Confluence, writing to Figma) is always level 2, which needs a person to click
+  - work on the machine is level 1, but it is not merged automatically, because commits already go straight into main
+  - Final is only possible with `--decided-by` and no assumed or open notes left
+- **Upgrade loop (our strongest point):** almost every rule has an incident behind it
+  - stale `closedSections` led to `audit:ac-logic`
+  - uncommitted files nobody committed led to RULE -2
+  - the Persona strip missing for 10 days led to RULE 1
+  - em dash leaking onto the screen led to `audit:emdash-copy`
+  - bloated files led to the file-size ratchet
+  - a white screen in Loom because a test set the hash itself led to walk-clicks
+  - a fake "still working" error led to the "Claude inside Loom" row in Check machine
+  - CONVERSIONS.md has 89 entries, and the user's memory keeps lessons as feedback
 
-ช่องโหว่:
-- ไม่มี canary ไม่มี auto-revert แต่สำหรับ prototype ไม่จำเป็น เพราะ "production" ของเราคือลิงก์ที่ BA ดู
-- วงจรอัปเกรดยังขึ้นกับความจำของ session บางบทเรียนอยู่แค่ใน memory ไม่ได้กลายเป็นตัวตรวจ เช่น "อย่าใช้ findOne กับ text ใน instance ซ้อน" ที่ a4 เพิ่งเจอ
+Gaps:
+- No canary and no auto-revert, but a prototype does not need them, because our "production" is the link the BA looks at.
+- The upgrade loop still depends on session memory. Some lessons live only in memory and have not become checks, for example "do not use findOne on text inside nested instances", which a4 just found.
 
-## ด่านของคน (ส่วนที่ทฤษฎีฉบับ designer เน้นและเราทำมากกว่า)
+## The human stages (the part the designer version stresses, and where we do more)
 
-- **intent ก่อนโค้ด:** `docs/ux/` มี 16 เอกสารรายตัว ticket เช่น bmpcc-22666.md และ UX loop ต้องจบก่อนเขียน
-- **taste:** ผู้ใช้ตัดสิน micro-interaction เอง (แสงวิ่ง, คำเรืองแสง), การจัดพื้นที่ (prototype 1:1, panel เปิดทีละอัน) และภาษา ("agreed" ไม่ใช่ "freeze")
-- **ปรับโดยไม่เสียของดี:** Adjust ใน Loom เก็บทุก version ไว้ในที่เดิม คือการเอา taste ของคนมาเป็นจุดควบคุมโดยไม่ต้องเริ่มใหม่
-- **เรียนจากผู้ใช้:** ผู้ใช้จับบั๊กที่ test ไม่จับได้หลายครั้ง: จอขาว, รายชื่อ model ค้าง, navigation แย่ แต่ละครั้งกลายเป็นวิธีตรวจใหม่
+- **Intent before code:** `docs/ux/` has 16 per-ticket documents, such as bmpcc-22666.md, and the UX loop must finish before writing.
+- **taste:** the user decides micro-interactions himself (running light, glowing words), use of space (prototype 1:1, one panel open at a time) and language ("agreed", not "freeze").
+- **Adjust without losing the good parts:** Adjust in Loom keeps every version in the same place. It makes a person's taste a control point without starting over.
+- **Learning from the user:** the user caught bugs the tests missed many times: white screen, stale model list, bad navigation. Each time it became a new way to check.
 
-## ตัวแปรของโมเดลคาดการณ์ เทียบกับเรา
+## The variables of the prediction model, compared with us
 
-- **N (agent ขนาน):** 4 ถึง 6 session แบ่งตามเรื่อง ไม่ได้แบ่งตามงานย่อย ข้อจำกัดไม่ใช่ token แต่คือความสนใจของคนคนเดียวที่ต้องอนุมัติ
-- **P_pass (ผ่านเองโดยคนไม่ต้องแก้):** ยังไม่ได้วัด จากวันนี้: งานที่มีเกณฑ์ชัดผ่านเองได้ (audit, check, walk-clicks) ส่วนงาน UX ผู้ใช้ต้องแก้แทบทุกรอบ (navigation, ขนาดภาพ, คำ) ซึ่งตรงกับที่ทฤษฎีบอกว่างานออกแบบวัดด้วยด่านตายตัวไม่ได้
+- **N (parallel agents):** 4 to 6 sessions, split by topic, not by sub-task. The limit is not tokens but the attention of the one person who must approve.
+- **P_pass (passes without a person fixing it):** not measured yet. From today: work with clear criteria passes on its own (audit, check, walk-clicks), while UX work needs the user to fix almost every round (navigation, image size, wording). This matches the theory that design work cannot be measured by fixed gates.
 - **T_loop:**
-  - Claude ในห้องตอบคำแรกได้ราว 10 วินาที
-  - Adjust ราว 10 วินาที
-  - เรียก Figma แบบ headless 7 ถึง 23 วินาที
-  - build Loom 2 ถึง 3 วินาที
-  - test ของแชทแบบเต็ม 2 ถึง 5 นาที
-  - ที่ช้าที่สุดคือรอคนตอบ
-- **C_harness:** สูง กฎ 3,402 บรรทัด, script 51 ตัว, audit 23 ตัว, figma-pipeline ราว 760 บรรทัด ค่านี้คุ้มเพราะ prototype เป็นงานยาว แต่ต้องระวังกฎที่ไม่มีตัวตรวจ ซึ่งเป็นต้นทุนที่ไม่ได้อะไรกลับมา
-- **สิ่งที่ควรวัดแทนจำนวน PR:** จำนวนครั้งที่ผู้ใช้ต้องกลับมาแก้หลังส่งงาน และจำนวนครั้งที่คนต้องเข้าไปแทรกต่อห้อง
+  - Claude in a room answers the first words in about 10 seconds
+  - Adjust about 10 seconds
+  - headless Figma calls 7 to 23 seconds
+  - Loom build 2 to 3 seconds
+  - full chat tests 2 to 5 minutes
+  - the slowest is waiting for a person to answer
+- **C_harness:** high. 3,402 lines of rules, 51 scripts, 23 audits, figma-pipeline about 760 lines. It is worth it because the prototype is long-running work, but watch for rules with no checker, which are a cost with nothing back.
+- **What to measure instead of number of PRs:** how many times the user has to come back and fix after work is handed in, and how many times a person has to step into each room.
 
-## ลำดับที่ควรลงทุนต่อ
+## Order to invest in next
 
-ตัดสินจากหลัก "ทำให้ระบบบอกได้ทันทีว่าพังตรงไหน" ก่อน "ขยายสเกล":
+Decided by the principle "make the system tell at once where it broke" before "scale up":
 
-1. **บังคับด่าน 3 ในเครื่อง:**
-   - ใส่ git pre-commit hook ที่รัน `npm run pre-commit` กับ `figma-pipeline check`
-   - Loom ไม่ขึ้น "Done" เขียว ถ้าห้อง Build แก้ไฟล์แล้วยังไม่ได้รันสองอย่างนี้ แต่ขึ้น "ยังไม่ผ่านด่าน" พร้อมผลแทน
-2. **ใบเสร็จติดงาน:** การ์ดผลลัพธ์ใน Loom แสดง audit ที่รัน, ผล check, ภาพก่อนและหลังจาก Compare แล้วเก็บไว้กับ version ใน /workspace
-3. **ห้องละ worktree:** ห้อง Build ใน Loom เปิด git worktree ของตัวเอง แล้วรวมกลับเมื่อผ่านด่าน 3 กับด่าน 4 กันไฟล์ชนระหว่าง session
-4. **ลูปแก้เองมีเพดาน:** ถ้าด่าน 3 ไม่ผ่าน ส่ง error กลับเข้าห้องเอง สูงสุด 5 รอบ แล้วขึ้นการ์ด "ต้องให้คนดู"
-5. **state กลาง:** ชุด state มาตรฐานต่อหน้าจอ คือ ว่าง, โหลด, error, ชื่อยาว, ตัวเลขหลักล้าน, จอแคบ ถ่ายภาพอัตโนมัติผ่าน Preview แล้วใส่ axe-core ด้วย
-6. **บทเรียนเป็นตัวตรวจ:** ทุก feedback ใน memory ต้องถามว่า "ตรวจด้วย script ได้ไหม" ถ้าได้ ให้เขียนเป็น audit แล้วลบออกจากกฎข้อความ เพื่อลด 3,402 บรรทัดลง
-7. **วัดผล:** Loom นับต่อห้องว่ามีกี่รอบ, ด่านไหนล้ม, คนเข้าแทรกกี่ครั้ง แล้วแสดงใน Today
+1. **Enforce stage 3 on the machine:**
+   - add a git pre-commit hook that runs `npm run pre-commit` and `figma-pipeline check`
+   - Loom does not show a green "Done" if a Build room edited files and has not run these two. It shows "not through the checks yet" with the results instead.
+2. **Receipt attached to the work:** the result card in Loom shows the audits run, the check result, and before and after images from Compare, then keeps them with the version in /workspace.
+3. **One worktree per room:** a Build room in Loom opens its own git worktree and merges back when it passes stages 3 and 4. This prevents file collisions between sessions.
+4. **Self-fix loop with a cap:** if stage 3 fails, send the error back into the room automatically, at most 5 rounds, then show a "needs a person to look" card.
+5. **Shared states:** a standard set of states per screen: empty, loading, error, long name, numbers in the millions, narrow screen. Screenshot them automatically through Preview and add axe-core too.
+6. **Lessons as checks:** for every feedback in memory, ask "can a script check this?" If yes, write it as an audit and remove it from the text rules, to bring the 3,402 lines down.
+7. **Measure:** Loom counts per room how many rounds, which stage failed, and how many times a person stepped in, then shows it in Today.
 
-ข้อ 1, 2 และ 4 อยู่ใน Loom และ repo ทำได้ทันที ข้อ 3 ต้องเปลี่ยนวิธีที่ session อื่นทำงาน (c9, a4) ต้องตกลงกับเจ้าของ session ก่อนเปลี่ยน
+Items 1, 2 and 4 live in Loom and the repo and can be done now. Item 3 changes how other sessions work (c9, a4), so it must be agreed with those sessions' owners before changing.

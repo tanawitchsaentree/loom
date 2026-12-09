@@ -1,0 +1,64 @@
+<div class="cd-header">
+  <div class="cd-header-row">
+    @if (!data.hideIcon) {
+      <span class="cd-icon" aria-hidden="true">
+        <nx-icon name="exclamation-triangle-o"></nx-icon>
+      </span>
+    }
+    <h2 class="cd-title">{{ data.title }}</h2>
+    <button nxIconButton="tertiary small" type="button" (click)="onCancel()" aria-label="Close">
+      <nx-icon name="close"></nx-icon>
+    </button>
+  </div>
+  <p class="cd-message">{{ data.message }}</p>
+</div>
+
+@if (data.note || (data.showChanges && data.changes?.length)) {
+  <div class="cd-body" tabindex="0">
+    @if (data.note && data.noteContext) {
+      <nx-message [context]="data.noteContext" class="cd-note-message">{{ data.note }}</nx-message>
+    }
+    @if (data.showChanges && data.changes?.length) {
+      <!-- audit-exempt: the @if is the zero-rows path, the table never renders empty. -->
+      <table class="cd-diff-table">
+        <thead>
+          <tr>
+            <th>Field</th>
+            <th>Original</th>
+            <th></th>
+            <th>Updated</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (change of data.changes; track change.label) {
+            <tr>
+              <td class="cd-field-label">{{ change.label }}</td>
+              <td class="cd-original">{{ change.original || '–' }}</td>
+              <td class="cd-arrow"><nx-icon name="arrow-right"></nx-icon></td>
+              <td class="cd-updated">{{ change.updated || '–' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+    @if (data.note && !data.noteContext) {
+      <p class="cd-note">{{ data.note }}</p>
+    }
+  </div>
+}
+
+<div class="cd-footer">
+  @if (!data.acknowledgeOnly) {
+    <button nxButton="secondary small" type="button" (click)="onCancel()">
+      {{ data.cancelLabel ?? 'Cancel' }}
+    </button>
+  }
+  <button
+    nxButton="primary small"
+    type="button"
+    [class.cd-btn--danger]="data.confirmDanger"
+    (click)="onConfirm()"
+  >
+    {{ data.confirmLabel ?? 'Confirm' }}
+  </button>
+</div>

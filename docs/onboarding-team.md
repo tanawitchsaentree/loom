@@ -1,105 +1,105 @@
-# ติดตั้งใหม่, เริ่มโปรเจกต์, ทีม (แบบร่าง 2026-11-27)
+# Fresh install, starting a project, team (draft 2026-11-27)
 
-## ตอนนี้เป็นยังไง (ตรวจจากโค้ด)
+## How it is now (checked from the code)
 
-ยังไม่ครอบคลุม Loom ผูกกับโปรเจกต์เดียวบนเครื่องเดียว:
-- `electron/main.cjs`: path ของ repo เขียนตายตัว (`LOOM_PROTOTYPE_REPO` หรือ path ในเครื่องผู้ใช้), ที่อยู่ prototype คือ `github.io/claim-management-prototype` กับ `localhost:4200`
-- `electron/agent.cjs`: key ของไฟล์ Figma (Kit, ไฟล์ทีม, library 3 ตัว)
-- `src/app/streams.ts`: สายงานทั้ง 3 พร้อมชื่อ session (c9, a4)
-- `src/app/prototype.ts`: ลิงก์หลักกับลิงก์ในเครื่อง
-- `owners.ts`: แผนที่เจ้าของของ claim-management
-- ไม่มีหน้าแรกตอนติดตั้งใหม่ ไม่มีที่เลือกหรือเพิ่มโปรเจกต์ และไม่มีคำว่าทีมหรือสมาชิกเลย Check machine บอกได้แค่ว่าอะไรหาย แต่พาไปแก้ไม่ได้
+Not covered yet. Loom is tied to one project on one machine:
+- `electron/main.cjs`: the repo path is hard-coded (`LOOM_PROTOTYPE_REPO` or a path on the user's machine), the prototype address is `github.io/claim-management-prototype` and `localhost:4200`
+- `electron/agent.cjs`: Figma file keys (Kit, team file, 3 libraries)
+- `src/app/streams.ts`: all 3 work streams with session names (c9, a4)
+- `src/app/prototype.ts`: the main link and the local link
+- `owners.ts`: the owner map of claim-management
+- There is no first screen on a fresh install, no place to choose or add a project, and no notion of team or members at all. Check machine can only say what is missing, it cannot take you to fix it.
 
-## หลักที่ใช้ออกแบบ
+## Design principles
 
-1. **ไม่มี server:** ทีมกับโปรเจกต์เก็บในไฟล์ใน repo ของโปรเจกต์ ใช้ git เป็นตัวแชร์ เป็นตัวเก็บประวัติ และเป็นตัวแก้เมื่อแก้ชนกัน ตรงกับแนวเดิมของ Loom ที่เป็น git-based
-2. **Loom ไม่ถือกุญแจ:** token และ login อยู่ในที่ที่เครื่องมือแต่ละตัวเก็บอยู่แล้ว ได้แก่ Claude Code login, Figma MCP OAuth, `gh auth` และไฟล์ token ใน home Loom แค่ตรวจว่ามีอยู่และใช้ได้ ไม่อ่านค่าออกมา และไม่ส่งไปไหน
-3. **แยกของทีมกับของเครื่อง:**
-   - ของทีม (commit ได้) อยู่ที่ `loom.project.json` ใน repo
-   - ของเครื่อง (ไม่ commit) อยู่ในโฟลเดอร์ข้อมูลของ Loom ว่า clone ไว้ที่ไหน และเปิดโปรเจกต์ไหนอยู่
-4. **ทุกอย่างที่ออกนอกเครื่องต้องกด:** เพิ่มสมาชิกหรือเปลี่ยนคนรับผิดชอบเป็นการแก้ไฟล์ในเครื่องก่อน ตอน push ขึ้นการ์ดเหมือนเดิม
+1. **No server:** team and project are kept in a file in the project repo. git is used to share, to keep history and to resolve clashes. This matches Loom's existing git-based approach.
+2. **Loom holds no keys:** tokens and logins stay where each tool already keeps them: Claude Code login, Figma MCP OAuth, `gh auth` and token files in home. Loom only checks that they exist and work. It does not read the values out and does not send them anywhere.
+3. **Separate team things from machine things:**
+   - Team things (can be committed) live in `loom.project.json` in the repo
+   - Machine things (not committed) live in Loom's data folder: where the repo is cloned and which project is open
+4. **Everything that leaves the machine needs a click:** adding a member or changing who is responsible is a local file edit first. On push, the card shows as before.
 
-## ไฟล์โปรเจกต์ `loom.project.json` (ของทีม, อยู่ใน repo)
+## Project file `loom.project.json` (team's, lives in the repo)
 
-- `name`: ชื่อโปรเจกต์
+- `name`: project name
 - `prototype`:
-  - `shared`: ลิงก์ที่แชร์
-  - `local`: พอร์ตในเครื่อง
-  - `workspace`: path ของ data.json, versions.json
+  - `shared`: the shared link
+  - `local`: local port
+  - `workspace`: path of data.json, versions.json
 - `figma`:
-  - `kit`: fileKey ที่เขียนได้
-  - `readOnly`: fileKey ของไฟล์ทีมและ library ห้ามเขียน
-  - `pipeline`: path ของ `scripts/figma-pipeline`
-- `owners`: path ไปหาแผนที่เจ้าของ (manifest หรือ screen map) ไม่ copy มาไว้ที่นี่
-- `streams`: สายงาน ชื่อ ที่ทำงาน และห้องของสายงานนั้น
-- `team`: สมาชิกแต่ละคนมี
-  - `email`: ใช้ git email เป็นตัวระบุคน
+  - `kit`: fileKey that can be written
+  - `readOnly`: fileKeys of the team file and libraries, never write
+  - `pipeline`: path of `scripts/figma-pipeline`
+- `owners`: path to the owner map (manifest or screen map), not copied here
+- `streams`: work streams, their names, working folders and rooms
+- `team`: each member has
+  - `email`: git email is used to identify the person
   - `name`
-  - `role`: lead, designer หรือ viewer
-  - `owns`: สายงาน ชั้น (เช่น L2 เจ้าของ Kit) หรือ ticket ที่ดูแล
-  - `figma`: handle ใน Figma
-- `assign`: ticket ไปถึงผู้ดูแลงานออกแบบ ส่วน assignee จริงอ่านจาก Jira ไม่เก็บซ้ำ
+  - `role`: lead, designer or viewer
+  - `owns`: the streams, layers (for example L2, Kit owner) or tickets they look after
+  - `figma`: Figma handle
+- `assign`: ticket to the design owner. The real assignee is read from Jira, not stored twice
 
-ของที่เคยเขียนตายตัวในโค้ด Loom ย้ายมาไว้ที่นี่ทั้งหมด โปรเจกต์ใหม่ก็แค่มีไฟล์ใหม่
+Everything that used to be hard-coded in Loom's code moves here. A new project just has a new file.
 
-## ติดตั้งใหม่: หน้าแรก 4 ขั้น
+## Fresh install: first screen in 4 steps
 
-1. **คุณคือใคร:** Loom อ่านเอง ไม่ต้องพิมพ์
-   - ชื่อและ email จาก git
-   - บัญชี Claude Code
-   - บัญชี Figma (whoami)
-   - ถ้ายังไม่ได้ login จะขึ้นคำสั่งที่ต้องรัน กด copy ได้ แล้วกดตรวจอีกครั้ง
-2. **โปรเจกต์:** เลือกได้ 3 ทาง
-   - เปิดโฟลเดอร์ที่มีอยู่แล้ว (มี `loom.project.json`)
-   - clone จาก GitHub (ใช้ `gh` ที่ login แล้ว)
-   - เริ่มจากศูนย์ (หัวข้อถัดไป)
-3. **การเชื่อมต่อ:** เป็นรายการ แต่ละแถวมีสถานะ, ปุ่ม Test และวิธีต่อเป็นภาษาคน
-   - Claude Code: ติดตั้งแล้วหรือยัง login แล้วหรือยัง
-   - Figma: MCP ใน Claude Code ต่อแล้วหรือยัง, ตรวจด้วย whoami, เปิดไฟล์ Kit ได้ไหม
-   - GitHub: ตรวจด้วย `gh auth status`, เข้า repo ได้ไหม
-   - Jira และ Confluence: มีไฟล์ token ไหม, ลองเรียกแบบอ่านอย่างเดียวหนึ่งครั้ง
-   - prototype ในเครื่อง: เปิดอยู่ไหม มีปุ่มสั่ง `npm start` ให้
-   - แถวไหนไม่จำเป็นต้องต่อ ขึ้นว่า "ข้ามได้ ขาดแล้วจะทำอะไรไม่ได้" เช่น ไม่มี Jira ก็ไม่เห็นสถานะ ticket จาก Jira แต่ส่วนอื่นยังใช้ได้
-4. **ทีม:**
-   - ถ้า email ของคุณอยู่ใน `team` แล้ว ขึ้นว่าคุณเป็นใคร ดูแลอะไร
-   - ถ้ายังไม่อยู่ ขึ้น "ขอเข้าทีม" ซึ่งเป็นการแก้ไฟล์ในเครื่อง แล้วส่งด้วยการ push หรือเปิด PR ผ่านการ์ด lead เป็นคนรับ
+1. **Who you are:** Loom reads it itself, no typing
+   - name and email from git
+   - Claude Code account
+   - Figma account (whoami)
+   - If not logged in yet, the command to run is shown with a copy button, then press check again
+2. **Project:** 3 ways to choose
+   - open an existing folder (one that has `loom.project.json`)
+   - clone from GitHub (uses the logged-in `gh`)
+   - start from scratch (next section)
+3. **Connections:** a list. Each row has a status, a Test button and how to connect, in plain words
+   - Claude Code: installed yet, logged in yet
+   - Figma: MCP in Claude Code connected yet, checked with whoami, can the Kit file be opened
+   - GitHub: checked with `gh auth status`, can the repo be reached
+   - Jira and Confluence: is there a token file, one read-only test call
+   - local prototype: is it running, with a button to run `npm start`
+   - Rows that are not required say "can skip, without it you cannot do X". For example, without Jira you do not see ticket status from Jira, but everything else still works
+4. **Team:**
+   - If your email is already in `team`, it shows who you are and what you look after
+   - If not, it shows "Ask to join the team", which is a local file edit, then sent by push or by opening a PR through the card. The lead accepts it
 
-จบแล้วไปหน้า Today ถ้ายังมีอะไรขาด Today จะขึ้นแถบ "ยังตั้งไม่ครบ" พร้อมลิงก์กลับมาที่ขั้นที่ขาด
+When done, it goes to Today. If something is still missing, Today shows a "Setup not finished" bar with a link back to the missing step.
 
-## เริ่มโปรเจกต์จากศูนย์
+## Starting a project from scratch
 
-Claude ทำใน Build mode ทีละขั้น ทุกขั้นมีการ์ด:
-1. ตั้งชื่อ เลือกที่เก็บ แล้วสร้าง repo (`git init` หรือ `gh repo create` ซึ่งออกนอกเครื่อง เลยต้องกด)
-2. วางโครงตั้งต้น:
+Claude does it in Build mode one step at a time. Every step has a card:
+1. Name it, choose where to keep it, then create the repo (`git init` or `gh repo create`, which leaves the machine, so it needs a click)
+2. Lay down the starting frame:
    - `loom.project.json`
-   - `CLAUDE.md` สั้นๆ ที่ชี้ไปหาคำสั่ง test และ audit
-   - `.claude/skills` ที่ใช้ร่วมกัน (figma-pipeline, figma-doc)
-   - โครง prototype จากแม่แบบของทีม (Angular + NDBX เหมือน claim-management) หรือเลือกต่อกับแอปที่มีอยู่
+   - a short `CLAUDE.md` that points to the test and audit commands
+   - shared `.claude/skills` (figma-pipeline, figma-doc)
+   - a prototype frame from the team template (Angular + NDBX like claim-management) or choose to connect an existing app
 3. Figma:
-   - สร้างไฟล์ Kit ใหม่ หรือชี้ไปไฟล์ที่มี
-   - ใส่ key ลงไฟล์โปรเจกต์
-   - เรียก `figma-pipeline check` ว่าว่างและพร้อม
-4. ใส่ตัวเองเป็น lead ใน `team`
-5. commit แรก จะ push หรือไม่ ต้องกดเอง
+   - create a new Kit file or point to an existing one
+   - put the key into the project file
+   - run `figma-pipeline check` to see it is empty and ready
+4. Add yourself as lead in `team`
+5. First commit. Whether to push is your own click
 
-## จัดการทีม (หน้า Team ใหม่)
+## Managing the team (new Team page)
 
-- **รายชื่อ:** สมาชิกแต่ละคนแสดงชื่อ, บทบาท, สิ่งที่ดูแล และสถานะล่าสุดที่อ่านได้เอง เช่น commit ล่าสุด และห้องที่รอเขาอยู่ ถ้าเครื่องเดียวกัน
-- **เพิ่มคน:** lead กรอก email, ชื่อ, บทบาท แล้ว Loom แก้ไฟล์ในเครื่อง ตอน push ต้องกดการ์ด คนใหม่ได้ลิงก์ repo กับวิธีติดตั้ง Loom
-- **มอบงาน:**
-  - ticket ใน Tickets มีช่อง "ผู้ดูแลงานออกแบบ" เลือกจากสมาชิก แล้วเก็บใน `assign`
-  - สายงานและชั้นมีเจ้าของ เช่น Kit (L2) ต้องผ่านเจ้าของ ชื่อเจ้าของจะขึ้นในการ์ดขออนุญาต
-- **บทบาทกำหนดสิทธิ์ใน Loom:**
-  - viewer: ใช้ Build ไม่ได้, กด Go ในแผน Figma ไม่ได้, ดูได้อย่างเดียว
-  - designer: Build ได้ เขียน Kit ได้เฉพาะชิ้นที่ตัวเองดูแล ชิ้นอื่นได้แค่ข้อเสนอ
-  - lead: เพิ่มคนได้ มอบงานได้ และเป็นคน `--decided-by` ตอน Final ได้
-- **แก้ชน:** ถ้าสองคนแก้ไฟล์ทีมพร้อมกัน git จะแจ้ง Loom ขึ้นสองเวอร์ชันให้เลือก แทนการโชว์ conflict ดิบ
-- **ข้อจำกัดที่ต้องบอกตรงๆ:** เป็นแค่สิทธิ์ใน Loom ไม่ใช่ความปลอดภัยจริง คนที่มีสิทธิ์เขียน repo ยังแก้ไฟล์เองได้ สิทธิ์จริงอยู่ที่ GitHub (branch protection) และ Figma (สิทธิ์ของไฟล์)
+- **List:** each member shows name, role, what they look after and the latest status that can be read automatically, for example latest commit and rooms waiting for them, if on the same machine
+- **Add a person:** the lead fills in email, name, role and Loom edits the local file. Push needs a click on the card. The new person gets the repo link and how to install Loom
+- **Assign work:**
+  - tickets in Tickets have a "Design owner" field, chosen from members, stored in `assign`
+  - streams and layers have owners, for example Kit (L2) must go through its owner. The owner's name shows on the permission card
+- **Role sets permissions in Loom:**
+  - viewer: cannot use Build, cannot press Go on a Figma plan, view only
+  - designer: can Build, can write to the Kit only for pieces they look after. For other pieces, only proposals
+  - lead: can add people, assign work and be the `--decided-by` at Final
+- **Clashes:** if two people edit the team file at the same time, git reports it. Loom shows the two versions to choose from instead of a raw conflict
+- **Limits to say plainly:** these are only permissions inside Loom, not real security. Anyone with write access to the repo can still edit the file by hand. Real permissions live in GitHub (branch protection) and Figma (file permissions)
 
-## ลำดับการสร้าง
+## Build order
 
-1. ย้ายค่าที่เขียนตายตัวไปไว้ใน `loom.project.json` แล้วสร้างไฟล์ให้ claim-management เป็นโปรเจกต์แรก Loom ต้องทำงานเหมือนเดิมทุกอย่าง
-2. หน้าแรกตอนติดตั้งใหม่ 4 ขั้น กับหน้าการเชื่อมต่อ (ต่อยอดจาก Check machine)
-3. หน้า Team: รายชื่อ, เพิ่มคน, มอบงาน, สิทธิ์ตามบทบาท
-4. เริ่มจากศูนย์: แม่แบบ repo และ Kit
-5. หลายโปรเจกต์: ตัวสลับโปรเจกต์ที่หัว sidebar
+1. Move the hard-coded values into `loom.project.json` and create the file for claim-management as the first project. Loom must work exactly as before
+2. The 4-step fresh install first screen and the Connections page (building on Check machine)
+3. Team page: list, add a person, assign work, role permissions
+4. Start from scratch: repo template and Kit
+5. Multiple projects: a project switcher at the top of the sidebar

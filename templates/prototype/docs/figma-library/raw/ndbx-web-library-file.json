@@ -1,0 +1,310 @@
+{
+ "_note": "Read-only scan of the NDBX 🌎 Web library file (fileKey 9y6ELcWWB89H6SZct3UbKN, link from the user 2026-11-25). 66 pages, ids below. Nothing was edited in that file.",
+ "fileKey": "9y6ELcWWB89H6SZct3UbKN",
+ "pageConvention": {
+  "🧬 Master": "the main component set of the page",
+  "🧩 Elements": "sub-parts used inside the master (Item, Cell, Crumb); place only through the master",
+  "📘 Blueprints": "published ready-made compositions (groups, error states, table variants); prefer these over assembling by hand",
+  "📄 Documentation": "usage instructions (mostly Figma prototyping recipes)",
+  "🛑 <name> vN": "deprecated old versions; never use"
+ },
+ "docRules": [
+  "Card: do not detach. Build the card body as a local auto-layout component and swap it into the Card's nested 'Content' instance (Card set 203473c8..., child INSTANCE:Content).",
+  "Date Field, Dropdown, Input, Phone Input, Timefield, License Plate: Retail form fields are no longer recommended; use the Expert (👔) expression.",
+  "Modal, Popover, Sidepanel, Tooltip: animation is done with Figma prototype 'Open overlay' interactions, not inside the component.",
+  "Slider and Progress Bar: the fill length is the left padding of the auto layout."
+ ],
+ "pages": [
+  {
+   "id": "249:916",
+   "name": "📘 Cover"
+  },
+  {
+   "id": "321:212",
+   "name": "Accordion"
+  },
+  {
+   "id": "4513:90695",
+   "name": "Autocomplete"
+  },
+  {
+   "id": "295:2377",
+   "name": "Avatar 👔"
+  },
+  {
+   "id": "237:0",
+   "name": "Badge"
+  },
+  {
+   "id": "452:330",
+   "name": "Base Components"
+  },
+  {
+   "id": "953:0",
+   "name": "Breadcrumb"
+  },
+  {
+   "id": "48:275",
+   "name": "Button"
+  },
+  {
+   "id": "325:699",
+   "name": "Card"
+  },
+  {
+   "id": "32:0",
+   "name": "Checkbox"
+  },
+  {
+   "id": "238:1017",
+   "name": "Circle Toggle"
+  },
+  {
+   "id": "2590:81433",
+   "name": "Code Input"
+  },
+  {
+   "id": "325:7883",
+   "name": "Comparison Table"
+  },
+  {
+   "id": "295:2803",
+   "name": "Context Menu 👔"
+  },
+  {
+   "id": "2591:84219",
+   "name": "Data Display"
+  },
+  {
+   "id": "240:1170",
+   "name": "Date Field"
+  },
+  {
+   "id": "300:2182",
+   "name": "Divider 👔 🔭"
+  },
+  {
+   "id": "551:684",
+   "name": "Dropdown"
+  },
+  {
+   "id": "300:2199",
+   "name": "File Uploader 🔭"
+  },
+  {
+   "id": "317:16814",
+   "name": "Footer 👔"
+  },
+  {
+   "id": "2629:81128",
+   "name": "Footer 🛍 [AEM]"
+  },
+  {
+   "id": "1667:67508",
+   "name": "Grid"
+  },
+  {
+   "id": "318:2176",
+   "name": "Header 👔"
+  },
+  {
+   "id": "6590:104695",
+   "name": "Header 🛍 [AEM]"
+  },
+  {
+   "id": "320:4189",
+   "name": "Header Search 👔🔭"
+  },
+  {
+   "id": "223:496",
+   "name": "Icon"
+  },
+  {
+   "id": "2629:81091",
+   "name": "Image"
+  },
+  {
+   "id": "242:17",
+   "name": "Indicator"
+  },
+  {
+   "id": "1148:73001",
+   "name": "Input"
+  },
+  {
+   "id": "3018:83598",
+   "name": "License Plate"
+  },
+  {
+   "id": "244:1232",
+   "name": "Link"
+  },
+  {
+   "id": "244:1247",
+   "name": "List"
+  },
+  {
+   "id": "4565:91028",
+   "name": "Menu"
+  },
+  {
+   "id": "556:20996",
+   "name": "Modal"
+  },
+  {
+   "id": "433:21",
+   "name": "Natural Language Form 🛍"
+  },
+  {
+   "id": "244:1531",
+   "name": "Notification"
+  },
+  {
+   "id": "348:7230",
+   "name": "Notification Panel 👔"
+  },
+  {
+   "id": "246:1697",
+   "name": "Number Stepper"
+  },
+  {
+   "id": "4522:90663",
+   "name": "Page Search 🛍"
+  },
+  {
+   "id": "246:1699",
+   "name": "Pagination"
+  },
+  {
+   "id": "2590:81432",
+   "name": "Phone Input"
+  },
+  {
+   "id": "391:15651",
+   "name": "Popover"
+  },
+  {
+   "id": "12941:111139",
+   "name": "Product Navigation 🛍 [AEM] 🔭"
+  },
+  {
+   "id": "4632:100642",
+   "name": "Progress Bar"
+  },
+  {
+   "id": "364:17743",
+   "name": "Progress Indicator"
+  },
+  {
+   "id": "238:1018",
+   "name": "Radio Button"
+  },
+  {
+   "id": "4683:96574",
+   "name": "Rating"
+  },
+  {
+   "id": "351:9775",
+   "name": "Selection Menu 👔"
+  },
+  {
+   "id": "351:12369",
+   "name": "Side Navigation 👔"
+  },
+  {
+   "id": "364:15917",
+   "name": "Sidepanel 👔"
+  },
+  {
+   "id": "15512:110545",
+   "name": "Signal Button 👔"
+  },
+  {
+   "id": "434:19949",
+   "name": "Slider"
+  },
+  {
+   "id": "1836:0",
+   "name": "Small Stage"
+  },
+  {
+   "id": "246:1700",
+   "name": "Spinner"
+  },
+  {
+   "id": "238:1019",
+   "name": "Switcher"
+  },
+  {
+   "id": "395:24962",
+   "name": "Table"
+  },
+  {
+   "id": "350:9842",
+   "name": "Tabs"
+  },
+  {
+   "id": "246:1701",
+   "name": "Tags"
+  },
+  {
+   "id": "5546:104601",
+   "name": "Timefield"
+  },
+  {
+   "id": "62016:16",
+   "name": "Tile"
+  },
+  {
+   "id": "313:0",
+   "name": "Toggle Button"
+  },
+  {
+   "id": "364:15925",
+   "name": "Toolbar 👔"
+  },
+  {
+   "id": "364:17363",
+   "name": "Tooltip"
+  },
+  {
+   "id": "2626:81000",
+   "name": "Video"
+  },
+  {
+   "id": "317:15579",
+   "name": "⚙️ Utilities"
+  }
+ ],
+ "blueprintsExpert": {
+  "Data Display Group 👔": "2e61b0281bab796c4c98c42943d379716e6f80d4",
+  "Card Error 👔": "c7ec9047dabd696c6b43611473dce3dfa1b6362f",
+  "Card Selectable Example Content 👔": "46fb23fe86ce966eb6021dc674c00aaab0c83aa8",
+  "Accordion Error 👔": "50caa59311259a1f2a8480a620908f37a645caa2",
+  "Accordion Light Error 👔": "60b0ffef59873c62342d2b88032ade89c09cc96e",
+  "Checkbox Group Vertical 👔": "690c4e6977c769d9859beda7d1e8a3b80be41c94",
+  "Checkbox Group Horizontal 👔": "407bcfc0a2d2670f2f9c098b3bcab2d40cd33764",
+  "Checkbox Group Error 👔": "7ff32f58af27de95f845e9d180df5890e43df855",
+  "Context Menu Opened": "6aef4eafbc3ed0aba9607461006f8b10a6754a63",
+  "Date Picker with Flyout 👔": "6622f728645ee8d628b5debeba10ded599fda4c2",
+  "Date Range Picker with Flyout 👔": "efc2f4fdbf172d44ff7d6fbfbde377abdb52becb",
+  "Dropdown Error 👔": "24091108d34434f76dbf2df3d5638e0d831f6e7d",
+  "Input Error 👔": "edf951fb554212b98a684f46ebda6d7cd8b85309",
+  "Modal Background 👔": "5c81fc9683deae83818d2972fc73c0a343e5ab6e",
+  "Message Banner Angular": "5b9bae316fed9ffb4c23ab668232c09412442ce9",
+  "Progress Indicator Vertical Sidepanel 👔": "1d9d1a88db16a5685112471d3a4b6d17b179d19b",
+  "Radio Group Error Message 👔": "36d8bf113f21d6986a3ed798a60450dd7c2494ea",
+  "Table Sortable": "8203cd4af333739f7492e71b86be7a432ad92656",
+  "Table Paginated": "b05cefbf3a00333e124b6d3088f8d6281d9bc0e2",
+  "Table Checkable": "126656619a1b4fa81408d530e345904e7f89efab",
+  "Table Expandable": "6c6b1dda94e2ffc07c10f6e6e532941d1aa33f88",
+  "Table Editable": "40d981ea4bfb4ea0383f081e418a8c729bf1d8d2",
+  "Table Condensed Paginated": "f868d4e32e3042813627280419b2638a96f85867",
+  "Table Condensed Sortable": "57e505fa68f87e8e0fd98a1b060ea5728d23c85b",
+  "Timefield Error 👔": "17d9e8407181f14450efda449011236c1e432022",
+  "Toolbar Back Link Left 👔": "330fca255d3a9bd97e707cfc22e93782481115aa",
+  "Toolbar with Description 👔": "3bb0acb646b4207017d248a1ba4c159ef3cb2d08",
+  "Toolbar with Breadcrumb 👔": "5c689b0449aa61fe3c1448e8c8815ef00b632e4d",
+  "Tooltip Interactive": "ee3ff3365d8441c6a1f5aea4043fa2d0dc4439f1"
+ }
+}

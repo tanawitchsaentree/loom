@@ -1,11 +1,19 @@
+import { VersionActions } from './version-actions';
+import { copyText } from '../clipboard';
+import { decideTask, feedbackTask, provisional, questionsText, undecided } from '../decisions';
+import { RefreshChip } from './refresh-chip';
+import { TicketDocs } from './ticket-docs';
+import { RefreshService } from '../refresh';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal } from '@angular/core';
 import { Brand } from '../brand';
 import { NavState } from '../nav-state';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { lucideBot, lucideChevronDown, lucideChevronRight, lucideCircleAlert, lucideCircleCheck, lucideClock, lucideCopy, lucideFileText, lucideFlag, lucideFolder, lucideGitBranch, lucideHistory, lucideHourglass, lucideKanban, lucideLayoutGrid, lucideList, lucideLock, lucideMessageSquare, lucidePlay, lucideRotateCw, lucideSearch, lucideTicket, lucideTriangleAlert, lucideFileStack, lucideShield, lucideLandmark, lucideGauge, lucideCircleDashed, lucideSend, lucideBadgeCheck, lucideTarget, lucideExternalLink, lucideRoute, lucideEye, lucideCircleDollarSign } from '@ng-icons/lucide';
+import { lucideBot, lucideChevronDown, lucideChevronRight, lucideCircleAlert, lucideCircleCheck, lucideClock, lucideCopy, lucideFileText, lucideFlag, lucideFolder, lucideGitBranch, lucideHistory, lucideHourglass, lucideKanban, lucideLayoutGrid, lucideList, lucideLock, lucideMessageSquare, lucidePlay, lucideRotateCw, lucideSearch, lucideTicket, lucideTriangleAlert, lucideFileStack, lucideShield, lucideLandmark, lucideGauge, lucideCircleDashed, lucideSend, lucideBadgeCheck, lucideTarget, lucideExternalLink, lucideRoute, lucideEye, lucideCircleDollarSign, lucideLayoutDashboard, lucideCheck, lucideEllipsis } from '@ng-icons/lucide';
 import { type Flow, flowCase, parseJourney } from '../flows';
 import { type Graph, fromJourney, mermaidBlock, parseMermaid } from '../flowgraph';
-import { FlowCanvas } from './flow-canvas';
+import { FlowV2 } from './flow-v2';
+import { FlowMap } from './flow-map';
+import { type Domain, FlowV2Service, merged } from '../flow-v2';
 import { IdeasService } from '../ideas';
 import { HlmAlertImports } from '@spartan-ng/helm/alert';
 import { HlmBadgeImports } from '@spartan-ng/helm/badge';
@@ -14,6 +22,7 @@ import { HlmDialogImports } from '@spartan-ng/helm/dialog';
 import { HlmEmptyImports } from '@spartan-ng/helm/empty';
 import { HlmInputImports } from '@spartan-ng/helm/input';
 import { HlmToggleGroupImports } from '@spartan-ng/helm/toggle-group';
+import { HlmPopoverImports } from '@spartan-ng/helm/popover';
 import { toast } from 'ngx-sonner';
 import { T } from '../content';
 import { CostService, kindLabel, usd } from '../cost';
@@ -22,7 +31,7 @@ import { LoomStore } from '../store';
 import { COMMANDS, type PlanPoint, type TicketView, WorkspaceService, cleanTitle, standing } from '../workspace';
 
 type Filter = 'all' | 'decide' | 'none' | 'final';
-type Tab = 'flow' | 'decide' | 'versions' | 'ideas' | 'changes' | 'cost';
+type Tab = 'flow' | 'decide' | 'versions' | 'ideas' | 'changes' | 'docs' | 'cost';
 const FILTERS: Record<Filter, (t: TicketView) => boolean> = {
   all: () => true,
   decide: (t) => t.blocking.length > 0 || t.ideasOpen.length > 0,
@@ -34,15 +43,16 @@ const FILTERS: Record<Filter, (t: TicketView) => boolean> = {
   selector: 'loom-tickets',
   imports: [
     HlmAlertImports, HlmBadgeImports, HlmButtonImports, HlmDialogImports, HlmEmptyImports, HlmInputImports,
-    HlmToggleGroupImports, NgIcon, FlowCanvas, Brand, CostStrip,
+    HlmPopoverImports, HlmToggleGroupImports, NgIcon, FlowV2, FlowMap, Brand, CostStrip, RefreshChip, TicketDocs, VersionActions,
   ],
-  providers: [provideIcons({ lucideBot, lucideChevronDown, lucideChevronRight, lucideCircleAlert, lucideCircleCheck, lucideClock, lucideCopy, lucideFileText, lucideFlag, lucideFolder, lucideGitBranch, lucideHistory, lucideHourglass, lucideKanban, lucideLayoutGrid, lucideList, lucideLock, lucideMessageSquare, lucidePlay, lucideRotateCw, lucideSearch, lucideTicket, lucideTriangleAlert, lucideFileStack, lucideShield, lucideLandmark, lucideGauge, lucideCircleDashed, lucideSend, lucideBadgeCheck, lucideTarget, lucideExternalLink, lucideRoute, lucideEye, lucideCircleDollarSign })],
+  providers: [provideIcons({ lucideBot, lucideChevronDown, lucideChevronRight, lucideCircleAlert, lucideCircleCheck, lucideClock, lucideCopy, lucideFileText, lucideFlag, lucideFolder, lucideGitBranch, lucideHistory, lucideHourglass, lucideKanban, lucideLayoutGrid, lucideList, lucideLock, lucideMessageSquare, lucidePlay, lucideRotateCw, lucideSearch, lucideTicket, lucideTriangleAlert, lucideFileStack, lucideShield, lucideLandmark, lucideGauge, lucideCircleDashed, lucideSend, lucideBadgeCheck, lucideTarget, lucideExternalLink, lucideRoute, lucideEye, lucideCircleDollarSign, lucideLayoutDashboard, lucideCheck, lucideEllipsis })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'flex min-h-0 flex-1 flex-col' },
   templateUrl: './tickets.html',
 })
 export class Tickets {
   protected readonly cost = inject(CostService);
+  protected readonly refresh = inject(RefreshService);
   protected readonly usd = usd;
   protected readonly kindLabel = kindLabel;
   protected readonly sumUsd = (a: number, r: { usd: number }) => a + r.usd;
@@ -57,7 +67,7 @@ export class Tickets {
   protected readonly freezeAs = signal<'Presented' | 'Final'>('Presented');
   protected readonly view = signal<'list' | 'board'>((localStorage.getItem('loom:tickets-view') as 'list' | 'board') ?? 'list');
   protected readonly tab = signal<Tab | null>(null);
-  protected readonly tabs: Tab[] = ['flow', 'decide', 'versions', 'ideas', 'changes', 'cost'];
+  protected readonly tabs: Tab[] = ['flow', 'decide', 'versions', 'ideas', 'changes', 'docs', 'cost'];
   private readonly nav = inject(NavState);
 
   protected readonly list = computed(() => {
@@ -131,7 +141,7 @@ export class Tickets {
   protected readonly folded = signal<Set<string>>(new Set());
   protected toggleGroup(m: string): void { this.folded.update((f) => { const n = new Set(f); if (n.has(m)) n.delete(m); else n.add(m); return n; }); }
   protected filterLabel(): string { return T.tickets.f[this.show()]; }
-  protected readonly tabIcon: Record<string, string> = { flow: 'lucideRoute', decide: 'lucideLock', versions: 'lucideHistory', ideas: 'lucideGitBranch', changes: 'lucideClock', cost: 'lucideCircleDollarSign' };
+  protected readonly tabIcon: Record<string, string> = { flow: 'lucideRoute', decide: 'lucideLock', versions: 'lucideHistory', ideas: 'lucideGitBranch', changes: 'lucideClock', docs: 'lucideFileText', cost: 'lucideCircleDollarSign' };
   /** One mark per module, the same everywhere a ticket shows. */
   protected moduleIcon(m: string): string { return ({ Claims: 'lucideFileStack', FNOL: 'lucideSend', Dashboard: 'lucideGauge', Portfolio: 'lucideLandmark' } as Record<string, string>)[m] ?? 'lucideFileText'; }
   protected moduleColor(m: string): string { return ({ Claims: 'bg-indigo-600', FNOL: 'bg-teal-600', Dashboard: 'bg-zinc-800', Portfolio: 'bg-orange-600' } as Record<string, string>)[m] ?? 'bg-zinc-500'; }
@@ -140,7 +150,8 @@ export class Tickets {
   protected isPointCurrent(p: PlanPoint): boolean { const id = this.id(); return !!id && (id === `point-${p.index}` || (!!p.ux[0] && id === p.ux[0].key)); }
   protected openOut(url: string): void { window.open(url, '_blank'); }
   /** The BA view of the same ticket, in the prototype's own workspace (local run: it has the plan data). */
-  protected openWorkspace(key: string): void { window.open(`http://localhost:4200/workspace?t=${encodeURIComponent(key)}`, '_blank'); }
+  /** The ticket in the prototype's workspace, inside Loom (#/workspace/<key>), never a browser tab. */
+  protected openWorkspace(key: string): void { window.location.hash = `#/workspace/${encodeURIComponent(key)}`; }
   protected setView(v: 'list' | 'board'): void { this.view.set(v); localStorage.setItem('loom:tickets-view', v); }
   protected countOf(f: Filter): number { return this.ws.tickets().filter(FILTERS[f]).length; }
   protected dot(t: TicketView): string { return t.final ? 'bg-emerald-500' : t.blocking.length ? 'bg-amber-500' : t.latest ? 'bg-indigo-500' : 'bg-zinc-300'; }
@@ -157,6 +168,18 @@ export class Tickets {
     const f = this.flows();
     return f?.length ? fromJourney(f) : null;
   });
+  private readonly flowSvc = inject(FlowV2Service);
+  protected readonly portfolio = signal<{ domain: Domain; others: Record<string, string[]>; count: number } | null>(null);
+  private readonly loadPortfolio = effect(() => {
+    this.flowSvc.version();
+    void this.flowSvc.all().then(({ domain, analyses }) => {
+      if (!domain) { this.portfolio.set(null); return; }
+      const others: Record<string, string[]> = {};
+      for (const a of Object.values(analyses)) for (const an of merged(a).anchors) (others[an.step] ??= []).includes(a.key) || others[an.step].push(a.key);
+      this.portfolio.set({ domain, others, count: Object.keys(analyses).length });
+    });
+  });
+  protected goTicket(key: string): void { location.hash = `#/tickets/${key}`; }
   protected openAc(t: TicketView, ac: string): void { location.hash = `#/preview/${t.key}:${ac}`; }
   protected readonly openStep = signal<string | null>(null);
   private readonly ideas = inject(IdeasService);
@@ -172,6 +195,7 @@ export class Tickets {
   protected tabCount(t: TicketView, k: Tab): number {
     if (k === 'flow') return this.flows()?.length ?? 0;
     if (k === 'cost') return this.cost.ticketRows(t.key).length;
+    if (k === 'docs') return this.refresh.docs()[t.key]?.docs.length ?? 0;
     return k === 'decide' ? t.notesWaiting.length : k === 'versions' ? t.versions.length : k === 'ideas' ? t.ideasOpen.length + t.ideasDecided.length : t.commits.length;
   }
   protected setShow(v: unknown): void {
@@ -200,6 +224,30 @@ export class Tickets {
     setTimeout(() => document.querySelector('.loom-tabs')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   }
   protected planFirst(t: TicketView): void { this.askClaude(t, T.tickets.nextPlanSend); }
+  protected readonly undecided = undecided;
+  protected readonly provisional = provisional;
+  protected readonly copiedQs = signal(false);
+  /** One room per ticket for its decisions, so a fresh session does the job (cheap-runs). */
+  private decisionsRoom(t: TicketView, extra: { send?: string; task?: string; draft?: string }): void {
+    this.store.ask({
+      key: `decide:${t.key}`, title: `${t.key} decisions`,
+      context: [`Page: Tickets, Decisions`, `Ticket: ${t.key} ${t.title} (ticket file public/tickets/${t.file})`, `Design notes waiting: ${t.notesWaiting.length}, of them decided by Claude: ${provisional(t).length}`].join('\n'),
+      ...extra,
+    });
+  }
+  /** Claude decides every waiting note without a call yet and builds on it; one Go card with the price. */
+  protected decideAll(t: TicketView): void {
+    const n = undecided(t).length;
+    if (!n) return;
+    this.decisionsRoom(t, { send: `Decide the ${n} waiting note${n === 1 ? '' : 's'} and build the prototype on the choices.`, task: decideTask(t) });
+  }
+  /** The BA's answer comes in: open the room with the job ready; the designer pastes and sends. */
+  protected pasteFeedback(t: TicketView): void { this.decisionsRoom(t, { draft: '', task: feedbackTask(t) }); }
+  protected async copyQuestions(t: TicketView): Promise<void> {
+    if (!(await copyText(questionsText(t)))) return;
+    this.copiedQs.set(true);
+    setTimeout(() => this.copiedQs.set(false), 1400);
+  }
   protected askClaude(t: TicketView, send?: string): void {
     const s = standing(t);
     this.store.ask({

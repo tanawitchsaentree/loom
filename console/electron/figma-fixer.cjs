@@ -91,7 +91,7 @@ End with: what you changed (file and one line each), the final count, and the "N
       prompt: brief(last),
       options: {
         cwd: repo, pathToClaudeCodeExecutable: exe, env, abortController: abort, model,
-        settingSources: [], strictMcpConfig: true, mcpServers: { loom }, mcpServersDelivery: 'argv',
+        settingSources: ['user'], strictMcpConfig: true, mcpServers: { loom }, mcpServersDelivery: 'argv',
         systemPrompt: 'You fix Figma generator scripts inside Loom. Be brief. Read only the parts of a file you need (use offset and limit). Never print scripts back. Never use an em dash.',
         tools: ['Read', 'Edit'], maxTurns: 30, maxBudgetUsd: CAP, permissionMode: 'default',
         canUseTool: async (t, input) => {

@@ -1,20 +1,20 @@
-# สีบอกลำดับความสำคัญ (2026-11-27)
+# Colour shows priority (2026-11-27)
 
-ผู้ใช้: "สีของหน้าจอมันดูไม่มี priority" ก่อนนี้ทุกอย่างเทาเท่ากัน สีเดียวในหน้าคือแถบเหลืองเรื่องลิงก์ ทำให้เรื่องรองดูสำคัญที่สุด ส่วนเรื่องที่รอเราจริงอยู่ล่างสุด
+User: "สีของหน้าจอมันดูไม่มี priority" [The colours on the screen don't show any priority]. Before this, everything was the same grey. The only colour on the page was the yellow bar about the link, so a minor matter looked the most important, while the things really waiting on us sat at the bottom.
 
-## บันไดความสนใจ (ใช้ทุกหน้า)
+## Attention ladder (used on every page)
 
-1. **ต้องการคุณ** (ไม่มีใครไปต่อได้ถ้าไม่ตอบ: Claude รออนุญาต, การตัดสินใจที่กัน Final): amber เข้ม เป็นสีเดียวที่ดังในหน้า pill ทึบ แถบซ้าย 4px และปุ่มหลักหนึ่งปุ่ม
-2. **เสี่ยง** (รู้ไว้ ยังไม่ด่วน: ลิงก์ที่แชร์เก่า, เครื่องขาดของ): ไอคอน amber แต่ตัวหนังสือปกติ ไม่มีพื้นสี
-3. **กำลังขยับ** (มีงานวันนี้): indigo สีของ Loom จุดกระพริบเบาๆ แถบซ้าย ตัวนับ
-4. **เงียบ**: เทาจาง ชื่อจาง ปุ่มเป็น ghost
-5. **โอเค**: เขียว ใช้แค่ตอนที่ความโอเคเป็นข่าว (ไม่มีอะไรรอคุณ, ผ่านการตรวจ) ไม่ใช้เป็นสีตกแต่ง
-6. **พัง**: แดง เฉพาะของที่ทำงานไม่ได้จริง
+1. **Needs you** (nobody can move on until you answer: Claude waiting for permission, a decision that blocks Final): strong amber. The only loud colour on the page: solid pill, 4px left bar and one primary button.
+2. **At risk** (good to know, not urgent yet: a shared link that is old, a machine missing something): amber icon but normal text, no background colour.
+3. **Moving** (has work today): indigo, Loom's colour. A soft pulsing dot, left bar, counter.
+4. **Quiet**: faint grey, faint name, ghost button.
+5. **OK**: green. Used only when being OK is news (nothing waiting on you, check passed). Never used as decoration.
+6. **Broken**: red. Only for things that really do not work.
 
-## กติกา
+## Rules
 
-- หน้าหนึ่งมีปุ่มทึบ (primary) ได้เต็มที่หนึ่งจุด คือสิ่งที่ควรทำก่อน
-- ลำดับในหน้าตามบันได: ต้องการคุณ อยู่บนสุด ถ้าไม่มีให้เหลือบรรทัดเขียวบรรทัดเดียว
-- บรรทัดสรุปใต้หัวหน้า บอกทั้งหน้าในสามคำ (2 need you, 2 moving today, Shared link is 3 days old)
-- สีมาพร้อมคำเสมอ ไม่ใช้สีอย่างเดียว
-- sidebar ใช้บันไดเดียวกัน: ตัวเลขที่ต้องการคุณเป็น pill amber, ตัวเลขข้อมูล (ideas ใน Compare) เป็นเทา, สายงานที่ขยับเป็นจุด indigo
+- A page has at most one solid (primary) button: the thing to do first.
+- Order on the page follows the ladder: Needs you is at the top. If there is none, leave one green line.
+- The summary line under the page title tells the whole page in three phrases (2 need you, 2 moving today, Shared link is 3 days old).
+- Colour always comes with words. Never colour alone.
+- The sidebar uses the same ladder: counts that need you are amber pills, information counts (ideas in Compare) are grey, work streams that are moving get an indigo dot.

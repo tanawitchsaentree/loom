@@ -1,0 +1,17 @@
+{
+  "_note": "Every Figma artifact this project owns, with its spec, code files and what it uses. files[] is written by npm run setup from your Figma URLs; artifacts[] grows with each master, recipe and screen.",
+  "files": {
+    "kit": {
+      "fileKey": "",
+      "role": "Your Kit: masters, docs, cookbook. The only write target."
+    },
+    "team": {
+      "fileKey": "",
+      "role": "The team file. Read-only, never a target."
+    }
+  },
+  "owners": [],
+  "artifacts": [],
+  "_uses_note": "uses = Kit instances found inside the node (only direct ones; the graph adds the rest).",
+  "_codeOptions_note": "codeOptions: where the code side of a variant axis is read from (file#symbol, domains of a nested map), aliases for labels that differ, and values excluded with the reason. Artifacts without it are listed as unchecked by the audit."
+}

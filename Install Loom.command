@@ -33,10 +33,11 @@ echo "Claude Code is here."
 # Loom itself
 echo "\nInstalling Loom's parts (a few minutes the first time)..."
 cd console || exit 1
-if ! npm install --no-audit --no-fund --loglevel=error || ! npx ng build; then
+if ! npm install --no-audit --no-fund --loglevel=error || ! npm run pack; then
   echo "\nSomething failed above. Send this window to whoever shared Loom."
   say_done 1
 fi
-echo "\nDone. Loom opens now. Next time, double-click Loom.command."
+echo "\nDone. Loom is in your Applications folder (~/Applications/Loom.app) and opens now."
+echo "Next time, open Loom from the Dock, Launchpad or Spotlight, or double-click Loom.command."
 cd .. && ./Loom.command
 say_done 0

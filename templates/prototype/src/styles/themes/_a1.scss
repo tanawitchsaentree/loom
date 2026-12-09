@@ -1,0 +1,145 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// A1 (Allianz One, standard density) theme layer, in two parts (2026-11-24):
+//
+//   1. Translation, for 'a1', 'a1-pure' and 'a1-compact': our own project tokens
+//      (spacing, radius, status chips, tints, shadows, backgrounds) mapped
+//      onto A1 values, so our screens use A1's scale. Not a patch on A1.
+//   2. Adjustments, 'a1' ONLY (block at the end): where we override A1 itself
+//      (text colour roles, label/value weights, smaller type scale). 'a1-pure'
+//      and 'a1-compact' skip these and show the library as shipped.
+//
+// allianz-one.css already defines every NDBX-named token (--text-01, --ui-04,
+// --button-*, --paragraph-*, ...) from A1's semantic palette. Part 1 overrides
+// none of them; part 2 does (--text-01, --paragraph-*, formfield sizes), which
+// is exactly why it is an adjustment and is left out of 'a1-pure'.
+//
+// Rule: every right-hand side is an A1 --semantic-* token, never a raw value
+// (except the type-scale rem in part 2, see its comment).
+// Project tokens with no A1 role (chart fills, priority dots, avatar, dev
+// banner, navbar scrims, tree indent, z-index, sizes) are deliberately not
+// mapped and keep their _tokens.scss value. See .claude/THEMING.md.
+// ─────────────────────────────────────────────────────────────────────────────
+:root:where([data-theme='a1'], [data-theme='a1-pure'], [data-theme='a1-compact']) {
+  // ── App chrome + text ──────────────────────────────────────────
+  --app-background: var(--semantic-color-background-default);
+  --page-content-bg: var(--semantic-color-background-emphasis);
+  --text-muted: var(--semantic-color-on-surface-secondary-readonly);
+  --message-error-color: var(--semantic-color-on-signal-subtle-critical-resting);
+  --action-hover-background: var(--semantic-color-surface-default-hover);
+
+  // ── Spacing (A1 static gap scale, same 4px grid) ───────────────
+  --space-xs: var(--semantic-gap-all-static-100);
+  --space-sm: var(--semantic-gap-all-static-200);
+  --space-md: var(--semantic-gap-all-static-300);
+  --space-base: var(--semantic-gap-all-static-400);
+  // A1 has no 20px step; the nearest A1 step is 24px.
+  --space-lg: var(--semantic-gap-all-static-600);
+  --space-xl: var(--semantic-gap-all-static-600);
+  --space-2xl: var(--semantic-gap-all-static-800);
+  --space-3xl: var(--semantic-gap-all-static-1000);
+  --space-4xl: var(--semantic-gap-all-static-1200);
+  --space-5xl: var(--semantic-gap-all-static-1600);
+  --page-content-top: var(--semantic-gap-all-static-1000);
+  // NDBX in-between values snap to the nearest A1 step (ties round up).
+  --space-ndbx-5: var(--semantic-gap-all-static-100);
+  --space-ndbx-6: var(--semantic-gap-all-static-200);
+  --space-ndbx-7: var(--semantic-gap-all-static-200);
+  --space-ndbx-10: var(--semantic-gap-all-static-300);
+  --space-ndbx-14: var(--semantic-gap-all-static-400);
+  --space-ndbx-18: var(--semantic-gap-all-static-400);
+  --space-ndbx-28: var(--semantic-gap-all-static-800);
+
+  // ── Display text: nearest A1 headline step ─────────────────────
+  --display-s-font-size: var(--semantic-font-size-headline-xl);
+  --display-m-font-size: var(--semantic-font-size-headline-xl);
+  --display-l-font-size: var(--semantic-font-size-headline-2xl);
+
+  // ── Corner radius ──────────────────────────────────────────────
+  // Mirrors the library's own NDBX -> A1 shift: 4px buttons/cards/tiles
+  // become --semantic-border-radius-m (8px); 8px stays 8px. --radius-xs (2px)
+  // is not mapped: the library keeps its own 2px radii in A1 too.
+  --radius-s: var(--semantic-border-radius-m);
+  --radius-m: var(--semantic-border-radius-m);
+  --radius-ndbx-3: var(--semantic-border-radius-s);
+  --radius-ndbx-6: var(--semantic-border-radius-m);
+  --radius-ndbx-12: var(--semantic-border-radius-l);
+  --radius-pill: var(--semantic-border-radius-round);
+  --radius-chip: var(--semantic-border-radius-round);
+
+  // ── Status chips: one A1 signal/accent pair per colour family ──
+  // blue = info, green = positive, red = critical, amber = warning,
+  // grey = neutral, purple/aqua/yellow = accent.
+  --status-neutral-bg: var(--semantic-color-accent-subtle-gray-resting);
+  --status-neutral-color: var(--semantic-color-on-accent-subtle-gray-resting);
+  --status-info-bg: var(--semantic-color-signal-subtle-info-resting);
+  --status-info-color: var(--semantic-color-on-signal-subtle-info-resting);
+  --status-success-bg: var(--semantic-color-signal-subtle-positive-resting);
+  --status-success-color: var(--semantic-color-on-signal-subtle-positive-resting);
+  --status-warning-bg: var(--semantic-color-signal-subtle-warning-resting);
+  --status-warning-color: var(--semantic-color-on-signal-subtle-warning-resting);
+  --status-danger-bg: var(--semantic-color-signal-subtle-critical-resting);
+  --status-danger-color: var(--semantic-color-on-signal-subtle-critical-resting);
+  --status-accent-bg: var(--semantic-color-accent-subtle-purple-resting);
+  --status-accent-color: var(--semantic-color-on-accent-subtle-purple-resting);
+
+  // ── Tinted rows and cards ──────────────────────────────────────
+  --row-recently-added-bg: var(--semantic-color-accent-subtle-yellow-resting);
+  --app-info-card-border: var(--semantic-color-border-tertiary-resting);
+  --app-info-card-bg: var(--semantic-color-signal-subtle-info-resting);
+  --app-danger-card-border: var(--semantic-color-signal-attention-critical-resting);
+  --app-danger-card-bg: var(--semantic-color-signal-subtle-critical-resting);
+
+
+  // ── Shadows (A1 shadow colours carry their own alpha) ─────────
+  --app-overlay-shadow: var(--semantic-color-shadow-second);
+  --app-overlay-shadow-light: var(--semantic-color-shadow-second);
+  --app-overlay-shadow-heavy: var(--semantic-color-shadow-first);
+}
+
+// ── 1b. Density for our screens ('a1-compact' only) ────────────────────────
+// allianz-one-compact.css shrinks A1's own body sizes (16/14) but leaves the
+// NDBX-named --paragraph-* tokens at the spacious values (20/18/16/14), and
+// our screens are built on those. So on real pages A1 compact looked exactly
+// like A1 pure (found 2026-11-24, user: "ไม่เห็นเปลี่ยน"). Point them at A1's
+// body roles so our text follows the density. A translation, not a size of
+// our own: every value is an A1 semantic token.
+:root:where([data-theme='a1-compact']) {
+  --paragraph-01-font-size: var(--semantic-font-size-body-l);
+  --paragraph-02-font-size: var(--semantic-font-size-body-m);
+  --paragraph-03-font-size: var(--semantic-font-size-body-s);
+  --paragraph-04-font-size: var(--semantic-font-size-body-s);
+  --paragraph-01-line-height: var(--semantic-line-height-body-l);
+  --paragraph-02-line-height: var(--semantic-line-height-body-m);
+  --paragraph-03-line-height: var(--semantic-line-height-body-s);
+  --paragraph-04-line-height: var(--semantic-line-height-body-s);
+}
+
+// ── 2. Adjustments on top of A1 ('a1' only, never 'a1-pure') ─────────────────
+:root:where([data-theme='a1']) {
+  // A1 text roles. The library maps --text-01 to the interactive navy, which
+  // made headings, labels, values and links all the same colour. A1 keeps navy
+  // for what can be pressed and for headings; read-only content gets the
+  // slate "readonly" colour and labels the grey one.
+  --text-01: var(--semantic-color-on-surface-primary-readonly);
+  --text-heading: var(--semantic-color-on-surface-primary-resting);
+  --text-label: var(--semantic-color-on-surface-secondary-readonly);
+  // Label light, value semibold: with only grey vs slate to go on, labels and
+  // values were hard to tell apart. NDBX keeps bold label / regular value.
+  --font-weight-label: 400;
+  --font-weight-value: 600;
+
+  // Type scale. The library's A1 sizes (20/18/16/14, body-m 18) are a roomy
+  // marketing scale; this app is data-dense and NDBX pins 16/14/14/14 in
+  // themes/_ndbx.scss. A1 uses the same sizes so switching theme changes the
+  // look, not how much fits on a screen. (Raw rem on purpose: A1 standard
+  // density has no 14px body step; only allianz-one-compact does.)
+  --paragraph-01-font-size: 1rem;
+  --paragraph-02-font-size: 0.875rem;
+  --paragraph-03-font-size: 0.875rem;
+  --paragraph-04-font-size: 0.875rem;
+  --paragraph-01-line-height: 1.5rem;
+  --paragraph-02-line-height: 1.25rem;
+  --paragraph-03-line-height: 1.25rem;
+  --formfield-label-font-size: 0.875rem;
+  --formfield-hint-font-size: 0.875rem;
+}

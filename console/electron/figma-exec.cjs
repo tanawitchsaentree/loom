@@ -75,7 +75,7 @@ class FigmaExec {
       prompt: `Call the tool ${full} exactly once with these arguments: ${JSON.stringify(shown)}. Do not call any other tool. Then answer with the single word done.`,
       options: {
         cwd: os.tmpdir(), pathToClaudeCodeExecutable: exe, env: cleanEnv(), abortController: abort, model,
-        settingSources: [], strictMcpConfig: true, mcpServers: { figma: FIGMA_MCP }, mcpServersDelivery: 'argv',
+        settingSources: ['user'], strictMcpConfig: true, mcpServers: { figma: FIGMA_MCP }, mcpServersDelivery: 'argv',
         systemPrompt: 'You are a relay inside Loom. Do exactly what the message says, nothing else.',
         tools: [], disallowedTools: names.filter((n) => n !== full), maxTurns: 3, effort: 'low', permissionMode: 'default',
         canUseTool: async (t) => (t === full ? { behavior: 'allow', updatedInput: real } : { behavior: 'deny', message: 'Only the one tool.' }),

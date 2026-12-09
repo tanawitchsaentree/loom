@@ -1,0 +1,30 @@
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-xl);
+}
+
+.home-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding: var(--space-xl);
+  background: var(--ui-01);
+  border: 1px solid var(--ui-03);
+  border-radius: var(--radius-s);
+
+  &__title {
+    margin: 0;
+    font-size: var(--paragraph-01-font-size);
+    font-weight: 600;
+    color: var(--text-01);
+  }
+
+  &__text {
+    margin: 0;
+    font-size: var(--paragraph-03-font-size);
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+}

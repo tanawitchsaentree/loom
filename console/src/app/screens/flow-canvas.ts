@@ -22,6 +22,8 @@ interface DrawnEdge { key: string; d: string; lx: number; ly: number; label: str
 })
 export class FlowCanvas {
   readonly graph = input.required<Graph>();
+  protected readonly hasAssumed = computed(() => this.graph().nodes.some((n) => n.assumed));
+  protected changeWord(c: string): string { return ({ new: 'New', changed: 'Changed', rule: 'Rule', state: 'State', visual: 'Visual', removed: 'Removed' } as Record<string, string>)[c] ?? c; }
   readonly ticket = input.required<string>();
   /** A case in a box was pressed: open it in Preview. */
   readonly tryAc = output<string>();

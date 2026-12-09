@@ -1,0 +1,109 @@
+@use '../../styles/modal-layout' as modal;
+
+:host {
+  @include modal.shell;
+}
+
+.cd-header {
+  @include modal.header;
+  // Confirms are short: no divider lines; the message sits right under the title.
+  border-bottom: none;
+}
+
+.cd-header-row {
+  @include modal.header-row;
+}
+
+// Warning-tinted circle behind the icon: the same token pair every warning icon uses.
+.cd-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-subtle-yellow);
+  color: var(--warning);
+
+  nx-icon {
+    font-size: 16px;
+  }
+}
+
+.cd-title {
+  @include modal.title;
+}
+
+.cd-body {
+  @include modal.body;
+  // No header divider to clear, so the header's own 20px bottom is the gap.
+  padding-top: 0;
+}
+
+.cd-message {
+  margin: 0;
+  font-size: var(--paragraph-02-font-size);
+  color: var(--text-01);
+  line-height: 1.5;
+}
+
+.cd-footer {
+  @include modal.footer;
+  border-top: none;
+}
+
+.cd-btn--danger {
+  background: var(--message-error-border-color) !important;
+  border-color: var(--message-error-border-color) !important;
+}
+
+// The change table, opt-in via showChanges.
+.cd-diff-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--paragraph-03-font-size);
+  th {
+    font-size: var(--paragraph-04-font-size);
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: var(--space-sm);
+    border-bottom: 1px solid var(--ui-04);
+    text-align: left;
+  }
+  td {
+    padding: var(--space-md) var(--space-sm);
+    border-bottom: 1px solid var(--ui-03);
+    vertical-align: middle;
+  }
+}
+.cd-field-label {
+  font-weight: 600;
+  color: var(--text-01);
+  width: 140px;
+}
+.cd-original {
+  color: var(--text-muted);
+  word-break: break-word;
+}
+.cd-arrow {
+  color: var(--text-muted);
+  width: 24px;
+  text-align: center;
+}
+.cd-updated {
+  color: var(--text-01);
+  font-weight: 500;
+  word-break: break-word;
+}
+.cd-note-message {
+  margin: 0;
+}
+
+.cd-note {
+  margin: 0;
+  font-size: var(--paragraph-03-font-size);
+  color: var(--text-01);
+}

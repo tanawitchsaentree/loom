@@ -1,0 +1,605 @@
+{
+ "_note": "Read-only scan of 'A1 Components 5.4.0-beta' (fileKey lp7p5wPxcwF1IvsbLlSkW1, link from the user 2026-11-25). Nothing edited. Only the entries the catalog uses are stored; rerun `node scripts/figma-catalog.mjs scan` to print the full scan script (44 pages, about 230 sets/components).",
+ "fileKey": "lp7p5wPxcwF1IvsbLlSkW1",
+ "legend": {
+  "📁": "folder page: grouped assets",
+  "⚛️": "partial: part of a component, not used stand-alone",
+  "📦": "pattern/example: composition of components, OK to detach and modify",
+  "🚧 WIP": "work in progress, preview only, DO NOT USE",
+  "🔭 PREVIEW": "preview, not stable",
+  "🚫": "do not change (helper)",
+  "⛔️ DEPRECATED": "marked for deletion, replace if still in use",
+  "🟦": "interim design based on NDBX components (hidden note in the README legend layer; seen on Autocomplete Menu Item ⚛️ 🟦)"
+ },
+ "readme": "Beta: components, structure, styles and variables might change; Figma and Angular Brand Kit may differ while in beta. Official docs: one.allianz.com. '10 Golden Rules for A1 in Figma' is the quick start.",
+ "pages": [
+  [
+   "1:166",
+   "⚛️ Partials 📁"
+  ],
+  [
+   "1:348",
+   "Accordion"
+  ],
+  [
+   "620:8410",
+   "Avatar"
+  ],
+  [
+   "5:1127",
+   "Badge"
+  ],
+  [
+   "24684:3715",
+   "Breadcrumb"
+  ],
+  [
+   "1:1452",
+   "Button 📁"
+  ],
+  [
+   "27457:41268",
+   "Card"
+  ],
+  [
+   "27465:54635",
+   "Context Menu"
+  ],
+  [
+   "27470:18238",
+   "Data Display"
+  ],
+  [
+   "5:911",
+   "Divider"
+  ],
+  [
+   "27839:42637",
+   "Expand Pattern 📦"
+  ],
+  [
+   "27334:3546",
+   "File Upload"
+  ],
+  [
+   "27482:991",
+   "Footer"
+  ],
+  [
+   "5:1716",
+   "Forms 📁"
+  ],
+  [
+   "3:469",
+   "Grid"
+  ],
+  [
+   "27620:17443",
+   "Header"
+  ],
+  [
+   "1:1270",
+   "Icon"
+  ],
+  [
+   "18760:25252",
+   "Image"
+  ],
+  [
+   "5:1270",
+   "Link"
+  ],
+  [
+   "150:1503",
+   "List"
+  ],
+  [
+   "28081:17648",
+   "Menu"
+  ],
+  [
+   "27452:10746",
+   "Notifications 📁"
+  ],
+  [
+   "25247:64694",
+   "Overlays 📁"
+  ],
+  [
+   "22049:6156",
+   "Pagination"
+  ],
+  [
+   "21713:38442",
+   "Price"
+  ],
+  [
+   "29153:6801",
+   "Product Table"
+  ],
+  [
+   "28955:5189",
+   "Product Tile"
+  ],
+  [
+   "28101:21525",
+   "Progress 📁"
+  ],
+  [
+   "20557:17894",
+   "Rating"
+  ],
+  [
+   "28127:15238",
+   "Side Navigation"
+  ],
+  [
+   "28126:12640",
+   "Side Panel"
+  ],
+  [
+   "28127:15236",
+   "Slider"
+  ],
+  [
+   "28127:15237",
+   "Small Stage"
+  ],
+  [
+   "28122:22278",
+   "Table"
+  ],
+  [
+   "14:4116",
+   "Tabs"
+  ],
+  [
+   "3:350",
+   "Tag"
+  ],
+  [
+   "1:5014",
+   "Text"
+  ],
+  [
+   "28120:21672",
+   "Toolbar"
+  ],
+  [
+   "60842:13559",
+   "Examples"
+  ]
+ ],
+ "components": {
+  "Contained Button": [
+   "component_set",
+   "ad79c4eec46da78308a37b9126a35a16b9abf0d0",
+   768
+  ],
+  "Plain Button": [
+   "component_set",
+   "0e325c0cd17042e941c7103bfee225ad4aac2bb4",
+   256
+  ],
+  "Signal Button": [
+   "component_set",
+   "169eb6fc2288037f273e0dfacf7a7925d426940c",
+   32
+  ],
+  "Info Button": [
+   "component_set",
+   "19cc333cd251248a19082512cc689c7183403127",
+   20
+  ],
+  "Toggle Button": [
+   "component_set",
+   "5bb557986b6f80b2058143462ab5a560b7264370",
+   16
+  ],
+  "Toggle Button Group Pattern 📦": [
+   "component",
+   "8d1fce774f143dd5f7789eecf5e1ec0081095453",
+   1
+  ],
+  "Segmented Toggle Button": [
+   "component_set",
+   "8a35db95dba1a59142620674f0c29b2188813e07",
+   8
+  ],
+  "Text Input": [
+   "component_set",
+   "b45e213c1c1eb17f190bf9972f6432a934549660",
+   60
+  ],
+  "Text Area": [
+   "component_set",
+   "ff99960a8dc75032d122bff9421fe999bc8d04f0",
+   12
+  ],
+  "Text Input Combined Message Pattern 📦": [
+   "component",
+   "69e7434af8acfaf5dbfbe923b066c7bfc3768138",
+   1
+  ],
+  "Hint": [
+   "component_set",
+   "d59c9ffbf832beb6903be41777f8b2af3c873cd2",
+   4
+  ],
+  "Label": [
+   "component_set",
+   "c500e14419690accfd7d580a585d2ada54d4da6b",
+   4
+  ],
+  "Dropdown": [
+   "component_set",
+   "03e24b49f2631eda8e5ab79676b8cb8bc9c44801",
+   17
+  ],
+  "Dropdown Single Select Item ⚛️": [
+   "component_set",
+   "9c58fc8a55cb72c1f841673c00a388cbfac19d83",
+   8
+  ],
+  "Dropdown Multiselect Item ⚛️": [
+   "component_set",
+   "a230ef74646afecad2b6959ca3488d3b77e57cc1",
+   8
+  ],
+  "Dropdown Group Header ⚛️": [
+   "component_set",
+   "df0503846d2ab9b6a7ae33db251cdd9bd8bc8d4b",
+   2
+  ],
+  "Date Input": [
+   "component_set",
+   "a60e34d0dd7fa3ad3076ccb8920c8d1cf1206b25",
+   4
+  ],
+  "Date Picker": [
+   "component_set",
+   "aa33e402c34565686694c101b87cace32188acbc",
+   3
+  ],
+  "Date Range Input": [
+   "component_set",
+   "7dac9fb8b4e5f3b70828ef537d2d32d88070e5b1",
+   4
+  ],
+  "Time Input Pattern 📦": [
+   "component_set",
+   "c3aa9d74871220c1bfa3bb31b2cb8153f54e3aef",
+   8
+  ],
+  "Checkbox": [
+   "component_set",
+   "b715f32eca4c90b8d2b5a1fddfd051a12c846ec7",
+   48
+  ],
+  "Checkbox Group Pattern 📦": [
+   "component_set",
+   "bd8a8f641334e68b58b2d6d73fdc0d685a469dc8",
+   2
+  ],
+  "Radio Button": [
+   "component_set",
+   "b123ef7c464521bdfd396bb787bf2bf607cf8134",
+   96
+  ],
+  "Radio Button Group Pattern 📦": [
+   "component_set",
+   "21c04121411f0ec890f6e7265e06cd5ccf078bdf",
+   2
+  ],
+  "Switch": [
+   "component_set",
+   "0df111c4e63f0a068d8bbc78a8b993469d7838e1",
+   48
+  ],
+  "Number Stepper": [
+   "component_set",
+   "6c3942f06dd46383a9e7dc58d8191a848eb33483",
+   4
+  ],
+  "Search Input Pattern 📦": [
+   "component_set",
+   "e4f978fa8806f183f28616172bdd467f5df2106f",
+   4
+  ],
+  "Autocomplete Menu": [
+   "component",
+   "c6438111e44eda41f834184edb0113f1e38dbeae",
+   1
+  ],
+  "Autocomplete Pattern 📦": [
+   "component",
+   "651166d19dda63c2651ce2c8e14004cd6af9fde5",
+   1
+  ],
+  "Table": [
+   "component_set",
+   "5d27c45746d68da2e30ddfe4fc057d9df9dfb509",
+   2
+  ],
+  "Table Header Cell ⚛️": [
+   "component_set",
+   "af5c5a4706a4ec409117256ad48c3d14da71d559",
+   16
+  ],
+  "Table Body Cell ⚛️": [
+   "component_set",
+   "999a72bbd801596882fc1b59cd2cc5f0c1eece0d",
+   120
+  ],
+  "Table Sortable Pattern 📦": [
+   "component",
+   "fb620a2ecc1b1d8e4f4a7d962aa6d0b942d314ae",
+   1
+  ],
+  "Table Footer Pattern 📦": [
+   "component",
+   "9a1e1a6f20348e634ffc6ba951539551c541a47a",
+   1
+  ],
+  "Table Expandable Pattern 📦": [
+   "component",
+   "f0c22cb55474c5eeb47053db3731c8f7ffe75f9d",
+   1
+  ],
+  "Table Checkable Pattern 📦": [
+   "component",
+   "32621366a98f4a6f8fb4a176a1027144147bd383",
+   1
+  ],
+  "Pagination Grouped": [
+   "component_set",
+   "8a8ac2de9d68614e5b78966fa4fbaa132bbf8963",
+   12
+  ],
+  "Pagination Controls": [
+   "component",
+   "499977182c4f48b183ec283c5732a64b1cc24eac",
+   1
+  ],
+  "Contained Message": [
+   "component_set",
+   "bbc0dafb94599d1116b7d8f94477273bbd0f6a24",
+   4
+  ],
+  "Plain Message": [
+   "component_set",
+   "8ded05c5d9b3e94a4a3ea0ce84dc2858291e77df",
+   8
+  ],
+  "Banner Message": [
+   "component_set",
+   "12ce3a62ece0a492adce13e6f8d5b08c8ca866b6",
+   8
+  ],
+  "Toast Message": [
+   "component_set",
+   "6c2e9b236b53132da6efc5f8abe00d0ff2e9fc95",
+   4
+  ],
+  "Notification": [
+   "component_set",
+   "001be02ad555491c047e2fe824c43bb8dad32013",
+   6
+  ],
+  "Notification Panel": [
+   "component_set",
+   "a07a4c31e83e636587a9de419f6bef43ed956346",
+   2
+  ],
+  "Context Menu": [
+   "component_set",
+   "f06564aa811088071b6ad2715488aa71670469ac",
+   3
+  ],
+  "Context Menu Item ⚛️": [
+   "component_set",
+   "3f2740ec5db0423dfd5820209393ead96fd5f10a",
+   21
+  ],
+  "Context Menu Group Header ⚛️": [
+   "component_set",
+   "976a92c199b83fa6b1836a0a9eaf731e4bbcecb1",
+   2
+  ],
+  "Accordion": [
+   "component_set",
+   "72eb85c803bf92efc79c395b1b68bf824b2700c1",
+   2
+  ],
+  "Accordion Item M ⚛️": [
+   "component_set",
+   "ad0ec869f3beeffd9bded6f4e785f5a30781e580",
+   7
+  ],
+  "Tab Bar": [
+   "component_set",
+   "f61e1a65b8eab5a89070fbe419d48bb3f3333d8d",
+   8
+  ],
+  "Tab Item ⚛️": [
+   "component_set",
+   "a8ae615b651e9fa5e40b3bb1ae1fabc2fa330310",
+   16
+  ],
+  "Card": [
+   "component_set",
+   "140a369694fa01f25ed1200d3c15200979f1c96f",
+   14
+  ],
+  "Badge": [
+   "component_set",
+   "117b648bc68954c481ca1d6c6e1d823e0bb55ae7",
+   44
+  ],
+  "Link": [
+   "component_set",
+   "f7ac3485f81d1416a752105bc0b4868842e66a1f",
+   256
+  ],
+  "Data Display": [
+   "component_set",
+   "1edc928dbd13c6d6c08c10d02e4016311b2123e1",
+   18
+  ],
+  "Data Display Group Pattern 📦": [
+   "component_set",
+   "35eeb5a847ffc646451412e36d91f7fd09d5730a",
+   4
+  ],
+  "Tooltip": [
+   "component_set",
+   "0440ed35f0ff134e3c05a730f14c5606b5e67615",
+   26
+  ],
+  "Popover": [
+   "component_set",
+   "208a9571b0ec5f4d5aa0871949e7bf380803de0f",
+   26
+  ],
+  "Loading Spinner": [
+   "component_set",
+   "f5e073c4b330467c1800b2bd72b7fc2ba6021e9d",
+   24
+  ],
+  "Progress Bar": [
+   "component_set",
+   "0503a09938cc54c54c3a40bd2b4df4d72ec24a0b",
+   4
+  ],
+  "Breadcrumb": [
+   "component_set",
+   "47936377d5aade61e03cdd1ca8e45a2b56e83e5a",
+   4
+  ],
+  "Breadcrumb Item ⚛️": [
+   "component_set",
+   "b42cea4497a7e6d317f3db66a893a7324ada9f4f",
+   12
+  ],
+  "Modal": [
+   "component_set",
+   "c428678bbecaf930fcbb48199049b9ed8491265e",
+   4
+  ],
+  "Modal Header ⚛️": [
+   "component_set",
+   "5d3d8932dff9bf0587cafea63c00ebf848285aaa",
+   5
+  ],
+  "Modal Footer ⚛️": [
+   "component_set",
+   "d2d059b999d4805284d80dfdb9b4a71edfe542d4",
+   2
+  ],
+  "Tag": [
+   "component_set",
+   "b717ab721298ace788778c03f261658ea64e5aa7",
+   26
+  ],
+  "Star Rating": [
+   "component_set",
+   "48516354e39ba515acbfc558e08dc64b45bc7fab",
+   20
+  ],
+  "Avatar Initials": [
+   "component_set",
+   "d7380a2a13a87d3865ba529ad7f09f73f4698709",
+   64
+  ],
+  "Count Indicator": [
+   "component_set",
+   "632ae7092093ab2161560130024968e486f750b3",
+   72
+  ],
+  "List": [
+   "component_set",
+   "acd28766de7c8dff3f43a97fbc8ad63d5850b11a",
+   32
+  ],
+  "Divider": [
+   "component",
+   "e52728f964a4e27e6c3f37634015981dcfa4c4f3",
+   1
+  ],
+  "Header": [
+   "component_set",
+   "55e24a6cdd1e7b53fe9c98dec2ae1997d3098482",
+   2
+  ],
+  "Side Navigation": [
+   "component_set",
+   "d1301605e1f7ab5084463c19da91fe2cbafd1721",
+   4
+  ],
+  "Side Navigation Item ⚛️": [
+   "component_set",
+   "14dfeef3b41ba8a7544415b62f0c7b59828083b9",
+   39
+  ],
+  "Side Panel": [
+   "component_set",
+   "f5771d11add156f55d35ba9066b14eb247421a53",
+   4
+  ],
+  "Toolbar": [
+   "component_set",
+   "5c3438b748b544580ee043e3281d22330a84b9e0",
+   4
+  ],
+  "Functional Icon": [
+   "component_set",
+   "a18bd818e8a25512fc68acc3bee1179a8cc0044d",
+   80
+  ],
+  "Illustrative Icon": [
+   "component_set",
+   "4c3699f99e4258f6e9b6c28f01fbe50194c8fa15",
+   120
+  ],
+  "Status Icon": [
+   "component_set",
+   "bde36d0b620c20e7a96a93890ffa722be1458bd1",
+   80
+  ],
+  "Headline": [
+   "component_set",
+   "b1c974d0924efffc541e677454d028dc3a98fe92",
+   36
+  ],
+  "Body Text": [
+   "component_set",
+   "049b59720e222b373eb93fc7dc9dee8f9987aed8",
+   12
+  ],
+  "Utility Text": [
+   "component_set",
+   "f5e56f4c82c63d2bf374bee8a20265ee535e6ba4",
+   24
+  ],
+  "Eyebrow Text": [
+   "component_set",
+   "e3c5e682570f53a224d518df386ea7d9f2a6ebb3",
+   4
+  ],
+  "Slot": [
+   "component",
+   "264fda19ba209a9eb2370d0c5d56c503a1b7251c",
+   1
+  ]
+ },
+ "readmeLinks": {
+  "one.allianz.com intro": "https://one.allianz.com/document/1025#/getting-started/what-is-one-allianz-design-system-1/introducing-one-allianz",
+  "10 Golden Rules for A1 in Figma": "https://one.allianz.com/document/1025#/for-designers/design-with-a1/10-golden-rules",
+  "_fetch": "one.allianz.com is a JavaScript app; a plain fetch returns no content (tried 2026-11-25). Open it in a browser and paste the rules to add them here."
+ },
+ "relatedSources": {
+  "Confluence A1 Get started (UXODE)": "pageId 3008212195",
+  "Confluence A1 Migration (UXODE)": "pageId 2932838309: Germany rollout order customer journeys -> customer platforms -> sales journeys -> sales platforms, done by end 2027; MCP-based migration assistant piloted",
+  "A1 Local Screen Collection (Figma)": "KxE2vwYKWNqsGmaBteziAU (example A1 screens, not read yet)"
+ }
+}

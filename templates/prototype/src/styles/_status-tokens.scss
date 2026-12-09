@@ -1,0 +1,19 @@
+/*
+ * Status chip colours: five tones and one accent, consumed only through StatusChipComponent
+ * (audit:status-colors). A domain status picks a tone in core/config/status.config.ts; it never
+ * gets its own hex. themes/_a1.scss maps each tone to an A1 signal colour.
+ */
+:root {
+  --status-neutral-bg: #e8e8e8;
+  --status-neutral-color: #404040;
+  --status-info-bg: #dce9f8;
+  --status-info-color: #006192;
+  --status-success-bg: #d4edda;
+  --status-success-color: #155724;
+  --status-warning-bg: #fdf3d6;
+  --status-warning-color: #7a5200;
+  --status-danger-bg: #f8d7da;
+  --status-danger-color: #721c24;
+  --status-accent-bg: #ede8f5;
+  --status-accent-color: #4a2080;
+}

@@ -1,0 +1,5575 @@
+{
+ "generated": "2026-11-25",
+ "rules": [
+  "Pick 👔 Expert components, never 🛍 Retail (prototype runs NxExpertModule).",
+  "Scope every search_design_system call with includeLibraryKeys; unscoped results mix in other teams.",
+  "NDBX colours are paint STYLES (e.g. Primary/Action/500): apply with fillStyleId. A1 tokens are VARIABLES.",
+  "Button has no TEXT property: set the label on the nested text node (load its font first).",
+  "Icons: instance from NDBX 🌎 Icons by name; never redraw.",
+  "Icons: place the NDBX 🌎 Icons instance from catalog.icons (prototype name -> library icon); 24px functional, 40px illustrative.",
+  "A1: use componentsA1. ⚛️ partials only inside their parent, 📦 patterns may be detached, never 🚧 WIP / 🔭 PREVIEW / ⛔️ DEPRECATED.",
+  "Prefer a 📘 Blueprint (blueprints below) over assembling by hand; never use 🛑 vN frames (deprecated).",
+  "Card: do not detach. Build the card body as a local auto-layout component and swap it into the Card's nested 'Content' instance (Card set 203473c8..., child INSTANCE:Content).",
+  "Date Field, Dropdown, Input, Phone Input, Timefield, License Plate: Retail form fields are no longer recommended; use the Expert (👔) expression.",
+  "Modal, Popover, Sidepanel, Tooltip: animation is done with Figma prototype 'Open overlay' interactions, not inside the component.",
+  "Slider and Progress Bar: the fill length is the left padding of the auto layout."
+ ],
+ "libraryFile": {
+  "fileKey": "9y6ELcWWB89H6SZct3UbKN",
+  "pageConvention": {
+   "🧬 Master": "the main component set of the page",
+   "🧩 Elements": "sub-parts used inside the master (Item, Cell, Crumb); place only through the master",
+   "📘 Blueprints": "published ready-made compositions (groups, error states, table variants); prefer these over assembling by hand",
+   "📄 Documentation": "usage instructions (mostly Figma prototyping recipes)",
+   "🛑 <name> vN": "deprecated old versions; never use"
+  },
+  "pages": [
+   {
+    "id": "249:916",
+    "name": "📘 Cover"
+   },
+   {
+    "id": "321:212",
+    "name": "Accordion"
+   },
+   {
+    "id": "4513:90695",
+    "name": "Autocomplete"
+   },
+   {
+    "id": "295:2377",
+    "name": "Avatar 👔"
+   },
+   {
+    "id": "237:0",
+    "name": "Badge"
+   },
+   {
+    "id": "452:330",
+    "name": "Base Components"
+   },
+   {
+    "id": "953:0",
+    "name": "Breadcrumb"
+   },
+   {
+    "id": "48:275",
+    "name": "Button"
+   },
+   {
+    "id": "325:699",
+    "name": "Card"
+   },
+   {
+    "id": "32:0",
+    "name": "Checkbox"
+   },
+   {
+    "id": "238:1017",
+    "name": "Circle Toggle"
+   },
+   {
+    "id": "2590:81433",
+    "name": "Code Input"
+   },
+   {
+    "id": "325:7883",
+    "name": "Comparison Table"
+   },
+   {
+    "id": "295:2803",
+    "name": "Context Menu 👔"
+   },
+   {
+    "id": "2591:84219",
+    "name": "Data Display"
+   },
+   {
+    "id": "240:1170",
+    "name": "Date Field"
+   },
+   {
+    "id": "300:2182",
+    "name": "Divider 👔 🔭"
+   },
+   {
+    "id": "551:684",
+    "name": "Dropdown"
+   },
+   {
+    "id": "300:2199",
+    "name": "File Uploader 🔭"
+   },
+   {
+    "id": "317:16814",
+    "name": "Footer 👔"
+   },
+   {
+    "id": "2629:81128",
+    "name": "Footer 🛍 [AEM]"
+   },
+   {
+    "id": "1667:67508",
+    "name": "Grid"
+   },
+   {
+    "id": "318:2176",
+    "name": "Header 👔"
+   },
+   {
+    "id": "6590:104695",
+    "name": "Header 🛍 [AEM]"
+   },
+   {
+    "id": "320:4189",
+    "name": "Header Search 👔🔭"
+   },
+   {
+    "id": "223:496",
+    "name": "Icon"
+   },
+   {
+    "id": "2629:81091",
+    "name": "Image"
+   },
+   {
+    "id": "242:17",
+    "name": "Indicator"
+   },
+   {
+    "id": "1148:73001",
+    "name": "Input"
+   },
+   {
+    "id": "3018:83598",
+    "name": "License Plate"
+   },
+   {
+    "id": "244:1232",
+    "name": "Link"
+   },
+   {
+    "id": "244:1247",
+    "name": "List"
+   },
+   {
+    "id": "4565:91028",
+    "name": "Menu"
+   },
+   {
+    "id": "556:20996",
+    "name": "Modal"
+   },
+   {
+    "id": "433:21",
+    "name": "Natural Language Form 🛍"
+   },
+   {
+    "id": "244:1531",
+    "name": "Notification"
+   },
+   {
+    "id": "348:7230",
+    "name": "Notification Panel 👔"
+   },
+   {
+    "id": "246:1697",
+    "name": "Number Stepper"
+   },
+   {
+    "id": "4522:90663",
+    "name": "Page Search 🛍"
+   },
+   {
+    "id": "246:1699",
+    "name": "Pagination"
+   },
+   {
+    "id": "2590:81432",
+    "name": "Phone Input"
+   },
+   {
+    "id": "391:15651",
+    "name": "Popover"
+   },
+   {
+    "id": "12941:111139",
+    "name": "Product Navigation 🛍 [AEM] 🔭"
+   },
+   {
+    "id": "4632:100642",
+    "name": "Progress Bar"
+   },
+   {
+    "id": "364:17743",
+    "name": "Progress Indicator"
+   },
+   {
+    "id": "238:1018",
+    "name": "Radio Button"
+   },
+   {
+    "id": "4683:96574",
+    "name": "Rating"
+   },
+   {
+    "id": "351:9775",
+    "name": "Selection Menu 👔"
+   },
+   {
+    "id": "351:12369",
+    "name": "Side Navigation 👔"
+   },
+   {
+    "id": "364:15917",
+    "name": "Sidepanel 👔"
+   },
+   {
+    "id": "15512:110545",
+    "name": "Signal Button 👔"
+   },
+   {
+    "id": "434:19949",
+    "name": "Slider"
+   },
+   {
+    "id": "1836:0",
+    "name": "Small Stage"
+   },
+   {
+    "id": "246:1700",
+    "name": "Spinner"
+   },
+   {
+    "id": "238:1019",
+    "name": "Switcher"
+   },
+   {
+    "id": "395:24962",
+    "name": "Table"
+   },
+   {
+    "id": "350:9842",
+    "name": "Tabs"
+   },
+   {
+    "id": "246:1701",
+    "name": "Tags"
+   },
+   {
+    "id": "5546:104601",
+    "name": "Timefield"
+   },
+   {
+    "id": "62016:16",
+    "name": "Tile"
+   },
+   {
+    "id": "313:0",
+    "name": "Toggle Button"
+   },
+   {
+    "id": "364:15925",
+    "name": "Toolbar 👔"
+   },
+   {
+    "id": "364:17363",
+    "name": "Tooltip"
+   },
+   {
+    "id": "2626:81000",
+    "name": "Video"
+   },
+   {
+    "id": "317:15579",
+    "name": "⚙️ Utilities"
+   }
+  ]
+ },
+ "blueprints": {
+  "Data Display Group 👔": "2e61b0281bab796c4c98c42943d379716e6f80d4",
+  "Card Error 👔": "c7ec9047dabd696c6b43611473dce3dfa1b6362f",
+  "Card Selectable Example Content 👔": "46fb23fe86ce966eb6021dc674c00aaab0c83aa8",
+  "Accordion Error 👔": "50caa59311259a1f2a8480a620908f37a645caa2",
+  "Accordion Light Error 👔": "60b0ffef59873c62342d2b88032ade89c09cc96e",
+  "Checkbox Group Vertical 👔": "690c4e6977c769d9859beda7d1e8a3b80be41c94",
+  "Checkbox Group Horizontal 👔": "407bcfc0a2d2670f2f9c098b3bcab2d40cd33764",
+  "Checkbox Group Error 👔": "7ff32f58af27de95f845e9d180df5890e43df855",
+  "Context Menu Opened": "6aef4eafbc3ed0aba9607461006f8b10a6754a63",
+  "Date Picker with Flyout 👔": "6622f728645ee8d628b5debeba10ded599fda4c2",
+  "Date Range Picker with Flyout 👔": "efc2f4fdbf172d44ff7d6fbfbde377abdb52becb",
+  "Dropdown Error 👔": "24091108d34434f76dbf2df3d5638e0d831f6e7d",
+  "Input Error 👔": "edf951fb554212b98a684f46ebda6d7cd8b85309",
+  "Modal Background 👔": "5c81fc9683deae83818d2972fc73c0a343e5ab6e",
+  "Message Banner Angular": "5b9bae316fed9ffb4c23ab668232c09412442ce9",
+  "Progress Indicator Vertical Sidepanel 👔": "1d9d1a88db16a5685112471d3a4b6d17b179d19b",
+  "Radio Group Error Message 👔": "36d8bf113f21d6986a3ed798a60450dd7c2494ea",
+  "Table Sortable": "8203cd4af333739f7492e71b86be7a432ad92656",
+  "Table Paginated": "b05cefbf3a00333e124b6d3088f8d6281d9bc0e2",
+  "Table Checkable": "126656619a1b4fa81408d530e345904e7f89efab",
+  "Table Expandable": "6c6b1dda94e2ffc07c10f6e6e532941d1aa33f88",
+  "Table Editable": "40d981ea4bfb4ea0383f081e418a8c729bf1d8d2",
+  "Table Condensed Paginated": "f868d4e32e3042813627280419b2638a96f85867",
+  "Table Condensed Sortable": "57e505fa68f87e8e0fd98a1b060ea5728d23c85b",
+  "Timefield Error 👔": "17d9e8407181f14450efda449011236c1e432022",
+  "Toolbar Back Link Left 👔": "330fca255d3a9bd97e707cfc22e93782481115aa",
+  "Toolbar with Description 👔": "3bb0acb646b4207017d248a1ba4c159ef3cb2d08",
+  "Toolbar with Breadcrumb 👔": "5c689b0449aa61fe3c1448e8c8815ef00b632e4d",
+  "Tooltip Interactive": "ee3ff3365d8441c6a1f5aea4043fa2d0dc4439f1"
+ },
+ "libraries": {
+  "_note": "From get_libraries on the scratch file (2026-11-25). These are enabled for the file; other files may differ. Use the key as includeLibraryKeys.",
+  "NDBX 🌎 Web": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+  "NDBX 🌎 Theme": "lk-90e4886316e47e195b6baf8d8615e0bda408dd0d0b5b9401527d330c043b1192d7bc4fd585817635eff371fe774084e63215958729fefe339bfbcacca8f84eb5",
+  "NDBX 🌎 Icons": "lk-04e45aeca2eed1482dcdc1f565d6ed737f31009bd6b6f9adca248e8ffcfb449c1577280778cf6017e72ed34867ff65b7df2e0c734c492d51ab9a456252e10d20",
+  "NDBX 🌎 Native Theme": "lk-8f69c6edb15b2190eee61ad80caa02b591eb32ec0d860bdb32dc2a94204d2c9a31fbac4bc8e911998bae27c97332d8a6396ccd7cf5b332151cd80ac8582965bf",
+  "NDBX 🇩🇪 Web": "lk-f5a2d7c8a8ad43c0d7ca3ef929792d42022dee2a7d8738905bc58207746ca416c889daa794bcbfe6f32ae474ae3f644593f38e73be4ab24d715a90f6c4986b7b",
+  "A1 Components 5.4.0-beta": "lk-eb2ef0bdf01e3341a0b323a562519238bca5fd6066908ec37d4b1635b6e678113a7bf91581bfb2b5febc2ff6659f1ef680c6c30b1c9a71f85c55404b590dd45c",
+  "A1 Content Components 3.2.0-beta": "lk-a9b908a1558b222a7f2ca0dada9849b4c0590451f4e94ef3f6115000546e862b52a0c440b39eef7433c5642d199b30b769c10b4c936ef1c0dac690d5cd2fda1c",
+  "A1 Theme 6.4.1-beta": "lk-57c39951b39d0f8949a05ddaa66d8df37f44788142aa1c64c2fffa05658b34c1d10a51b19a284912059420c9a98d8fba171005c4a5d4317b40db3e6bf7c82515",
+  "A1 Icons 1.1.0-beta": "lk-d7c1769b7c4d25a557c006723604f7aa1a10f47d660f410e9b3c182f2ce58e98fc0863585e4c1202272136953d0be64af3d50aa54b79e5d28bb1526e7305a999",
+  "A1 Utilities 1.1.0": "lk-7945963bd1867bb0623ee469d70f7198af2b36419af7cc79a82766b3c24943a042c958aeef76b5a9d55f8466f696f91c101c202ea23dabc882a7a45fe566c158",
+  "Claims x A1 (not added to file)": "lk-ff9b95f7de181b67275209798800839c21f3ee6046a6e16b51fcbd7f14476827f2132c47e15063e5a1d89150d07068dad79d29ab8a36f48e1199ef934f5fbf5c"
+ },
+ "components": {
+  "nxButton": [
+   {
+    "name": "Button",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "163b75417dea9630e4bd7e591863b5889c519824",
+    "description": "Button",
+    "props": {
+     "Size": [
+      "Large 🛍",
+      "Medium 🛍",
+      "Small Medium 👔",
+      "Small",
+      "Plain"
+     ],
+     "Type": [
+      "Primary",
+      "Secondary",
+      "Tertiary",
+      "Emphasis",
+      "CTA",
+      "Attention"
+     ],
+     "State": [
+      "Default",
+      "Hover",
+      "Active",
+      "Disabled"
+     ],
+     "Icon": [
+      "None",
+      "Left",
+      "Right",
+      "Only"
+     ],
+     "Indicator": [
+      "None",
+      "Binary",
+      "Numeric"
+     ],
+     "Danger": [
+      "False",
+      "True"
+     ],
+     "Inverted": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Label: Label"
+    ],
+    "fillStyles": [
+     "Primary/Action/500",
+     "Greyscale/White"
+    ]
+   }
+  ],
+  "nxIconButton": [
+   {
+    "name": "Button",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "163b75417dea9630e4bd7e591863b5889c519824",
+    "description": "Button",
+    "props": {
+     "Size": [
+      "Large 🛍",
+      "Medium 🛍",
+      "Small Medium 👔",
+      "Small",
+      "Plain"
+     ],
+     "Type": [
+      "Primary",
+      "Secondary",
+      "Tertiary",
+      "Emphasis",
+      "CTA",
+      "Attention"
+     ],
+     "State": [
+      "Default",
+      "Hover",
+      "Active",
+      "Disabled"
+     ],
+     "Icon": [
+      "None",
+      "Left",
+      "Right",
+      "Only"
+     ],
+     "Indicator": [
+      "None",
+      "Binary",
+      "Numeric"
+     ],
+     "Danger": [
+      "False",
+      "True"
+     ],
+     "Inverted": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Label: Label"
+    ],
+    "fillStyles": [
+     "Primary/Action/500",
+     "Greyscale/White"
+    ]
+   }
+  ],
+  "nxPlainButton": [
+   {
+    "name": "Button",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "163b75417dea9630e4bd7e591863b5889c519824",
+    "description": "Button",
+    "props": {
+     "Size": [
+      "Large 🛍",
+      "Medium 🛍",
+      "Small Medium 👔",
+      "Small",
+      "Plain"
+     ],
+     "Type": [
+      "Primary",
+      "Secondary",
+      "Tertiary",
+      "Emphasis",
+      "CTA",
+      "Attention"
+     ],
+     "State": [
+      "Default",
+      "Hover",
+      "Active",
+      "Disabled"
+     ],
+     "Icon": [
+      "None",
+      "Left",
+      "Right",
+      "Only"
+     ],
+     "Indicator": [
+      "None",
+      "Binary",
+      "Numeric"
+     ],
+     "Danger": [
+      "False",
+      "True"
+     ],
+     "Inverted": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Label: Label"
+    ],
+    "fillStyles": [
+     "Primary/Action/500",
+     "Greyscale/White"
+    ]
+   }
+  ],
+  "nx-toggle-button": [
+   {
+    "name": "Toggle Button",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "5394af1ef848fa0b4c0be57e77fe239f5f298c82",
+    "description": "Toggle Button",
+    "props": {
+     "Size": [
+      "Small",
+      "Large 🛍"
+     ],
+     "Screen Size": [
+      "Large Screen",
+      "Small Screen"
+     ],
+     "Disabled": [
+      "False",
+      "True"
+     ],
+     "Readonly": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Label: Label",
+     "Label: Label",
+     "Label: Label",
+     "Label: Label",
+     "Label: Label"
+    ],
+    "fillStyles": [
+     "Primary/Action/500"
+    ]
+   }
+  ],
+  "nx-formfield": [
+   {
+    "name": "Input 👔",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "8e39a525379d405bf7fd39dc90ae09273e4effcb",
+    "description": "Input 👔",
+    "props": {
+     "Filled": [
+      "False",
+      "True"
+     ],
+     "Optional": [
+      "False",
+      "True"
+     ],
+     "Hint": [
+      "False",
+      "True"
+     ],
+     "Prefix": [
+      "None",
+      "Text",
+      "Dropdown"
+     ],
+     "Postfix": [
+      "None",
+      "Text",
+      "Icon"
+     ],
+     "Appendix": [
+      "False",
+      "True"
+     ],
+     "State": [
+      "Default",
+      "Active",
+      "Error",
+      "Disabled",
+      "Readonly"
+     ]
+    },
+    "texts": [
+     "Label: Label",
+     "Prefix: +49"
+    ],
+    "fillStyles": [
+     "Greyscale/500",
+     "Greyscale/White"
+    ]
+   }
+  ],
+  "nxInput": [
+   {
+    "name": "Input 👔",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "8e39a525379d405bf7fd39dc90ae09273e4effcb",
+    "description": "Input 👔",
+    "props": {
+     "Filled": [
+      "False",
+      "True"
+     ],
+     "Optional": [
+      "False",
+      "True"
+     ],
+     "Hint": [
+      "False",
+      "True"
+     ],
+     "Prefix": [
+      "None",
+      "Text",
+      "Dropdown"
+     ],
+     "Postfix": [
+      "None",
+      "Text",
+      "Icon"
+     ],
+     "Appendix": [
+      "False",
+      "True"
+     ],
+     "State": [
+      "Default",
+      "Active",
+      "Error",
+      "Disabled",
+      "Readonly"
+     ]
+    },
+    "texts": [
+     "Label: Label",
+     "Prefix: +49"
+    ],
+    "fillStyles": [
+     "Greyscale/500",
+     "Greyscale/White"
+    ]
+   }
+  ],
+  "nx-error": [
+   {
+    "name": "Error Message 👔",
+    "library": "NDBX 🌎 Web",
+    "type": "component",
+    "key": "8cdcdae786c90ece4228db7b4ccd2b7d7160e7b1",
+    "description": "Error Message 👔",
+    "props": {},
+    "texts": [
+     "Message: Place your message here."
+    ],
+    "fillStyles": [
+     "Signal/Critical/500",
+     "Greyscale/White"
+    ]
+   }
+  ],
+  "nxFormfieldError": [
+   {
+    "name": "Input Error 👔",
+    "library": "NDBX 🌎 Web",
+    "type": "component",
+    "key": "edf951fb554212b98a684f46ebda6d7cd8b85309",
+    "description": "📘 Input 👔\n\n· With error message",
+    "props": {},
+    "texts": [
+     "Label: Label",
+     "Message: Place your message here."
+    ],
+    "fillStyles": [
+     "Greyscale/500",
+     "Greyscale/White",
+     "Signal/Critical/500"
+    ]
+   }
+  ],
+  "nx-dropdown": [
+   {
+    "name": "Dropdown 👔",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "47c18dcc9aec6d5f27d456b823c721cbaa27ea3f",
+    "description": "Dropdown 👔",
+    "props": {
+     "Filled": [
+      "False",
+      "True"
+     ],
+     "Optional": [
+      "False",
+      "True"
+     ],
+     "Appendix": [
+      "False",
+      "True"
+     ],
+     "State": [
+      "Default",
+      "Active",
+      "Readonly",
+      "Error",
+      "Disabled"
+     ],
+     "Multiselect": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Label: Label"
+    ],
+    "fillStyles": [
+     "Greyscale/500",
+     "Greyscale/White",
+     "Primary/Action/600"
+    ]
+   }
+  ],
+  "nx-dropdown-item": [
+   {
+    "name": "Dropdown Flyout 👔",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "52c9f98171bb2d155996aaf6ea92871691f5c9fe",
+    "description": "Dropdown Flyout 👔",
+    "props": {
+     "Multiselect": [
+      "False",
+      "True"
+     ],
+     "↪️ Select All": [
+      "False",
+      "True"
+     ],
+     "↪️ Selection": [
+      "None",
+      "Some Selected",
+      "Not Selected"
+     ],
+     "↪️ Reopened State": [
+      "Same",
+      "No",
+      "Yes"
+     ],
+     "Filter": [
+      "False",
+      "True"
+     ],
+     "Groups": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Label: Item"
+    ],
+    "fillStyles": [
+     "Greyscale/White",
+     "Greyscale/500"
+    ]
+   }
+  ],
+  "nx-multi-select": [
+   {
+    "name": "Selection Menu 👔",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "e3e50b5e8ae24220cde00dbd52c905119d1ed16b",
+    "description": "Selection Menu 👔\n\n Drag and drop variants can be implemented locally.",
+    "props": {
+     "Selection": [
+      "Single",
+      "Multiple",
+      "Multiple Draggable 🔭"
+     ],
+     "Header": [
+      "True",
+      "False"
+     ]
+    },
+    "texts": [
+     "Label: Label",
+     "Label: Item"
+    ],
+    "fillStyles": [
+     "Greyscale/White",
+     "Greyscale/050",
+     "Greyscale/500"
+    ]
+   }
+  ],
+  "nxDatefield": [
+   {
+    "name": "Date Field 👔",
+    "library": "NDBX 🌎 Web",
+    "type": "component",
+    "key": "6aec4674ab8a3ee8492afa967a0ed88ddc0f9a70",
+    "description": "Date Field 👔 \n\nThis is a preconfigured input field. Detach it if you like.",
+    "props": {},
+    "texts": [
+     "Label: Label",
+     "Hint: YYYY-MM-DD"
+    ],
+    "fillStyles": [
+     "Greyscale/500",
+     "Greyscale/White"
+    ]
+   }
+  ],
+  "nx-datepicker": [
+   {
+    "name": "Date Picker",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "93ed6bb46445f1083e12a3812852b4dd526e712c",
+    "description": "Date Picker",
+    "props": {
+     "Type": [
+      "Day",
+      "Month",
+      "Year"
+     ],
+     "Today": [
+      "True",
+      "False"
+     ]
+    },
+    "texts": [
+     "Label: 4"
+    ],
+    "fillStyles": [
+     "Greyscale/White",
+     "Greyscale/500",
+     "Primary/Action/500",
+     "Greyscale/350",
+     "Primary/Action/600"
+    ]
+   }
+  ],
+  "nx-timefield": [
+   {
+    "name": "Timefield 👔",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "f85c2927b6a160a399b716bae098a7fa454335d0",
+    "description": "Timefield 👔",
+    "props": {
+     "Optional#19527:0": "BOOLEAN=false",
+     "AM PM#19527:7": "BOOLEAN=false",
+     "Hint#19527:13": "BOOLEAN=false",
+     "State": [
+      "Default",
+      "Active",
+      "Disabled",
+      "Error"
+     ],
+     "↪️ Error": [
+      "None",
+      "Both",
+      "Minutes",
+      "Hour",
+      "Empty"
+     ],
+     "Filled": [
+      "True",
+      "False"
+     ]
+    },
+    "texts": [
+     "Label: Time",
+     "Hours: 21",
+     "Colon: :",
+     "Minutes: 59"
+    ],
+    "fillStyles": [
+     "Greyscale/500",
+     "Greyscale/White"
+    ]
+   }
+  ],
+  "nx-checkbox": [
+   {
+    "name": "Checkbox",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "df6100fe2d8b942b4f5fcbdd9a824ca8a5fc8278",
+    "description": "Checkbox",
+    "props": {
+     "Label": [
+      "Large 🛍",
+      "None",
+      "Small"
+     ],
+     "Checked": [
+      "False",
+      "True"
+     ],
+     "Indeterminate": [
+      "False",
+      "True"
+     ],
+     "State": [
+      "Default",
+      "Hover",
+      "Active",
+      "Disabled",
+      "Readonly",
+      "Error",
+      "Error Hover",
+      "Error Active"
+     ]
+    },
+    "texts": [
+     "Label: Label"
+    ],
+    "fillStyles": [
+     "Greyscale/500"
+    ]
+   }
+  ],
+  "nx-radio": [
+   {
+    "name": "Radio Button",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "9aebb41bafd78bdf3fce0784413056aa4bd2a98e",
+    "description": "Radio Button",
+    "props": {
+     "Label": [
+      "Large 🛍",
+      "None",
+      "Small"
+     ],
+     "Selected": [
+      "False",
+      "True"
+     ],
+     "State": [
+      "Default",
+      "Hover",
+      "Active",
+      "Disabled",
+      "Readonly",
+      "Error",
+      "Error Hover",
+      "Error Active"
+     ]
+    },
+    "texts": [
+     "Label: Label"
+    ],
+    "fillStyles": [
+     "Greyscale/500"
+    ]
+   }
+  ],
+  "nx-radio-group": [
+   {
+    "name": "Radio Group Horizontal 👔",
+    "library": "NDBX 🌎 Web",
+    "type": "component",
+    "key": "cb6692332e4c30d5ce57db07d9592d58fee25601",
+    "description": "📘 Radio Button 👔\n\n· Group horizontal",
+    "props": {},
+    "texts": [
+     "Label: Label"
+    ],
+    "fillStyles": [
+     "Greyscale/500"
+    ]
+   },
+   {
+    "name": "Radio Group Vertical 👔",
+    "library": "NDBX 🌎 Web",
+    "type": "component",
+    "key": "e2082e54b2cb9da10a217b0dcd06db65b3330a12",
+    "description": "📘 Radio Button 👔\n\n· Group vertical",
+    "props": {},
+    "texts": [
+     "Label: Label"
+    ],
+    "fillStyles": [
+     "Greyscale/500"
+    ]
+   }
+  ],
+  "nx-switcher": [
+   {
+    "name": "Switcher",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "859ef35a6469d05587bf037955315536d6f4d862",
+    "description": "Switcher",
+    "props": {
+     "Size": [
+      "Small",
+      "Large 🛍"
+     ],
+     "Label": [
+      "Small",
+      "Large 🛍",
+      "None"
+     ],
+     "Selected": [
+      "False",
+      "True"
+     ],
+     "State": [
+      "Default",
+      "Disabled",
+      "Error",
+      "Readonly"
+     ]
+    },
+    "texts": [],
+    "fillStyles": [
+     "Primary/Action/500",
+     "Greyscale/White",
+     "Primary/Action/600",
+     "Greyscale/500"
+    ]
+   }
+  ],
+  "nxTable": [
+   {
+    "name": "Table",
+    "library": "NDBX 🌎 Web",
+    "type": "component",
+    "key": "1324b24f1c7a3352c193ed161fd3606360bbcc4d",
+    "description": "Table\n\n· Detach the table to adjust the column width. \n· Detach the columns and duplicate the cells to add additional rows.\n· Double click a cell to change the ",
+    "props": {},
+    "texts": [
+     "Heading: Header",
+     "Text: Content"
+    ],
+    "fillStyles": [
+     "Greyscale/White",
+     "Greyscale/100",
+     "Greyscale/500"
+    ]
+   },
+   {
+    "name": "Table Condensed",
+    "library": "NDBX 🌎 Web",
+    "type": "component",
+    "key": "b3cd385ab4f2690ffc1a9546b8e0fe2b6d0880d6",
+    "description": "Table Condensed\n\n· Detach the table to adjust the column width. \n· Detach the columns and duplicate the cells to add additional rows.\n· Double click a cell to c",
+    "props": {},
+    "texts": [
+     "Heading: Header",
+     "Text: Content"
+    ],
+    "fillStyles": [
+     "Greyscale/White",
+     "Greyscale/100",
+     "Greyscale/500"
+    ]
+   }
+  ],
+  "nxCell": [
+   {
+    "name": "Cell Content/Body",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "488d86114dc10966b2771db16a4bfb3f479af1f7",
+    "description": "Table · Cell Content · Body",
+    "props": {
+     "Content Type": [
+      "Text",
+      "Link",
+      "Badge",
+      "Badge Text",
+      "Button",
+      "Input",
+      "Dropdown",
+      "Signal Input"
+     ]
+    },
+    "texts": [
+     "Text: Content"
+    ],
+    "fillStyles": [
+     "Greyscale/500"
+    ]
+   }
+  ],
+  "nxHeaderCell": [
+   {
+    "name": "Table",
+    "library": "NDBX 🌎 Web",
+    "type": "component",
+    "key": "1324b24f1c7a3352c193ed161fd3606360bbcc4d",
+    "description": "Table\n\n· Detach the table to adjust the column width. \n· Detach the columns and duplicate the cells to add additional rows.\n· Double click a cell to change the ",
+    "props": {},
+    "texts": [
+     "Heading: Header",
+     "Text: Content"
+    ],
+    "fillStyles": [
+     "Greyscale/White",
+     "Greyscale/100",
+     "Greyscale/500"
+    ]
+   }
+  ],
+  "nxSortHeaderCell": [
+   {
+    "name": "Table Sortable",
+    "library": "NDBX 🌎 Web",
+    "type": "component",
+    "key": "8203cd4af333739f7492e71b86be7a432ad92656",
+    "description": "📘 Table\n\n· Sortable header columns",
+    "props": {},
+    "texts": [
+     "Heading: Header",
+     "Text: Content"
+    ],
+    "fillStyles": [
+     "Greyscale/White",
+     "Greyscale/100",
+     "Greyscale/500"
+    ]
+   }
+  ],
+  "nx-pagination": [
+   {
+    "name": "Pagination",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "9ee1e20c1a6c0f467bd024aac28b54d87934173c",
+    "description": "Pagination",
+    "props": {
+     "Type": [
+      "Simple",
+      "Advanced",
+      "Slider 👔"
+     ],
+     "Screen Size": [
+      "Small Screen",
+      "Large Screen"
+     ]
+    },
+    "texts": [
+     "Page: 1",
+     "Page: of",
+     "Page: 32"
+    ],
+    "fillStyles": [
+     "Primary/Action/600",
+     "Greyscale/500"
+    ]
+   }
+  ],
+  "nx-message": [
+   {
+    "name": "Inline Notification",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "3e37861ca6507a9530c5898e5a0bd5efacc3ee39",
+    "description": "Inline Notification",
+    "props": {
+     "Intent": [
+      "Info",
+      "Success",
+      "Warning",
+      "Error"
+     ],
+     "Screen Size": [
+      "Small Screen",
+      "Large Screen"
+     ],
+     "Headline": [
+      "False",
+      "True"
+     ],
+     "Closable": [
+      "False",
+      "True"
+     ],
+     "Link": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Headline: Headline",
+     "Message: Place your message here."
+    ],
+    "fillStyles": [
+     "Signal/Info/050",
+     "Signal/Info/500",
+     "Greyscale/White",
+     "Greyscale/500"
+    ]
+   },
+   {
+    "name": "Message Banner",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "e080ece5de7d79c0c1d3ca4c62cae9f63c72503e",
+    "description": "Message Banner",
+    "props": {
+     "Screen Size": [
+      "Small Screen",
+      "Large Screen"
+     ],
+     "Intent": [
+      "Info",
+      "Warning",
+      "Error"
+     ],
+     "Link": [
+      "False",
+      "True"
+     ],
+     "Headline": [
+      "True",
+      "False"
+     ]
+    },
+    "texts": [
+     "Message: Place your message here."
+    ],
+    "fillStyles": [
+     "Signal/Info/050",
+     "Signal/Info/500",
+     "Greyscale/White",
+     "Greyscale/500",
+     "Primary/Action/600"
+    ]
+   }
+  ],
+  "nx-context-menu": [
+   {
+    "name": "Context Menu 👔",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "0f25eb9d25159cf317d49f806da946eca057971a",
+    "description": "",
+    "props": {
+     "Group": [
+      "False",
+      "True"
+     ],
+     "↪️ Group Header": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Label: Label"
+    ],
+    "fillStyles": [
+     "Greyscale/White",
+     "Greyscale/500"
+    ]
+   }
+  ],
+  "nxContextMenuItem": [
+   {
+    "name": "Context Menu/Item",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "1b85d443a5d88d68ebcd2fcc688de5190aac9318",
+    "description": "Context Menu · Type: Item (library name is just 'Item')",
+    "props": {
+     "Nested": [
+      "False",
+      "True"
+     ],
+     "Icon": [
+      "False",
+      "True"
+     ],
+     "Indicator": [
+      "None",
+      "Numeric",
+      "Binary"
+     ],
+     "State": [
+      "Default",
+      "Hover",
+      "Active",
+      "Disabled"
+     ]
+    },
+    "texts": [
+     "Label: Label"
+    ],
+    "fillStyles": [
+     "Greyscale/500"
+    ]
+   }
+  ],
+  "nx-context-menu-header": [
+   {
+    "name": "Context Menu Header",
+    "library": "NDBX 🌎 Web",
+    "type": "component",
+    "key": "265c8ff5a8ac1b3cc64d3fcf696dc2c30ade34b7",
+    "description": "",
+    "props": {},
+    "texts": [
+     "Header: Header"
+    ],
+    "fillStyles": [
+     "Greyscale/500"
+    ]
+   }
+  ],
+  "nx-expansion-panel": [
+   {
+    "name": "Accordion 👔",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "f76d9091c753054d6f4be4fd0c9c61436685df10",
+    "description": "Accordion 👔",
+    "props": {
+     "Screen Size": [
+      "Large Screen",
+      "Small Screen"
+     ],
+     "Flush": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Title: Item title"
+    ],
+    "fillStyles": [
+     "Greyscale/025",
+     "Greyscale/300",
+     "Greyscale/500"
+    ]
+   },
+   {
+    "name": "Accordion Light 👔",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "ffa2e6366f42eb6fe7d3e8f2af04107187926209",
+    "description": "Accordion Light 👔\n\n\nOn small screen, Accordion Light Expert have 0px padding even it doesn't have flush configuration applied.",
+    "props": {
+     "Screen Size": [
+      "Large Screen",
+      "Small Screen"
+     ],
+     "Flush": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Title: Item title"
+    ],
+    "fillStyles": [
+     "Greyscale/100",
+     "Greyscale/500"
+    ]
+   }
+  ],
+  "nx-accordion": [
+   {
+    "name": "Accordion 👔",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "f76d9091c753054d6f4be4fd0c9c61436685df10",
+    "description": "Accordion 👔",
+    "props": {
+     "Screen Size": [
+      "Large Screen",
+      "Small Screen"
+     ],
+     "Flush": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Title: Item title"
+    ],
+    "fillStyles": [
+     "Greyscale/025",
+     "Greyscale/300",
+     "Greyscale/500"
+    ]
+   },
+   {
+    "name": "Accordion Light 👔",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "ffa2e6366f42eb6fe7d3e8f2af04107187926209",
+    "description": "Accordion Light 👔\n\n\nOn small screen, Accordion Light Expert have 0px padding even it doesn't have flush configuration applied.",
+    "props": {
+     "Screen Size": [
+      "Large Screen",
+      "Small Screen"
+     ],
+     "Flush": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Title: Item title"
+    ],
+    "fillStyles": [
+     "Greyscale/100",
+     "Greyscale/500"
+    ]
+   }
+  ],
+  "nx-tab-group": [
+   {
+    "name": "Tabs 👔",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "c6cc348689863b90ccf78ffd9c0b0417cb514b25",
+    "description": "Tabs 👔\n\nYou can use the small screen Accordion component as an alternative small screen state to the horizontal swipable tabs",
+    "props": {
+     "Overflow": [
+      "Both  🔭",
+      "Left 🔭",
+      "None",
+      "Right  🔭"
+     ]
+    },
+    "texts": [
+     "Label: Label"
+    ],
+    "fillStyles": [
+     "Primary/Action/600",
+     "Greyscale/500",
+     "Greyscale/100"
+    ]
+   }
+  ],
+  "nx-tab": [
+   {
+    "name": "👔 Tab",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "1802d026d74a240f39922cf43a7146bf68b6d9c2",
+    "description": "Tabs · Type: Tab 👔",
+    "props": {
+     "Selected": [
+      "False",
+      "True"
+     ],
+     "Icon": [
+      "False",
+      "True"
+     ],
+     "Indicator": [
+      "Binary",
+      "None",
+      "Numeric"
+     ],
+     "State": [
+      "Active",
+      "Default",
+      "Disabled",
+      "Hover"
+     ]
+    },
+    "texts": [
+     "Label: Label"
+    ],
+    "fillStyles": [
+     "Greyscale/500"
+    ]
+   }
+  ],
+  "nx-card": [
+   {
+    "name": "Card",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "203473c8e0d559d99c39a39ef8dc223a19667379",
+    "description": "",
+    "props": {
+     "Clickable🔭": [
+      "False",
+      "True"
+     ],
+     "State": [
+      "Default",
+      "Hover",
+      "Active",
+      "Disabled",
+      "Focus"
+     ],
+     "Error": [
+      "False",
+      "True"
+     ],
+     "Highlight": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Text: Place your content by replacin"
+    ],
+    "fillStyles": [
+     "Greyscale/White",
+     "Secondary/Vibrant/Blue 300",
+     "Signal/Info/500"
+    ]
+   }
+  ],
+  "nx-badge": [
+   {
+    "name": "Badge",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "a69fc58f9b1dffb9dbb67e45c1d9d1755f98b6d2",
+    "description": "Badge",
+    "props": {
+     "Colorscheme": [
+      "Soft",
+      "Vibrant"
+     ],
+     "Shape": [
+      "Pill",
+      "Circle"
+     ],
+     "Intent": [
+      "Default",
+      "Active",
+      "Positive",
+      "Warning",
+      "Critical"
+     ]
+    },
+    "texts": [
+     "Label: Label"
+    ],
+    "fillStyles": [
+     "Greyscale/100",
+     "Greyscale/500"
+    ]
+   }
+  ],
+  "nx-link": [
+   {
+    "name": "Link",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "0f7a542ad2bb107f6823dd38fb2132c4521046a1",
+    "description": "Link\n\n\nSize · X-Small 🔭 should only be used specifically for displaying Link inside another component (e.g. Card, Data Display)\n\n\nSize · Small Caps 🛍️🔭 could",
+    "props": {
+     "Size": [
+      "X-Small 🔭",
+      "Small",
+      "Small Caps 🛍️🔭",
+      "Large 🛍"
+     ],
+     "Icon": [
+      "None",
+      "Left",
+      "Right"
+     ],
+     "Color Scheme": [
+      "Action",
+      "Neutral"
+     ],
+     "Resizing": [
+      "Auto Width",
+      "Auto Height"
+     ],
+     "State": [
+      "Default",
+      "Hover",
+      "Active",
+      "Disabled"
+     ]
+    },
+    "texts": [
+     "Label: Label"
+    ],
+    "fillStyles": [
+     "Primary/Action/600",
+     "Greyscale/500"
+    ]
+   }
+  ],
+  "nx-data-display": [
+   {
+    "name": "Data Display 👔",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "7bc7072b2d461faca9a6483d6a5e44086f047844",
+    "description": "Data Display 👔",
+    "props": {
+     "Condensed": [
+      "False",
+      "True"
+     ],
+     "Layout": [
+      "Vertical",
+      "Horizontal Inline",
+      "Horizontal Column"
+     ],
+     "Content": [
+      "Text",
+      "Link",
+      "List"
+     ]
+    },
+    "texts": [
+     "Label: Label",
+     "Value: Value"
+    ],
+    "fillStyles": [
+     "Greyscale/500"
+    ]
+   }
+  ],
+  "nxTooltip": [
+   {
+    "name": "Tooltip",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "37c62afc670df65be83ba5ba82674324f56a60f6",
+    "description": "Tooltip\n\n\nProvides a text label when hovering over or focussing an element.",
+    "props": {
+     "Position": [
+      "12 o'clock",
+      "11 o'clock",
+      "10 o'clock",
+      "9 o'clock",
+      "8 o'clock",
+      "7 o'clock",
+      "6 o'clock",
+      "5 o'clock",
+      "4 o'clock",
+      "3 o'clock",
+      "2 o'clock",
+      "1 o'clock"
+     ]
+    },
+    "texts": [
+     "Text: Content"
+    ],
+    "fillStyles": [
+     "Greyscale/500",
+     "Greyscale/White"
+    ]
+   }
+  ],
+  "nxPopoverTrigger": [
+   {
+    "name": "Popover",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "7506620d57548cc527c1a8ccf067d3615a8ce356",
+    "description": "Popover",
+    "props": {
+     "Closeable": [
+      "True",
+      "False"
+     ],
+     "Pointer": [
+      "1 o'clock",
+      "2 o'clock",
+      "3 o'clock",
+      "4 o'clock",
+      "5 o'clock",
+      "6 o'clock",
+      "7 o'clock",
+      "8 o'clock",
+      "9 o'clock",
+      "10 o'clock",
+      "11 o'clock",
+      "12 o'clock"
+     ]
+    },
+    "texts": [
+     "Lorem ipsum: Lorem ipsum"
+    ],
+    "fillStyles": [
+     "Greyscale/White",
+     "Greyscale/500",
+     "Primary/Action/600"
+    ]
+   }
+  ],
+  "nx-spinner": [
+   {
+    "name": "Spinner",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "b56a97508dda26c1f5c483a1ec2380a7e042e636",
+    "description": "Spinner",
+    "props": {
+     "Size": [
+      "S",
+      "M",
+      "L"
+     ],
+     "Dark Mode 🔭": [
+      "False",
+      "True"
+     ],
+     "Rotation": [
+      "0°",
+      "90°",
+      "180°",
+      "270°"
+     ]
+    },
+    "texts": [],
+    "fillStyles": [
+     "Greyscale/050",
+     "Primary/Action/500"
+    ]
+   }
+  ],
+  "nxBreadcrumbItem": [
+   {
+    "name": "Breadcrumb",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "eb634dd94f36db536336c3684ddbf5dfab90537d",
+    "description": "Breadcrumb",
+    "props": {
+     "Color Scheme": [
+      "Neutral",
+      "Action"
+     ],
+     "Inverted": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Label: Home",
+     "Label: Page",
+     "Label: Current"
+    ],
+    "fillStyles": [
+     "Greyscale/500"
+    ]
+   }
+  ],
+  "nx-modal": [
+   {
+    "name": "Modal 👔",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "baccd70d53057b72e624923b811287ae5da8009e",
+    "description": "Modal 👔",
+    "props": {
+     "Footer": [
+      "Default",
+      "None",
+      "Sticky"
+     ],
+     "Notification": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Headline Text: Headline",
+     "Text: Place your content by replacin",
+     "Label: Label"
+    ],
+    "fillStyles": [
+     "Greyscale/White",
+     "Primary/Action/600",
+     "Greyscale/500",
+     "Secondary/Vibrant/Blue 300",
+     "Signal/Info/500",
+     "Primary/Action/500"
+    ]
+   }
+  ],
+  "nx-tag": [
+   {
+    "name": "Tag",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "e5834f0127a783a0e84faf40021f98dcf2a52b88",
+    "description": "Tag (nx-tag)",
+    "props": {
+     "Focus#51004:2": "BOOLEAN=false",
+     "Text#51004:4": "TEXT=Label",
+     "Selected": [
+      "False",
+      "True"
+     ],
+     "Deletable": [
+      "True",
+      "False"
+     ],
+     "Keyword": [
+      "False",
+      "True"
+     ],
+     "State": [
+      "Default",
+      "Hover",
+      "Active",
+      "Disable",
+      "Readonly"
+     ]
+    },
+    "texts": [
+     "Label: Label"
+    ],
+    "fillStyles": [
+     "Greyscale/050",
+     "Greyscale/450",
+     "Greyscale/500"
+    ]
+   }
+  ],
+  "nx-autocomplete": [
+   {
+    "name": "Autocomplete 👔",
+    "library": "NDBX 🌎 Web",
+    "type": "component",
+    "key": "ae223b3117dbe4ed3adecd881d4b8ca55c8bbb69",
+    "description": "Autocomplete Flyout 👔",
+    "props": {},
+    "texts": [
+     "Label: Item"
+    ],
+    "fillStyles": [
+     "Greyscale/White",
+     "Greyscale/500"
+    ]
+   }
+  ],
+  "nxAutocomplete": [
+   {
+    "name": "Autocomplete Input 👔",
+    "library": "NDBX 🌎 Web",
+    "type": "component",
+    "key": "1f10992a30c97daa2e7b0f34d9c1f12b078454d5",
+    "description": "Autocomplete 👔 · Suggestion on type",
+    "props": {},
+    "texts": [
+     "Label: Label",
+     "Input: c",
+     "Label: Cicada"
+    ],
+    "fillStyles": [
+     "Greyscale/500",
+     "Greyscale/White",
+     "Primary/Action/600"
+    ]
+   }
+  ],
+  "nx-popover": [
+   {
+    "name": "Popover",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "7506620d57548cc527c1a8ccf067d3615a8ce356",
+    "description": "Popover",
+    "props": {
+     "Closeable": [
+      "True",
+      "False"
+     ],
+     "Pointer": [
+      "1 o'clock",
+      "2 o'clock",
+      "3 o'clock",
+      "4 o'clock",
+      "5 o'clock",
+      "6 o'clock",
+      "7 o'clock",
+      "8 o'clock",
+      "9 o'clock",
+      "10 o'clock",
+      "11 o'clock",
+      "12 o'clock"
+     ]
+    },
+    "texts": [
+     "Lorem ipsum: Lorem ipsum"
+    ],
+    "fillStyles": [
+     "Greyscale/White",
+     "Greyscale/500",
+     "Primary/Action/600"
+    ]
+   }
+  ],
+  "nx-progressbar": [
+   {
+    "name": "Progress Bar",
+    "library": "NDBX 🌎 Web",
+    "type": "component",
+    "key": "2d24f749e2ff7cffdc772f5aca662e9a8db8a818",
+    "description": "Progress Bar. Fill length = left padding in auto layout",
+    "props": {},
+    "texts": [],
+    "fillStyles": [
+     "Primary/Action/500",
+     "Greyscale/050"
+    ]
+   }
+  ],
+  "nx-radio-toggle": [
+   {
+    "name": "Circle Toggle Radio 👔",
+    "library": "NDBX 🌎 Web",
+    "type": "component",
+    "key": "2b9377b068c00d65d8387d1a0dde9e8b1d156e6a",
+    "description": "Circle Toggle Radio 👔 · Group horizontal",
+    "props": {},
+    "texts": [
+     "Label: Label"
+    ],
+    "fillStyles": [
+     "Primary/Action/500",
+     "Greyscale/500",
+     "Greyscale/White"
+    ]
+   }
+  ],
+  "nx-radio-toggle-button": [
+   {
+    "name": "Circle Toggle Radio 👔",
+    "library": "NDBX 🌎 Web",
+    "type": "component",
+    "key": "2b9377b068c00d65d8387d1a0dde9e8b1d156e6a",
+    "description": "Circle Toggle Radio 👔 · Group horizontal",
+    "props": {},
+    "texts": [
+     "Label: Label"
+    ],
+    "fillStyles": [
+     "Primary/Action/500",
+     "Greyscale/500",
+     "Greyscale/White"
+    ]
+   }
+  ],
+  "nx-rating": [
+   {
+    "name": "Rating",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "960f5e92718c8e0e901a30f894e8fffe80d2cfe6",
+    "description": "Rating",
+    "props": {
+     "Rating": [
+      "1 Star",
+      "2 Stars",
+      "3 Stars",
+      "4 Stars",
+      "5 Stars",
+      "Untouched"
+     ]
+    },
+    "texts": [
+     "poor: poor",
+     "great: great"
+    ],
+    "fillStyles": [
+     "Primary/Action/500",
+     "Greyscale/500"
+    ]
+   }
+  ],
+  "nx-signal-button": [
+   {
+    "name": "Success Button",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "6a2b9fac46e57074e6095d83f7bc2bc12acc5909",
+    "description": "Signal Button (Success)",
+    "props": {
+     "Type": [
+      "Default",
+      "Hover",
+      "Active",
+      "Disabled",
+      "Focus"
+     ]
+    },
+    "texts": [],
+    "fillStyles": [
+     "Signal/Success/500",
+     "Greyscale/White"
+    ]
+   },
+   {
+    "name": "Warning Button",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "9f47b2c8755b727d38ee8c1954a15131a4120925",
+    "description": "Signal Button (Warning)",
+    "props": {
+     "State": [
+      "Default",
+      "Hover",
+      "Active",
+      "Disabled",
+      "Focus"
+     ]
+    },
+    "texts": [],
+    "fillStyles": [
+     "Signal/Warning/500",
+     "Greyscale/500"
+    ]
+   },
+   {
+    "name": "Error Button",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "39905adaec9cab2820d3ebf56d72a4c99a90cb9d",
+    "description": "Signal Button (Error)",
+    "props": {
+     "State": [
+      "Default",
+      "Hover",
+      "Active",
+      "Disabled",
+      "Focus"
+     ]
+    },
+    "texts": [],
+    "fillStyles": [
+     "Signal/Critical/500",
+     "Greyscale/White"
+    ]
+   },
+   {
+    "name": "Signal Button with Popover",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "255f9e48443006829dda3caccb61cec89dcd269f",
+    "description": "Signal button, stays Active while popover shows",
+    "props": {
+     "Context": [
+      "Error",
+      "Warning",
+      "Success"
+     ],
+     "Open": [
+      "False",
+      "True"
+     ],
+     "Direction": [
+      "Top",
+      "Bottom",
+      "Right",
+      "Left"
+     ]
+    },
+    "texts": [],
+    "fillStyles": [
+     "Signal/Critical/500",
+     "Greyscale/White"
+    ]
+   }
+  ],
+  "nx-toggle-button-group": [
+   {
+    "name": "Toggle Button",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "5394af1ef848fa0b4c0be57e77fe239f5f298c82",
+    "description": "Toggle Button",
+    "props": {
+     "Size": [
+      "Small",
+      "Large 🛍"
+     ],
+     "Screen Size": [
+      "Large Screen",
+      "Small Screen"
+     ],
+     "Disabled": [
+      "False",
+      "True"
+     ],
+     "Readonly": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Label: Label",
+     "Label: Label",
+     "Label: Label",
+     "Label: Label",
+     "Label: Label"
+    ],
+    "fillStyles": [
+     "Primary/Action/500"
+    ]
+   }
+  ],
+  "nxAvatar": [
+   {
+    "name": "Avatar 👔",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "52b03c983c1a36ff9036f96d50756e7851acb7aa",
+    "description": "Avatar 👔",
+    "props": {
+     "Size": [
+      "XS",
+      "S",
+      "SM",
+      "M",
+      "L",
+      "XL"
+     ],
+     "Type": [
+      "Monogram",
+      "Image",
+      "Icon"
+     ],
+     "State": [
+      "Default",
+      "Hover",
+      "Active",
+      "Focus"
+     ]
+    },
+    "texts": [
+     "Text: AB"
+    ],
+    "fillStyles": [
+     "Secondary/Vibrant/Purple 500",
+     "Greyscale/White"
+    ]
+   }
+  ],
+  "nx-indicator": [
+   {
+    "name": "Indicator",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "4a663f77c4990402b06f90b31db258884c4978e1",
+    "description": "Indicator",
+    "props": {
+     "Type": [
+      "Numeric",
+      "Binary"
+     ]
+    },
+    "texts": [
+     "Count: 1"
+    ],
+    "fillStyles": [
+     "Signal/Critical/500",
+     "Greyscale/White"
+    ]
+   }
+  ],
+  "nx-notification-panel": [
+   {
+    "name": "Notification Panel 👔",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "90d28502c5a7c9e9f8fef91bc33373c09d91ed02",
+    "description": "Notification Panel 👔",
+    "props": {
+     "Actions": [
+      "False",
+      "True"
+     ],
+     "Icons": [
+      "Monochrome",
+      "Multicolor"
+     ],
+     "Empty": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Headline: Unread",
+     "Label: Mark all as read",
+     "Text: File lock release · 16:53",
+     "Content: The file A534758345 is now ava"
+    ],
+    "fillStyles": [
+     "Greyscale/500",
+     "Primary/Action/600",
+     "Secondary/Soft/Beige 150",
+     "Greyscale/White"
+    ]
+   }
+  ],
+  "nx-notification-panel-item": [
+   {
+    "name": "Notification Panel/Item",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "d9daaea2b908cfd1d1b62d7a618497bfb9eed7d9",
+    "description": "Notification Panel · Type: Item (library name is just 'Item')",
+    "props": {
+     "Type": [
+      "Read",
+      "Unread"
+     ],
+     "State": [
+      "Default",
+      "Hover",
+      "Active"
+     ],
+     "Button": [
+      "False",
+      "True"
+     ],
+     "Deletable": [
+      "False",
+      "True"
+     ],
+     "Meta Information": [
+      "Icon & Text",
+      "Text"
+     ]
+    },
+    "texts": [
+     "Text: File lock release · 16:53",
+     "Content: The file A534758345 is now ava"
+    ],
+    "fillStyles": [
+     "Greyscale/White",
+     "Greyscale/500"
+    ]
+   }
+  ],
+  "nxList": [
+   {
+    "name": "List",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "19cd62ca24bd3b9458fb7297658da8f2a3b9cd72",
+    "description": "List",
+    "props": {
+     "Size": [
+      "Default",
+      "Small",
+      "Large"
+     ],
+     "Type": [
+      "Bullets",
+      "Number",
+      "Number-Circle",
+      "Check",
+      "Custom Icon"
+     ]
+    },
+    "texts": [
+     "Label: Content"
+    ],
+    "fillStyles": [
+     "Greyscale/500"
+    ]
+   }
+  ],
+  "nxBreadcrumb": [
+   {
+    "name": "Breadcrumb",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "eb634dd94f36db536336c3684ddbf5dfab90537d",
+    "description": "Breadcrumb",
+    "props": {
+     "Color Scheme": [
+      "Neutral",
+      "Action"
+     ],
+     "Inverted": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Label: Home",
+     "Label: Page",
+     "Label: Current"
+    ],
+    "fillStyles": [
+     "Greyscale/500"
+    ]
+   }
+  ],
+  "app-shell-header": [
+   {
+    "name": "Header Basic 👔",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "f440f35f0bbbe0cc9d59dd718b051125cf54985a",
+    "description": "Header Basic 👔",
+    "props": {
+     "Login#47354:21": "BOOLEAN=true",
+     "Navigation#47701:3": "BOOLEAN=true",
+     "Screen Size": [
+      "Large Screen",
+      "Medium Screen 🔭"
+     ],
+     "Rows": [
+      "1 Row",
+      "2 Rows"
+     ],
+     "Actions": [
+      "Icons",
+      "Inline Search",
+      "None"
+     ]
+    },
+    "texts": [
+     "Application Title: Application Title",
+     "Label: Nav item",
+     "Label: Login"
+    ],
+    "fillStyles": [
+     "Greyscale/White",
+     "Primary/Brand/Allianz Blue",
+     "Greyscale/100",
+     "Greyscale/500",
+     "Primary/Action/600"
+    ]
+   }
+  ],
+  "app-shell-sidebar": [
+   {
+    "name": "Side Navigation 👔",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "c81e6e32c7c607bdc0c191c05f11b45565d8b93e",
+    "description": "Side Navigation 👔",
+    "props": {
+     "Type": [
+      "Static",
+      "Expandable"
+     ],
+     "Collapsed": [
+      "false",
+      "true"
+     ],
+     "With Icons": [
+      "false",
+      "true"
+     ],
+     "Drag Handle": [
+      "false",
+      "true"
+     ]
+    },
+    "texts": [
+     "Label: Item 1"
+    ],
+    "fillStyles": [
+     "Greyscale/025",
+     "Greyscale/500",
+     "Primary/Action/500",
+     "Greyscale/White",
+     "Greyscale/200"
+    ]
+   },
+   {
+    "name": "Item/Text Icon",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "e246f64e8ca662d78562c8477ea1b0eafda0ebad",
+    "description": "🧩 Side Navigation\n\n\n\n\n\n\n· Type: Item\n\n\n· Variant: Text and Icon",
+    "props": {
+     "Level": [
+      "1",
+      "2",
+      "3"
+     ],
+     "Type": [
+      "Static",
+      "Expandable",
+      "Expanded"
+     ],
+     "State": [
+      "Default",
+      "Hover",
+      "Active"
+     ]
+    },
+    "texts": [
+     "Label: Label "
+    ],
+    "fillStyles": []
+   },
+   {
+    "name": "Footer/Expanded",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "09e6d2d43a89cf402bdabccc75007376868e2c31",
+    "description": "🧩 Side Navigation\n\n\n\n\n\n\n· Type: Footer\n\n\n· State: Expanded",
+    "props": {
+     "Type": [
+      "Expand",
+      "Settings",
+      "Settings & Expand"
+     ]
+    },
+    "texts": [],
+    "fillStyles": []
+   }
+  ],
+  "page-toolbar": [
+   {
+    "name": "Toolbar 👔",
+    "library": "NDBX 🌎 Web",
+    "type": "component_set",
+    "key": "df2be74fa93289c6be3bdd718dda757c8506c149",
+    "description": "Toolbar 👔\n\nOffers the freedom to position the content depending on the use case. For convenience, there are two content containers and a placeholder variant.",
+    "props": {
+     "Type": [
+      "Actions Left",
+      "Actions Right",
+      "Actions Left Right",
+      "Placeholder"
+     ]
+    },
+    "texts": [
+     "Label: Label"
+    ],
+    "fillStyles": [
+     "Greyscale/025",
+     "Primary/Action/600",
+     "Greyscale/500",
+     "Primary/Action/500",
+     "Greyscale/White",
+     "Greyscale/100"
+    ]
+   }
+  ]
+ },
+ "componentsA1": {
+  "nxButton": [
+   {
+    "name": "Contained Button",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "ad79c4eec46da78308a37b9126a35a16b9abf0d0",
+    "variants": 768,
+    "props": {
+     "Label#6411:0": "TEXT=Button",
+     "Focus#6768:0": "BOOLEAN=false",
+     "↪️ Icon#7018:0": "INSTANCE_SWAP",
+     "Indicator#10668:2": "BOOLEAN=false",
+     "Elevated#34575:49": "BOOLEAN=false",
+     "Prominence": [
+      "Primary",
+      "Secondary",
+      "Tertiary"
+     ],
+     "Type": [
+      "Accent Attention",
+      "Critical",
+      "Default",
+      "On-Accent Attention"
+     ],
+     "Size": [
+      "S",
+      "M"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ],
+     "State": [
+      "Resting",
+      "Hover",
+      "Active",
+      "Disabled"
+     ],
+     "Icon": [
+      "None",
+      "Before",
+      "After",
+      "Only"
+     ]
+    },
+    "texts": [
+     "Label: Button"
+    ]
+   }
+  ],
+  "nxIconButton": [
+   {
+    "name": "Contained Button",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "ad79c4eec46da78308a37b9126a35a16b9abf0d0",
+    "variants": 768,
+    "props": {
+     "Label#6411:0": "TEXT=Button",
+     "Focus#6768:0": "BOOLEAN=false",
+     "↪️ Icon#7018:0": "INSTANCE_SWAP",
+     "Indicator#10668:2": "BOOLEAN=false",
+     "Elevated#34575:49": "BOOLEAN=false",
+     "Prominence": [
+      "Primary",
+      "Secondary",
+      "Tertiary"
+     ],
+     "Type": [
+      "Accent Attention",
+      "Critical",
+      "Default",
+      "On-Accent Attention"
+     ],
+     "Size": [
+      "S",
+      "M"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ],
+     "State": [
+      "Resting",
+      "Hover",
+      "Active",
+      "Disabled"
+     ],
+     "Icon": [
+      "None",
+      "Before",
+      "After",
+      "Only"
+     ]
+    },
+    "texts": [
+     "Label: Button"
+    ]
+   }
+  ],
+  "nxPlainButton": [
+   {
+    "name": "Plain Button",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "0e325c0cd17042e941c7103bfee225ad4aac2bb4",
+    "variants": 256,
+    "props": {
+     "Label#9260:0": "TEXT=Button",
+     "↪️ Icon#9260:2": "INSTANCE_SWAP",
+     "Focus#9260:3": "BOOLEAN=false",
+     "Indicator#10685:0": "BOOLEAN=false",
+     "Prominence": [
+      "Primary",
+      "Secondary"
+     ],
+     "Type": [
+      "Critical",
+      "Default",
+      "On-Accent Attention",
+      "On-Brand"
+     ],
+     "Size": [
+      "S",
+      "M"
+     ],
+     "State": [
+      "Resting",
+      "Hover",
+      "Active",
+      "Disabled"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ],
+     "Icon": [
+      "None",
+      "Before",
+      "After",
+      "Only"
+     ]
+    },
+    "texts": [
+     "Label: Button"
+    ]
+   }
+  ],
+  "nx-signal-button": [
+   {
+    "name": "Signal Button",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "169eb6fc2288037f273e0dfacf7a7925d426940c",
+    "variants": 32,
+    "props": {
+     "Focus#34046:0": "BOOLEAN=false",
+     "Size": [
+      "M",
+      "S"
+     ],
+     "Type": [
+      "Positive",
+      "Warning",
+      "Critical",
+      "Info"
+     ],
+     "State": [
+      "Resting",
+      "Hover",
+      "Active",
+      "Disabled"
+     ]
+    },
+    "texts": []
+   }
+  ],
+  "nx-toggle-button": [
+   {
+    "name": "Toggle Button",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "5bb557986b6f80b2058143462ab5a560b7264370",
+    "variants": 16,
+    "props": {
+     "Label#7615:51": "TEXT=Yes",
+     "Focus#7615:85": "BOOLEAN=false",
+     "Selected": [
+      "False",
+      "True"
+     ],
+     "State": [
+      "Resting",
+      "Hover",
+      "Active",
+      "Disabled",
+      "Read-Only",
+      "Critical Resting",
+      "Critical Hover",
+      "Critical Active"
+     ]
+    },
+    "texts": [
+     "Label: Yes"
+    ]
+   }
+  ],
+  "nx-toggle-button-group": [
+   {
+    "name": "Toggle Button Group Pattern 📦",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component",
+    "key": "8d1fce774f143dd5f7789eecf5e1ec0081095453",
+    "variants": 1,
+    "props": {
+     "Hint#7866:71": "BOOLEAN=false",
+     "Label#9362:48": "BOOLEAN=true",
+     "Option 3#14100:1": "BOOLEAN=false",
+     "Option 4#14100:3": "BOOLEAN=false",
+     "Option 5#14100:5": "BOOLEAN=false",
+     "Message#14100:7": "BOOLEAN=false"
+    },
+    "texts": [
+     "Label: Label",
+     "Label: Yes",
+     "Label: No"
+    ]
+   },
+   {
+    "name": "Segmented Toggle Button",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "8a35db95dba1a59142620674f0c29b2188813e07",
+    "variants": 8,
+    "props": {
+     "Option 3#3059:42": "BOOLEAN=true",
+     "Option 4#3059:45": "BOOLEAN=true",
+     "Option 5#3059:48": "BOOLEAN=true",
+     "State": [
+      "Resting",
+      "Disabled",
+      "Read-Only",
+      "Critical Resting"
+     ],
+     "Size": [
+      "S",
+      "M"
+     ]
+    },
+    "texts": [
+     "Label: Toggle"
+    ]
+   }
+  ],
+  "nx-formfield": [
+   {
+    "name": "Text Input",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "b45e213c1c1eb17f190bf9972f6432a934549660",
+    "variants": 60,
+    "props": {
+     "Postfix#7132:362": "BOOLEAN=false",
+     "↪️ Input#7132:724": "TEXT=Input",
+     "Hint#7133:1448": "BOOLEAN=false",
+     "Filled#7133:1810": "BOOLEAN=false",
+     "Prefix#7133:2899": "BOOLEAN=false",
+     "↪️ Prefix#7140:9": "TEXT=$",
+     "↪️ Postfix#7140:15": "TEXT=%",
+     "Action#7140:21": "BOOLEAN=false",
+     "Label#7711:0": "BOOLEAN=true",
+     "Placeholder#12493:0": "BOOLEAN=false",
+     "↪️ Placeholder#18844:52": "TEXT=Placeholder",
+     "Flyout#27619:15": "BOOLEAN=false",
+     "↪️ Flyout#27620:0": "INSTANCE_SWAP",
+     "Phone Prefix#28081:25": "BOOLEAN=false",
+     "Icon#28327:0": "BOOLEAN=false",
+     "Message#32742:154": "BOOLEAN=true",
+     "State": [
+      "Resting",
+      "Focus",
+      "Disabled",
+      "Read-Only",
+      "Critical Resting",
+      "Critical Focus",
+      "Warning Resting",
+      "Warning Focus",
+      "Positive Resting",
+      "Positive Focus",
+      "Info Resting",
+      "Info Focus"
+     ],
+     "Size": [
+      "M",
+      "S"
+     ],
+     "Content Size": [
+      "M",
+      "S"
+     ],
+     "Inline": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Label: Label"
+    ]
+   }
+  ],
+  "nxInput": [
+   {
+    "name": "Text Input",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "b45e213c1c1eb17f190bf9972f6432a934549660",
+    "variants": 60,
+    "props": {
+     "Postfix#7132:362": "BOOLEAN=false",
+     "↪️ Input#7132:724": "TEXT=Input",
+     "Hint#7133:1448": "BOOLEAN=false",
+     "Filled#7133:1810": "BOOLEAN=false",
+     "Prefix#7133:2899": "BOOLEAN=false",
+     "↪️ Prefix#7140:9": "TEXT=$",
+     "↪️ Postfix#7140:15": "TEXT=%",
+     "Action#7140:21": "BOOLEAN=false",
+     "Label#7711:0": "BOOLEAN=true",
+     "Placeholder#12493:0": "BOOLEAN=false",
+     "↪️ Placeholder#18844:52": "TEXT=Placeholder",
+     "Flyout#27619:15": "BOOLEAN=false",
+     "↪️ Flyout#27620:0": "INSTANCE_SWAP",
+     "Phone Prefix#28081:25": "BOOLEAN=false",
+     "Icon#28327:0": "BOOLEAN=false",
+     "Message#32742:154": "BOOLEAN=true",
+     "State": [
+      "Resting",
+      "Focus",
+      "Disabled",
+      "Read-Only",
+      "Critical Resting",
+      "Critical Focus",
+      "Warning Resting",
+      "Warning Focus",
+      "Positive Resting",
+      "Positive Focus",
+      "Info Resting",
+      "Info Focus"
+     ],
+     "Size": [
+      "M",
+      "S"
+     ],
+     "Content Size": [
+      "M",
+      "S"
+     ],
+     "Inline": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Label: Label"
+    ]
+   }
+  ],
+  "nx-error": [
+   {
+    "name": "Text Input Combined Message Pattern 📦",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component",
+    "key": "69e7434af8acfaf5dbfbe923b066c7bfc3768138",
+    "variants": 1,
+    "props": {
+     "Message#32742:214": "BOOLEAN=false"
+    },
+    "texts": [
+     "Label: Zipcode",
+     "Label: Town"
+    ]
+   }
+  ],
+  "nxFormfieldError": [
+   {
+    "name": "Text Input Combined Message Pattern 📦",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component",
+    "key": "69e7434af8acfaf5dbfbe923b066c7bfc3768138",
+    "variants": 1,
+    "props": {
+     "Message#32742:214": "BOOLEAN=false"
+    },
+    "texts": [
+     "Label: Zipcode",
+     "Label: Town"
+    ]
+   }
+  ],
+  "nx-hint": [
+   {
+    "name": "Hint",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "d59c9ffbf832beb6903be41777f8b2af3c873cd2",
+    "variants": 4,
+    "props": {
+     "Text#8669:10": "TEXT=This is a hint",
+     "State": [
+      "Resting",
+      "Disabled"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Label: This is a hint"
+    ]
+   }
+  ],
+  "nxLabel": [
+   {
+    "name": "Label",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "c500e14419690accfd7d580a585d2ada54d4da6b",
+    "variants": 4,
+    "props": {
+     "Text#8669:10": "TEXT=Label",
+     "Optional#9985:21": "BOOLEAN=false",
+     "↪️ Optional#9985:24": "TEXT=(optional)",
+     "Info#9985:27": "BOOLEAN=false",
+     "State": [
+      "Resting",
+      "Disabled"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Label: Label"
+    ]
+   }
+  ],
+  "nx-dropdown": [
+   {
+    "name": "Dropdown",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "03e24b49f2631eda8e5ab79676b8cb8bc9c44801",
+    "variants": 17,
+    "props": {
+     "↪️ Input#7132:724": "TEXT=Selected Option",
+     "Hint#7133:1448": "BOOLEAN=false",
+     "Filled#7133:1810": "BOOLEAN=false",
+     "Focus#7208:0": "BOOLEAN=false",
+     "↪️ Overflow#7752:48": "BOOLEAN=false",
+     "Opened#9298:30": "BOOLEAN=false",
+     "Label#18844:78": "BOOLEAN=true",
+     "↪️ Flyout#22362:0": "INSTANCE_SWAP",
+     "Placeholder#27250:0": "BOOLEAN=false",
+     "↪️ Placeholder#28123:9": "TEXT=Placeholder",
+     "Message#32742:196": "BOOLEAN=true",
+     "State": [
+      "Resting",
+      "Disabled",
+      "Read-Only",
+      "Critical Resting",
+      "Warning Resting",
+      "Positive Resting",
+      "Info Resting"
+     ],
+     "Size": [
+      "M",
+      "S"
+     ],
+     "Inline": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Label: Label"
+    ]
+   }
+  ],
+  "nx-dropdown-item": [
+   {
+    "name": "Dropdown Single Select Item ⚛️",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "9c58fc8a55cb72c1f841673c00a388cbfac19d83",
+    "variants": 8,
+    "props": {
+     "Label#7705:0": "TEXT=Option",
+     "Focus#7705:7": "BOOLEAN=false",
+     "Selected": [
+      "True",
+      "False"
+     ],
+     "State": [
+      "Resting",
+      "Hover",
+      "Active",
+      "Disabled"
+     ]
+    },
+    "texts": [
+     "Label: Option"
+    ]
+   }
+  ],
+  "nx-multi-select": [
+   {
+    "name": "Dropdown",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "03e24b49f2631eda8e5ab79676b8cb8bc9c44801",
+    "variants": 17,
+    "props": {
+     "↪️ Input#7132:724": "TEXT=Selected Option",
+     "Hint#7133:1448": "BOOLEAN=false",
+     "Filled#7133:1810": "BOOLEAN=false",
+     "Focus#7208:0": "BOOLEAN=false",
+     "↪️ Overflow#7752:48": "BOOLEAN=false",
+     "Opened#9298:30": "BOOLEAN=false",
+     "Label#18844:78": "BOOLEAN=true",
+     "↪️ Flyout#22362:0": "INSTANCE_SWAP",
+     "Placeholder#27250:0": "BOOLEAN=false",
+     "↪️ Placeholder#28123:9": "TEXT=Placeholder",
+     "Message#32742:196": "BOOLEAN=true",
+     "State": [
+      "Resting",
+      "Disabled",
+      "Read-Only",
+      "Critical Resting",
+      "Warning Resting",
+      "Positive Resting",
+      "Info Resting"
+     ],
+     "Size": [
+      "M",
+      "S"
+     ],
+     "Inline": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Label: Label"
+    ]
+   }
+  ],
+  "nxDatefield": [
+   {
+    "name": "Date Input",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "a60e34d0dd7fa3ad3076ccb8920c8d1cf1206b25",
+    "variants": 4,
+    "props": {
+     "Filled": [
+      "Empty",
+      "Start Filled",
+      "End Filled",
+      "All Filled"
+     ]
+    },
+    "texts": [
+     "Label: Label",
+     "Placeholder: MM/DD/YYYY"
+    ]
+   }
+  ],
+  "nx-datepicker": [
+   {
+    "name": "Date Picker",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "aa33e402c34565686694c101b87cace32188acbc",
+    "variants": 3,
+    "props": {
+     "Footer#27610:12": "BOOLEAN=false",
+     "Selection": [
+      "Day",
+      "Month",
+      "Year"
+     ]
+    },
+    "texts": [
+     "Label: 2025",
+     "Label: Choose month and year"
+    ]
+   }
+  ],
+  "nx-timefield": [
+   {
+    "name": "Time Input Pattern 📦",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "c3aa9d74871220c1bfa3bb31b2cb8153f54e3aef",
+    "variants": 8,
+    "props": {
+     "AM PM Control#28121:1": "BOOLEAN=false",
+     "State": [
+      "Empty",
+      "Start Filled",
+      "End Filled",
+      "All Filled"
+     ],
+     "Size": [
+      "M",
+      "S"
+     ]
+    },
+    "texts": [
+     "Label: Time",
+     "Value: hh : mm"
+    ]
+   }
+  ],
+  "nx-checkbox": [
+   {
+    "name": "Checkbox",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "b715f32eca4c90b8d2b5a1fddfd051a12c846ec7",
+    "variants": 48,
+    "props": {
+     "Focus#7703:71": "BOOLEAN=false",
+     "↪️ Label#7703:102": "TEXT=Checkbox",
+     "Hint#34575:0": "BOOLEAN=false",
+     "Checked": [
+      "False",
+      "True"
+     ],
+     "Indeterminate": [
+      "False",
+      "True"
+     ],
+     "State": [
+      "Resting",
+      "Hover",
+      "Active",
+      "Disabled",
+      "Read-Only",
+      "Critical Resting",
+      "Critical Hover",
+      "Critical Active"
+     ],
+     "Label": [
+      "True",
+      "False"
+     ]
+    },
+    "texts": [
+     "Label: Checkbox"
+    ]
+   }
+  ],
+  "nx-radio": [
+   {
+    "name": "Radio Button",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "b123ef7c464521bdfd396bb787bf2bf607cf8134",
+    "variants": 96,
+    "props": {
+     "↪️ Label#6468:0": "TEXT=Radio Button",
+     "Focus#6469:0": "BOOLEAN=false",
+     "Hint#7544:21": "BOOLEAN=false",
+     "Selected": [
+      "False",
+      "True"
+     ],
+     "State": [
+      "Resting",
+      "Hover",
+      "Active",
+      "Disabled",
+      "Read-Only"
+     ],
+     "Color-Scheme": [
+      "Default",
+      "Critical",
+      "On-Accent Attention",
+      "On-Brand Static",
+      "On-Selection",
+      "On-Selection Critical"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ],
+     "Label": [
+      "True",
+      "False"
+     ]
+    },
+    "texts": [
+     "Label: Radio Button"
+    ]
+   }
+  ],
+  "nx-radio-group": [
+   {
+    "name": "Radio Button Group Pattern 📦",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "21c04121411f0ec890f6e7265e06cd5ccf078bdf",
+    "variants": 2,
+    "props": {
+     "Option 3#6998:12": "BOOLEAN=false",
+     "Option 4#6998:8": "BOOLEAN=false",
+     "Option 5#6998:11": "BOOLEAN=false",
+     "Option 6#6998:9": "BOOLEAN=false",
+     "Option 7#6998:10": "BOOLEAN=false",
+     "Hint#7866:80": "BOOLEAN=false",
+     "Message#10175:0": "BOOLEAN=false",
+     "Label#10175:1": "BOOLEAN=true",
+     "Layout": [
+      "Row",
+      "Column"
+     ]
+    },
+    "texts": [
+     "Label: Label",
+     "Label: Radio Button"
+    ]
+   }
+  ],
+  "nx-switcher": [
+   {
+    "name": "Switch",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "0df111c4e63f0a068d8bbc78a8b993469d7838e1",
+    "variants": 48,
+    "props": {
+     "↪️ Label#7753:100": "TEXT=Switch",
+     "Focus#7883:0": "BOOLEAN=false",
+     "Hint#13209:17": "BOOLEAN=false",
+     "Selected": [
+      "False",
+      "True"
+     ],
+     "State": [
+      "Resting",
+      "Hover",
+      "Active",
+      "Disabled",
+      "Read-Only",
+      "Critical Resting",
+      "Critical Hover",
+      "Critical Active"
+     ],
+     "Label": [
+      "After",
+      "None",
+      "Before"
+     ]
+    },
+    "texts": [
+     "Label: Switch"
+    ]
+   }
+  ],
+  "nx-radio-toggle": [
+   {
+    "name": "Segmented Toggle Button",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "8a35db95dba1a59142620674f0c29b2188813e07",
+    "variants": 8,
+    "props": {
+     "Option 3#3059:42": "BOOLEAN=true",
+     "Option 4#3059:45": "BOOLEAN=true",
+     "Option 5#3059:48": "BOOLEAN=true",
+     "State": [
+      "Resting",
+      "Disabled",
+      "Read-Only",
+      "Critical Resting"
+     ],
+     "Size": [
+      "S",
+      "M"
+     ]
+    },
+    "texts": [
+     "Label: Toggle"
+    ]
+   }
+  ],
+  "nx-radio-toggle-button": [
+   {
+    "name": "Segmented Toggle Button",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "8a35db95dba1a59142620674f0c29b2188813e07",
+    "variants": 8,
+    "props": {
+     "Option 3#3059:42": "BOOLEAN=true",
+     "Option 4#3059:45": "BOOLEAN=true",
+     "Option 5#3059:48": "BOOLEAN=true",
+     "State": [
+      "Resting",
+      "Disabled",
+      "Read-Only",
+      "Critical Resting"
+     ],
+     "Size": [
+      "S",
+      "M"
+     ]
+    },
+    "texts": [
+     "Label: Toggle"
+    ]
+   }
+  ],
+  "nxTable": [
+   {
+    "name": "Table",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "5d27c45746d68da2e30ddfe4fc057d9df9dfb509",
+    "variants": 2,
+    "props": {
+     "Footer#28126:4": "BOOLEAN=false",
+     "Overflow Start#28126:7": "BOOLEAN=false",
+     "Overflow End#28126:10": "BOOLEAN=false",
+     "Condensed": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Text: Header",
+     "Text: Text"
+    ]
+   }
+  ],
+  "nxCell": [
+   {
+    "name": "Table Body Cell ⚛️",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "999a72bbd801596882fc1b59cd2cc5f0c1eece0d",
+    "variants": 120,
+    "props": {
+     "Text#28123:27": "TEXT=Text",
+     "Type": [
+      "Text",
+      "Link",
+      "Badge",
+      "Action",
+      "Input",
+      "Slot",
+      "Selectable",
+      "Checkable",
+      "Expandable",
+      "Expanded"
+     ],
+     "State": [
+      "Resting",
+      "Hover"
+     ],
+     "Zebra": [
+      "False",
+      "True"
+     ],
+     "Selected": [
+      "False",
+      "True"
+     ],
+     "Condensed": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Text: Text"
+    ]
+   }
+  ],
+  "nxHeaderCell": [
+   {
+    "name": "Table Header Cell ⚛️",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "af5c5a4706a4ec409117256ad48c3d14da71d559",
+    "variants": 16,
+    "props": {
+     "Text#28123:0": "TEXT=Header",
+     "Type": [
+      "Default",
+      "Sortable",
+      "Sort Up",
+      "Sort Down",
+      "Checkable",
+      "Expandable",
+      "Expandable Expanded",
+      "Empty"
+     ],
+     "Condensed": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Text: Header"
+    ]
+   }
+  ],
+  "nxSortHeaderCell": [
+   {
+    "name": "Table Sortable Pattern 📦",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component",
+    "key": "fb620a2ecc1b1d8e4f4a7d962aa6d0b942d314ae",
+    "variants": 1,
+    "props": {},
+    "texts": [
+     "Text: Header",
+     "Text: Text"
+    ]
+   }
+  ],
+  "nx-pagination": [
+   {
+    "name": "Pagination Grouped",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "8a8ac2de9d68614e5b78966fa4fbaa132bbf8963",
+    "variants": 12,
+    "props": {
+     "First Last Controls#22284:16": "BOOLEAN=false",
+     "Type": [
+      "Label",
+      "Navigation"
+     ],
+     "Distribute Content": [
+      "False",
+      "True"
+     ],
+     "Control Position": [
+      "Start",
+      "End",
+      "Start and End"
+     ]
+    },
+    "texts": [
+     "Current: 1",
+     "Suffix: of 20"
+    ]
+   },
+   {
+    "name": "Pagination Controls",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component",
+    "key": "499977182c4f48b183ec283c5732a64b1cc24eac",
+    "variants": 1,
+    "props": {
+     "First Last#22284:17": "BOOLEAN=false"
+    },
+    "texts": []
+   }
+  ],
+  "nx-message": [
+   {
+    "name": "Contained Message",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "bbc0dafb94599d1116b7d8f94477273bbd0f6a24",
+    "variants": 4,
+    "props": {
+     "Closable#27453:5": "BOOLEAN=true",
+     "Icon#27453:6": "BOOLEAN=true",
+     "↪️ Headline#27453:7": "TEXT=Notification",
+     "Headline#27453:8": "BOOLEAN=true",
+     "Message#27453:9": "TEXT",
+     "Actions#41078:139": "BOOLEAN=false",
+     "Type": [
+      "Critical",
+      "Warning",
+      "Info",
+      "Positive"
+     ]
+    },
+    "texts": [
+     "Headline: Notification",
+     "Message: Place your notification messag"
+    ]
+   },
+   {
+    "name": "Plain Message",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "8ded05c5d9b3e94a4a3ea0ce84dc2858291e77df",
+    "variants": 8,
+    "props": {
+     "Text#7002:0": "TEXT=This is a message",
+     "Type": [
+      "Critical",
+      "Warning",
+      "Positive",
+      "Info"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Message: This is a message"
+    ]
+   },
+   {
+    "name": "Banner Message",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "12ce3a62ece0a492adce13e6f8d5b08c8ca866b6",
+    "variants": 8,
+    "props": {
+     "Closable#27453:5": "BOOLEAN=true",
+     "Icon#27453:6": "BOOLEAN=false",
+     "↪️ Headline#27453:7": "TEXT=Notification",
+     "Headline#27453:8": "BOOLEAN=true",
+     "Message#27453:9": "TEXT",
+     "Actions#27456:0": "BOOLEAN=false",
+     "Type": [
+      "Critical",
+      "Warning",
+      "Info",
+      "Positive"
+     ],
+     "Actions Layout": [
+      "Vertical",
+      "Horizontal"
+     ]
+    },
+    "texts": [
+     "Headline: Notification",
+     "Message: Place your notification messag"
+    ]
+   }
+  ],
+  "nx-context-menu": [
+   {
+    "name": "Context Menu",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "f06564aa811088071b6ad2715488aa71670469ac",
+    "variants": 3,
+    "props": {
+     "Item 3#27470:0": "BOOLEAN=true",
+     "Item 4#27470:3": "BOOLEAN=true",
+     "Item 5#27470:6": "BOOLEAN=true",
+     "Group 2 Item 3#27470:9": "BOOLEAN=true",
+     "Group 2 Item 4#27470:12": "BOOLEAN=true",
+     "Group 2 Item 5#27470:15": "BOOLEAN=true",
+     "Grouped": [
+      "False",
+      "True"
+     ],
+     "Group Header": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Item: Item"
+    ]
+   }
+  ],
+  "nxContextMenuItem": [
+   {
+    "name": "Context Menu Item ⚛️",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "3f2740ec5db0423dfd5820209393ead96fd5f10a",
+    "variants": 21,
+    "props": {
+     "Label#7705:0": "TEXT=Item",
+     "Focus#7705:7": "BOOLEAN=false",
+     "Indicator#27465:5": "BOOLEAN=false",
+     "Icon#27465:28": "BOOLEAN=false",
+     "State": [
+      "Resting",
+      "Hover",
+      "Active",
+      "Disabled",
+      "Dragged"
+     ],
+     "Type": [
+      "Default",
+      "Submenu Indicator",
+      "Selectable",
+      "Checkable",
+      "Checkable Draggable Pattern 📦"
+     ]
+    },
+    "texts": [
+     "Item: Item"
+    ]
+   }
+  ],
+  "nx-context-menu-header": [
+   {
+    "name": "Context Menu Group Header ⚛️",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "976a92c199b83fa6b1836a0a9eaf731e4bbcecb1",
+    "variants": 2,
+    "props": {
+     "Label#8618:0": "TEXT=Group Name",
+     "First": [
+      "True",
+      "False"
+     ]
+    },
+    "texts": [
+     "Headline: Group Name"
+    ]
+   }
+  ],
+  "nx-expansion-panel": [
+   {
+    "name": "Accordion Item M ⚛️",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "ad0ec869f3beeffd9bded6f4e785f5a30781e580",
+    "variants": 7,
+    "props": {
+     "Text#11347:0": "BOOLEAN=true",
+     "Content Slot#11347:2": "BOOLEAN=true",
+     "Headline#11350:11": "TEXT=Accordion Item",
+     "Focus#14898:25": "BOOLEAN=false",
+     "Headline Slot#19163:0": "BOOLEAN=false",
+     "↪️ Headline Slot#19163:8": "INSTANCE_SWAP",
+     "↪️ Content Slot#19163:16": "INSTANCE_SWAP",
+     "Opened": [
+      "True",
+      "False"
+     ],
+     "State": [
+      "Resting",
+      "Hover",
+      "Active",
+      "Disabled"
+     ]
+    },
+    "texts": [
+     "Title: Accordion Item",
+     "Text: Body Text"
+    ]
+   }
+  ],
+  "nx-accordion": [
+   {
+    "name": "Accordion",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "72eb85c803bf92efc79c395b1b68bf824b2700c1",
+    "variants": 2,
+    "props": {
+     "Item 4#7459:3": "BOOLEAN=false",
+     "Item 5#7459:2": "BOOLEAN=false",
+     "Item 6#7459:1": "BOOLEAN=false",
+     "Item 7#7459:0": "BOOLEAN=false",
+     "Size": [
+      "M",
+      "L"
+     ]
+    },
+    "texts": [
+     "Title: Accordion Item"
+    ]
+   }
+  ],
+  "nx-tab-group": [
+   {
+    "name": "Tab Bar",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "f61e1a65b8eab5a89070fbe419d48bb3f3333d8d",
+    "variants": 8,
+    "props": {
+     "Tab 3#35:0": "BOOLEAN=true",
+     "Tab 4#35:8": "BOOLEAN=true",
+     "Tab 5#35:16": "BOOLEAN=true",
+     "Tab 6#35:24": "BOOLEAN=true",
+     "Tab 7#35:32": "BOOLEAN=true",
+     "Overflow": [
+      "None",
+      "Left",
+      "Right",
+      "Both"
+     ],
+     "Inverse": [
+      "false",
+      "true"
+     ]
+    },
+    "texts": [
+     "Label: Tab"
+    ]
+   }
+  ],
+  "nx-tab": [
+   {
+    "name": "Tab Item ⚛️",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "a8ae615b651e9fa5e40b3bb1ae1fabc2fa330310",
+    "variants": 16,
+    "props": {
+     "Closeable#25:0": "BOOLEAN=false",
+     "↪️ Icon#214:4": "INSTANCE_SWAP",
+     "Icon#214:8": "BOOLEAN=false",
+     "Label#214:14": "TEXT=Tab",
+     "Focus#10470:0": "BOOLEAN=false",
+     "Indicator#11582:41": "BOOLEAN=false",
+     "Selected": [
+      "True",
+      "False"
+     ],
+     "State": [
+      "Resting",
+      "Hover",
+      "Active",
+      "Disabled"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Label: Tab"
+    ]
+   }
+  ],
+  "nx-card": [
+   {
+    "name": "Card",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "140a369694fa01f25ed1200d3c15200979f1c96f",
+    "variants": 14,
+    "props": {
+     "Focus#27461:9": "BOOLEAN=false",
+     "Slot#27461:10": "INSTANCE_SWAP",
+     "Promotional Element#27461:11": "BOOLEAN=false",
+     "Style": [
+      "Outline",
+      "Elevated (🚧 WIP)"
+     ],
+     "State": [
+      "Resting",
+      "Hover",
+      "Active",
+      "Disabled",
+      "Critical Resting",
+      "Critical Hover",
+      "Critical Active"
+     ]
+    },
+    "texts": [
+     "Text: Slot"
+    ]
+   }
+  ],
+  "nx-badge": [
+   {
+    "name": "Badge",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "117b648bc68954c481ca1d6c6e1d823e0bb55ae7",
+    "variants": 44,
+    "props": {
+     "Text#7753:50": "TEXT=Badge",
+     "Type": [
+      "Accent",
+      "Brand",
+      "Signal Positive",
+      "Signal Warning",
+      "Signal Critical",
+      "Signal Info"
+     ],
+     "Prominence": [
+      "Subtle",
+      "Attention",
+      "Default (Brand Only)"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ],
+     "State": [
+      "Resting",
+      "Disabled"
+     ]
+    },
+    "texts": [
+     "Text: Badge"
+    ]
+   }
+  ],
+  "nx-link": [
+   {
+    "name": "Link",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "f7ac3485f81d1416a752105bc0b4868842e66a1f",
+    "variants": 256,
+    "props": {
+     "Focus#6989:25": "BOOLEAN=false",
+     "Text#6989:41": "TEXT=Link ",
+     "↪️ Icon#9493:0": "INSTANCE_SWAP",
+     "Type": [
+      "Primary",
+      "Secondary"
+     ],
+     "Size": [
+      "S",
+      "M"
+     ],
+     "Prominence": [
+      "Default",
+      "Subtle"
+     ],
+     "State": [
+      "Resting",
+      "Hover",
+      "Active",
+      "Disabled"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ],
+     "Icon": [
+      "None",
+      "Before",
+      "After",
+      "Only"
+     ]
+    },
+    "texts": [
+     "Label: Link "
+    ]
+   }
+  ],
+  "nx-data-display": [
+   {
+    "name": "Data Display",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "1edc928dbd13c6d6c08c10d02e4016311b2123e1",
+    "variants": 18,
+    "props": {
+     "Label Text#27473:28": "TEXT=Label",
+     "Value Text#27473:35": "TEXT=Value",
+     "Type": [
+      "Text",
+      "Link",
+      "List"
+     ],
+     "Layout": [
+      "Vertical",
+      "Horizontal Inline",
+      "Horizontal Column"
+     ],
+     "Size": [
+      "S",
+      "M"
+     ]
+    },
+    "texts": [
+     "Label: Label",
+     "Value: Value"
+    ]
+   },
+   {
+    "name": "Data Display Group Pattern 📦",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "35eeb5a847ffc646451412e36d91f7fd09d5730a",
+    "variants": 4,
+    "props": {
+     "Size": [
+      "M",
+      "S"
+     ],
+     "Layout": [
+      "Vertical",
+      "Horizontal"
+     ]
+    },
+    "texts": [
+     "Label: Label",
+     "Value: Value"
+    ]
+   }
+  ],
+  "nxTooltip": [
+   {
+    "name": "Tooltip",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "0440ed35f0ff134e3c05a730f14c5606b5e67615",
+    "variants": 26,
+    "props": {
+     "Pointer": [
+      "None",
+      "1 o'clock",
+      "2 o'clock",
+      "3 o'clock",
+      "4 o'clock",
+      "5 o'clock",
+      "6 o'clock",
+      "7 o'clock",
+      "8 o'clock",
+      "9 o'clock",
+      "10 o'clock",
+      "11 o'clock",
+      "12 o'clock"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Text: Tooltip"
+    ]
+   }
+  ],
+  "nxPopoverTrigger": [
+   {
+    "name": "Popover",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "208a9571b0ec5f4d5aa0871949e7bf380803de0f",
+    "variants": 26,
+    "props": {
+     "Pointer": [
+      "None",
+      "1 o'clock",
+      "2 o'clock",
+      "3 o'clock",
+      "4 o'clock",
+      "5 o'clock",
+      "6 o'clock",
+      "7 o'clock",
+      "8 o'clock",
+      "9 o'clock",
+      "10 o'clock",
+      "11 o'clock",
+      "12 o'clock"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Text: Lorem ipsum"
+    ]
+   }
+  ],
+  "nx-popover": [
+   {
+    "name": "Popover",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "208a9571b0ec5f4d5aa0871949e7bf380803de0f",
+    "variants": 26,
+    "props": {
+     "Pointer": [
+      "None",
+      "1 o'clock",
+      "2 o'clock",
+      "3 o'clock",
+      "4 o'clock",
+      "5 o'clock",
+      "6 o'clock",
+      "7 o'clock",
+      "8 o'clock",
+      "9 o'clock",
+      "10 o'clock",
+      "11 o'clock",
+      "12 o'clock"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Text: Lorem ipsum"
+    ]
+   }
+  ],
+  "nx-spinner": [
+   {
+    "name": "Loading Spinner",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "f5e073c4b330467c1800b2bd72b7fc2ba6021e9d",
+    "variants": 24,
+    "props": {
+     "Size": [
+      "S",
+      "M",
+      "L"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ],
+     "Rotation": [
+      "0°",
+      "90°",
+      "180°",
+      "270°"
+     ]
+    },
+    "texts": []
+   }
+  ],
+  "nx-progressbar": [
+   {
+    "name": "Progress Bar",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "0503a09938cc54c54c3a40bd2b4df4d72ec24a0b",
+    "variants": 4,
+    "props": {
+     "Color-Scheme": [
+      "Default",
+      "Positive (🚧 WIP)"
+     ],
+     "Transparent Background": [
+      "False",
+      "True (🚧 WIP)"
+     ]
+    },
+    "texts": []
+   }
+  ],
+  "nxBreadcrumb": [
+   {
+    "name": "Breadcrumb",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "47936377d5aade61e03cdd1ca8e45a2b56e83e5a",
+    "variants": 4,
+    "props": {
+     "Level 2#24684:0": "BOOLEAN=true",
+     "Level 3#24713:0": "BOOLEAN=true",
+     "Level 4#24713:3": "BOOLEAN=false",
+     "Level 5#24713:6": "BOOLEAN=false",
+     "Color-Scheme": [
+      "Primary",
+      "Secondary"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Label: Home",
+     "Label: Page Link",
+     "Current: Current"
+    ]
+   }
+  ],
+  "nxBreadcrumbItem": [
+   {
+    "name": "Breadcrumb",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "47936377d5aade61e03cdd1ca8e45a2b56e83e5a",
+    "variants": 4,
+    "props": {
+     "Level 2#24684:0": "BOOLEAN=true",
+     "Level 3#24713:0": "BOOLEAN=true",
+     "Level 4#24713:3": "BOOLEAN=false",
+     "Level 5#24713:6": "BOOLEAN=false",
+     "Color-Scheme": [
+      "Primary",
+      "Secondary"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Label: Home",
+     "Label: Page Link",
+     "Current: Current"
+    ]
+   }
+  ],
+  "nx-modal": [
+   {
+    "name": "Modal",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "c428678bbecaf930fcbb48199049b9ed8491265e",
+    "variants": 4,
+    "props": {
+     "Fullscreen": [
+      "False",
+      "True"
+     ],
+     "Slot": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Headline: Modal Headline",
+     "Text: Lorem ipsum",
+     "Label: Close"
+    ]
+   }
+  ],
+  "nx-tag": [
+   {
+    "name": "Tag",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "b717ab721298ace788778c03f261658ea64e5aa7",
+    "variants": 26,
+    "props": {
+     "Count#352:0": "BOOLEAN=false",
+     "Text#7735:78": "TEXT=Tag",
+     "Focus#7903:0": "BOOLEAN=false",
+     "↪️ Count#14174:0": "TEXT=2",
+     "State": [
+      "Resting",
+      "Hover",
+      "Active",
+      "Disabled",
+      "Read-Only"
+     ],
+     "Invers": [
+      "False",
+      "True"
+     ],
+     "Selected": [
+      "False",
+      "True"
+     ],
+     "Deletable": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Text: Tag"
+    ]
+   }
+  ],
+  "nx-autocomplete": [
+   {
+    "name": "Autocomplete Menu",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component",
+    "key": "c6438111e44eda41f834184edb0113f1e38dbeae",
+    "variants": 1,
+    "props": {
+     "Item 3#27470:1": "BOOLEAN=true",
+     "Item 4#27470:4": "BOOLEAN=true",
+     "Item 5#27470:7": "BOOLEAN=true"
+    },
+    "texts": [
+     "Item: Item"
+    ]
+   }
+  ],
+  "nxAutocomplete": [
+   {
+    "name": "Autocomplete Pattern 📦",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component",
+    "key": "651166d19dda63c2651ce2c8e14004cd6af9fde5",
+    "variants": 1,
+    "props": {},
+    "texts": [
+     "Label: Label",
+     "Value: Chi",
+     "Item: Chimpanzee"
+    ]
+   }
+  ],
+  "nx-rating": [
+   {
+    "name": "Star Rating",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "48516354e39ba515acbfc558e08dc64b45bc7fab",
+    "variants": 20,
+    "props": {
+     "Rating": [
+      "0.5",
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3",
+      "3.5",
+      "4",
+      "4.5",
+      "5"
+     ],
+     "Size": [
+      "S",
+      "M"
+     ]
+    },
+    "texts": []
+   }
+  ],
+  "nxAvatar": [
+   {
+    "name": "Avatar Initials",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "d7380a2a13a87d3865ba529ad7f09f73f4698709",
+    "variants": 64,
+    "props": {
+     "Indicator#899:6": "BOOLEAN=false",
+     "Text#12195:0": "TEXT=SL",
+     "Focus#59088:0": "BOOLEAN=false",
+     "Size": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ],
+     "Prominence": [
+      "Attention",
+      "Subtle"
+     ],
+     "State": [
+      "Resting",
+      "Hover",
+      "Disabled",
+      "Active"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Text: SL"
+    ]
+   }
+  ],
+  "nx-indicator": [
+   {
+    "name": "Count Indicator",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "632ae7092093ab2161560130024968e486f750b3",
+    "variants": 72,
+    "props": {
+     "Text#9822:0": "TEXT=1",
+     "Overflow Indicator#9822:1": "BOOLEAN=false",
+     "Type": [
+      "Critical",
+      "Warning",
+      "Positive",
+      "Info"
+     ],
+     "Size": [
+      "Content S",
+      "Content M",
+      "Component 800",
+      "Component 1000",
+      "Component 1200",
+      "Component 1400",
+      "Component 1600",
+      "Component 1800",
+      "Component 2000"
+     ],
+     "2+ Digits": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Text: 1"
+    ]
+   }
+  ],
+  "nx-notification-panel": [
+   {
+    "name": "Notification Panel",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "a07a4c31e83e636587a9de419f6bef43ed956346",
+    "variants": 2,
+    "props": {
+     "Header#28096:13": "BOOLEAN=true",
+     "Slot 1 Content#28096:15": "INSTANCE_SWAP",
+     "Slot 2#28096:22": "BOOLEAN=true",
+     "Slot 3#28096:21": "BOOLEAN=true",
+     "Slot 4#28096:20": "BOOLEAN=true",
+     "Slot 5#28096:19": "BOOLEAN=true",
+     "Empty": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Title: Unread",
+     "Label: Mark all as read"
+    ]
+   }
+  ],
+  "nx-notification-panel-item": [
+   {
+    "name": "Notification",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "001be02ad555491c047e2fe824c43bb8dad32013",
+    "variants": 6,
+    "props": {
+     "State": [
+      "Default",
+      "Hover",
+      "Active"
+     ],
+     "Unread": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Context: Group Financial Results",
+     "Age: 3m",
+     "Text: (message)"
+    ]
+   }
+  ],
+  "nxList": [
+   {
+    "name": "List",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "acd28766de7c8dff3f43a97fbc8ad63d5850b11a",
+    "variants": 32,
+    "props": {
+     "Item 3#182:33": "BOOLEAN=true",
+     "Item 4#182:34": "BOOLEAN=false",
+     "Item 5#182:36": "BOOLEAN=false",
+     "Item 6#182:35": "BOOLEAN=false",
+     "Item 7#182:32": "BOOLEAN=false",
+     "Size": [
+      "M",
+      "S"
+     ],
+     "Style": [
+      "Unordered",
+      "Ordered",
+      "Ordered Contained",
+      "Icon"
+     ],
+     "Type": [
+      "Primary",
+      "Secondary"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Number: 1.",
+     "Label: List"
+    ]
+   }
+  ],
+  "nxHeadline": [
+   {
+    "name": "Headline",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "b1c974d0924efffc541e677454d028dc3a98fe92",
+    "variants": 36,
+    "props": {
+     "Text#9712:0": "TEXT=Headline",
+     "Size": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL",
+      "3XL",
+      "4XL",
+      "5XL",
+      "6XL"
+     ],
+     "Type": [
+      "Primary",
+      "Secondary"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Text: Headline"
+    ]
+   }
+  ],
+  "nxBodyText": [
+   {
+    "name": "Body Text",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "049b59720e222b373eb93fc7dc9dee8f9987aed8",
+    "variants": 12,
+    "props": {
+     "Text#9712:0": "TEXT=Body Text",
+     "Size": [
+      "S",
+      "M",
+      "L"
+     ],
+     "Type": [
+      "Primary",
+      "Secondary"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Text: Body Text"
+    ]
+   }
+  ],
+  "nxUtilityText": [
+   {
+    "name": "Utility Text",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "f5e56f4c82c63d2bf374bee8a20265ee535e6ba4",
+    "variants": 24,
+    "props": {
+     "Text#9712:0": "TEXT=Utility Text",
+     "Size": [
+      "S",
+      "M",
+      "L"
+     ],
+     "Type": [
+      "Primary",
+      "Secondary"
+     ],
+     "Attention": [
+      "False",
+      "True"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Text: Utility Text"
+    ]
+   }
+  ],
+  "nxEyebrow": [
+   {
+    "name": "Eyebrow Text",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "e3c5e682570f53a224d518df386ea7d9f2a6ebb3",
+    "variants": 4,
+    "props": {
+     "Text#9712:0": "TEXT=Eyebrow",
+     "Size": [
+      "M",
+      "S"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Text: Eyebrow"
+    ]
+   }
+  ],
+  "nx-icon": [
+   {
+    "name": "Functional Icon",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "a18bd818e8a25512fc68acc3bee1179a8cc0044d",
+    "variants": 80,
+    "props": {
+     "Icon#10024:0": "INSTANCE_SWAP",
+     "Type": [
+      "Primary",
+      "Secondary",
+      "Accent Attention",
+      "Accent Subtle"
+     ],
+     "Size": [
+      "S",
+      "M"
+     ],
+     "Contained": [
+      "False",
+      "True"
+     ],
+     "↪️ Surface": [
+      "None",
+      "Default",
+      "Emphasis",
+      "Accent Subtle",
+      "Accent Attention"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ],
+     "State": [
+      "Resting",
+      "Disabled"
+     ]
+    },
+    "texts": []
+   },
+   {
+    "name": "Illustrative Icon",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "4c3699f99e4258f6e9b6c28f01fbe50194c8fa15",
+    "variants": 120,
+    "props": {
+     "Icon#10028:8": "INSTANCE_SWAP",
+     "Type": [
+      "Primary",
+      "Secondary",
+      "Accent Attention",
+      "Accent Subtle (WIP 🚧)"
+     ],
+     "Size": [
+      "L",
+      "XL",
+      "2XL"
+     ],
+     "Contained": [
+      "False",
+      "True"
+     ],
+     "↪️ Surface": [
+      "None",
+      "Default",
+      "Emphasis",
+      "Accent Attention",
+      "Accent Subtle"
+     ],
+     "Inverse": [
+      "False",
+      "True"
+     ],
+     "State": [
+      "Resting",
+      "Disabled"
+     ]
+    },
+    "texts": []
+   }
+  ],
+  "app-shell-header": [
+   {
+    "name": "Header",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "55e24a6cdd1e7b53fe9c98dec2ae1997d3098482",
+    "variants": 2,
+    "props": {
+     "Second Row#40565:14": "BOOLEAN=true",
+     "Max-Width Content": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Text: Slot"
+    ]
+   }
+  ],
+  "app-shell-sidebar": [
+   {
+    "name": "Side Navigation",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "d1301605e1f7ab5084463c19da91fe2cbafd1721",
+    "variants": 4,
+    "props": {
+     "Resize Handle#28345:0": "BOOLEAN=false",
+     "Footer#28345:1": "BOOLEAN=true",
+     "Navigation#28345:2": "INSTANCE_SWAP",
+     "Color-Scheme": [
+      "Default",
+      "Emphasis"
+     ],
+     "Collapsed": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Text: Slot"
+    ]
+   },
+   {
+    "name": "Side Navigation Item ⚛️",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "14dfeef3b41ba8a7544415b62f0c7b59828083b9",
+    "variants": 39,
+    "props": {
+     "↪️ Label#7705:0": "TEXT=Item",
+     "Focus#7705:7": "BOOLEAN=false",
+     "Indicator#27465:5": "BOOLEAN=false",
+     "Icon Placeholder#28339:12": "BOOLEAN=false",
+     "Icon#28339:49": "BOOLEAN=false",
+     "Expand Placeholder#28339:86": "BOOLEAN=false",
+     "Label#28345:29": "BOOLEAN=true",
+     "Selected": [
+      "False",
+      "True"
+     ],
+     "State": [
+      "Resting",
+      "Hover",
+      "Active"
+     ],
+     "Level": [
+      "1",
+      "2",
+      "0"
+     ],
+     "Expandable": [
+      "No",
+      "Closed",
+      "Opened"
+     ],
+     "On Background": [
+      "All",
+      "Default",
+      "Emphasis"
+     ]
+    },
+    "texts": [
+     "Item: Item"
+    ]
+   }
+  ],
+  "page-toolbar": [
+   {
+    "name": "Toolbar",
+    "library": "A1 Components 5.4.0-beta",
+    "type": "component_set",
+    "key": "5c3438b748b544580ee043e3281d22330a84b9e0",
+    "variants": 4,
+    "props": {
+     "↪️ First Slot#28120:4": "INSTANCE_SWAP",
+     "First Slot#28120:7": "BOOLEAN=true",
+     "Middle Slot#28297:0": "BOOLEAN=true",
+     "↪️ Middle Slot#28300:3": "INSTANCE_SWAP",
+     "Last Slot#28120:5": "BOOLEAN=true",
+     "↪️ Last Slot#28120:6": "INSTANCE_SWAP",
+     "Color-Scheme": [
+      "Default",
+      "Emphasis"
+     ],
+     "Max-Width Content": [
+      "False",
+      "True"
+     ]
+    },
+    "texts": [
+     "Text: Slot"
+    ]
+   }
+  ]
+ },
+ "a1File": {
+  "fileKey": "lp7p5wPxcwF1IvsbLlSkW1",
+  "legend": {
+   "📁": "folder page: grouped assets",
+   "⚛️": "partial: part of a component, not used stand-alone",
+   "📦": "pattern/example: composition of components, OK to detach and modify",
+   "🚧 WIP": "work in progress, preview only, DO NOT USE",
+   "🔭 PREVIEW": "preview, not stable",
+   "🚫": "do not change (helper)",
+   "⛔️ DEPRECATED": "marked for deletion, replace if still in use",
+   "🟦": "interim design based on NDBX components (hidden note in the README legend layer; seen on Autocomplete Menu Item ⚛️ 🟦)"
+  },
+  "readme": "Beta: components, structure, styles and variables might change; Figma and Angular Brand Kit may differ while in beta. Official docs: one.allianz.com. '10 Golden Rules for A1 in Figma' is the quick start.",
+  "pages": [
+   [
+    "1:166",
+    "⚛️ Partials 📁"
+   ],
+   [
+    "1:348",
+    "Accordion"
+   ],
+   [
+    "620:8410",
+    "Avatar"
+   ],
+   [
+    "5:1127",
+    "Badge"
+   ],
+   [
+    "24684:3715",
+    "Breadcrumb"
+   ],
+   [
+    "1:1452",
+    "Button 📁"
+   ],
+   [
+    "27457:41268",
+    "Card"
+   ],
+   [
+    "27465:54635",
+    "Context Menu"
+   ],
+   [
+    "27470:18238",
+    "Data Display"
+   ],
+   [
+    "5:911",
+    "Divider"
+   ],
+   [
+    "27839:42637",
+    "Expand Pattern 📦"
+   ],
+   [
+    "27334:3546",
+    "File Upload"
+   ],
+   [
+    "27482:991",
+    "Footer"
+   ],
+   [
+    "5:1716",
+    "Forms 📁"
+   ],
+   [
+    "3:469",
+    "Grid"
+   ],
+   [
+    "27620:17443",
+    "Header"
+   ],
+   [
+    "1:1270",
+    "Icon"
+   ],
+   [
+    "18760:25252",
+    "Image"
+   ],
+   [
+    "5:1270",
+    "Link"
+   ],
+   [
+    "150:1503",
+    "List"
+   ],
+   [
+    "28081:17648",
+    "Menu"
+   ],
+   [
+    "27452:10746",
+    "Notifications 📁"
+   ],
+   [
+    "25247:64694",
+    "Overlays 📁"
+   ],
+   [
+    "22049:6156",
+    "Pagination"
+   ],
+   [
+    "21713:38442",
+    "Price"
+   ],
+   [
+    "29153:6801",
+    "Product Table"
+   ],
+   [
+    "28955:5189",
+    "Product Tile"
+   ],
+   [
+    "28101:21525",
+    "Progress 📁"
+   ],
+   [
+    "20557:17894",
+    "Rating"
+   ],
+   [
+    "28127:15238",
+    "Side Navigation"
+   ],
+   [
+    "28126:12640",
+    "Side Panel"
+   ],
+   [
+    "28127:15236",
+    "Slider"
+   ],
+   [
+    "28127:15237",
+    "Small Stage"
+   ],
+   [
+    "28122:22278",
+    "Table"
+   ],
+   [
+    "14:4116",
+    "Tabs"
+   ],
+   [
+    "3:350",
+    "Tag"
+   ],
+   [
+    "1:5014",
+    "Text"
+   ],
+   [
+    "28120:21672",
+    "Toolbar"
+   ],
+   [
+    "60842:13559",
+    "Examples"
+   ]
+  ]
+ },
+ "icons": {
+  "arrow-left": {
+   "name": "Arrow Left",
+   "key": "ed15a58750133939415e7b1fa5d7152d548b907b",
+   "size": 24
+  },
+  "arrow-right": {
+   "name": "Arrow Right",
+   "key": "6ca72fada146a050ea73e65e8781434d7580917e",
+   "size": 24
+  },
+  "arrow-upload": {
+   "name": "Upload",
+   "key": "61780bf1c88564eecaaa9b84d8fa26b3618937bb",
+   "size": 24
+  },
+  "upload": {
+   "name": "Upload",
+   "key": "61780bf1c88564eecaaa9b84d8fa26b3618937bb",
+   "size": 24
+  },
+  "bell-o": {
+   "name": "Bell Outline",
+   "key": "3583d0bbaaae67fe01a234005a96da1e40164d6c",
+   "size": 24
+  },
+  "bolt": {
+   "name": "Bolt Filled",
+   "key": "4f7fd742052cab5b0809c1bda05691df08b21ff9",
+   "size": 24
+  },
+  "bolt-o": {
+   "name": "Bolt Outline",
+   "key": "5c9dc3bca743bfc30da1ce31fb32c8b4b490654a",
+   "size": 24
+  },
+  "calendar-o": {
+   "name": "Calendar Default Outline",
+   "key": "205f582f3d1cefe296419c4626d5abdd1361099d",
+   "size": 24
+  },
+  "card-o": {
+   "name": "Cards",
+   "key": "f954a1a8c166dd08f5e5f72856af513acce6c12e",
+   "size": 24
+  },
+  "check": {
+   "name": "Check",
+   "key": "b347b88f078b486b16c699fdeb0fd6e08e9dc011",
+   "size": 24
+  },
+  "check-circle": {
+   "name": "Check Circle Checked Filled",
+   "key": "0b85651a53236a14bf9d06e935dc0cb3d63e5163",
+   "size": 24
+  },
+  "check-circle-o": {
+   "name": "Check Circle Outline",
+   "key": "8485c97a7a783220133a019136e109641668c681",
+   "size": 24
+  },
+  "chevron-down": {
+   "name": "Chevron-Large Down",
+   "key": "2a2e1ba037cdb0f61fb424a6049c236cff5507b2",
+   "size": 24
+  },
+  "chevron-left": {
+   "name": "Chevron-Large Left",
+   "key": "b3805ebc2f63999b7d0fa771eb6587aa006447b0",
+   "size": 24
+  },
+  "chevron-right": {
+   "name": "Chevron-Large Right",
+   "key": "00e86009493ef81315a52544f9dbca17c1330466",
+   "size": 24
+  },
+  "chevron-down-small": {
+   "name": "Chevron-Small Down",
+   "key": "d87ac7320f789b4f0d90dae043c69a14610c067e",
+   "size": 24
+  },
+  "chevron-left-small": {
+   "name": "Chevron-Small Left",
+   "key": "2d6351223db39547599e60680b875f10eb79011b",
+   "size": 24
+  },
+  "chevron-right-small": {
+   "name": "Chevron-Small Right",
+   "key": "aa1cba1f9835347235f216c606a83a0c746b9f90",
+   "size": 24
+  },
+  "clock-o": {
+   "name": "Clock Outline",
+   "key": "8699aa200bb418dcffe75a2a59fa36626a8efb15",
+   "size": 24
+  },
+  "close": {
+   "name": "Close",
+   "key": "58ed8425eb1b2050e41e5ffeaebc55bae7fb32dd",
+   "size": 24
+  },
+  "edit": {
+   "name": "Edit",
+   "key": "78cfb27a69234a817f0ef4990291ec5c95e7578a",
+   "size": 24
+  },
+  "ellipsis-h": {
+   "name": "Ellipsis Horizontal",
+   "key": "09296ecd120b1ab03090bbc018403eeb3a182b36",
+   "size": 24
+  },
+  "ellipsis-v": {
+   "name": "Ellipsis Vertical",
+   "key": "a18f865b5880766f3b253719e661b9549110471a",
+   "size": 24
+  },
+  "exclamation-circle-o": {
+   "name": "Exclamation Circle Outline",
+   "key": "1f9c2e6acb33b62cf1f847a5bbf115f4a5650f33",
+   "size": 24
+  },
+  "exclamation-triangle": {
+   "name": "Exclamation Triangle Filled",
+   "key": "570f4d29059c77a8b05d2ecf6e868e689485029b",
+   "size": 24
+  },
+  "exclamation-triangle-o": {
+   "name": "Exclamation Triangle Outline",
+   "key": "f3495bf807101acd1320ba15b4d0f262ae1809fc",
+   "size": 24
+  },
+  "warning-o": {
+   "name": "Exclamation Triangle Outline",
+   "key": "f3495bf807101acd1320ba15b4d0f262ae1809fc",
+   "size": 24
+  },
+  "file-arrow": {
+   "name": "File Arrow",
+   "key": "bb75eefc947d59f83d79df70537f90a527a9f643",
+   "size": 24
+  },
+  "file-text": {
+   "name": "File Text",
+   "key": "d083d851c54b1f0365395ccc50d94ec4a5e618f9",
+   "size": 24
+  },
+  "filter": {
+   "name": "Filter",
+   "key": "2f70185f8729cc1ad4341f838537cae040bd04a0",
+   "size": 24
+  },
+  "globe": {
+   "name": "Globe",
+   "key": "3be12baa0971fc910376ada16de07a545fa19d64",
+   "size": 24
+  },
+  "grid": {
+   "name": "App Launcher",
+   "key": "730abfc4c1dc75620f3005a40db5eb9cb34c3d79",
+   "size": 24
+  },
+  "home": {
+   "name": "Home",
+   "key": "a1ba30c86314654479a4c2f02dffb4b505c9ca4f",
+   "size": 24
+  },
+  "info-circle-o": {
+   "name": "Info Outline",
+   "key": "e060f9d6c030a73a247cf0734eb8a3ea7794c7bc",
+   "size": 24
+  },
+  "launch": {
+   "name": "Launch",
+   "key": "be4faa3d08e8958f850888229d0dd77901fed8de",
+   "size": 24
+  },
+  "link": {
+   "name": "Link",
+   "key": "b27356e3deb323acc21591f00a75e764db6b2daa",
+   "size": 24
+  },
+  "lock": {
+   "name": "Lock-Locked Filled",
+   "key": "c43a0708dc857606d23973bc27af6ad643b49346",
+   "size": 24
+  },
+  "lock-unlock": {
+   "name": "Lock-Unlocked Outline",
+   "key": "379e2abe54bdeb8c9de37d1b1f7cce0ea3a0542e",
+   "size": 24
+  },
+  "minus-circle": {
+   "name": "Minus Circle Filled",
+   "key": "53cc976304e38fd0036605d3c8b0db431b00a8ef",
+   "size": 24
+  },
+  "paperclip": {
+   "name": "Paperclip",
+   "key": "7081608cdd1cfad84eb6d93b49b11f13e15f65b8",
+   "size": 24
+  },
+  "plus": {
+   "name": "Plus",
+   "key": "83cadb70a0d880c2703fd927411de7fb46b4bffa",
+   "size": 24
+  },
+  "plus-circle": {
+   "name": "Plus Circle Filled",
+   "key": "23b35853a85ed9221b10fd885251144d049b087a",
+   "size": 24
+  },
+  "policy-processing-03": {
+   "name": "Policy Processing 03",
+   "key": "5a6de630c9279e6afece5b705f48f35248ec619a",
+   "size": 24
+  },
+  "refresh": {
+   "name": "Refresh",
+   "key": "3a1f855711ed0ad52def4b51bc03898c88966ddd",
+   "size": 24
+  },
+  "search": {
+   "name": "Search",
+   "key": "a365c036b6478ec14ee5bbec38b282b35286ee8c",
+   "size": 24
+  },
+  "setting": {
+   "name": "Setting Filled",
+   "key": "04cd8df5a858c1275c02cf21d2a17dbc0fc88e5e",
+   "size": 24
+  },
+  "shield-o": {
+   "name": "Shield Outline",
+   "key": "f6b25f605c3a108839dabf8163dab02b44e589fc",
+   "size": 24
+  },
+  "shield-warning": {
+   "name": "Shield Warning Filled",
+   "key": "1026ad97a113ddafcea83221b10afc72c51760e4",
+   "size": 24
+  },
+  "speech-bubble-o": {
+   "name": "Speech Bubble Outline",
+   "key": "7d4f387fb13a9815db992e76092375d9edeb0f4f",
+   "size": 24
+  },
+  "trash-o": {
+   "name": "Trash Outline",
+   "key": "e3d2a1626e54976687e248b33acbc0e135e930eb",
+   "size": 24
+  },
+  "user-o": {
+   "name": "User Outline",
+   "key": "b60bcc24c61cd998bb990bc14e5f4a4009d604a6",
+   "size": 24
+  },
+  "users-o": {
+   "name": "Users Outline",
+   "key": "3912991764984337728b6764e952fa2b943862b3",
+   "size": 24
+  },
+  "arrow-right-o": {
+   "name": "Chevron-Circle Right Outline",
+   "key": "0fdc686e5e7518be5eff24563a916bb9f2a8ae94",
+   "size": 24
+  },
+  "manager": {
+   "name": "Manager",
+   "key": "3c96080e4c81996b04c375edb03291e2feb6411e",
+   "size": 40
+  },
+  "product-board-paper-note": {
+   "name": "Board Paper Note",
+   "key": "aeb74bfe043c04e0383402a5fbc5cca6909b52f0",
+   "size": 40
+  },
+  "product-check-paper": {
+   "name": "Check Paper",
+   "key": "16ef10133361a6f8ec251bc4aa96a69d270b0a12",
+   "size": 40
+  },
+  "product-clock": {
+   "name": "Clock",
+   "key": "c12d719143d5a6b4cd611a76530fc7ff4b2ced59",
+   "size": 40
+  },
+  "product-coins-money": {
+   "name": "Coins Money",
+   "key": "4c02fa89f45743fe02fc17b646a3d2df3f4b90cc",
+   "size": 40
+  },
+  "product-guide-navigation": {
+   "name": "Guide Navigation",
+   "key": "a72d75362d197220574573e7f0f5ea80e7adfc1e",
+   "size": 40
+  },
+  "product-important-info": {
+   "name": "Important Information",
+   "key": "a516c705240c849a694179247ac2c1c5fe0526bd",
+   "size": 40
+  },
+  "product-legal-protection": {
+   "name": "Legal Protection",
+   "key": "1ac3c216d70b0d2a521e443137a37f6fa5447d3b",
+   "size": 40
+  },
+  "product-search-document": {
+   "name": "Search Document",
+   "key": "e7c557f09d06a27cf84e2309c67dc02516537315",
+   "size": 40
+  },
+  "product-share-graph-arrow-up": {
+   "name": "Share Graph Arrow Up",
+   "key": "58909f10755844c947c81bd29ea19256f77c3894",
+   "size": 40
+  },
+  "product-shield-money": {
+   "name": "Shield Money",
+   "key": "bd0d9bbab5db537aa795f3ea63ae9089f97d6688",
+   "size": 40
+  },
+  "product-to-do-list": {
+   "name": "To Do List",
+   "key": "f10129218bf3d3bcc391fa79051f0198eab50f21",
+   "size": 40
+  },
+  "product-world-globe": {
+   "name": "World Globe",
+   "key": "8c9310c64e177407cd6dd231b6c724c0f1859a77",
+   "size": 40
+  },
+  "product-artificial-intelligence": null
+ },
+ "iconsFile": "tpV5MXk9BqKoWnPvKHH6Ny",
+ "styles": [
+  {
+   "name": "Greyscale/025",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "29ec02d5ef8b480988098b226899390a6ec62507"
+  },
+  {
+   "name": "Greyscale/050",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "4c5813cb3fbd5f12f4b302fac3324c7457a48503"
+  },
+  {
+   "name": "Greyscale/100",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "7a899f50bd84e7831c8f217be92fb70624fd00eb"
+  },
+  {
+   "name": "Greyscale/200",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "8acaf42937cea1756062cae691cd58eb32cca67c"
+  },
+  {
+   "name": "Greyscale/300",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "9d1bd1d093abe1fd726c6817da3b8b585b41aa84"
+  },
+  {
+   "name": "Greyscale/350",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "625784790a9a97a576c7dcd5fc2875e1f912ba1d"
+  },
+  {
+   "name": "Greyscale/450",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "cf20fd2e98818efa3980058a4b66128af1cba817"
+  },
+  {
+   "name": "Greyscale/500",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "49b96d2f6324e1ab1d780715046fa847b32a61c4"
+  },
+  {
+   "name": "Greyscale/White",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "721338e17e2099ccc4bc543a63e0636368dd606f"
+  },
+  {
+   "name": "Primary/Action/450",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "cd5765ad18edab80b0c334bc46c09aea4dc12f16"
+  },
+  {
+   "name": "Primary/Action/500",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "a1e02d89e309430626504ca9d466572b1ff6f435"
+  },
+  {
+   "name": "Primary/Action/600",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "d3b9cfaaab0bea4963f6649115b51879908129be"
+  },
+  {
+   "name": "Primary/Action/650",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "193c0ca5d6a27ba5b741a37320a1397fead5492b"
+  },
+  {
+   "name": "Primary/Action/700",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "e6e4796fee3cc6b81e6ca7eb780b915922b62fda"
+  },
+  {
+   "name": "Primary/Brand/Allianz Blue",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "adbb9f0a856214e25025f10d6a27f16810b76b28"
+  },
+  {
+   "name": "Primary/Direct/Green/500",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "cb3f1724b055fdb2f695eb360b11c8f0d638d58c"
+  },
+  {
+   "name": "Primary/Direct/Orange/500",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "bb7dd25343d1c845b0e3893f1dc44dfcbabb5d7b"
+  },
+  {
+   "name": "Primary/Extra Action/CTA/800",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "49d4e9306462a91d2f10dc7ee9376e82855b2161"
+  },
+  {
+   "name": "Primary/Extra Action/CTA/900",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "a3955c5a03c6910cfa9a573641bc8ad27eab279e"
+  },
+  {
+   "name": "Secondary/Rich/Red 150",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "78fb235e90702b3b0a08b22722c31f66193a10c1"
+  },
+  {
+   "name": "Secondary/Rich/Red 500",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "a255f0214a1241018908765bb1737942e6486beb"
+  },
+  {
+   "name": "Secondary/Soft/Beige 150",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "545de1d14113d97885b5e76e679ced8e2d7da9dc"
+  },
+  {
+   "name": "Secondary/Soft/Blue 150",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "8bbb18a9ad28562cecdc68697920be86d0a5bb56"
+  },
+  {
+   "name": "Secondary/Soft/Blue 500",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "cfbc92bf1f291c0b9155c7e7d2ee592b41c59dc4"
+  },
+  {
+   "name": "Secondary/Soft/Green 150",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "f93a19a8a3778a976052dad799bf391fd431620a"
+  },
+  {
+   "name": "Secondary/Soft/Grey 300",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "ba4f56301dfc090399281b386b0cdc914d0cd2cb"
+  },
+  {
+   "name": "Secondary/Vibrant/Blue 300",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "78b96c6246b1db70f4957d972112d500d14f0fed"
+  },
+  {
+   "name": "Secondary/Vibrant/Blue 500",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "fee06ed3ceeea815d51106c0f99013c7a093a6b3"
+  },
+  {
+   "name": "Secondary/Vibrant/Green 500",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "32ab9651d01e76fd3807a31486b7cd706273422b"
+  },
+  {
+   "name": "Secondary/Vibrant/Orange 500",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "069a2ae9140314825ba62f06e1b4e77143bf3cc5"
+  },
+  {
+   "name": "Secondary/Vibrant/Purple 500",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "551b9a1c1089bd4f88ee42813f711837ed18d83e"
+  },
+  {
+   "name": "Secondary/Vibrant/Red 500",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "6f3a46eb65f23b7d821860982603959e152ec426"
+  },
+  {
+   "name": "Secondary/Vibrant/Turquoise 500",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "086f7394a2a479930f2675a8a1dba7c0af93eef0"
+  },
+  {
+   "name": "Secondary/Vibrant/Yellow 500",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "d83379f03755b7e9a672a6c6ee828f0f2c801c2d"
+  },
+  {
+   "name": "Shadows/Bottom/400",
+   "library": "NDBX 🌎 Theme",
+   "type": "EFFECT",
+   "key": "3aa40b207e3dbeb82e7947cc955316d69a750a41"
+  },
+  {
+   "name": "Shadows/Bottom/800",
+   "library": "NDBX 🌎 Theme",
+   "type": "EFFECT",
+   "key": "5441fef660cc1dda31ed62f4847b72942e1d4adc"
+  },
+  {
+   "name": "Shadows/Left/400",
+   "library": "NDBX 🌎 Theme",
+   "type": "EFFECT",
+   "key": "a2d27558b4975fb78636cc192e85c57758bf2926"
+  },
+  {
+   "name": "Shadows/Right/400",
+   "library": "NDBX 🌎 Theme",
+   "type": "EFFECT",
+   "key": "61877f057d4aceb6b116d2062682ff2b8655d3b1"
+  },
+  {
+   "name": "Signal/Critical/050",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "6f27faf7e2e1b46344360f9ef9dcc1bb459888d7"
+  },
+  {
+   "name": "Signal/Critical/500",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "dd0c425d8e053c609403ddb71c747810ad5d513c"
+  },
+  {
+   "name": "Signal/Critical/600",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "ca6963cd730945a6803d1fe10e50c7571ee1a1d2"
+  },
+  {
+   "name": "Signal/Info/050",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "d923422217b1739afd6a0929285f4cc67184821d"
+  },
+  {
+   "name": "Signal/Info/500",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "533615124634a92ba1a42b95aa5b56239a981b40"
+  },
+  {
+   "name": "Signal/Success/050",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "9dff75d720afc0a1839882bdc132a3fb4ac0226e"
+  },
+  {
+   "name": "Signal/Success/500",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "ebe271ea14842f0954fc38b96202e1a45d2a3dd4"
+  },
+  {
+   "name": "Signal/Success/600",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "7e04c24ea24c5fe2314e8b5739210957c4372c00"
+  },
+  {
+   "name": "Signal/Success/650",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "794f80dc42d164e68f7d8b87c8c2e1206ca6e1d9"
+  },
+  {
+   "name": "Signal/Warning/050",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "67c807fbcdfd4890cfc44b543b075efe25f18a84"
+  },
+  {
+   "name": "Signal/Warning/500",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "cd8fd6c30f8ad37edf1ff505725f58768b9caa12"
+  },
+  {
+   "name": "Signal/Warning/600",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "9cdb7e8e2c7fe0d359cc7681cb24651966b4550f"
+  },
+  {
+   "name": "Signal/Warning/650",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "b9736999ae6b947681f9f6c839e9c5696efb0b64"
+  },
+  {
+   "name": "Signal/Warning/700",
+   "library": "NDBX 🌎 Theme",
+   "type": "FILL",
+   "key": "8ff48403b959e864b2f0ccdf00b18e21655be1f2"
+  }
+ ],
+ "variableCollections": [
+  {
+   "lib": "A1 Theme 6.4.1-beta",
+   "col": "Color-Schemes",
+   "colKey": "1248c188f09d0e37d5e1136906549d857f67e338",
+   "count": 480,
+   "families": [
+    "semantic/color/surface/{default,subtle,emphasis}[-inverse]/{resting,hover,active,disabled}",
+    "semantic/color/on-surface/{primary,secondary}[-inverse]/{resting,disabled,readonly}",
+    "semantic/color/border/{primary,secondary,tertiary}[-inverse]/{resting,hover,active,disabled}",
+    "semantic/color/border/focus",
+    "semantic/color/action/{primary,secondary}[-inverse]/{resting,hover,active,disabled,readonly}",
+    "semantic/color/on-action/...",
+    "semantic/color/signal/{subtle,attention}[-inverse]/{info,positive,warning,critical}/{resting,hover,active}",
+    "semantic/color/on-signal/...",
+    "semantic/color/accent/{subtle,attention}[-inverse]/{blue,aqua,teal,green,yellow,orange,red,purple,gray}/{resting,hover,active}",
+    "semantic/color/brand/default[-inverse|-static]/...",
+    "semantic/color/background/{default,emphasis}[-inverse]",
+    "semantic/color/selection/surface/...",
+    "semantic/color/elevation/surface/default/{100..500}/...",
+    "semantic/color/shadow/{first,second}",
+    "semantic/internal/* (do not bind)"
+   ]
+  },
+  {
+   "lib": "A1 Theme 6.4.1-beta",
+   "col": "Densities",
+   "colKey": "cb2db081130be54c2d4397a56b51e22de0823094",
+   "count": 776,
+   "families": [
+    "semantic/gap/all/{static,linear,responsive,linear-responsive}/{100..2400}",
+    "semantic/inset/all/surface/{static,linear,responsive,linear-responsive}/{200..1200}",
+    "semantic/inset/{horizontal,vertical}/...",
+    "semantic/font-size/{headline,body,utility}/{s,m,l,xl,...}",
+    "semantic/line-height/...",
+    "semantic/font-weight/...",
+    "semantic/font-family/{body,headline,utility}",
+    "semantic/border-radius/{none,s,m,l,round}",
+    "semantic/border-width/{static,action,focus,selected,bar}",
+    "semantic/size/{component,content}/...",
+    "component tokens: button/*, input-field/*, accordion/*, tab/*, tag/*, modal/*, popover/*, tooltip/*, list/*, pagination/*, avatar/*, indicator/*, badge/*, checkbox/*, radio-button/*, switch/*, dropdown/*, form-field/*, side-navigation/*, tile/*, price/*"
+   ]
+  },
+  {
+   "lib": "A1 Theme 6.4.1-beta",
+   "col": "Core",
+   "colKey": "63a07e713ec50c7a6ef2faa1a66ddcb7a3626257",
+   "count": 215,
+   "families": [
+    "core/color/{gray,blue,darkblue,aqua,teal,green,yellow,orange,red,purple,inverse}/{100..1200}",
+    "core/color/{white,black}",
+    "core/dimension/{0..4000}",
+    "core/border-radius/*",
+    "core/border-width/*",
+    "core/font-weight/*",
+    "core/font-family/primary",
+    "core/size/breakpoint/*",
+    "core/duration/*"
+   ]
+  },
+  {
+   "lib": "A1 Theme 6.4.1-beta",
+   "col": "Motion",
+   "colKey": "36dd2fd88cd13975e334ff359bcd50364c11fbf9",
+   "count": 27,
+   "families": [
+    "semantic/duration/*",
+    "semantic/easing/*",
+    "semantic/scaling/*"
+   ]
+  },
+  {
+   "lib": "A1 Theme 6.4.1-beta",
+   "col": "Accent-Color",
+   "colKey": "ac96975718a20c8dc2d2d39e2e758f27f9d92c74",
+   "count": 28,
+   "families": [
+    "semantic/color/accent/*/MODE/*"
+   ]
+  },
+  {
+   "lib": "A1 Theme 6.4.1-beta",
+   "col": "Grid",
+   "colKey": "98fe646c134c1a5f58c2273a499d25c9a53be3d2",
+   "count": 5,
+   "families": [
+    "semantic/{gap,inset}/horizontal/grid/MODE"
+   ]
+  }
+ ],
+ "missing": [],
+ "unprobed": []
+}

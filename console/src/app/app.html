@@ -54,10 +54,22 @@
     </nav>
     <span class="flex-1"></span>
     <!-- The machine, at a glance: green when every check passes -->
-    <a class="loom-pill" href="#/doctor" [attr.title]="T.nav.doctor">
-      <span class="loom-status-dot" [class]="navState.machineProblems() === null ? 'is-wait' : navState.machineProblems() ? 'is-bad' : 'is-ok'"></span>
-      {{ navState.machineProblems() === null ? T.shell.checking : navState.machineProblems() ? T.shell.problems(navState.machineProblems()!) : T.shell.allOk }}
-    </a>
+    <hlm-popover align="end" sideOffset="6">
+      <button hlmPopoverTrigger class="loom-pill" [attr.title]="T.nav.doctor" data-status-pill>
+        <span class="loom-status-dot" [class]="refresh.failure() ? 'is-need' : navState.machineProblems() === null ? 'is-wait' : navState.machineProblems() ? 'is-bad' : 'is-ok'"></span>
+        {{ navState.machineProblems() === null ? T.shell.checking : navState.machineProblems() ? T.shell.problems(navState.machineProblems()!) : T.shell.allOk }}
+      </button>
+      <hlm-popover-content *hlmPopoverPortal="let ctx" class="w-72 p-2">
+        <button class="loom-project-action !h-auto py-2" (click)="refresh.run(); ctx.close()" [disabled]="refresh.running()" data-refresh-tickets>
+          <ng-icon name="lucideRotateCw" size="15" class="loom-icon" [class.animate-spin]="refresh.running()" />
+          <span class="min-w-0 flex-1 text-left"><span class="block">{{ refresh.running() ? 'Getting the latest tickets' : 'Refresh tickets' }}</span><span class="loom-hint block !text-xs">{{ refresh.updated() }} · Jira and the PI plan</span></span>
+        </button>
+        <a class="loom-project-action !h-auto py-2" href="#/doctor" (click)="ctx.close()">
+          <ng-icon name="lucideMonitor" size="15" class="loom-icon" />
+          <span class="min-w-0 flex-1"><span class="block">{{ T.nav.doctor }}</span><span class="loom-hint block !text-xs">{{ navState.machineProblems() === null ? T.shell.checking : navState.machineProblems() ? T.shell.problems(navState.machineProblems()!) : T.shell.allOk }}</span></span>
+        </a>
+      </hlm-popover-content>
+    </hlm-popover>
     <button class="loom-pill" [class.is-on]="terminal.open()" (click)="terminal.toggle()" [attr.aria-pressed]="terminal.open()" [attr.title]="T.term.open + ' (⌃`)'" [disabled]="!terminal.available()">
       <ng-icon name="lucideSquareTerminal" size="14" />{{ T.term.open }}
     </button>
@@ -136,6 +148,7 @@
     </nav>
 
     <main class="loom-surface">
+    <loom-refresh-bar />
     <div class="relative flex min-h-0 flex-1" [class.loom-collapsed]="terminal.open() && terminal.maximized()">
     <div [class]="(route().page === 'screens' || route().page === 'tickets' || route().page === 'compare' || route().page === 'figma' ? 'flex min-h-0 flex-1 flex-col overflow-auto lg:overflow-hidden' : route().page === 'preview' ? 'flex min-h-0 flex-1 flex-col overflow-hidden' : 'min-h-0 flex-1 overflow-auto') + ' min-w-0'">
       @switch (route().page) {
@@ -148,6 +161,7 @@
         @case ('learn') { <loom-learn /> }
         @case ('cost') { <loom-cost /> }
         @case ('sync') { <loom-sync [sheet]="route().id" /> }
+        @case ('workspace') { <loom-workspace-view [ticket]="route().id" /> }
         @default { <loom-today /> }
       }
     </div>

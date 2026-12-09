@@ -1,0 +1,114 @@
+@if (mode() === 'versions') {
+  <section class="space-y-3" data-versions>
+    @for (v of t().versions; track v.version) {
+      <div class="loom-card flex items-center gap-3 px-4 py-2.5 text-sm" [attr.data-version]="v.version">
+        <span class="font-medium tabular-nums">v{{ v.version }}</span>
+        <span class="loom-chip" [class.loom-tone-need]="v.status === 'Presented'">{{ v.status }}</span>
+        <span class="min-w-0 flex-1 truncate">{{ v.summary }}</span>
+        <span class="loom-hint !text-xs tabular-nums">{{ v.date.slice(0, 10) }}@if (v.decidedBy) { · {{ T.tickets.decidedBy(v.decidedBy) }} }</span>
+        @if (!v.published && v.status !== 'Superseded') { <button class="ws-link" (click)="publish(v.version)" [attr.title]="'Publish the frozen link for v' + v.version + ' (leaves the machine, asks first)'" data-publish><ng-icon name="lucideRocket" size="12" />Publish link</button> }
+      </div>
+    } @empty {
+      <div class="loom-inset px-4 py-3"><p class="text-sm font-medium text-[var(--ink)]">{{ T.tickets.noVersions }}</p><p class="loom-hint !text-xs">{{ T.tickets.noVersionsText }}</p></div>
+    }
+
+    <div class="flex flex-wrap items-center gap-2">
+      <button hlmBtn variant="outline" class="h-9 rounded-lg" (click)="openForm('presented')" [disabled]="!available" data-freeze-presented>Freeze as Presented</button>
+      <button hlmBtn variant="outline" class="h-9 rounded-lg" (click)="openForm('final')" [disabled]="!available || !!finalWhy()" [attr.title]="finalWhy() || 'The BA agreed: dev builds from this version'" data-freeze-final><ng-icon name="lucideLock" />Freeze as Final</button>
+      @if (finalWhy()) { <span class="loom-hint !text-xs" data-final-why>{{ finalWhy() }}. Claude's calls do not count.</span> }
+    </div>
+
+    @if (isForm('presented') || isForm('final')) {
+      <div class="loom-card space-y-3 p-4" data-freeze-form>
+        <p class="text-sm font-medium text-[var(--ink)]">{{ isForm('final') ? 'Freeze ' + t().key + ' as Final: dev builds from it' : 'Freeze ' + t().key + ' as Presented: shown to the team, not agreed yet' }}</p>
+        <input class="loom-field w-full" placeholder="One line: what this version shows" [value]="summary()" (input)="summary.set(val($event))" data-freeze-summary />
+        @if (isForm('final')) { <input class="loom-field w-full" placeholder="Who agreed it (their name or role)" [value]="decidedBy()" (input)="decidedBy.set(val($event))" data-freeze-by /> }
+        <div class="flex gap-2">
+          <button hlmBtn size="sm" (click)="freeze(isForm('final') ? 'Final' : 'Presented')" [disabled]="busy() || !summary().trim() || (isForm('final') && !decidedBy().trim())" data-freeze-go>{{ busy() ? 'Freezing' : 'Freeze' }}</button>
+          <button hlmBtn size="sm" variant="ghost" (click)="form.set(null)">Cancel</button>
+        </div>
+        <p class="loom-hint !text-xs">Makes tag proto/{{ t().key }}/v{{ (latest()?.version ?? 0) + 1 }} on this commit and records it. Nothing leaves this Mac.</p>
+      </div>
+    }
+
+    <!-- What leaves the machine: separate, asked first, never automatic -->
+    <div class="loom-inset flex flex-wrap items-center gap-3 !px-4 !py-3 text-sm">
+      <ng-icon name="lucideRocket" size="15" class="shrink-0 text-[var(--ink-3)]" />
+      <span class="min-w-0 flex-1 text-[var(--ink-2)]">The BA sees the main link only after it is deployed and checked (npm run deploy, then npm run verify:live).</span>
+      <button hlmBtn size="sm" variant="outline" class="h-8" (click)="deploy()" data-deploy>Deploy the main link</button>
+    </div>
+  </section>
+} @else {
+  <section class="space-y-3" data-ideas>
+    @for (p of ideas(); track p.id) {
+      <div class="loom-card space-y-2 px-4 py-3 text-sm" [attr.data-idea]="p.id">
+        <div class="flex items-center gap-2">
+          <span class="min-w-0 flex-1 truncate font-medium text-[var(--ink)]">{{ p.title }}</span>
+          <span class="loom-chip" [class.loom-tone-need]="p.status === 'open'">{{ p.status }}</span>
+          @if (p.status === 'open') {
+            @if (p.branch) { <button hlmBtn size="sm" variant="ghost" class="h-7" (click)="showIdea.emit(p.branch)"><ng-icon name="lucideEye" />{{ T.tickets.ideaShow }}</button> }
+            <button hlmBtn size="sm" variant="outline" class="h-7" (click)="askMerge(p)" data-merge><ng-icon name="lucideGitMerge" />Merge</button>
+            <button hlmBtn size="sm" variant="ghost" class="h-7" (click)="openForm({ reject: p.id })" data-reject>Reject</button>
+          }
+        </div>
+        <p class="loom-hint flex items-center gap-1 !text-xs tabular-nums"><ng-icon name="lucideGitBranch" size="12" />{{ p.branch ?? p.id }}@if (p.source) { · {{ p.source }} }</p>
+        @if (p.reason) { <p class="loom-hint !text-xs">{{ p.reason }}</p> }
+
+        @if (isForm('merge', p.id)) {
+          <div class="loom-inset space-y-2 !p-3" data-merge-preview>
+            @if (preview(); as pv) {
+              @if (!pv.ok) { <p class="text-sm">{{ pv.message }}</p> }
+              @else {
+                <p class="text-sm font-medium text-[var(--ink)]">Merging brings {{ pv.commits.length }} commit{{ pv.commits.length === 1 ? '' : 's' }} into main@if (pv.files.length) {, {{ pv.files.at(-1) }}}.</p>
+                @if (pv.conflicts.length) { <p class="text-sm text-red-700"><ng-icon name="lucideTriangleAlert" size="13" /> Both sides changed: {{ pv.conflicts.join(', ') }}</p> }
+                <ul class="max-h-40 space-y-0.5 overflow-auto text-xs tabular-nums text-[var(--ink-2)]">@for (f of pv.files.slice(0, -1); track f) { <li class="truncate">{{ f }}</li> }</ul>
+                @if (pv.blocked) { <p class="text-sm text-amber-800" data-merge-blocked>{{ pv.blocked }}</p> }
+                <input class="loom-field w-full" placeholder="Who accepted it (name or role, optional)" [value]="decidedBy()" (input)="decidedBy.set(val($event))" />
+                <div class="flex gap-2">
+                  <button hlmBtn size="sm" (click)="merge(p)" [disabled]="busy() || !!pv.blocked" data-merge-go>{{ busy() ? 'Merging' : 'Merge into main' }}</button>
+                  <button hlmBtn size="sm" variant="ghost" (click)="form.set(null)">Cancel</button>
+                </div>
+              }
+            } @else { <p class="loom-hint">Looking at what the idea changes</p> }
+          </div>
+        }
+        @if (isForm('reject', p.id)) {
+          <div class="loom-inset flex flex-wrap items-center gap-2 !p-3" data-reject-form>
+            <input class="loom-field min-w-60 flex-1" placeholder="Why not (one line)" [value]="reason()" (input)="reason.set(val($event))" data-reject-reason />
+            <button hlmBtn size="sm" variant="outline" (click)="reject(p)" [disabled]="busy() || !reason().trim()" data-reject-go>{{ busy() ? 'Rejecting' : 'Reject' }}</button>
+            <button hlmBtn size="sm" variant="ghost" (click)="form.set(null)">Cancel</button>
+          </div>
+        }
+      </div>
+    } @empty {
+      <p class="text-sm text-[var(--ink-2)]">{{ T.tickets.noIdeas }}</p>
+    }
+
+    @if (isForm('propose')) {
+      <div class="loom-card space-y-3 p-4" data-propose-form>
+        <p class="text-sm font-medium text-[var(--ink)]">Propose an idea for {{ t().key }}: it gets its own branch, main stays as it is</p>
+        <input class="loom-field w-full" placeholder="What the idea changes" [value]="title()" (input)="title.set(val($event))" data-propose-title />
+        <input class="loom-field w-full" placeholder="Where it came from (a comment, a review, optional)" [value]="source()" (input)="source.set(val($event))" data-propose-source />
+        <div class="flex gap-2">
+          <button hlmBtn size="sm" (click)="propose()" [disabled]="busy() || !title().trim()" data-propose-go>{{ busy() ? 'Proposing' : 'Propose' }}</button>
+          <button hlmBtn size="sm" variant="ghost" (click)="form.set(null)">Cancel</button>
+        </div>
+      </div>
+    } @else {
+      <button hlmBtn variant="outline" class="h-9 rounded-lg" (click)="openForm('propose')" [disabled]="!available" data-propose><ng-icon name="lucideGitBranch" />Propose idea</button>
+    }
+  </section>
+}
+
+@if (result(); as r) {
+  <div class="mt-3 flex items-center gap-2 text-sm" [class.text-red-700]="!r.ok" role="status" data-version-result>
+    <ng-icon [name]="r.ok ? 'lucideCheck' : 'lucideTriangleAlert'" size="15" class="shrink-0" [class.text-emerald-600]="r.ok" />
+    <span class="min-w-0 flex-1">
+      @if (r.ok && r.version) { v{{ r.version }} {{ r.status }}, tag {{ r.tag }} }
+      @else if (r.ok && r.id) { {{ r.id }} on branch {{ r.branch }} }
+      @else { {{ r.message }} }
+      @if (r.commit) { <span class="loom-pill-tag tabular-nums">{{ r.commit }}</span> }
+    </span>
+    <button hlmBtn size="icon-xs" variant="ghost" (click)="result.set(null)" aria-label="Hide"><ng-icon name="lucideX" /></button>
+  </div>
+}

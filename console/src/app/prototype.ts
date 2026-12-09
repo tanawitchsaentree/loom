@@ -1,4 +1,5 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { ProtoServerService } from './proto-server';
 
 // The real claim-management prototype, opened inside Loom's Preview. Cases come from the
 // prototype's own ticket files: ?pt=<ticket>&ac=<AC> is how it opens one (PrototypeEntryService).
@@ -16,8 +17,8 @@ export const SOURCES: Source[] = [
     note: 'The shared link. It changes with every deploy, so it is not a frozen version.',
   },
   {
-    id: 'local', name: 'My machine', base: 'http://localhost:4200',
-    note: 'Your own copy, from npm start in the prototype repo. Shows changes you have not deployed.',
+    id: 'local', name: 'My machine', base: 'http://localhost:4200', // only until the real port is found
+    note: 'Your own copy, from npm start in the prototype repo, on whatever port it runs. Shows changes you have not deployed.',
   },
   {
     id: 'ideas', name: 'Ideas on this machine', base: 'http://localhost:4310',
@@ -72,7 +73,15 @@ export class PrototypeService {
   readonly sourceId = signal<Source['id']>('main');
   /** With the Ideas source: which idea branch is in place (null = main today). Part of the cache key. */
   readonly idea = signal<string | null>(null);
-  readonly source = computed(() => SOURCES.find((s) => s.id === this.sourceId())!);
+  /** A page of the local prototype to open in Preview next (the Workspace page's "Open the prototype's workspace page"). */
+  readonly wantedPath = signal<string | null>(null);
+  private readonly server = inject(ProtoServerService);
+  readonly source = computed(() => {
+    const s = SOURCES.find((x) => x.id === this.sourceId())!;
+    const up = this.server.state();
+    // My machine: the port the dev server really runs on (electron/proto-server.cjs reads it), not 4200.
+    return s.id === 'local' && up.status === 'up' && up.url ? { ...s, base: up.url.replace(/\/$/, '') } : s;
+  });
   readonly tickets = signal<TicketRef[] | null>(null);
   readonly error = signal<string | null>(null);
   private readonly cache = new Map<string, Ticket>();

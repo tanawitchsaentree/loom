@@ -1,9 +1,9 @@
-# ช่องว่างของ Pane ที่เจอตอนสร้าง Loom Console (2026-11-25)
+# Pane gaps found while building the Loom Console (2026-11-25)
 
-ผู้ดูแล Pane คือผู้ใช้เอง รายการนี้เป็นงานของฝั่ง Pane ไม่ใช่ที่ให้ Loom อุดด้วยค่าดิบ
+The user maintains Pane. This list is work for the Pane side, not a place for Loom to patch over with raw values.
 
-1. **ไม่มี reset ขั้นต่ำ** ถ้าไม่ตั้ง `box-sizing: border-box` กับ `body { margin: 0 }` แถบเมนูข้าง (Sidebar) กว้างเกินช่องของมัน 24px และทับเนื้อหา (วัดได้: เมนู 304px ในช่อง 280px) README ไม่บอกว่าต้องทำ เสนอ: ใส่ใน `all.css` หรือเขียนในคู่มือเริ่มต้น Loom เพิ่ม `src/index.css` สองกฎนี้ไว้ชั่วคราว
-2. **AppShell ไม่มีขอบด้านข้างเอง** ต้องห่อด้วย `Container` ไม่งั้นเนื้อหาชิดขอบจอซ้ายขวา (เห็นชัดบนมือถือ) คู่มือของ AppShell ควรบอก
-3. **ไม่มีชุดไอคอนสำหรับเมนู** `BottomNav` บังคับให้ส่ง `icon` แต่ Pane ไม่มีไอคอนให้ Loom วาด SVG เส้นง่ายๆ เองไว้ใน `app/src/icons.jsx` (ชั่วคราว)
-4. **ข้อความของ `pane-mcp` ในเอกสาร** `npx pane-mcp` ชี้ไปแพ็กเกจที่ไม่มี ดู `design-system-pane.md`
-5. **เอกสารบอก 0.8.7 แต่ npm เป็น 0.8.2** และบอกว่าไม่อยู่บน npm
+1. **No minimal reset.** Without `box-sizing: border-box` and `body { margin: 0 }`, the side menu (Sidebar) is 24px wider than its slot and covers the content (measured: menu 304px in a 280px slot). The README does not say this is needed. Proposal: put it in `all.css` or write it in the getting-started guide. Loom adds these two rules in `src/index.css` for now.
+2. **AppShell has no side margins of its own.** It must be wrapped in `Container`, or the content touches the left and right edges of the screen (clear on mobile). The AppShell guide should say so.
+3. **No icon set for menus.** `BottomNav` requires an `icon`, but Pane has no icons. Loom draws simple line SVGs itself in `app/src/icons.jsx` (temporary).
+4. **The `pane-mcp` text in the docs.** `npx pane-mcp` points to a package that does not exist. See `design-system-pane.md`.
+5. **The docs say 0.8.7 but npm has 0.8.2**, and the docs say it is not on npm.

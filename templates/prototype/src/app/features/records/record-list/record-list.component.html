@@ -1,0 +1,47 @@
+<app-page-header title="Records" eyebrow="Example" subtitle="Every sample record in the mock data." />
+
+<div class="rl-toolbar">
+  <nx-formfield label="Search" class="rl-search">
+    <input nxInput [formControl]="search" placeholder="Reference, title or team" />
+    <nx-icon nxFormfieldPostfix name="search" aria-hidden="true"></nx-icon>
+  </nx-formfield>
+</div>
+
+<div class="rl-table-card">
+  @if (shown().length) {
+    <table nxTable class="rl-table">
+      <thead>
+        <tr nxTableRow>
+          <th nxHeaderCell>Reference</th>
+          <th nxHeaderCell>Title</th>
+          <th nxHeaderCell>Team</th>
+          <th nxHeaderCell>Created</th>
+          <th nxHeaderCell>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (r of shown(); track r.id) {
+          <tr
+            nxTableRow
+            class="rl-row"
+            tabindex="0"
+            (click)="open(r)"
+            (keydown.enter)="open(r)"
+          >
+            <td nxTableCell class="rl-ref">{{ r.reference }}</td>
+            <td nxTableCell class="rl-title" [attr.title]="r.title">{{ r.title }}</td>
+            <td nxTableCell>{{ r.team }}</td>
+            <td nxTableCell>{{ r.createdOn | appDate }}</td>
+            <td nxTableCell>
+              <app-status-chip [label]="status[r.status].label" [tone]="status[r.status].tone" />
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else if (all().length) {
+    <app-empty-state message="No record matches this search." hint="Try a reference such as REF-0001." />
+  } @else {
+    <app-empty-state message="There are no records yet." icon="file-text" />
+  }
+</div>

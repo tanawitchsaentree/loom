@@ -1,58 +1,58 @@
-# แชทไม่สะดุด: แผน UX (2026-12-01)
+# A chat that does not stall: UX plan (2026-12-01)
 
-ผู้ใช้: "สั่งงานในแชทแล้วมันหยุดถามบ่อย สะดุดฉิบหาย"
+User: "สั่งงานในแชทแล้วมันหยุดถามบ่อย สะดุดฉิบหาย" [when I give it work in the chat it keeps stopping to ask, it's damn jerky]
 
-## วัดจริงก่อน (loom-events.jsonl ในเครื่องนี้)
+## Measure first (loom-events.jsonl on this machine)
 
-- ส่งข้อความ 8 ครั้ง ขึ้นการ์ดให้ตัดสินใจ 20 ใบ เฉลี่ย 2.5 ใบต่อข้อความ
-- กด Allow 19 ใบ ไม่อนุญาต 1 ใบ (เป็นการ์ดแผน) การ์ดแบบ "ขออนุญาตเฉยๆ" ไม่เคยถูกปฏิเสธเลย = ไม่ได้ปกป้องอะไร ได้แต่ขวาง
-- ที่ขวางมากสุด: Bash 9 ใบ, Figma use_figma 6 ใบ (ทุกสคริปต์), Edit/Write/Read อย่างละใบ (Read ก็ยังถาม)
+- 8 messages sent, 20 decision cards shown, 2.5 cards per message on average
+- 19 cards Allowed, 1 not allowed (a plan card). A plain "permission" card was never refused = it protects nothing, it only blocks
+- What blocks most: Bash 9 cards, Figma use_figma 6 cards (every script), Edit/Write/Read one card each (even Read still asks)
 
-## ต้นเหตุในโค้ด (electron/agent.cjs)
+## Root causes in the code (electron/agent.cjs)
 
-1. `canUseTool` ถามทุกอย่างที่ไม่ใช่ Read ใน Build: ทุก Edit, ทุก Bash (รวม `git status`, `npm run audit`) ไม่แยกอ่านกับแก้
-2. Figma ถามทีละสคริปต์ งาน build หนึ่งชิ้นมีหลายสคริปต์
-3. `AskUserQuestion` และ `ExitPlanMode` เป็นการ์ดที่หยุดงานเสมอ system prompt ก็ไม่ได้ห้ามถามเรื่องที่เดาได้
-4. คำขออนุญาตถามก่อนทำ ทั้งที่ทำแล้วย้อนได้ถูกกว่าถาม (หลักข้อ 7: แสดงก่อน ถอยได้หลัง)
+1. `canUseTool` asks for everything that is not Read in Build: every Edit, every Bash (including `git status`, `npm run audit`), with no split between reading and changing
+2. Figma asks once per script, and one build task has many scripts
+3. `AskUserQuestion` and `ExitPlanMode` are cards that always stop the work, and the system prompt does not forbid asking about things that can be guessed
+4. Permission requests ask before acting, even though undoing after is cheaper than asking (principle 7: show first, back out later)
 
-## หลัก: ถามครั้งเดียวต่องาน ไม่ใช่ครั้งเดียวต่อคำสั่ง
+## Principle: ask once per task, not once per command
 
-### 1. การ์ด Go ใบเดียว
-Build room: Claude บอกแผนสั้นๆ (กฎเดิม 2 ถึง 3 บรรทัด) แล้วขึ้นการ์ดเดียว "Go with this" บอกขอบเขต: จะแก้ไฟล์อะไร จะรันอะไร จะแตะ Figma Kit หน้าไหน กด Go ครั้งเดียว งานทั้งก้อนวิ่งจนจบ ไม่มีการ์ดระหว่างทาง ข้อความสั้น "เออ / go / เอาเลย" ใช้แทนการกดได้ (มีอยู่แล้ว)
+### 1. One Go card
+Build room: Claude states a short plan (the old rule, 2 to 3 lines), then shows one card "Go with this" with the scope: which files it will change, what it will run, which Figma Kit pages it will touch. Press Go once and the whole task runs to the end, with no cards along the way. A short message "เออ / go / เอาเลย" [yeah / go / go ahead] can be used instead of pressing (already exists).
 
-### 2. สามชั้นของสิ่งที่ Claude ทำ
-- **ทำเลย ไม่ถาม:** อ่านทุกอย่าง, Edit/Write ไฟล์ในโค้ด prototype, รันคำสั่งของ repo (`npm run audit:*`, `pre-commit`, build, test), `git status/diff/log/add/commit` ในเครื่อง, Figma อ่าน, Figma เขียนใน Kit หลังกด Go
-- **ถามหนึ่งครั้งเมื่อเกิดขึ้น (การ์ดแดง):** ออกนอกเครื่อง (push, deploy, ส่ง Jira/Confluence/PR) เหมือนเดิมเสมอแม้กด Go แล้ว, ลบหลายไฟล์ (`rm -r`, `git reset --hard`, `git clean`, `checkout --`), `npm install`, แก้ไฟล์ที่ป้องกันไว้ (`.git*`, `.githooks`, `package*.json`, ตัวตรวจ `scripts/audit-*`, ไฟล์ลับ)
-- **ปฏิเสธเลย ไม่ถาม:** เขียนลง team Figma file และ library (เดิมอยู่แล้ว)
+### 2. Three tiers of what Claude does
+- **Do it, do not ask:** read everything, Edit/Write files in the prototype code, run the repo's commands (`npm run audit:*`, `pre-commit`, build, test), `git status/diff/log/add/commit` locally, Figma reads, Figma writes in the Kit after Go
+- **Ask once when it happens (red card):** leaving the machine (push, deploy, sending to Jira/Confluence/PR), always the same even after Go; deleting many files (`rm -r`, `git reset --hard`, `git clean`, `checkout --`); `npm install`; changing protected files (`.git*`, `.githooks`, `package*.json`, the `scripts/audit-*` checks, secret files)
+- **Refuse, do not ask:** writing to the team Figma file and libraries (already so)
 
-### 3. Claude ไม่ถามเรื่องที่เดาได้
-system prompt เพิ่ม: ห้ามใช้ AskUserQuestion ถ้ามีทางเลือกที่ป้องกันได้ ให้เลือกแล้วเขียนไว้ท้ายคำตอบเป็น "Assumed: ..." ถามได้เฉพาะ (ก) ไม่รู้ว่าใครเป็นเจ้าของ "?" และเรื่องนั้นเปลี่ยนว่าจะแก้อะไร (ข) การตัดสินใจเรื่องผลิตภัณฑ์ที่ย้อนยาก การ์ดคำถามที่เหลือเลือกข้อแนะนำไว้ล่วงหน้า กด Enter ผ่านได้
-Ask mode: ไม่ต้องมีการ์ดแผนสำหรับคำถามธรรมดา การ์ดแผนเก็บไว้เฉพาะเมื่อ Claude จะเปลี่ยนไปแก้ของ
+### 3. Claude does not ask about what it can guess
+Add to the system prompt: do not use AskUserQuestion if there is a defensible choice. Pick it and write it at the end of the answer as "Assumed: ...". Asking is allowed only when (a) it is not known who owns the "?" and that changes what will be changed, (b) a product decision that is hard to undo. The remaining question cards have the recommended option preselected, so Enter passes them.
+Ask mode: no plan card for ordinary questions. Keep the plan card only for when Claude is about to switch to changing things.
 
-### 4. ย้อนได้แทนการขออนุญาต
-ก่อน Edit/Write ครั้งแรกของไฟล์ในงานนั้น main process เก็บสำเนาไฟล์เดิมไว้ (นอก repo) จบงานการ์ดผลบอก "Changed 3 files" พร้อมปุ่ม Undo ที่คืนไฟล์ทั้งชุดในครั้งเดียว และ Technical details ยังเปิดดู diff ได้ (หลักข้อ 1)
+### 4. Undo instead of asking permission
+Before the first Edit/Write of a file in that task, the main process keeps a copy of the original file (outside the repo). At the end the result card says "Changed 3 files" with an Undo button that restores the whole set at once, and Technical details still opens the diff (principle 1).
 
-### 5. ระหว่างรอไม่ให้รู้สึกค้าง
-ถ้ามีการ์ดแดงจริง งานที่ไม่ขึ้นกับมันทำต่อไม่ได้ (SDK รอคำตอบ) จึงให้การ์ดนั้นเด่นที่ท้ายห้อง มีป้ายนับบนปุ่ม Claude (มีอยู่แล้ว) และจำคำตอบ "เหมือนกัน" ในงานเดียวกัน (กด Allow คำสั่งแบบเดียวกันครั้งเดียว)
+### 5. Waiting should not feel stuck
+If there is a real red card, work that does not depend on it cannot go on (the SDK waits for the answer), so the card stands out at the end of the room, there is a count badge on the Claude button (already exists), and a "same" answer is remembered within the same task (Allow the same kind of command once).
 
-## ที่เดาไว้ (ASSUMPTION)
+## Assumptions (ASSUMPTION)
 
-- A1: ขอบเขตที่ทำเลยใช้รายการไฟล์ป้องกันแบบตายตัวก่อน ยังไม่ผูกกับแผนที่เจ้าของ L1 ถึง L4 ใน owners.ts (ผูกได้ทีหลัง)
-- A2: Figma กด Go ครั้งเดียวต่องานครอบคลุมทุกสคริปต์ใน Kit ของงานนั้น ต่างจากข้อตกลงเดิมกับ a4 ที่ให้กดทุกสคริปต์ ถ้าไม่ชอบย้อนกลับได้ด้วยค่าเดียว
-- A3: Undo คืนเฉพาะไฟล์ที่ Claude แก้ผ่าน Edit/Write และคำสั่งที่ `writesTo` จับได้ ไม่คืนสิ่งที่คำสั่ง shell แบบซับซ้อนทำ จึงเก็บ `git stash`-style snapshot ของไฟล์ที่เปลี่ยนตาม `git status` ก่อนและหลังงานด้วย
-- A4: งานที่สั่งใน Ask mode ไม่เปลี่ยน (ยังแก้ไฟล์ไม่ได้)
+- A1: the do-it scope uses a fixed list of protected files first, not yet tied to the L1 to L4 owner map in owners.ts (can be tied later)
+- A2: in Figma, one Go per task covers every script in the Kit for that task. This differs from the earlier agreement with a4 to press for every script. If disliked, it can be reverted with one value
+- A3: Undo restores only files Claude changed through Edit/Write and commands that `writesTo` detects. It does not restore what complex shell commands do, so a `git stash`-style snapshot of the files changed per `git status` before and after the task is kept as well
+- A4: work given in Ask mode does not change (still cannot change files)
 
-## ลำดับทำ
+## Build order
 
-1. แยกอ่าน/แก้ใน `canUseTool` และสามชั้น (agent.cjs) + system prompt ข้อ 3
-2. การ์ด Go เดียว และสถานะ "task approved" ต่อรอบ (agent.ts, chat-panel)
-3. Snapshot + Undo บนการ์ดผล
-4. Figma Go ต่องาน
-5. วัดซ้ำจาก loom-events: เป้าหมาย การ์ดต่อข้อความ ≤ 1 และการ์ดแดงที่ไม่ใช่ outward ≈ 0
+1. Split read/change in `canUseTool` and the three tiers (agent.cjs) + system prompt point 3
+2. One Go card and a "task approved" state per round (agent.ts, chat-panel)
+3. Snapshot + Undo on the result card
+4. Figma Go per task
+5. Measure again from loom-events: target cards per message ≤ 1 and non-outward red cards ≈ 0
 
-## ทดสอบ
+## Test
 
-ด้วยการกดจริง (walk-clicks) และ env เปล่า: งาน Build ที่แก้ 3 ไฟล์ + รัน audit ต้องมีการ์ด 1 ใบ, `git push` ต้องขึ้นการ์ดแดงแม้หลัง Go, Undo คืน md5 เดิมครบ
+By real clicks (walk-clicks) and a clean env: a Build task that changes 3 files + runs audit must give 1 card, `git push` must show a red card even after Go, Undo restores the original md5 in full
 
 ## Status 2026-12-01
 

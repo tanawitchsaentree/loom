@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, inject, signal, untracked } from '@angular/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { lucideAppWindow, lucideBot, lucideChartLine, lucideCheck, lucideCircleDollarSign, lucideChevronDown, lucideCloudDownload, lucideFolderGit2, lucideGitBranch, lucideFolderOpen, lucideColumns2, lucideHouse, lucideLayers, lucideLayoutGrid, lucideMonitor, lucidePanelLeft, lucidePanelLeftClose, lucidePenTool, lucideSearch, lucideShare2, lucideSquareTerminal, lucideWaypoints } from '@ng-icons/lucide';
+import { lucideAppWindow, lucideBot, lucideChartLine, lucideCheck, lucideCircleDollarSign, lucideChevronDown, lucideCloudDownload, lucideFolderGit2, lucideGitBranch, lucideFolderOpen, lucideColumns2, lucideHouse, lucideLayers, lucideLayoutDashboard, lucideLayoutGrid, lucideMonitor, lucidePanelLeft, lucidePanelLeftClose, lucidePenTool, lucideRotateCw, lucideSearch, lucideShare2, lucideSquareTerminal, lucideWaypoints } from '@ng-icons/lucide';
 import { HlmBadgeImports } from '@spartan-ng/helm/badge';
 import { HlmPopoverImports } from '@spartan-ng/helm/popover';
 import { SetupService } from './setup';
@@ -26,6 +26,9 @@ import { TerminalDock } from './screens/terminal-dock';
 import { TerminalService } from './terminal';
 import { Tickets } from './screens/tickets';
 import { Today } from './screens/today';
+import { WorkspaceView } from './screens/workspace-view';
+import { RefreshBar } from './screens/refresh-bar';
+import { RefreshService } from './refresh';
 import { LoomStore } from './store';
 import { NavState } from './nav-state';
 import { buildScreens } from './screen-list';
@@ -37,9 +40,9 @@ import { InsightsService } from './insights';
   selector: 'loom-root',
   imports: [
     HlmBadgeImports, HlmBreadcrumbImports, HlmButtonImports, HlmPopoverImports, HlmSeparatorImports, HlmToasterImports, NgIcon,
-    Today, Tickets, Screens, Preview, Compare, Doctor, Figma, Learn, Cost, Sync, ChatPanel, TerminalDock,
+    Today, Tickets, Screens, Preview, Compare, Doctor, Figma, Learn, Cost, Sync, WorkspaceView, RefreshBar, ChatPanel, TerminalDock,
   ],
-  providers: [provideIcons({ lucideAppWindow, lucideBot, lucideChartLine, lucideCheck, lucideCircleDollarSign, lucideChevronDown, lucideCloudDownload, lucideFolderGit2, lucideGitBranch, lucideFolderOpen, lucideColumns2, lucideHouse, lucideLayers, lucideLayoutGrid, lucideMonitor, lucidePanelLeft, lucidePanelLeftClose, lucidePenTool, lucideSearch, lucideShare2, lucideSquareTerminal, lucideWaypoints })],
+  providers: [provideIcons({ lucideAppWindow, lucideBot, lucideChartLine, lucideCheck, lucideCircleDollarSign, lucideChevronDown, lucideCloudDownload, lucideFolderGit2, lucideGitBranch, lucideFolderOpen, lucideColumns2, lucideHouse, lucideLayers, lucideLayoutDashboard, lucideLayoutGrid, lucideMonitor, lucidePanelLeft, lucidePanelLeftClose, lucidePenTool, lucideRotateCw, lucideSearch, lucideShare2, lucideSquareTerminal, lucideWaypoints })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './app.html',
 })
@@ -47,6 +50,7 @@ export class App {
   protected readonly T = T;
   protected readonly store = inject(LoomStore);
   protected readonly terminal = inject(TerminalService);
+  protected readonly refresh = inject(RefreshService);
   protected readonly route = inject(RouteService).route;
   protected readonly agent = inject(AgentService);
   protected readonly claudeWaits = computed(() => this.agent.waiting().length);
@@ -57,6 +61,7 @@ export class App {
     { page: 'screens', label: T.nav.screens, short: T.rail.screens, icon: 'lucideLayoutGrid' },
     { page: 'preview', label: T.nav.preview, short: T.rail.preview, icon: 'lucideAppWindow' },
     { page: 'compare', label: T.nav.compare, short: T.rail.compare, icon: 'lucideColumns2' },
+    { page: 'workspace', label: T.nav.workspace, short: T.rail.workspace, icon: 'lucideLayoutDashboard' },
     { page: 'sync', label: T.nav.sync, short: T.rail.sync, icon: 'lucideGitBranch' },
     { page: 'figma', label: T.nav.figma, short: T.rail.figma, icon: 'lucidePenTool' },
     { page: 'learn', label: T.nav.learn, short: T.rail.learn, icon: 'lucideChartLine' },
@@ -64,7 +69,7 @@ export class App {
   ] as const;
   /** The menu in three sections: the work, the Kit, and what Loom learns and costs. */
   protected readonly sections = [
-    { label: T.shell.work, items: this.nav.filter((n) => ['today', 'tickets', 'screens', 'preview', 'compare', 'sync'].includes(n.page)) },
+    { label: T.shell.work, items: this.nav.filter((n) => ['today', 'tickets', 'screens', 'preview', 'compare', 'workspace', 'sync'].includes(n.page)) },
     { label: T.shell.kit, items: this.nav.filter((n) => n.page === 'figma') },
     { label: T.shell.insight, items: this.nav.filter((n) => n.page === 'learn' || n.page === 'cost') },
   ];

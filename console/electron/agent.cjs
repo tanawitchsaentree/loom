@@ -16,8 +16,8 @@ const { Briefs, decide, withBrief, writeBrief, roomServer, capHook, SCOUT, LIMIT
 const LOOM_ASKS = new Set(['mcp__loom__git_push', 'mcp__loom__git_pull']);
 const ROOM_TOOLS = ['Read', 'Edit', 'Write', 'Bash', 'Grep', 'Glob', 'Skill', 'Agent', 'AskUserQuestion', 'ExitPlanMode', 'ToolSearch', 'TodoWrite', 'WebFetch', 'NotebookEdit'];
 /** The cap on one command when the room has not set one (docs/cost.md C1). */
-const DEFAULT_CAP = 2;
-const OUTWARD = /git\s+push|npm\s+run\s+deploy|gh-pages|proto:announce[^\n]*--send|workspace:confluence[^\n]*--send|\bgh\s+(pr|issue|release)\s+(create|comment|merge|edit)|curl\b[^\n]*-X\s*(POST|PUT|PATCH|DELETE)/i;
+const DEFAULT_CAP = Number(process.env.LOOM_DEFAULT_CAP) > 0 ? Number(process.env.LOOM_DEFAULT_CAP) : 2; // LOOM_DEFAULT_CAP: walk tests only
+const OUTWARD = /git\s+push|npm\s+run\s+deploy|gh-pages|version-build[^\n]*--publish|proto:announce[^\n]*--send|workspace:confluence[^\n]*--send|\bgh\s+(pr|issue|release)\s+(create|comment|merge|edit)|curl\b[^\n]*-X\s*(POST|PUT|PATCH|DELETE)/i;
 const CHANGES = new Set(['Edit', 'Write', 'NotebookEdit', 'MultiEdit']);
 
 // One Go per task (docs/chat-flow.md). Before the Go, Claude may only look. After it, everything inside
@@ -82,6 +82,17 @@ const claudePath = () => [path.join(home, '.local', 'bin', 'claude'), '/opt/home
 function cleanEnv() {
   const env = { ...process.env, PATH: `${path.join(home, '.local', 'bin')}:${process.env.PATH ?? ''}` };
   for (const k of Object.keys(env)) if (k === 'CLAUDECODE' || k.startsWith('CLAUDE_CODE_')) delete env[k];
+  // Claude Code finds the gateway sign-in by user name: without USER it says "Not signed in" (seen 2026-12-09).
+  const me = (() => { try { return require('node:os').userInfo().username; } catch { return ''; } })();
+  if (!env.USER && me) env.USER = me;
+  if (!env.LOGNAME && me) env.LOGNAME = me;
+  // The gateway's model names live in ~/.claude/settings.json "env". Rooms load project settings only,
+  // so without this a fresh Loom asks for a model the gateway refuses (seen 2026-12-09). Only the
+  // model and provider keys are taken; never hooks or MCP servers from user settings.
+  try {
+    const user = JSON.parse(require('node:fs').readFileSync(path.join(home, '.claude', 'settings.json'), 'utf8')).env ?? {};
+    for (const [k, v] of Object.entries(user)) if (/^(ANTHROPIC_|AWS_|CLAUDE_CODE_USE_)/.test(k) && env[k] == null && typeof v === 'string') env[k] = v;
+  } catch { /* no user settings */ }
   return env;
 }
 
@@ -304,7 +315,7 @@ class AgentManager {
         prompt,
         options: {
           cwd: this.repo, pathToClaudeCodeExecutable: exe, env: cleanEnv(), abortController: abort,
-          tools: [], maxTurns: 2, settingSources: [], mcpServers: {}, strictMcpConfig: true, includePartialMessages: true,
+          tools: [], maxTurns: 2, settingSources: ['user'], mcpServers: {}, strictMcpConfig: true, includePartialMessages: true,
           systemPrompt: 'You rewrite your own earlier answer for a designer who is not a developer. Plain words. Never use an em dash. Keep the shape Loom draws: the answer in the first line, tables for comparisons and numbers, numbered steps, > [!WARNING] / > [!TIP] callouts, links as [name](url), `code` for paths.',
           ...(model && model !== 'default' ? { model } : {}),
         },
@@ -574,7 +585,12 @@ class AgentManager {
       const detail = tool === 'Bash' ? plain : CHANGES.has(tool) ? rel(this.repo, target) : JSON.stringify(input ?? {}).slice(0, 400);
 
       if (tool === 'Bash') {
-        if (OUTWARD.test(command)) return hardCard('', detail, true);
+        if (OUTWARD.test(command)) {
+          const r = await hardCard('', detail, true);
+          // What leaves the machine runs in the foreground: a background deploy outlives the room, which
+          // then says Done before the deploy is (seen 2026-12-09), and nothing checks what happened.
+          return r.behavior === 'allow' && input?.run_in_background ? { ...r, updatedInput: { ...input, run_in_background: false, timeout: Math.max(Number(input.timeout) || 0, 600000) } } : r;
+        }
         if (DANGER.test(command)) return hardCard('This is hard to undo or installs something.', detail, false);
         if (isReadBash(plain)) return yes;
       } else if (!CHANGES.has(tool)) {

@@ -17,6 +17,8 @@ export interface WsDesignNote {
   status: 'waiting' | 'confirmed' | 'rejected';
   decidedBy?: string;
   decidedAt?: string;
+  /** Claude's call while the note waits for a person (ticket schema v2.9). Never unblocks Final. */
+  provisional?: { choice: string; why: string; by: 'Claude'; at: string; builtIn?: string[] };
 }
 export interface WsAc { id: string; statement: string; buildStatus: 'done' | 'partial' | 'todo'; deviation: boolean; route: string }
 export interface WsPrototype { file: string; title: string; module: string; route: string | null; acs: WsAc[]; designNotes: WsDesignNote[]; aheadOfTicket: boolean }
@@ -168,7 +170,11 @@ export class WorkspaceService {
         this.error.set(res.repo ? `No ticket data in ${res.repo} yet. Run npm install && npm run workspace:sync there once.` : 'No prototype folder picked yet. Set it up on Today.');
         this.data.set(null);
       } else {
-        this.data.set(res.files['data'].json as WsData);
+        // Versions and ideas come from the registry itself (versions.json): Freeze, Propose, Merge and
+        // Reject write it at once, while data.json only catches up at the next workspace sync.
+        const reg = res.files['versions']?.json as { versions?: WsData['versions']; proposals?: WsData['proposals'] } | undefined;
+        const d = res.files['data'].json as WsData;
+        this.data.set(reg ? { ...d, versions: reg.versions ?? d.versions, proposals: reg.proposals ?? d.proposals } : d);
         this.takenAt.set((res.files['data'].json as WsData).generatedAt);
       }
       this.jira.set((res.files['jira']?.json as WsJira) ?? null);

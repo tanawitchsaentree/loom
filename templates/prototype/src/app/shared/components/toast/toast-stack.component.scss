@@ -1,0 +1,39 @@
+.toast-stack {
+  position: fixed;
+  // Bottom centre, like every toast in the production apps.
+  bottom: var(--space-xl);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  pointer-events: none;
+  max-width: 380px;
+}
+
+.toast {
+  pointer-events: auto;
+  min-width: 280px;
+  box-shadow: 0 4px 16px var(--app-overlay-shadow);
+  border-radius: var(--radius-s);
+  background: var(--ui-01);
+
+  // NxMessage already paints its own bg + border. The shadow on the wrapper
+  // gives the toast its lifted feel. Keep .toast as a thin positioning shell.
+  ::ng-deep .nx-message {
+    margin: 0;
+  }
+}
+
+.toast__desc {
+  margin: var(--space-xs) 0 0;
+  color: var(--text-muted);
+  font-size: var(--paragraph-04-font-size);
+}
+
+.toast__action {
+  display: block;
+  margin-top: var(--space-sm);
+}

@@ -1,27 +1,27 @@
-# หลักการออกแบบ Loom: ความยุ่งยากต้องเข้าใจง่าย แต่เครื่องมือต้องไม่กระจอก
+# Loom design principles: complexity must be easy to understand, but the tool must never be a toy
 
-ผู้ใช้ (คนออกแบบเครื่องมือ) ตั้งไว้ 2026-11-26 หลังรอบแก้หน้าจอสามรอบในวันเดียว ทุกข้อมีตัวอย่างจริงจากวันนั้น
+Set by the user (the tool's designer) on 2026-11-26, after three rounds of screen fixes in one day. Every point has a real example from that day.
 
-## ความผิดสองทาง ที่ต้องหลบให้ได้ทั้งคู่
+## Two ways to get it wrong, and both must be avoided
 
-- **ยากเกินไป:** เอาความซับซ้อนของเครื่องมือ dev มาวางตรงหน้า ตัวอย่าง: โครงแบบ VS Code (explorer ต้นไม้, แผง Problems/Output, ชื่อ branch และ commit ขึ้นก่อน) ครบทุกอย่างแต่ designer อ่านไม่ออก
-- **ง่ายจนกระจอก:** ตัดความซับซ้อนทิ้งจนตัดสินใจอะไรไม่ได้ ตัวอย่าง: หน้าการ์ดรูปใหญ่ทั้งหน้า สวย แต่ดูไม่ออกว่าใครถืออะไร ติดอะไร เทียบอะไรไม่ได้
-- **ที่ถูก:** hybrid รายการแน่นที่อ่านทีเดียวรู้เรื่อง + แผงรายละเอียดของสิ่งที่เลือก + รูปเฉพาะตอนที่งานคือการดูรูป (หน้ารีวิว)
+- **Too hard:** putting the complexity of dev tools right in front of people. Example: a VS Code style layout (tree explorer, Problems/Output panels, branch name and commit shown first). Everything is there, but a designer cannot read it.
+- **Too simple to be useful:** cutting the complexity until nothing can be decided. Example: a full page of large image cards. It looks nice, but you cannot tell who holds what or what is stuck, and nothing can be compared.
+- **Right:** a hybrid. A dense list you understand in one read, plus a detail panel for the selected item, plus images only when the job is looking at images (the review page).
 
-## หลักการ
+## Principles
 
-1. **ความซับซ้อนจริงต้องมีที่อยู่ ห้ามหายไป** ซ่อนได้ แต่ต้องเปิดดูได้เสมอ ตัวอย่าง: branch และ commit ไม่ขึ้นก่อน แต่อยู่ใน "Technical details" ที่พับไว้ diff อยู่หลังภาพก่อนหลัง
-2. **หน้าบนสุดตอบคำถามที่คนถามจริง** ไม่ใช่สิ่งที่ระบบมี ตัวอย่าง: "1 thing to fix before review" แทน "Checks: 4 pass 1 fail 1 unknown"
-3. **ตั้งชื่อความซับซ้อนให้เป็นคำของคนใช้ แล้วใช้คำเดิมทุกที่** ตัวอย่าง: case, proposal, request, version แทนศัพท์ pipeline
-4. **ความซับซ้อนที่เปลี่ยนการตัดสินใจ ต้องโผล่เองตอนที่มันเกี่ยว** ตัวอย่าง: ไม่ต้องสอนเรื่อง 6 ชั้นก่อนใช้ แต่เมื่อสั่งแก้ header Claude บอกทันทีว่าเป็น CHAMP shell และเสนอทางที่ทำได้
-5. **หนึ่งปุ่มเปิดภาพทั้งหมด** ตัวอย่าง: Show owners เปิดป้ายชั้นทับทั้งจอ ไม่ต้องไล่ถามทีละจุด
-6. **พูดตรงเมื่อไม่รู้ ห้ามทำให้ดูง่ายด้วยการเดา** ตัวอย่าง: "Could not check" ไม่ใช่ pass, "ไม่รู้เจ้าของ" ไม่ใช่ของเรา, "นับได้ 11 จาก 14 หน้า" ไม่ใช่ "14 หน้า"
-7. **ทุกการกระทำที่เสี่ยง แสดงผลก่อนทำ และถอยได้หลังทำ** ตัวอย่าง: แผนของ Claude พร้อม case ที่กระทบก่อนกด, checkpoint ทุกคำสั่ง, dialog ยืนยันก่อนส่งให้คนอื่น
-8. **ระดับความสามารถเลือกได้ แทนการตัดความสามารถทิ้ง** ตัวอย่าง: Claude มี Ask / Propose / Build แทนที่จะให้แค่ถามได้อย่างเดียว ทีม 1 คนกับ 10 คนใช้เครื่องมือเดียวกัน แต่กฎเข้มขึ้นตามขนาด
-9. **กฎที่ไม่ขึ้นกับความสะดวก ต้องไม่หายเมื่อทำให้ง่าย** ตัวอย่าง: ชั้นที่ล็อกล็อกเสมอแม้ทีมคนเดียว ข้อมูล Jira ไม่ออกลิงก์สาธารณะ dev อ้างอิงแค่ version ที่แช่แข็ง
-10. **ความง่ายต้องมาจากโมเดลที่ถูก ไม่ใช่จากการตัดหน้าจอ** ถ้าโมเดล (งาน, case, ชั้น, เจ้าของ, version) ถูก หน้าจอที่ง่ายจะรองรับเรื่องยากได้เอง ถ้าโมเดลผิด หน้าจอสวยแค่ไหนก็จัดการเรื่องยากไม่ได้
+1. **Real complexity must have a place, never disappear.** It can be hidden, but it must always be possible to open it. Example: branch and commit are not shown first, but they sit in a folded "Technical details". The diff sits behind the before and after images.
+2. **The top of the page answers the question people actually ask**, not what the system has. Example: "1 thing to fix before review" instead of "Checks: 4 pass 1 fail 1 unknown".
+3. **Name the complexity in the user's words, then use the same word everywhere.** Example: case, proposal, request, version instead of pipeline terms.
+4. **Complexity that changes a decision must show up by itself when it matters.** Example: no need to teach the 6 layers before use, but when the user asks to change the header, Claude says right away that it is the CHAMP shell and offers a way that can be done.
+5. **One button opens the whole picture.** Example: Show owners puts layer labels over the whole screen, so there is no need to ask about each spot one by one.
+6. **Say it straight when you do not know, never make it look easy by guessing.** Example: "Could not check" is not a pass, "Owner unknown" is not ours, "counted 11 of 14 pages" is not "14 pages".
+7. **Every risky action shows its result before it runs and can be undone after.** Example: Claude's plan with the affected cases before you press, a checkpoint for every command, a confirm dialog before sending to someone else.
+8. **Let people choose a level of power instead of cutting power out.** Example: Claude has Ask / Propose / Build instead of only being allowed to ask. A team of 1 and a team of 10 use the same tool, but the rules get stricter with size.
+9. **Rules that do not depend on convenience must not vanish when things are made easy.** Example: locked layers are always locked even for a one-person team, Jira data never goes on a public link, dev only refers to frozen versions.
+10. **Simplicity must come from the right model, not from cutting screens.** If the model (work, case, layer, owner, version) is right, a simple screen can handle hard cases by itself. If the model is wrong, no screen, however nice, can handle the hard cases.
 
-## ทดสอบทุกหน้าจอด้วยสองคำถาม
+## Test every screen with two questions
 
-- designer ที่ไม่รู้ git เปิดมาแล้วรู้ไหมว่าต้องทำอะไรต่อ (ถ้าไม่ = ยากเกินไป)
-- ถ้าสถานการณ์ยากเกิดขึ้นจริง (สองคนแตะของกลาง, ต้องแก้ shell, เช็กไม่ได้) หน้าจอนี้ยังบอกความจริงและพาไปทางที่ถูกได้ไหม (ถ้าไม่ = กระจอก)
+- Does a designer who does not know git open it and know what to do next? (If not = too hard)
+- When a hard situation really happens (two people touch something shared, the shell must change, a check cannot run), does this screen still tell the truth and lead to the right path? (If not = a toy)

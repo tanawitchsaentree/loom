@@ -1,0 +1,16 @@
+{
+  "template": true,
+  "name": "prototype",
+  "productName": "New prototype",
+  "productArea": "Not set yet",
+  "prototype": {
+    "deployedUrl": "",
+    "localUrl": "http://localhost:4200",
+    "pages": ["home", "records", "records/rec-001"]
+  },
+  "jira": { "baseUrl": "", "projectKey": "" },
+  "confluence": { "baseUrl": "", "spaceKey": "", "pages": [] },
+  "figma": { "prefix": "KIT/", "kit": "", "team": "", "libraries": [] },
+  "knowledge": [],
+  "cookbook": { "recipes": null }
+}

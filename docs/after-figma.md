@@ -1,118 +1,118 @@
-# หลัง Figma: Loom ทำให้โลกไม่ต้องมีภาพวาดของหน้าจออีก
+# After Figma: Loom makes the world no longer need drawings of screens
 
-เขียน 2026-12-01 (claim-management-f2) จากคำสั่ง "กูไม่ต้องการเป็น figma แต่ต้องการสร้างสิ่งใหม่ที่โลกไม่จำเป็นต้องใช้ figma อีกต่อไป"
+Written 2026-12-01 (claim-management-f2) from the instruction "กูไม่ต้องการเป็น figma แต่ต้องการสร้างสิ่งใหม่ที่โลกไม่จำเป็นต้องใช้ figma อีกต่อไป" [I don't want to be Figma, I want to build something new so the world no longer needs Figma]
 
-## 1. ความเชื่อหลัก
+## 1. Core belief
 
-Figma มีอยู่เพราะของจริงแพงเกินกว่าจะลองเล่น คนเลยวาดภาพของหน้าจอก่อน แล้วค่อยแปลภาพเป็นของจริง
-ทุกปัญหาที่ทีมเจอมาจากช่องว่างระหว่างภาพกับของจริง: ภาพโกหกเรื่องข้อมูล, สถานะไม่ครบ, ไม่รู้ว่าใครเป็นเจ้าของ, แปลแล้ว drift
-(repo prototype: 199 จาก 395 commit เป็นการแก้หรือ revert)
+Figma exists because the real thing is too expensive to play with, so people draw a picture of the screen first and then translate the picture into the real thing.
+Every problem the team hits comes from the gap between the picture and the real thing: the picture lies about data, states are incomplete, nobody knows who owns what, and the translation drifts
+(prototype repo: 199 of 395 commits are fixes or reverts).
 
-เมื่อ AI สร้างของจริงได้เร็วพอ ภาพวาดก็ไม่จำเป็น
-**Loom ไม่ใช่เครื่องมือวาดที่ดีกว่า แต่เป็นที่ที่ designer ตัดสินใจบนของจริงโดยตรง**
+When AI can build the real thing fast enough, drawings are not needed.
+**Loom is not a better drawing tool. It is a place where the designer decides directly on the real thing.**
 
-ถ้า Loom ทำให้เหมือน Figma (canvas, กล่อง, ลาก) แปลว่าแพ้ เพราะเท่ากับยอมรับว่ายังต้องมีภาพ
+If Loom ends up like Figma (canvas, boxes, dragging), it has lost, because that admits a picture is still needed.
 
-## 2. งานที่ Figma ทำ และแต่ละงานหายไปยังไง
+## 2. The jobs Figma does, and how each one goes away
 
-ห้ามลอกเครื่องมือ ให้ลอกงาน (job) แล้วทำให้งานนั้นไม่ต้องมีภาพ
+Do not copy the tool. Copy the job, then make that job need no picture.
 
-1. **ลองหลายทาง (explore)**
-   Figma: วาดหยาบหลายแบบ.
-   Loom: บอกเจตนาหนึ่งประโยค ได้ของจริงหลายทางพร้อมกัน แต่ละทางเป็น branch ที่รันได้ เลือกด้วยตา ไม่ใช่วาด
-   ความหยาบไม่ได้มาจากเส้นดินสอ แต่มาจากการที่ลองทางใหม่ราคาเกือบศูนย์
-2. **บอกว่าอยากได้อะไร (specify)**
-   Figma: redline, spec ระยะห่าง.
-   Loom: ชี้ที่ของจริงแล้วพูด Loom รู้ว่าสิ่งที่ชี้คือ component ไหน ไฟล์ไหน ใช้ token อะไร และใครเป็นเจ้าของ
-   spec คือโค้ดที่ผ่าน audit แล้ว ไม่มีการแปลอีกรอบ
-3. **ทำให้คนเห็นตรงกัน (align)**
-   Figma: แชร์ลิงก์ไฟล์ คอมเมนต์บนภาพ.
-   Loom: แชร์ลิงก์ของจริงทุกสถานะ คอมเมนต์ติดกับ element และ AC
-   BA กับ PO ตัดสินบนสิ่งที่ผู้ใช้จะเจอจริง
-4. **รักษาระบบ (system)**
-   Figma: library ที่ต้องดูแลคู่กับโค้ด.
-   Loom: ระบบคือ component กับ token จริง ใช้ผิดไม่ได้เพราะ audit บล็อก
-   ส่วน Figma Kit ถ้ายังมีคนต้องใช้ ให้ส่งออกจากของจริง (pipeline figma-doc ทำได้แล้ว)
-5. **ครบทุกสถานะ (coverage)**
-   Figma: วาดเท่าที่มีแรง.
-   Loom: AC คูณ persona คูณขนาดจอ คูณข้อมูลสุดขั้ว ถูกสร้างจาก mock data ไม่ต้องวาดสักภาพ
-6. **รู้ว่าแก้อะไรได้ (ownership)**
-   Figma: ไม่รู้เลย.
-   Loom: ชั้น L1 ถึง L6 บนจอจริง ชั้นที่ไม่ใช่ของเราจะกลายเป็นคำขอถึงเจ้าของ พร้อมภาพก่อนหลังและผลกระทบ
-7. **จำว่าทำไม (memory)**
-   Figma: ไม่มี.
-   Loom: ทุกการเปลี่ยนผูกกับเจตนา, AC, หลักฐาน และบทเรียนที่กลายเป็นกฎ
+1. **Try many ways (explore)**
+   Figma: draw several rough versions.
+   Loom: state the intent in one sentence and get several real versions at once. Each is a branch that runs. Choose by eye, not by drawing.
+   Roughness does not come from pencil lines but from trying a new way costing almost nothing.
+2. **Say what you want (specify)**
+   Figma: redlines, spacing specs.
+   Loom: point at the real thing and talk. Loom knows which component, which file, which tokens and who owns what you pointed at.
+   The spec is code that has passed audit. There is no second translation.
+3. **Get people to see the same thing (align)**
+   Figma: share a file link, comment on the picture.
+   Loom: share a link to the real thing in every state. Comments are attached to the element and the AC.
+   BA and PO decide on what users will really meet.
+4. **Keep the system (system)**
+   Figma: a library that must be maintained alongside the code.
+   Loom: the system is the real components and tokens. Misuse is impossible because audits block it.
+   As for the Figma Kit, if people still need it, export it from the real thing (the figma-doc pipeline already does this).
+5. **Every state covered (coverage)**
+   Figma: draw as much as you have energy for.
+   Loom: AC times persona times screen size times extreme data, built from mock data, without drawing a single picture.
+6. **Know what you can change (ownership)**
+   Figma: no idea at all.
+   Loom: layers L1 to L6 on the real screen. A layer that is not ours becomes a request to its owner, with before and after pictures and the impact.
+7. **Remember why (memory)**
+   Figma: none.
+   Loom: every change is tied to intent, AC, evidence, and lessons that become rules.
 
-## 3. ห้า primitive ของ Loom (ทุกอย่างสร้างจากห้าอย่างนี้)
+## 3. Loom's five primitives (everything is built from these five)
 
-1. **Point:** ชี้ที่อะไรก็ได้บนของจริง แล้วรู้ตัวตนครบ คือ component, ไฟล์, token และเจ้าของ
-2. **Intend:** พูดสิ่งที่อยากได้ แล้ว AI เปลี่ยนของจริง ถ้าเป็นของเราจะได้ diff ถ้าเป็นของคนอื่นจะได้คำขอ
-3. **Fork:** หนึ่งเจตนาได้หลายทาง ทุกทางรันได้และเทียบกันได้
-4. **Judge:** ดูทุกสถานะของทุกทาง และมีหลักฐานที่หมดอายุเองเมื่อโค้ดเปลี่ยน
-5. **Learn:** สิ่งที่แก้ซ้ำกลายเป็นกฎ กฎต้องพิสูจน์ด้วย Replay ว่าลดการแก้ซ้ำจริง ไม่งั้นต้องถูกปลด
+1. **Point:** point at anything on the real thing and know its full identity: component, file, token and owner.
+2. **Intend:** say what you want and AI changes the real thing. If it is ours you get a diff; if it is someone else's you get a request.
+3. **Fork:** one intent gives several ways. Every way runs and can be compared.
+4. **Judge:** see every state of every way, with evidence that expires by itself when the code changes.
+5. **Learn:** what gets fixed again and again becomes a rule. A rule must prove with Replay that it really reduces repeat fixes, or it must be retired.
 
-ทุกวันนี้ Loom มีชิ้นส่วนของ 2 (ห้อง Claude), 4 (Compare แบบภาพนิ่ง) และ 5 (Learn)
-สิ่งที่ขาดคือ **Point ที่แม่นถึงระดับ element** ซึ่งเป็นฐานของทุกตัว ถ้าชี้ไม่แม่น Intend ก็ต้องอธิบายด้วยคำ แล้วก็กลับไปเป็นห้องแชต
+Today Loom has parts of 2 (the Claude room), 4 (Compare as still pictures) and 5 (Learn).
+What is missing is **Point accurate to the element level**, which is the base of all of them. If pointing is not accurate, Intend has to be explained in words, and it turns back into a chat room.
 
-## 4. สิ่งที่ยังขาด
+## 4. What is still missing
 
-- **Point ระดับ element:** ตอนนี้ชี้ได้แค่ "ส่วน" ของหน้า (header, ส่วนของหน้า) แต่ไม่รู้ว่าเป็น component ไฟล์ หรือ token ไหน
-- **ทางเลือกที่รันได้หลายทางพร้อมกัน:** ทุกห้องเขียนลงโฟลเดอร์เดียวกัน ยังไม่มี worktree
-- **ทุกสถานะบนจอเดียว:** Preview เปิดได้ทีละเคส
-- **ลิงก์ให้คนที่ไม่ใช้ git ตัดสิน:** ลิงก์ที่แชร์ยังไม่ deploy ตั้งแต่ 24-11 และ version ยังเป็น 0
-- **ทางไป production:** prototype เป็นสำเนา ยังไม่มีการแปลง diff ของ L5 เป็น PR เข้า repo จริงของ MFE
-- **ตัวตัดสินคุณภาพ:** ไม่มี axe/a11y อัตโนมัติ และยังไม่มี persona เดิน flow เป็นงานประจำ
+- **Element-level Point:** right now it can only point at a "part" of the page (header, page section) but does not know which component, file or token it is.
+- **Several runnable options at once:** every room writes to the same folder. No worktree yet.
+- **Every state on one screen:** Preview opens one case at a time.
+- **A link for people who don't use git to decide on:** the shared link has not been deployed since 24-11 and the version is still 0.
+- **A way to production:** the prototype is a copy. There is no conversion of L5 diffs into a PR on the real MFE repo yet.
+- **Quality judges:** no automatic axe/a11y, and no persona walking the flow as a routine job yet.
 
-## 5. อุปสรรค
+## 5. Obstacles
 
-1. **การลองหลายทางต้องถูกจริง:** ถ้าการได้ 3 ทางใช้เวลานานกว่าการวาด 3 ภาพ designer จะกลับไป Figma นี่คือการทดสอบชี้เป็นชี้ตาย
-2. **องค์กรอยู่บน Figma:** ทีมอื่น, dev และ cookbook ยังใช้ Figma อยู่ Loom ต้องส่ง Figma ออกให้คนเหล่านั้นอัตโนมัติ ไม่ใช่บังคับให้เลิกใช้
-3. **prototype ไม่ใช่ production:** ng-aquila 22.6 ต่างกับ 21.10 และ shell กับ MFE อื่นเป็นสำเนา บนจอต้องบอกเสมอว่าส่วนไหนจริง ส่วนไหนเป็นสำเนา
-4. **สิทธิ์ของบริษัทยังไม่ชัด:** ยังไม่รู้ว่าแจกเครื่องมือที่สร้างบน Agent SDK ได้ไหม และ gateway รองรับไหม (runtime-plan §8)
-5. **ยังมีผู้ใช้คนเดียว:** Loom ยังไม่อยู่ใน git และยังผูกกับเครื่องเดียว
-6. **ความเร็วของ AI:** การแก้ค่าเล็กๆ (ระยะ, variant) ต้องเห็นผลทันที โดยให้ AI เขียนโค้ดตามทีหลัง
+1. **Trying many ways must really be cheap:** if getting 3 ways takes longer than drawing 3 pictures, the designer will go back to Figma. This is the make-or-break test.
+2. **The organisation lives on Figma:** other teams, devs and the cookbook still use Figma. Loom must export Figma for those people automatically, not force them to stop using it.
+3. **The prototype is not production:** ng-aquila 22.6 differs from 21.10, and the shell and other MFEs are copies. The screen must always say which parts are real and which are copies.
+4. **Company permissions are unclear:** not yet known whether a tool built on the Agent SDK may be handed out, and whether the gateway supports it (runtime-plan §8).
+5. **Still only one user:** Loom is not in git yet and is still tied to one machine.
+6. **AI speed:** small value changes (spacing, variant) must show results instantly, with AI writing the code afterwards.
 
-## 6. ทำไมถึงชนะได้
+## 6. Why it can win
 
-- **รู้ความจริงที่ภาพไม่รู้:** ข้อมูลจริง, สถานะจริง, ชั้นเจ้าของจริง
-- **ทำผิดระบบไม่ได้:** 23 audit ตรวจตั้งแต่ก่อน commit
-- **ไม่มี handoff:** ของที่ตัดสินแล้วคือของที่ส่ง
-- **ความรู้ของ domain และ taste ของทีม:** ถูกใช้ตรวจทุกครั้ง ไม่ได้อยู่แค่ในหัวคน
+- **Knows truths the picture does not:** real data, real states, real owner layers.
+- **Cannot break the system:** 23 audits check before commit.
+- **No handoff:** what was decided is what ships.
+- **Domain knowledge and the team's taste:** used for checking every time, not only in people's heads.
 
-## 7. ลำดับการสร้าง (แต่ละขั้นจบเป็นของใช้ได้)
+## 7. Build order (each step ends as something usable)
 
-1. **Point ระดับ element** (เริ่ม 2026-12-01)
-   ชี้แล้วเห็น component, ไฟล์ template, token ที่ใช้, เจ้าของ และส่งให้ Claude พร้อมตัวตนครบ
-   ผ่านเมื่อ: Claude แก้ถูกไฟล์ในรอบแรกโดยไม่ต้องค้นหา
-   **สถานะ 2026-12-01: v1 ใช้ได้แล้ว**
-   - ปุ่ม Point ใน Preview: ชี้ที่ไหนก็ได้ แล้วคลิกนั้นจะไม่ทำงานใน prototype
-   - แผงข้างบอก: ชั้นเจ้าของ, component ที่วาด, ไฟล์ html/scss/ts, component ที่ครอบอยู่, ชิ้น NDBX และ style พร้อม token ที่ค่าตรงกัน (กรองตามชนิด)
-   - Tell Claude เปิดห้องที่มีตัวตนครบ
-   - ไฟล์: `console/electron/prototype-probe.cjs` (ส่วน Point), `console/src/app/point.ts`, `console/src/app/component-map.ts` (สร้างด้วย `node tools/component-map.mjs`, 210 tag), Preview
-   - ทดสอบ: `node tools/walk-point.mjs` คลิกจริง 10 ข้อ ผ่านหมด, console ไม่มี error
-   - ยังไม่ได้พิสูจน์: Claude แก้ถูกไฟล์ในรอบแรกจริงไหม (ต้องลองกับงานจริง)
-   - ข้อจำกัด:
-     - token ที่ "ค่าตรงกัน" ไม่ได้แปลว่าไฟล์ใช้ token นั้นจริง (บอก Claude ไว้แล้ว)
-     - ค่าที่เป็น `var()` ซ้อนหรือ `calc()` อาจไม่ match
-     - component map ต้องสร้างใหม่เมื่อมี component ใหม่
-     - ชี้ที่ชิ้น NDBX จะได้ L1 ซึ่งเป็นเจ้าของของ "ชิ้น" ไม่ใช่ของ "ที่วาง"
-2. **ทดสอบความเชื่อ:** ทำ ticket จริงหนึ่งใบโดยไม่เปิด Figma แล้วจดว่าตอนไหนอยากกลับไป Figma และเพราะอะไร
-3. **Fork:** หนึ่งเจตนาได้ 3 ทางใน worktree แยกกัน แล้ว Compare เป็นจอจริง
-4. **ทุกสถานะบนจอเดียว:** ใช้ภาพที่ผูก hash ของโค้ด และเปิดเป็นจอจริงเมื่อคลิก
-5. **ลิงก์ตัดสินสำหรับ BA/PO:** คอมเมนต์ติดกับ element และ AC
-6. **ส่ง Figma ออกอัตโนมัติ:** สำหรับคนที่ยังต้องใช้
-7. **ทางไป production:** diff ของ L5 ไปเป็น PR เข้า repo ของ MFE ต้องผ่านเรื่องสิทธิ์ก่อน
-8. **ทีม:** claims เปิดเมื่อมีคนที่สองจริง
+1. **Element-level Point** (started 2026-12-01)
+   Point and see the component, template file, tokens used, owner, and send it to Claude with full identity.
+   Passes when: Claude edits the right file on the first round without searching.
+   **Status 2026-12-01: v1 works**
+   - Point button in Preview: point anywhere, and that click does not act in the prototype.
+   - Side panel shows: owner layer, the component that draws it, html/scss/ts files, the wrapping component, the NDBX piece, and style with tokens whose values match (filtered by type).
+   - Tell Claude opens a room with full identity.
+   - Files: `console/electron/prototype-probe.cjs` (the Point part), `console/src/app/point.ts`, `console/src/app/component-map.ts` (built with `node tools/component-map.mjs`, 210 tags), Preview
+   - Test: `node tools/walk-point.mjs` real clicks on 10 items, all pass, console has no errors.
+   - Not proven yet: whether Claude really edits the right file on the first round (needs trying with real work).
+   - Limits:
+     - a token whose "value matches" does not mean the file really uses that token (Claude has been told)
+     - nested `var()` or `calc()` values may not match
+     - the component map must be rebuilt when there are new components
+     - pointing at an NDBX piece gives L1, which is the owner of the "piece", not of the "place it sits"
+2. **Test the belief:** do one real ticket without opening Figma, and note when you wanted to go back to Figma and why.
+3. **Fork:** one intent gives 3 ways in separate worktrees, then Compare as real screens.
+4. **Every state on one screen:** use pictures tied to the code hash, and open as a real screen on click.
+5. **Decision link for BA/PO:** comments attached to the element and AC.
+6. **Export Figma automatically:** for people who still need it.
+7. **Way to production:** L5 diffs become a PR on the MFE repo. Permissions must be cleared first.
+8. **Team:** claims open when there is really a second person.
 
-## 8. สิ่งที่ไม่ทำ
+## 8. What we don't do
 
-- ไม่สร้าง canvas ลากกล่องแบบ Figma
-- ไม่สร้างเครื่องมือวาด vector
-- ไม่เพิ่มเอกสารต่องานแบบ Azimuth
-- ไม่ซ่อน "?" เพื่อให้ดูง่าย (principles ข้อ 6)
+- No Figma-style canvas for dragging boxes
+- No vector drawing tool
+- No extra per-job documents like Azimuth
+- Do not hide the "?" to make it look simple (principles item 6)
 
-## 9. ยังไม่รู้
+## 9. Not known yet
 
-- ความแม่นในการโยง element กลับไปที่ไฟล์บน build จริง (github.io เป็น production build ไม่มี debug info) ตอนนี้ใช้ชื่อ tag ของ component
-- canvas หลายสิบจอบน Electron เครื่องเดียวจะหนักแค่ไหน
-- designer คนอื่นจะยอมเลิกร่างใน Figma ไหม ข้อนี้ขั้นที่ 2 จะตอบ
+- How accurately an element can be traced back to its file on the real build (github.io is a production build with no debug info). For now it uses the component's tag name.
+- How heavy dozens of canvases will be on Electron on one machine.
+- Whether other designers will give up sketching in Figma. Step 2 will answer this.

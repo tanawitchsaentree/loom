@@ -1,7 +1,13 @@
 import { Injectable, signal } from '@angular/core';
 
 /** A room key (ticket:KEY, screen:id, part:..., stream:id, general), its title, and the lines Loom attaches. */
-export interface ChatContext { key: string; title: string; context: string; /** Sent as the first message right away. */ send?: string; /** What the designer pointed at (Point), shown above the input. */ pointed?: string }
+export interface ChatContext {
+  key: string; title: string; context: string;
+  /** Sent as the first message right away. */ send?: string;
+  /** What the designer pointed at (Point), shown above the input. */ pointed?: string;
+  /** Put in the message box for the designer to finish (paste feedback, a screenshot) and send. */ draft?: string;
+  /** Loom's instructions for the job, sent in front of the next message (send, or what the designer sends next); never shown in the room. */ task?: string;
+}
 
 /** App-wide state that is not data: the Claude panel and what it is about. */
 @Injectable({ providedIn: 'root' })

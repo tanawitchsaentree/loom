@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en" data-theme="ndbx">
+  <head>
+    <meta charset="utf-8" />
+    <title>Prototype</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <!-- Theme A/B toggle (ThemeService) — exactly one of these is enabled
+         at a time. Default state here matches ThemeService's default
+         ('ndbx'), as is data-theme on <html>; ThemeService.sync() corrects both on boot if localStorage
+         says otherwise. -->
+    <link rel="stylesheet" id="theme-link-ndbx" href="themes/ndbx.css" />
+    <link rel="stylesheet" id="theme-link-a1" href="themes/allianz-one.css" disabled />
+    <link rel="stylesheet" id="theme-link-a1-compact" href="themes/allianz-one-compact.css" disabled />
+  </head>
+  <body>
+    <app-root></app-root>
+  </body>
+</html>

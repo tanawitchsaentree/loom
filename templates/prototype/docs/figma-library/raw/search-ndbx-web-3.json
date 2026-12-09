@@ -1,0 +1,23 @@
+{"_note":"Third search batch 2026-11-25 (autocomplete, progress, radio toggle, rating, signal button, avatar, indicator, notification panel, list). Result came inline, so only the entries the catalog uses were copied.","results":[{"query":"batch 3","components":[
+{"name":"Autocomplete Input 👔","libraryName":"NDBX 🌎 Web","assetType":"component","componentKey":"1f10992a30c97daa2e7b0f34d9c1f12b078454d5","description":"Autocomplete 👔 · Suggestion on type"},
+{"name":"Autocomplete 👔","libraryName":"NDBX 🌎 Web","assetType":"component","componentKey":"ae223b3117dbe4ed3adecd881d4b8ca55c8bbb69","description":"Autocomplete Flyout 👔"},
+{"name":"Progress Bar","libraryName":"NDBX 🌎 Web","assetType":"component","componentKey":"2d24f749e2ff7cffdc772f5aca662e9a8db8a818","description":"Progress Bar. Fill length = left padding in auto layout"},
+{"name":"Circle Toggle Radio 👔","libraryName":"NDBX 🌎 Web","assetType":"component","componentKey":"2b9377b068c00d65d8387d1a0dde9e8b1d156e6a","description":"Circle Toggle Radio 👔 · Group horizontal"},
+{"name":"Rating","libraryName":"NDBX 🌎 Web","assetType":"component_set","componentSetKey":"960f5e92718c8e0e901a30f894e8fffe80d2cfe6","description":"Rating"},
+{"name":"Signal Button with Popover","libraryName":"NDBX 🌎 Web","assetType":"component_set","componentSetKey":"255f9e48443006829dda3caccb61cec89dcd269f","description":"Signal button, stays Active while popover shows"},
+{"name":"Success Button","libraryName":"NDBX 🌎 Web","assetType":"component_set","componentSetKey":"6a2b9fac46e57074e6095d83f7bc2bc12acc5909","description":"Signal Button (Success)"},
+{"name":"Warning Button","libraryName":"NDBX 🌎 Web","assetType":"component_set","componentSetKey":"9f47b2c8755b727d38ee8c1954a15131a4120925","description":"Signal Button (Warning)"},
+{"name":"Error Button","libraryName":"NDBX 🌎 Web","assetType":"component_set","componentSetKey":"39905adaec9cab2820d3ebf56d72a4c99a90cb9d","description":"Signal Button (Error)"},
+{"name":"Avatar 👔","libraryName":"NDBX 🌎 Web","assetType":"component_set","componentSetKey":"52b03c983c1a36ff9036f96d50756e7851acb7aa","description":"Avatar 👔"},
+{"name":"Indicator","libraryName":"NDBX 🌎 Web","assetType":"component_set","componentSetKey":"4a663f77c4990402b06f90b31db258884c4978e1","description":"Indicator"},
+{"name":"Notification Panel 👔","libraryName":"NDBX 🌎 Web","assetType":"component_set","componentSetKey":"90d28502c5a7c9e9f8fef91bc33373c09d91ed02","description":"Notification Panel 👔"},
+{"name":"Notification Panel/Item","libraryName":"NDBX 🌎 Web","assetType":"component_set","componentSetKey":"d9daaea2b908cfd1d1b62d7a618497bfb9eed7d9","description":"Notification Panel · Type: Item (library name is just 'Item')"},
+{"name":"Context Menu/Item","libraryName":"NDBX 🌎 Web","assetType":"component_set","componentSetKey":"1b85d443a5d88d68ebcd2fcc688de5190aac9318","description":"Context Menu · Type: Item (library name is just 'Item')"},
+{"name":"List","libraryName":"NDBX 🌎 Web","assetType":"component_set","componentSetKey":"19cd62ca24bd3b9458fb7297658da8f2a3b9cd72","description":"List"},
+{"name":"Inline Notification","libraryName":"NDBX 🌎 Web","assetType":"component_set","componentSetKey":"3e37861ca6507a9530c5898e5a0bd5efacc3ee39","description":"Inline Notification"},
+{"name":"👔 Tab","libraryName":"NDBX 🌎 Web","assetType":"component_set","componentSetKey":"1802d026d74a240f39922cf43a7146bf68b6d9c2","description":"Tabs · Type: Tab 👔"},
+{"name":"Spinner","libraryName":"NDBX 🌎 Web","assetType":"component_set","componentSetKey":"b56a97508dda26c1f5c483a1ec2380a7e042e636","description":"Spinner"},
+{"name":"Switcher","libraryName":"NDBX 🌎 Web","assetType":"component_set","componentSetKey":"859ef35a6469d05587bf037955315536d6f4d862","description":"Switcher"},
+{"name":"Cell Content/Body","libraryName":"NDBX 🌎 Web","assetType":"component_set","componentSetKey":"488d86114dc10966b2771db16a4bfb3f479af1f7","description":"Table · Cell Content · Body"},
+{"name":"Data Display 👔","libraryName":"NDBX 🌎 Web","assetType":"component_set","componentSetKey":"7bc7072b2d461faca9a6483d6a5e44086f047844","description":"Data Display 👔"}
+]}]}

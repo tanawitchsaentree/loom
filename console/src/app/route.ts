@@ -1,7 +1,7 @@
 import { Injectable, signal } from '@angular/core';
 import type { Route } from './models';
 
-const PAGES: Route['page'][] = ['today', 'tickets', 'screens', 'preview', 'compare', 'figma', 'learn', 'cost', 'doctor', 'sync'];
+const PAGES: Route['page'][] = ['today', 'tickets', 'screens', 'preview', 'compare', 'figma', 'learn', 'cost', 'doctor', 'sync', 'workspace'];
 
 /** Hash routes (#/map/claim-overview) so the app also works when Electron loads it from a file. */
 @Injectable({ providedIn: 'root' })

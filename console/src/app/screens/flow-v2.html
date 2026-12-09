@@ -1,0 +1,172 @@
+<section class="space-y-6" data-flow-v2 [attr.data-state]="running() ? 'analysing' : failed() ? 'failed' : st()?.state">
+  <!-- One bar: where the analysis stands and its one action -->
+  <div class="loom-inset flex flex-wrap items-center gap-3 p-3">
+    @if (running(); as r) {
+      <span class="loom-chip loom-tone-live"><span class="loom-status-dot is-wait"></span>{{ r.key === 'domain' ? 'Building the map of the work' : 'Analysing' }}</span>
+      <ol class="min-w-0 flex-1 space-y-0.5 text-sm text-zinc-600" data-flow-lines>
+        @for (l of r.lines; track l.id; let last = $last) { <li [class]="last ? 'loom-sweep text-zinc-900' : 'text-zinc-500'">{{ l.text }}</li> }
+      </ol>
+      <button hlmBtn variant="outline" class="h-9 rounded-lg" (click)="stop()" data-flow-stop><ng-icon name="lucideSquare" />Stop</button>
+    } @else if (failed(); as msg) {
+      <span class="loom-chip loom-tone-bad"><ng-icon name="lucideTriangleAlert" size="14" />Did not work</span>
+      <span class="min-w-0 flex-1 text-sm text-zinc-700" data-flow-failed>{{ msg }}</span>
+      <button hlmBtn class="h-9 rounded-lg" (click)="st()?.state === 'needs-domain' ? buildDomain() : analyse()"><ng-icon name="lucideRotateCw" />Try again</button>
+    } @else if (st(); as s) {
+      @switch (s.state) {
+        @case ('needs-domain') {
+          <span class="loom-chip loom-tone-need">No map of the work yet</span>
+          <span class="min-w-0 flex-1 text-sm text-zinc-600">Once per project. Every ticket is placed on it.</span>
+          <button hlmBtn class="h-9 rounded-lg" (click)="buildDomain()" [disabled]="busyElsewhere()" data-flow-build-domain><ng-icon name="lucideMap" />Build the map of the work</button>
+        }
+        @case ('not-analysed') {
+          <span class="loom-chip loom-tone-quiet">{{ fallback() ? 'From the UX doc, not analysed' : 'Not analysed' }}</span>
+          <span class="min-w-0 flex-1 text-sm text-zinc-600">Where it sits in the work, what it changes, gaps.@if (estimate()?.median) { About {{ usd(estimate()!.median) }}. } @else { About $0.10. }</span>
+          <button hlmBtn class="h-9 rounded-lg" (click)="analyse()" [disabled]="busyElsewhere()" data-flow-analyse><ng-icon name="lucideBot" />Analyse the flow</button>
+        }
+        @case ('stale') {
+          <span class="loom-chip loom-tone-need">Out of date</span>
+          <span class="min-w-0 flex-1 text-sm text-zinc-700" data-flow-stale>{{ s.changed.join(', ') }} changed since {{ when(s.analysis?.analysedAt) }}. Your edits are kept.</span>
+          <button hlmBtn class="h-9 rounded-lg" (click)="analyse()" [disabled]="busyElsewhere()" data-flow-update><ng-icon name="lucideRotateCw" />Update</button>
+        }
+        @default {
+          @if (a(); as x) {
+            <span class="loom-chip" [class]="s.state === 'needs-answers' ? 'loom-tone-need' : 'loom-tone-ok'">{{ s.state === 'needs-answers' ? 'Needs answers' : s.state === 'no-flow' ? 'No user flow' : 'Analysed' }}</span>
+            <span class="min-w-0 flex-1 truncate text-sm text-zinc-600">{{ when(x.analysedAt) }} · {{ usd(x.costUsd) }} · {{ conf().assumed }} of {{ conf().stated + conf().assumed }} assumed</span>
+            <button hlmBtn variant="ghost" class="h-9 rounded-lg" (click)="analyse()" [disabled]="busyElsewhere()" data-flow-reanalyse><ng-icon name="lucideRotateCw" />Analyse again</button>
+          }
+        }
+      }
+    }
+  </div>
+
+  @if (a(); as x) {
+    <!-- What it changes, in one line, and what kind of ticket it is -->
+    <header class="space-y-2">
+      <p class="text-base text-zinc-900">{{ x.summary }}</p>
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="loom-chip" [class]="x.kind === 'flow' ? 'loom-tone-ok' : 'loom-tone-quiet'" data-flow-kind>{{ KIND_LABEL[x.kind] }}</span>
+        @if (x.beforeAfter?.summary) { <span class="text-sm text-zinc-600">{{ x.beforeAfter!.summary }}</span> }
+      </div>
+      @if (x.kind !== 'flow') { <p class="text-sm text-zinc-600"><span class="font-medium text-zinc-900">{{ KIND_WHERE[x.kind] }}:</span> {{ x.kindWhy }}</p> }
+    </header>
+
+    <!-- Where it sits in the work -->
+    @if (st()?.domain; as d) {
+      <div class="space-y-3">
+        <div class="flex items-center gap-3">
+          <h3 class="loom-section-title flex-1">Where it sits in the work</h3>
+          <button hlmBtn variant="ghost" size="sm" (click)="editing.set(!editing())" [attr.aria-pressed]="editing()" data-flow-edit>{{ editing() ? 'Done' : 'Change' }}</button>
+        </div>
+        <loom-flow-map [domain]="d" [anchors]="x.anchors" [others]="others()" (openTicket)="openTicket.emit($event)" />
+        @if (editing()) {
+          <div class="loom-inset space-y-2 p-3" data-flow-editor>
+            <div class="flex items-center gap-3 text-sm">
+              <span class="w-28 text-zinc-500">Kind</span>
+              <select class="loom-field h-9 rounded-md border bg-white px-2" [value]="x.kind" (change)="setKind($any($event.target).value)">
+                @for (k of kinds; track k) { <option [value]="k">{{ KIND_LABEL[k] }}</option> }
+              </select>
+            </div>
+            @for (an of x.anchors; track an.step + $index; let i = $index) {
+              <div class="flex items-center gap-3 text-sm">
+                <select class="loom-field h-9 min-w-0 flex-1 rounded-md border bg-white px-2" [value]="an.step" (change)="moveAnchor(i, $any($event.target).value)" aria-label="Step">
+                  @for (s of allSteps(); track s.id) { <option [value]="s.id">{{ s.title }}</option> }
+                </select>
+                <select class="loom-field h-9 w-36 rounded-md border bg-white px-2" [value]="an.change" (change)="changeAnchor(i, $any($event.target).value)" aria-label="Change">
+                  @for (c of changes; track c) { <option [value]="c">{{ CHANGE_LABEL[c] }}</option> }
+                </select>
+                <button hlmBtn variant="ghost" size="sm" (click)="removeAnchor(i)" aria-label="Remove from this step"><ng-icon name="lucideX" /></button>
+              </div>
+            }
+            <div class="flex items-center gap-3 text-sm">
+              <select class="loom-field h-9 min-w-0 flex-1 rounded-md border bg-white px-2 text-zinc-500" (change)="addAnchor($any($event.target).value); $any($event.target).value = ''" aria-label="Add a step">
+                <option value="">Add a step it touches</option>
+                @for (s of allSteps(); track s.id) { <option [value]="s.id">{{ s.title }}</option> }
+              </select>
+              @if (edited()) { <button hlmBtn variant="ghost" size="sm" (click)="resetEdits()">Back to Claude's answer</button> }
+            </div>
+            <div class="flex"><button hlmBtn variant="ghost" size="sm" class="text-zinc-500" (click)="changeMap()"><ng-icon name="lucideBot" />The map itself is wrong</button></div>
+          </div>
+        }
+        @if (overlaps().length) {
+          <p class="text-sm text-zinc-600" data-flow-overlaps>
+            <span class="font-medium text-zinc-900">Same steps as other tickets:</span>
+            @for (o of overlaps(); track o.step; let last = $last) { {{ o.step }} ({{ o.keys.join(', ') }}){{ last ? '' : '; ' }} }
+          </p>
+        }
+      </div>
+    }
+
+    <!-- Its own flows: only the kinds that exist -->
+    @if (x.flows.length) {
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center gap-3">
+          <h3 class="loom-section-title flex-1">Its flows</h3>
+          @if (x.flows.length > 1) {
+            <div class="loom-seg" role="radiogroup" aria-label="Flow">
+              @for (f of x.flows; track f.title; let i = $index) {
+                <button role="radio" [attr.aria-checked]="flowIx() === i" (click)="flowIx.set(i)">{{ TYPE_LABEL[f.type] }} · {{ f.title }}</button>
+              }
+            </div>
+          }
+        </div>
+        @if (graph(); as g) { <loom-flow-canvas [graph]="g" [ticket]="ticket() + ':v2:' + flowIx()" (tryAc)="tryAc.emit($event)" /> }
+      </div>
+    }
+
+    <!-- Before and after -->
+    @if (x.beforeAfter?.before?.length || x.beforeAfter?.after?.length) {
+      <div class="space-y-3">
+        <div class="flex items-center gap-3">
+          <h3 class="loom-section-title flex-1">Before and after</h3>
+          <div class="loom-seg" role="radiogroup" aria-label="Show">
+            <button role="radio" [attr.aria-checked]="side() === 'before'" (click)="side.set('before')">Before</button>
+            <button role="radio" [attr.aria-checked]="side() === 'after'" (click)="side.set('after')">After</button>
+          </div>
+        </div>
+        <ol class="loom-inset space-y-1 p-3 text-sm text-zinc-900" data-flow-before-after>
+          @for (line of (side() === 'before' ? x.beforeAfter!.before : x.beforeAfter!.after) ?? []; track $index) { <li class="flex gap-2"><span class="w-5 shrink-0 text-zinc-400 tabular-nums">{{ $index + 1 }}</span>{{ line }}</li> }
+        </ol>
+      </div>
+    }
+
+    <!-- What nobody wrote down, and what is still open -->
+    @if (x.gaps?.length || x.questions?.length) {
+      <div class="space-y-3">
+        <div class="flex items-center gap-3">
+          <h3 class="loom-section-title flex-1">Gaps and open questions</h3>
+          <button hlmBtn variant="ghost" size="sm" (click)="copy('all', allQuestions())" data-flow-copy-all><ng-icon [name]="copied() === 'all' ? 'lucideCheck' : 'lucideCopy'" />{{ copied() === 'all' ? 'Copied' : 'Copy all for the BA' }}</button>
+        </div>
+        <ul class="space-y-2">
+          @for (q of x.questions ?? []; track $index) {
+            <li class="loom-card flex items-start gap-3 p-3 text-sm">
+              <span class="loom-chip shrink-0" [class]="q.changesFlow ? 'loom-tone-need' : 'loom-tone-quiet'">{{ q.changesFlow ? 'Changes the flow' : 'Open' }}</span>
+              <span class="min-w-0 flex-1 text-zinc-900">{{ q.text }}@if (q.step) { <span class="text-zinc-500"> · {{ stepTitle()(q.step) }}</span> }</span>
+            </li>
+          }
+          @for (g of x.gaps ?? []; track $index; let i = $index) {
+            <li class="loom-card flex items-start gap-3 p-3 text-sm" data-flow-gap>
+              <span class="loom-chip loom-tone-live shrink-0">Gap</span>
+              <span class="min-w-0 flex-1 space-y-1">
+                <span class="block text-zinc-900">{{ g.text }}@if (g.step) { <span class="text-zinc-500"> · {{ stepTitle()(g.step) }}</span> }</span>
+                <span class="block text-zinc-600">{{ g.question }}</span>
+              </span>
+              <button hlmBtn variant="ghost" size="sm" (click)="copy('g' + i, g.question)" [attr.aria-label]="'Copy the question'"><ng-icon [name]="copied() === 'g' + i ? 'lucideCheck' : 'lucideCopy'" /></button>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  } @else if (st()?.state === 'not-analysed' || st()?.state === 'needs-domain') {
+    @if (fallback(); as g) {
+      <loom-flow-canvas [graph]="g" [ticket]="ticket()" (tryAc)="tryAc.emit($event)" />
+    } @else {
+      <p class="loom-hint">No UX doc for this ticket ({{ uxFile() }}). The analysis reads the ticket file and Jira.</p>
+    }
+    @if (st()?.domain; as d) {
+      <div class="space-y-3">
+        <div class="flex items-center gap-3"><h3 class="loom-section-title flex-1">The map of the work</h3><button hlmBtn variant="ghost" size="sm" class="text-zinc-500" (click)="changeMap()"><ng-icon name="lucideBot" />Change the map</button></div>
+        <loom-flow-map [domain]="d" [others]="others()" (openTicket)="openTicket.emit($event)" />
+      </div>
+    }
+  }
+</section>

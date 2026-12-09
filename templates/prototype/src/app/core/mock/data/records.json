@@ -1,0 +1,46 @@
+[
+  {
+    "id": "rec-001",
+    "reference": "REF-0001",
+    "title": "Sample record with every field filled",
+    "team": "Team North",
+    "status": "open",
+    "createdOn": "2026-01-12",
+    "amount": 12500,
+    "currency": "EUR",
+    "notes": "A normal case. Use it to check spacing and labels with real-length text."
+  },
+  {
+    "id": "rec-002",
+    "reference": "REF-0002",
+    "title": "Record waiting for review",
+    "team": "Team South",
+    "status": "in-review",
+    "createdOn": "2026-01-20",
+    "amount": 480,
+    "currency": "EUR",
+    "notes": ""
+  },
+  {
+    "id": "rec-003",
+    "reference": "REF-0003",
+    "title": "Blocked record with a long title that has to wrap or truncate cleanly in every table and card",
+    "team": "Team East",
+    "status": "blocked",
+    "createdOn": "2025-11-03",
+    "amount": 1250000,
+    "currency": "EUR",
+    "notes": "Extreme values on purpose: long title, large amount."
+  },
+  {
+    "id": "rec-004",
+    "reference": "REF-0004",
+    "title": "Finished record",
+    "team": "Team North",
+    "status": "done",
+    "createdOn": "2025-10-28",
+    "amount": 0,
+    "currency": "EUR",
+    "notes": "Zero amount on purpose."
+  }
+]

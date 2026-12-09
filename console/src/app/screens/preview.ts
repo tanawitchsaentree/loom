@@ -1,3 +1,4 @@
+import { ProtoServerService } from '../proto-server';
 import {
   ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, computed, effect, inject, input,
   signal, untracked, viewChild,
@@ -59,6 +60,9 @@ export class Preview {
   readonly openTicket = input<string>(undefined, { alias: 'ticket' });
   protected readonly T = T;
   protected readonly proto = inject(PrototypeService);
+  /** This machine's dev server, started when the designer asks for My machine and it is not running. */
+  private readonly server = inject(ProtoServerService);
+  protected readonly starting = computed(() => ['checking', 'starting'].includes(this.server.state().status));
   protected readonly ideas = inject(IdeasService);
   protected readonly W = IDEA_WORDS;
   /** Ideas of the open ticket first; every idea when no ticket is open. */
@@ -268,6 +272,10 @@ export class Preview {
 
   /** keep: stay on the ticket and case already open (a source switch), else open what the link asked for. */
   private async start(keep = false): Promise<void> {
+    // Try it from a ticket means "show me this case": the prototype alone, whatever view was left on last time
+    // (Side by side with the real app stays one click away and is not forgotten).
+    // (Read from the address: start() runs from the constructor, before the ticket input is set.)
+    if (!keep && /^#\/preview\/[^/]+/.test(location.hash)) this.mode.set('proto');
     if (this.mode() !== 'proto') this.ensureReal();
     // Tickets asked to show one idea: switch to the idea server with that idea in place first.
     const wanted = untracked(() => this.ideas.wanted());
@@ -277,6 +285,18 @@ export class Preview {
       this.proto.idea.set(wanted);
       void this.ideas.load();
       await this.ideas.show(wanted);
+    }
+    // Asked to open one page of the local prototype (the workspace page): start it if needed, then open it.
+    const path = untracked(() => this.proto.wantedPath());
+    if (path && !keep) {
+      this.proto.wantedPath.set(null);
+      this.proto.sourceId.set('local');
+      this.mode.set('proto');
+      await this.server.ensure();
+      // The view must have drawn its first (blank) page before it takes an address.
+      for (let i = 0; i < 50 && !(this.wv && this.ready); i++) await new Promise((r) => setTimeout(r, 100));
+      await this.load(this.proto.pageUrl(path));
+      return;
     }
     await this.proto.loadTickets();
     const list = this.proto.tickets() ?? [];
@@ -426,8 +446,15 @@ export class Preview {
     this.open();
   }
 
+  /** My machine is not running: start the prototype here, then open it. */
+  protected async startLocal(): Promise<void> {
+    await this.server.ensure();
+    if (this.server.state().status === 'up') await this.pickSource('local');
+  }
+
   protected async pickSource(id: string | null | undefined): Promise<void> {
     const next = id === 'local' ? 'local' : id === 'ideas' ? 'ideas' : 'main';
+    if (next === 'local') await this.server.look(); // find the port it really runs on first
     this.proto.sourceId.set(next);
     if (next === 'ideas') {
       await this.ideas.load();

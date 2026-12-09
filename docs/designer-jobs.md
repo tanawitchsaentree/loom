@@ -1,269 +1,269 @@
-# Loom: งานของ designer ตั้งแต่ 1 คนถึงหลายคน (ร่าง 2026-11-26)
+# Loom: a designer's jobs, from 1 person to many (draft 2026-11-26)
 
-เอกสารนี้คิดจากที่นั่งของ designer อย่างเดียว ยังไม่ผูกกับการ integrate จริง (Agent SDK, git, Figma API) ส่วนที่เป็นของ dev environment แยกไว้ที่ข้อ 9 ฐานข้อเท็จจริงมาจาก prototype claim-management, repo บริษัท, ไฟล์ Figma ของทีม และ `docs/runtime-plan.md`
-
----
-
-## 1. เรื่องที่สำคัญที่สุด: สิ่งที่เห็นในจอซ้อนกันหลายชั้น และแต่ละชั้นมีเจ้าของ
-
-Prototype ของเราเป็นแอป Angular ตัวเดียวที่ "เลียนแบบ" ของจริงทั้งหน้า แต่ของจริงประกอบจากหลายทีม designer จึงแก้ได้จริงเพียงบางชั้น ถ้า Loom ไม่บอก designer จะแก้ของที่เป็นของคนอื่น ส่งให้ dev แล้ว dev ทำไม่ได้ หรือทำแล้วชนทีมอื่น
-
-ชั้นจากล่างขึ้นบน:
-
-- **L1 Library (NDBX, A1):** ปุ่ม, form field, ตาราง, ไอคอน เจ้าของคือทีม NDBX / A1 ของ Allianz **แก้ไม่ได้** ทำได้แค่ขอ (request) หรือห่อเป็นของทีมเราพร้อมบันทึกว่าเบี่ยงจาก library
-- **L2 Kit ของทีม (CO/\*):** master ที่ทีมเราสร้างจาก library เช่น CO/Confirm Dialog, CO/Summary Row อยู่ในไฟล์ Kit ของเรา เจ้าของคือ designer ที่ดูแล kit **แก้ได้ แต่ต้องผ่านเจ้าของ** เพราะกระทบทุกหน้าที่ใช้
-- **L3 Shell ของ CHAMP:** header, banner ระบบ, แผงขวา (tasks, notes, files, activity, AI summary), แถบแท็บของหน้า claim และการเดินทางข้าม MFE เจ้าของคือทีม CHAMP (repo `bmp-claims/claims-champ-fe`) **แก้ไม่ได้** ใน prototype เป็นแค่ของจำลอง ถ้าแก้ในนี้ ของจริงไม่เปลี่ยน
-- **L4 MFE ของทีมอื่น:** Policy overview, Financials, Make payment, Reserves, Parties เจ้าของคือทีมอื่นใน train **แก้ไม่ได้** prototype มีแค่ของจำลอง
-- **L5 MFE ของทีมเรา:** Claim overview, Sections, Loss information, Loss overview, Entities & damages, Edit loss events, Orphan loss event, Summary, Portfolio widget **ของเรา แก้ได้** (ภายใต้การจอง)
-- **L6 เครื่องมือ prototype:** DEV banner, ticket runner, mock data, persona switcher ไม่ใช่ผลิตภัณฑ์ ผู้ใช้จริงไม่เห็น แก้ได้แต่ต้องไม่เข้าไปปนในสิ่งที่ส่งให้ dev
-
-กติกาที่ Loom ต้องทำให้เห็นตลอด:
-
-1. ทุกบริเวณในจอ prototype มีป้ายชั้นและเจ้าของ เปิดดูได้ด้วยปุ่มเดียว ("Show owners") เป็นสีพร้อมคำ ไม่ใช่สีอย่างเดียว
-2. เมื่อ designer ชี้หรือสั่งแก้บริเวณที่เป็น L1, L3, L4 Loom ไม่แก้ทับ แต่เปลี่ยนเป็น **"ข้อเสนอ" (proposal)** ทำบน branch ไอเดีย มีภาพประกอบ และสร้าง **คำขอ (request)** ไปหาเจ้าของ จอ prototype แสดงข้อเสนอนั้นพร้อมป้าย "ข้อเสนอ ยังไม่มีในของจริง"
-3. ของจำลอง L3/L4 บอกเสมอว่าเลียนแบบจากอะไร ณ วันไหน เช่น "จำลอง CHAMP shell ตาม repo วันที่ 26-11-2026" ถ้าของจริงเปลี่ยนแล้วของเรายังไม่ตาม ขึ้นว่า "อาจไม่ตรงของจริง"
-4. ถ้า Loom ไม่รู้ว่าบริเวณไหนเป็นของใคร บอกว่า "ไม่รู้เจ้าของ" ห้ามเดาว่าเป็นของเรา
-
-ที่มาของแผนที่เจ้าของ (Loom อ่านเอง แล้วให้คนยืนยัน): `navigation.json` ของแต่ละ MFE, shell-config ของ CHAMP, tag `nx-*` และ catalog ของ library, รายการ master CO/\* ใน Kit, page object ใน `testing/src/pages/` (แปลว่ามีของจริงแต่เป็นของทีมอื่น) เก็บเป็นไฟล์เดียวใน repo (`.loom/owners.yaml`) แก้ได้และมีประวัติ
+This document thinks from the designer's seat only. It is not yet tied to real integration (Agent SDK, git, Figma API). The dev environment parts are kept apart in section 9. The facts come from the claim-management prototype, the company repos, the team's Figma file and `docs/runtime-plan.md`.
 
 ---
 
-## 2. คำที่ใช้ในหน้าจอ (ภาษาเดียวกันทั้งทีม)
+## 1. The most important point: what you see on screen is stacked in layers, and each layer has an owner
 
-- **Work:** หน้าจอหรือ component หนึ่งชิ้นที่มีคนถือได้ (เดิมเรียก unit)
-- **Case:** หนึ่งสถานการณ์ที่ดูได้ใน prototype = ticket + AC + persona + ชุดข้อมูล + ขนาดจอ เช่น "BMPCC-22666 AC-03, มอง ในฐานะ Klaus, claim ที่มี reserve สองก้อน, จอ laptop"
-- **Prototype:** แอปที่รันจริงได้ ดูได้ทุก case
-- **Frame:** หน้าใน Figma ที่จับคู่กับ case
-- **Layer / Owner:** ชั้นตามข้อ 1 และเจ้าของ
-- **Proposal:** การเปลี่ยนที่ยังไม่ตัดสิน อยู่นอกลิงก์หลัก
-- **Request:** คำขอไปหาเจ้าของชั้นที่เราแก้ไม่ได้
-- **Version (vN):** ภาพนิ่งที่แช่แข็งแล้ว ลิงก์ไม่เปลี่ยน เป็นสิ่งเดียวที่ dev ใช้อ้างอิง
+Our prototype is a single Angular app that "imitates" the whole real page. But the real thing is put together by many teams, so a designer can really change only some layers. If Loom does not say so, the designer changes something that belongs to someone else, hands it to dev, and then dev cannot build it, or builds it and clashes with another team.
 
----
+Layers from bottom to top:
 
-## 3. คนที่เกี่ยวข้อง
+- **L1 Library (NDBX, A1):** buttons, form fields, tables, icons. Owned by Allianz's NDBX / A1 teams. **Cannot be changed.** You can only ask (request), or wrap it as our team's own piece and record that it departs from the library.
+- **L2 Team Kit (CO/\*):** masters our team built from the library, such as CO/Confirm Dialog, CO/Summary Row. They live in our Kit file. Owned by the designer who looks after the kit. **Can be changed, but only through the owner**, because it affects every page that uses it.
+- **L3 CHAMP shell:** the header, system banner, right panel (tasks, notes, files, activity, AI summary), the claim page tab bar and moving between MFEs. Owned by the CHAMP team (repo `bmp-claims/claims-champ-fe`). **Cannot be changed.** In the prototype it is only a stand-in. If you change it here, the real thing does not change.
+- **L4 Other teams' MFEs:** Policy overview, Financials, Make payment, Reserves, Parties. Owned by other teams in the train. **Cannot be changed.** The prototype has only stand-ins.
+- **L5 Our team's MFEs:** Claim overview, Sections, Loss information, Loss overview, Entities & damages, Edit loss events, Orphan loss event, Summary, Portfolio widget. **Ours, can be changed** (subject to claiming).
+- **L6 Prototype tools:** DEV banner, ticket runner, mock data, persona switcher. Not product. Real users never see them. They can be changed, but must never mix into what is handed to dev.
 
-- **Designer (คนทำ):** ถืองาน แก้ ส่งตรวจ ส่งรีวิว อยากไวและไม่พังของคนอื่น
-- **Designer เจ้าของพื้นที่ / เจ้าของ kit:** ดูแล L2 และพื้นที่หนึ่ง (เช่น Financial pages) อนุมัติการแก้ของกลาง
-- **Reviewer:** designer อีกคน เวลาน้อย ต้องการภาพก่อนหลังกับคำถามที่ต้องตัดสิน
-- **Design lead:** อยากเห็นภาพรวมทั้งทีมโดยไม่ต้องถาม และไม่อยากดูเหมือนสอดส่อง
-- **นอก Loom (ได้รับผลแต่ไม่ใช้ Loom):** BA / PO ดู version ที่แช่แข็งและตัดสิน, dev อ่าน version + Jira, ทีม CHAMP / ทีม MFE อื่น / ทีม NDBX รับ request
+Rules Loom must keep visible at all times:
 
----
+1. Every area on the prototype screen has a layer label and an owner, shown with one button ("Show owners"). Colour with words, never colour alone.
+2. When a designer points at or asks to change an area in L1, L3 or L4, Loom does not change it in place. It turns it into a **proposal**, made on an idea branch with pictures, and creates a **request** to the owner. The prototype screen shows the proposal with the label "Proposal, not in the real product yet".
+3. L3/L4 stand-ins always say what they imitate and as of which date, for example "CHAMP shell stand-in, from the repo on 26-11-2026". If the real thing has changed and ours has not caught up, it shows "May not match the real product".
+4. If Loom does not know who owns an area, it says "Owner unknown". It never guesses that it is ours.
 
-## 4. งาน (Job) ของ designer
-
-รูปแบบ: **เมื่อ...** (สถานการณ์) **ฉันอยาก...** (สิ่งที่ทำ) **เพื่อ...** (ผลที่ต้องการ) ตามด้วยสิ่งที่ Loom ให้ และกรณีผิดปกติ
-
-### A. รู้ว่าต้องทำอะไร
-
-**A1 เปิดเครื่องตอนเช้า**
-เมื่อเริ่มวัน ฉันอยากรู้ว่างานฉันอยู่ขั้นไหน อะไรรอฉัน และใครแตะของที่ฉันใช้ เพื่อจะเริ่มถูกงานโดยไม่ต้องถามใคร
-- Loom: Today (มีแล้ว) + request ที่ฉันส่งไปแล้วได้คำตอบ + ของจำลองที่อาจไม่ตรงของจริงแล้ว
-- ผิดปกติ: เครื่องต่อ git ไม่ได้ ไปหน้า Check machine ก่อน
-
-**A2 รับ ticket ใหม่**
-เมื่อได้ ticket จาก Jira ฉันอยากเห็น AC ทุกข้อกลายเป็น case ที่เปิดดูได้ และรู้ว่าข้อไหนแตะชั้นที่ไม่ใช่ของเรา เพื่อจะรู้ขอบเขตก่อนลงมือ
-- Loom: หน้า ticket = รายการ AC แต่ละข้อมีป้ายชั้นที่น่าจะแตะ เช่น "AC-04 แตะแผงขวาของ CHAMP: ทำได้แค่ข้อเสนอ"
-- ผิดปกติ: AC เขียนไม่ชัด Loom เลือกความหมายที่ป้องกันได้ บันทึกเป็น assumption แทนการถามกลับ (ตามวิธีทำงานของ repo)
-
-**A3 แยกว่าอะไรตกลงแล้ว อะไรยังเป็นไอเดีย**
-เมื่อจะเปิด prototype ให้คนอื่นดู ฉันอยากรู้ว่าที่เห็นเป็น Final, Draft หรือ Proposal เพื่อไม่ให้ dev สร้างจากของที่ยังไม่ตกลง (เหตุการณ์จริง 24-11-2026)
-- Loom: ทุกจอ prototype มีแถบบอกที่มา: "ลิงก์หลัก (กำลังทำ)", "v3 Final", "ข้อเสนอ idea/22666-2"
-
-### B. ดู prototype
-
-**B1 เปิดหน้าไหนก็ได้**
-เมื่อจะดูงาน ฉันอยากเปิดหน้าที่ต้องการในแผงของ Loom ได้ทันที เพื่อไม่ต้องเปิด terminal หรือเบราว์เซอร์แยก
-- Loom: แผง Preview รัน prototype ของ worktree ฉัน (ของฉันเอง ไม่ใช่ของคนอื่น) เลือกหน้าจากรายการ
-- ผิดปกติ: build พัง แสดงว่าพังเพราะอะไรเป็นภาษาคน และปุ่ม "ให้ Claude ซ่อม"
-
-**B2 เปิด case เฉพาะ**
-เมื่อจะดูสถานการณ์หนึ่ง ฉันอยากเลือก ticket, AC, persona, ชุดข้อมูล และขนาดจอ แล้วได้จอนั้นทันที เพื่อเห็นสิ่งที่ผู้ใช้จริงจะเห็นใน case นั้น
-- Loom: ตัวเลือก case ห้าช่องบนแผง Preview (ใช้ ticket runner, View as และ stateOverrides ที่ prototype มีอยู่แล้ว ไม่สร้างใหม่) จำ case ล่าสุดไว้
-- ผิดปกติ: AC ยังไม่ได้สร้าง (buildStatus todo) บอกว่ายังไม่มี และเสนอให้ Claude สร้าง
-
-**B3 เทียบ**
-เมื่อมีหลายทางเลือกหรือหลาย version ฉันอยากวางสองถึงสี่จอข้างกัน (case เดียวกัน คนละ version, หรือคนละ case) เพื่อเลือกด้วยตา
-- Loom: โหมด Compare (prototype มี Compare tab ต่อ AC อยู่แล้ว) เลื่อนพร้อมกัน ไฮไลต์จุดที่ต่าง
-
-**B4 ดูในฐานะคนอื่น**
-เมื่อออกแบบหน้าที่แต่ละบทบาทเห็นไม่เหมือนกัน ฉันอยากสลับ persona โดยไม่ออกจาก case
-
-**B5 ส่งให้คนอื่นเปิด case เดียวกัน**
-เมื่ออยากให้ reviewer หรือ BA ดูจุดเดียว ฉันอยากได้ลิงก์ที่เปิดตรง case นั้นใน version นั้น เพื่อไม่ต้องอธิบายวิธีไปถึง
-- ข้อจำกัด: ลิงก์สาธารณะห้ามมีข้อมูล Jira (ตามที่ตกลงไว้)
-
-**B6 รู้ว่าแต่ละส่วนของจอเป็นของใคร**
-เมื่อมองจอ ฉันอยากเปิดป้ายชั้นทับจอ (Show owners) เพื่อรู้ทันทีว่าส่วนไหนแก้ได้ ส่วนไหนเป็น CHAMP หรือทีมอื่น
-- นี่คือคำตอบของ "prototype ทำอยู่ แต่ของจริงคือ shell ที่แก้ไม่ได้"
-
-### C. ดู Figma
-
-**C1 หา frame ที่ตรงกับ case**
-เมื่อดู case ฉันอยากเห็น frame Figma ที่คู่กันโดยไม่ต้องไล่หาในไฟล์ทีม (ซึ่งมีของซ้ำ 2 ถึง 4 ที่) เพื่อรู้ว่าดีไซน์ที่ตกลงคืออันไหน
-- Loom: จับคู่ case กับ frame แบบมีคนยืนยัน (ไม่เดา) แสดงสถานะของ frame จากสีของ section ในไฟล์ทีม (Approved, In progress, To be discussed...) ถ้าสถานะขัดกันให้บอกว่าขัด
-- ผิดปกติ: ยังไม่จับคู่ ให้ designer เลือกจากรายการ frame ที่ Loom คัดมาแล้ว
-
-**C2 วาง prototype คู่กับ Figma**
-เมื่อจะตรวจว่าทำตรงไหม ฉันอยากเห็นสองฝั่งข้างกัน และรายการจุดที่ไม่ตรง (ระยะ, component ที่สลับ, ข้อความ) โดยบอกว่าฝั่งไหนใหม่กว่า เพื่อเลือกเองว่าจะตามฝั่งไหน
-- Loom ไม่ตัดสินให้ (J11 เดิม)
-
-**C3 หา master ของ component**
-เมื่อเจอ component ในจอ ฉันอยากกดแล้วไปที่ master ใน Kit หรือ library เพื่อดูว่ามันมาจากไหน ใช้ที่ไหนอีก
-
-**C4 อ่าน comment ใน Figma ที่เกี่ยวกับงานฉัน**
-เมื่อมี comment ค้าง (ไฟล์ทีมมีมากกว่า 100 ข้อตั้งแต่ 05-2026) ฉันอยากเห็นเฉพาะที่อยู่บน frame ของงานฉัน แยกว่าเป็นคำตัดสิน คำถาม หรือไอเดีย
-
-### D. สั่ง Claude
-
-หลักการ: designer พูดภาษา design แล้วชี้ Claude ต้องรู้บริบทเองจากจอที่เปิดอยู่
-
-**D1 ชี้แล้วพูด**
-เมื่อเห็นจุดที่ต้องแก้ ฉันอยากคลิกบนจอ prototype (หรือบน frame Figma) แล้วพิมพ์ว่าอยากได้อะไร เพื่อไม่ต้องบอกชื่อไฟล์หรือ component
-- Loom ส่งให้ Claude: case ที่เปิด, ส่วนที่เลือกพร้อมชั้นและเจ้าของ, frame Figma ที่คู่กัน, กฎของ repo
-- ตัวอย่าง: "ตรงนี้อยากให้ปุ่ม Take claim อยู่ข้างชื่อ" "ทำ empty state ของการ์ด Tasks ตาม pattern ที่มีอยู่"
-
-**D2 เห็นแผนก่อนแก้**
-เมื่อสั่งแล้ว ฉันอยากเห็นว่า Claude จะทำอะไร แตะชั้นไหน กระทบกี่ case ก่อนที่มันจะแก้ เพื่อหยุดได้ก่อนพัง
-- Loom: แผนสั้นเป็นประโยค + รายการ case ที่จะถูกกระทบ + ป้าย "แตะ Kit: ต้องให้เจ้าของเห็นชอบ" หรือ "แตะ CHAMP shell: จะทำเป็นข้อเสนอ"
-- ปุ่ม: ทำเลย, ทำเป็นข้อเสนอ, แก้แผน, ยกเลิก
-
-**D3 ดูมันทำงาน และหยุดได้**
-ระหว่างทำ ฉันอยากเห็นความคืบหน้าเป็นภาษาคน ("กำลังเพิ่ม empty state", "กำลังถ่ายรูปตรวจ 6 case") และกดหยุดได้ทุกเมื่อ
-- คำขออนุญาตของ Claude (แก้ไฟล์, รันคำสั่ง) ขึ้นเป็นปุ่มในแผง ไม่ต้องเห็นคำสั่ง terminal ยกเว้นจะกดดู
-
-**D4 ได้ผลเป็นภาพ ไม่ใช่ diff**
-เมื่อเสร็จ ฉันอยากเห็นภาพก่อนหลังของทุก case ที่ถูกกระทบ เรียงจากเปลี่ยนมากไปน้อย เพื่อยอมรับด้วยตา
-- diff ของโค้ดอยู่ในส่วนพับ "Technical details"
-
-**D5 ถอย**
-เมื่อไม่ชอบผล ฉันอยากกดย้อนกลับไปก่อนคำสั่งนั้น เพื่อกล้าลอง
-- ทุกคำสั่งที่ Claude ทำ = หนึ่ง checkpoint ในงาน ถอยได้ทีละขั้น
-
-**D6 ถามเฉยๆ ไม่ให้แก้**
-เมื่อสงสัย ฉันอยากถาม "ทำไมตรงนี้เป็นแบบนี้" "ใช้ที่ไหนอีก" "ของจริงทำยังไง" โดยมั่นใจว่ามันจะไม่แก้อะไร
-- โหมดของ Claude สามระดับ: **Ask** (อ่านอย่างเดียว), **Propose** (ทำบน branch ไอเดีย ไม่แตะงานหลัก), **Build** (แก้งานที่ฉันถือ) ค่าเริ่มต้นคือ Ask สำหรับงานที่ไม่ได้ถือ และ Build สำหรับงานที่ถือ
-
-**D7 Claude ต้องบอกเมื่อทำไม่ได้หรือไม่รู้**
-เมื่อคำสั่งต้องแก้ชั้นที่ล็อก หรือข้อมูลไม่พอ ฉันอยากให้มันบอกตรงๆ และเสนอทางที่ทำได้ (ข้อเสนอ + request) แทนที่จะแอบแก้ของจำลองแล้วทำเหมือนเสร็จ
-
-### E. แก้ component หรือ shell ที่กระทบกัน
-
-**E1 รู้ผลกระทบก่อนแตะของกลาง**
-เมื่อจะแก้ component ใน Kit (L2) หรือ component ที่ใช้ร่วมใน MFE ของเรา ฉันอยากเห็นทุกหน้าและทุก case ที่ใช้มัน พร้อมชื่อคนที่ถือหน้าเหล่านั้นอยู่ เพื่อคุยก่อนแก้
-- Loom: หน้า Impact = รายการหน้าที่ใช้ + ภาพย่อ + คนถือ + จำนวนที่นับไม่ได้ (บอกตรงๆ ว่านับไม่ได้กี่หน้า)
-
-**E2 แก้แล้วเห็นทุกที่ที่เปลี่ยน**
-เมื่อแก้ของกลางเสร็จ ฉันอยากเห็นตารางภาพก่อนหลังของทุกหน้าที่ใช้ เพื่อจับหน้าที่พังโดยไม่ตั้งใจ
-
-**E3 สองคนแตะของกลางเดียวกัน**
-เมื่อฉันกับอีกคนต่างต้องแก้ Card ฉันอยากรู้ตั้งแต่ก่อนเริ่ม และตกลงว่าใครแก้ก่อน หรือรวมเป็นงานเดียว เพื่อไม่ให้การแก้หนึ่งลบอีกการแก้ (มีแถบเตือนแล้วใน Today)
-- Loom: การจองของกลางเป็นการจองแยก ใครถือ Card ต้องเห็นชัด คนที่สองเลือกได้: รอ, ขอเข้าร่วม (แก้ร่วมบน branch เดียว), หรือทำเป็นข้อเสนอแยก
-
-**E4 อยากเปลี่ยน shell (CHAMP) หรือ MFE ทีมอื่น**
-เมื่อดีไซน์ของฉันต้องการให้ header, แผงขวา หรือแท็บเปลี่ยน ฉันอยากทำเป็นข้อเสนอใน prototype ให้เห็นภาพ แล้วส่ง request ไปทีมเจ้าของพร้อมภาพและเหตุผล เพื่อให้เขาตัดสินได้ และ dev ทีมเราไม่ไปแก้ของที่ไม่ใช่ของเรา
-- Loom: request เป็นเอกสารหนึ่งหน้า: อะไร, ทำไม, ภาพก่อนหลัง, case ที่เกี่ยว, ใครขอ, สถานะ (ส่งแล้ว, ตอบแล้ว, รับ, ไม่รับ)
-- งานของฉันที่พึ่ง request ที่ยังไม่ตอบ แสดงว่า "รอทีม CHAMP" และ version ที่แช่แข็งต้องระบุว่าส่วนนี้ยังเป็นข้อเสนอ
-- ผิดปกติ: ไม่รู้ว่าทีมไหนเป็นเจ้าของ ส่งให้ design lead ช่วยหาเจ้าของ
-
-**E5 อยากเปลี่ยน component ของ library (NDBX / A1)**
-เมื่อ component ใน library ไม่พอ ฉันอยากรู้ทางที่ถูก: ใช้ variant ที่มี, ห่อเป็น CO/\* ใน Kit พร้อมบันทึกการเบี่ยง, หรือขอทีม library เพื่อไม่แอบเขียนทับ library
-- ห้ามแก้ไฟล์ library ใน Figma และห้าม hack style ทับในโค้ด (กฎที่ repo มีอยู่แล้ว)
-
-**E6 Kit ใน Figma กับโค้ดต้องเดินพร้อมกัน**
-เมื่อแก้ master ใน Kit ฉันอยากให้ Loom บอกว่าโค้ดฝั่ง prototype ยังไม่ตาม (และกลับกัน) เพื่อไม่ให้สองฝั่งห่างกันเรื่อยๆ
-
-### F. ตรวจและส่งต่อ
-
-**F1 ตรวจก่อนส่ง:** ชุดตรวจเป็นประโยค (มีแล้วในหน้า work) + ข้อใหม่: "ไม่ได้แก้ชั้นที่ล็อกโดยตรง", "ข้อเสนอทุกข้อมี request", "ของจำลองไม่เก่ากว่าของจริง"
-**F2 ส่งรีวิว:** reviewer เห็นภาพก่อนหลังต่อ case, ป้ายชั้นของทุกจุดที่เปลี่ยน, คำถามที่ต้องตัดสิน (มีแล้วบางส่วน)
-**F3 ตอบ comment:** จาก Jira และ Figma รวมที่เดียว แยก คำตัดสิน / คำถาม / ไอเดีย ไอเดียไปเป็นข้อเสนอ ไม่ใส่ลิงก์หลักเอง
-**F4 แช่แข็งและส่งต่อ:** ได้ vN + ลิงก์ที่ไม่เปลี่ยน + **รายการเปลี่ยนแยกตามชั้น** ("3 ข้อในงานเรา, 1 ข้อเป็นข้อเสนอต่อ CHAMP รอคำตอบ") สิ่งนี้คือสิ่งที่ dev ต้องการที่สุด
-**F5 BA ตัดสิน:** BA เห็น version และข้อเสนอที่ต้องเลือก คำตัดสินกลับมาเป็นสถานะใน Loom (Final ใครเป็นคนกด บันทึกชื่อ)
-
-### G. ทำงานหลายคน
-
-**G1 จองงาน:** ถือได้ทีละคน หมดอายุเอง (มีแล้วในหน้าจอ)
-**G2 พื้นที่และเจ้าของ:** ทีม 6 คนขึ้นไป แบ่งพื้นที่ (เช่น Claim file, Financials, FNOL) แต่ละพื้นที่มีเจ้าของ ใช้ divider page ที่ไฟล์ Figma ทีมมีอยู่แล้วเป็นจุดตั้งต้น
-**G3 ส่งต่องานกลางทาง:** เมื่อลา ฉันอยากทิ้งโน้ตส่งมอบ (อยู่ขั้นไหน เหลืออะไร ตัดสินอะไรไปแล้ว) ให้คนรับต่อ
-**G4 ภาพรวมทีม:** design lead เห็นว่างานไหนติด เพราะอะไร (รอ request, รอรีวิว, ตรวจไม่ผ่าน) ไม่ใช่ว่าใครทำเร็วช้า
-**G5 Claude ของแต่ละคนไม่ชนกัน:** Claude ของฉันทำงานใน worktree ของฉันเท่านั้น และเคารพการจอง ถ้าสั่งให้แตะงานที่คนอื่นถือ มันต้องหยุดและบอก
+Where the owner map comes from (Loom reads it itself, then a person confirms): each MFE's `navigation.json`, CHAMP's shell-config, `nx-*` tags and the library catalog, the list of CO/\* masters in the Kit, page objects in `testing/src/pages/` (meaning the real thing exists but belongs to another team). Kept as one file in the repo (`.loom/owners.yaml`), editable and with history.
 
 ---
 
-## 5. งานเดียวกัน แต่ต่างตามขนาดทีม
+## 2. Words used on screen (one language for the whole team)
 
-- **1 คน:** ไม่มีการจองบังคับ (เป็นแค่โน้ต) รีวิวตัวเองหลังพัก request ไปทีมอื่นยังจำเป็น (ชั้นที่ล็อกล็อกเสมอไม่ว่าทีมเล็กแค่ไหน) Claude โหมด Build เป็นค่าเริ่มต้น
-- **2 คน:** เห็นการจองของกัน เตือนเมื่อชน ไม่บล็อก รีวิวไขว้ แตะ Kit แค่เตือน
-- **3 ถึง 5 คน:** จองบังคับ แตะ Kit ต้องให้เจ้าของเห็นชอบ ผู้ทำกับผู้รีวิวคนละคน Claude ถูกกันไม่ให้แก้งานที่คนอื่นถือ
-- **6 ถึง 10 คน:** มีพื้นที่และเจ้าของ คิวแช่แข็ง สรุปประจำวัน request ไปทีมอื่นผ่านเจ้าของพื้นที่ก่อน (ไม่ให้ทีม CHAMP ได้คำขอซ้ำจากหลายคน)
-
-สิ่งที่ไม่ขึ้นกับขนาดทีม: ชั้นที่ล็อก, ข้อมูล Jira ไม่ออกสู่ลิงก์สาธารณะ, dev อ้างอิง version ที่แช่แข็งเท่านั้น
-
----
-
-## 6. Scenario ไว้ทดสอบ (ต่อจาก S1 ถึง S11 ใน designer-seat.md)
-
-สร้างแล้ว 2026-11-26: S12 (เลือก case บน prototype จริง) และ S13 (Show owners บนจอจริง) ในหน้า Preview ทดสอบด้วย `node tools/walk-preview.mjs`
-
-- **S12** เปิด case: เลือก BMPCC-22666 AC-03, persona Klaus, จอ laptop แล้วเห็นจอนั้นในแผง Preview
-- **S13** Show owners: เปิดป้ายชั้นบนหน้า Claim overview เห็น header และแผงขวาเป็น "CHAMP shell (แก้ไม่ได้)", Policy overview เป็น "ทีมอื่น", การ์ดในหน้าเป็น "ของเรา"
-- **S14** ชี้แล้วสั่ง: คลิกการ์ด Tasks พิมพ์ "ทำ empty state" เห็นแผนที่กระทบ 2 case กด ทำเลย ได้ภาพก่อนหลัง
-- **S15** สั่งแก้ shell: คลิก header พิมพ์ "ย้ายปุ่ม notification ไปซ้าย" Claude ตอบว่าเป็น CHAMP shell เสนอทำเป็นข้อเสนอ + request กดยอมรับ ได้ข้อเสนอพร้อมป้ายและ request หนึ่งหน้า
-- **S16** ถามเฉยๆ: โหมด Ask ถาม "Card ใช้ที่ไหนบ้าง" ได้คำตอบ ไม่มีไฟล์ถูกแก้
-- **S17** ถอย: หลัง S14 กดย้อน กลับไปจอก่อนหน้า
-- **S18** Impact: เปิด Card เห็น 14 หน้า, 11 หน้าที่นับได้ + 3 หน้าที่นับไม่ได้, คนถือแต่ละหน้า
-- **S19** ชนของกลาง: Designer 2 ถือ Card อยู่ ฉันสั่ง Claude แก้ Card Claude หยุดและบอกว่า Designer 2 ถืออยู่ เสนอ รอ / ขอเข้าร่วม / ทำเป็นข้อเสนอ
-- **S20** Figma คู่ prototype: เปิด case แล้วเห็น frame ที่จับคู่ สถานะ Approved และรายการจุดที่ไม่ตรง 2 ข้อ บอกฝั่งที่ใหม่กว่า
-- **S21** แช่แข็ง: ได้ v4 พร้อมรายการเปลี่ยนแยกชั้น "3 ของเรา, 1 ข้อเสนอต่อ CHAMP รอคำตอบ"
-- **S22** ของจำลองเก่า: shell ของจริงเปลี่ยน Loom ขึ้นว่า "จำลอง CHAMP shell อาจไม่ตรงของจริง (ของจริงเปลี่ยน 3 วันก่อน)"
-- **S23** คนเดียว: ทีม 1 คน ไม่มีการบล็อก แต่ S15 ยังเป็นข้อเสนอ + request เหมือนเดิม
-- **S24** ส่งต่อกลางทาง: Designer 2 ลา ทิ้งโน้ต ฉันรับงานต่อ เห็นโน้ตและขั้นที่ค้าง
+- **Work:** one screen or component that someone can hold (formerly called unit).
+- **Case:** one situation you can view in the prototype = ticket + AC + persona + data set + screen size. For example "BMPCC-22666 AC-03, viewed as Klaus, a claim with two reserves, laptop screen".
+- **Prototype:** the app that really runs, where every case can be viewed.
+- **Frame:** a page in Figma paired with a case.
+- **Layer / Owner:** the layer from section 1 and its owner.
+- **Proposal:** a change not yet decided, kept off the main link.
+- **Request:** an ask sent to the owner of a layer we cannot change.
+- **Version (vN):** a frozen snapshot whose link never changes. The only thing dev uses as reference.
 
 ---
 
-## 7. ผลต่อหน้าจอ Loom (สิ่งที่ต้องเพิ่มจากที่มี)
+## 3. People involved
 
-1. **Preview:** แผง prototype ในแอป + ตัวเลือก case ห้าช่อง + ปุ่ม Show owners + แถบบอกที่มา (ลิงก์หลัก / vN / ข้อเสนอ)
-2. **Figma คู่กัน:** สลับ Preview เป็นสองฝั่ง prototype | frame พร้อมรายการจุดที่ไม่ตรง
-3. **แผง Claude:** ช่องพิมพ์ที่ติดกับสิ่งที่เลือก, โหมด Ask / Propose / Build, แผนก่อนทำ, ความคืบหน้า, ปุ่มอนุญาต, ผลเป็นภาพก่อนหลัง, ย้อนกลับ
-4. **Impact:** ต่อ component กลาง
-5. **Requests:** รายการคำขอที่ส่งไปทีมอื่น สถานะ และงานที่รอคำขอนั้น
-6. **Ticket:** AC เป็นรายการ case พร้อมป้ายชั้น
-
-ลำดับที่เสนอ (เห็นคุณค่าเร็วที่สุดก่อน): Preview + case picker, Show owners, แผง Claude โหมด Ask, แล้วจึง Build / Propose, Impact, Requests, Figma คู่กัน
+- **Designer (maker):** holds work, changes it, sends it to checks, sends it to review. Wants to be fast and not break other people's things.
+- **Area owner / kit owner designer:** looks after L2 and one area (for example Financial pages). Approves changes to shared pieces.
+- **Reviewer:** another designer with little time. Needs before and after pictures and the questions to decide.
+- **Design lead:** wants to see the whole team's picture without asking, and does not want to look like they are watching people.
+- **Outside Loom (affected, but do not use Loom):** BA / PO view frozen versions and decide, dev reads the version + Jira, the CHAMP team / other MFE teams / NDBX team receive requests.
 
 ---
 
-## 8. สมมติฐาน (ตัดสินไปก่อน บันทึกไว้ แก้ได้)
+## 4. The designer's jobs
 
-- **[L-1]** ชั้นแบ่ง 6 ชั้นตามข้อ 1 การแยก L3 กับ L4 ใช้ repo เจ้าของเป็นเกณฑ์
-- **[L-2]** ที่แผงซ้ายของ prototype เป็นเมนูนั้น ของจริงยังไม่รู้ว่า Commercial แสดงเมนูที่ไหน (portal frame ของ CHAMP ไม่มีเมนูซ้าย) จึงติดป้าย "ไม่รู้เจ้าของ" จนกว่าจะยืนยัน
-- **[L-3]** case = ticket + AC + persona + ชุดข้อมูล + ขนาดจอ ใช้กลไกที่ prototype มีอยู่ (ticket runner, View as, stateOverrides) ไม่สร้างระบบใหม่
-- **[L-4]** การจับคู่ case กับ frame Figma ต้องมีคนยืนยันครั้งแรก Loom เสนอได้แต่ไม่จับคู่เอง เพราะไฟล์ทีมมีของซ้ำหลายที่
-- **[L-5]** Claude ของแต่ละคนทำงานใน worktree ของคนนั้นเท่านั้น
-- **[L-6]** ค่าเริ่มต้นของ Claude: Ask บนงานที่ไม่ได้ถือ, Build บนงานที่ถือ
-- **[L-7]** request ไปทีมอื่นในรุ่นแรกเป็นเอกสารที่ Loom สร้างให้ แล้ว designer ส่งเองทางที่ทีมนั้นใช้ (Jira, Teams) Loom ยังไม่ส่งเอง เพราะการส่งออกนอกต้องให้ designer กด
-- **[L-8]** ของจำลอง L3/L4 ผูกกับวันที่ของ repo ต้นทาง ตรวจว่าเก่าเมื่อเปิด Loom
+Format: **When...** (situation) **I want to...** (action) **so that...** (desired outcome), followed by what Loom gives and the unusual cases.
+
+### A. Know what to do
+
+**A1 Start the machine in the morning**
+When I start the day, I want to know which stage my work is at, what is waiting on me and who touched things I use, so that I start on the right work without asking anyone.
+- Loom: Today (exists) + requests I sent that got an answer + stand-ins that may no longer match the real thing.
+- Unusual: the machine cannot reach git. Go to the Check machine page first.
+
+**A2 Receive a new ticket**
+When I get a ticket from Jira, I want to see every AC turned into a case I can open, and know which ones touch layers that are not ours, so that I know the scope before I start.
+- Loom: the ticket page = a list of ACs, each with the label of the layer it probably touches, for example "AC-04 touches CHAMP's right panel: proposal only".
+- Unusual: the AC is unclear. Loom picks the defensible reading and records it as an assumption instead of asking back (the repo's way of working).
+
+**A3 Tell what is agreed and what is still an idea**
+When I open the prototype for others to see, I want to know whether what is shown is Final, Draft or Proposal, so that dev does not build from something not yet agreed (real incident 24-11-2026).
+- Loom: every prototype screen has a bar showing the source: "Main link (in progress)", "v3 Final", "Proposal idea/22666-2".
+
+### B. View the prototype
+
+**B1 Open any page**
+When I want to look at work, I want to open the page I need in Loom's panel right away, so that I do not have to open a terminal or a separate browser.
+- Loom: the Preview panel runs the prototype from my worktree (my own, not someone else's). Pick the page from a list.
+- Unusual: the build is broken. Show why in plain language, and a "Let Claude fix it" button.
+
+**B2 Open a specific case**
+When I want to view one situation, I want to pick the ticket, AC, persona, data set and screen size and get that screen right away, so that I see what a real user would see in that case.
+- Loom: a five-field case picker on the Preview panel (uses the ticket runner, View as and stateOverrides the prototype already has, nothing new built). Remembers the last case.
+- Unusual: the AC is not built yet (buildStatus todo). Say it does not exist yet and offer to have Claude build it.
+
+**B3 Compare**
+When there are several options or versions, I want to put two to four screens side by side (same case, different versions, or different cases), so that I can choose by eye.
+- Loom: Compare mode (the prototype already has a Compare tab per AC). Scroll together, highlight the differences.
+
+**B4 View as someone else**
+When I design a page that each role sees differently, I want to switch persona without leaving the case.
+
+**B5 Send others the same case**
+When I want a reviewer or BA to look at one spot, I want a link that opens straight to that case in that version, so that I do not have to explain how to get there.
+- Limit: public links must not contain Jira data (as agreed).
+
+**B6 Know who owns each part of the screen**
+When I look at the screen, I want to turn on layer labels over it (Show owners), so that I know at once which parts can be changed and which are CHAMP or another team.
+- This is the answer to "the prototype does it, but the real thing is a shell that cannot be changed".
+
+### C. View Figma
+
+**C1 Find the frame that matches the case**
+When I view a case, I want to see the paired Figma frame without hunting through the team file (which has duplicates in 2 to 4 places), so that I know which design is the agreed one.
+- Loom: pairs case and frame with a person confirming (no guessing). Shows the frame's status from the section colour in the team file (Approved, In progress, To be discussed...). If statuses conflict, say they conflict.
+- Unusual: not paired yet. Let the designer choose from a list of frames Loom has already shortlisted.
+
+**C2 Put the prototype next to Figma**
+When I check whether the build matches, I want to see both sides next to each other and a list of mismatches (spacing, swapped components, text), saying which side is newer, so that I choose myself which side to follow.
+- Loom does not decide for you (former J11).
+
+**C3 Find a component's master**
+When I find a component on screen, I want to click and go to its master in the Kit or library, so that I see where it comes from and where else it is used.
+
+**C4 Read Figma comments about my work**
+When comments are left open (the team file has more than 100 since 05-2026), I want to see only those on frames of my work, sorted into decisions, questions or ideas.
+
+### D. Tell Claude what to do
+
+Principle: the designer speaks design language and points. Claude must know the context itself from the screen that is open.
+
+**D1 Point and speak**
+When I see something to fix, I want to click on the prototype screen (or on a Figma frame) and type what I want, so that I do not have to name a file or component.
+- Loom sends Claude: the open case, the selected part with its layer and owner, the paired Figma frame, the repo's rules.
+- Examples: "Here I want the Take claim button next to the name." "Make an empty state for the Tasks card following the existing pattern."
+
+**D2 See the plan before the change**
+After asking, I want to see what Claude will do, which layer it touches and how many cases it affects, before it makes the change, so that I can stop it before something breaks.
+- Loom: a short plan in sentences + the list of affected cases + a label "Touches the Kit: the owner must approve" or "Touches the CHAMP shell: will be made as a proposal".
+- Buttons: Do it, Make it a proposal, Change the plan, Cancel.
+
+**D3 Watch it work, and be able to stop it**
+While it works, I want to see progress in plain language ("Adding the empty state", "Taking check pictures of 6 cases") and be able to stop at any time.
+- Claude's permission requests (edit files, run commands) appear as buttons in the panel. No need to see terminal commands unless you choose to look.
+
+**D4 Get the result as pictures, not a diff**
+When done, I want to see before and after pictures of every affected case, ordered from most changed to least, so that I accept by eye.
+- The code diff sits in a folded "Technical details" section.
+
+**D5 Go back**
+When I do not like the result, I want to go back to before that instruction, so that I dare to try things.
+- Every instruction Claude carries out = one checkpoint in the work. You can step back one at a time.
+
+**D6 Just ask, no changes**
+When I am unsure, I want to ask "Why is this like this?", "Where else is it used?", "How does the real product do it?" and be sure it will not change anything.
+- Claude has three modes: **Ask** (read only), **Propose** (works on an idea branch, does not touch the main work), **Build** (changes the work I hold). The default is Ask for work I do not hold and Build for work I hold.
+
+**D7 Claude must say when it cannot or does not know**
+When an instruction needs a change to a locked layer, or there is not enough information, I want it to say so plainly and offer a way that works (proposal + request), instead of quietly changing the stand-in and acting as if it is done.
+
+### E. Change components or the shell that affect each other
+
+**E1 Know the impact before touching shared pieces**
+When I am about to change a component in the Kit (L2) or a shared component in our MFE, I want to see every page and every case that uses it, with the names of the people holding those pages, so that we talk before the change.
+- Loom: the Impact page = list of pages that use it + thumbnails + holders + the count that cannot be counted (say plainly how many pages could not be counted).
+
+**E2 After the change, see everywhere it changed**
+When I finish changing a shared piece, I want a grid of before and after pictures of every page that uses it, so that I catch pages that broke by accident.
+
+**E3 Two people touch the same shared piece**
+When another person and I both need to change Card, I want to know before we start and agree who goes first, or merge it into one piece of work, so that one change does not wipe out the other (there is already a warning bar in Today).
+- Loom: claiming a shared piece is a separate claim. Who holds Card must be clear. The second person can choose: wait, ask to join (work together on one branch), or make a separate proposal.
+
+**E4 Want to change the shell (CHAMP) or another team's MFE**
+When my design needs the header, right panel or tabs to change, I want to make it as a proposal in the prototype so it can be seen, then send a request to the owning team with pictures and reasons, so that they can decide and our dev team does not change things that are not ours.
+- Loom: a request is a one-page document: what, why, before and after pictures, related cases, who asked, status (sent, answered, accepted, declined).
+- My work that depends on an unanswered request shows "Waiting for the CHAMP team", and the frozen version must state that this part is still a proposal.
+- Unusual: it is not known which team owns it. Send it to the design lead to help find the owner.
+
+**E5 Want to change a library component (NDBX / A1)**
+When a library component is not enough, I want to know the right way: use an existing variant, wrap it as CO/\* in the Kit and record the departure, or ask the library team, so that I do not quietly overwrite the library.
+- Never edit library files in Figma and never hack styles over it in code (a rule the repo already has).
+
+**E6 The Figma Kit and the code must move together**
+When I change a master in the Kit, I want Loom to tell me the prototype code has not caught up (and the other way round), so that the two sides do not drift further apart.
+
+### F. Check and hand over
+
+**F1 Check before sending:** a check list in sentences (already on the work page) + new items: "Did not change a locked layer directly", "Every proposal has a request", "Stand-ins are not older than the real thing".
+**F2 Send for review:** the reviewer sees before and after pictures per case, the layer label of every changed spot, and the questions to decide (partly exists).
+**F3 Answer comments:** from Jira and Figma gathered in one place, sorted into decisions / questions / ideas. Ideas become proposals and are never put on the main link directly.
+**F4 Freeze and hand over:** you get vN + a link that never changes + **a list of changes by layer** ("3 items in our work, 1 item is a proposal to CHAMP waiting for an answer"). This is what dev needs most.
+**F5 BA decides:** the BA sees the version and the proposals to choose from. The decision comes back as a status in Loom (Final: who pressed it, with the name recorded).
+
+### G. Working with many people
+
+**G1 Claim work:** one person at a time, expires on its own (already on screen).
+**G2 Areas and owners:** teams of 6 or more split into areas (for example Claim file, Financials, FNOL), each with an owner. Use the divider pages the team's Figma file already has as the starting point.
+**G3 Hand over mid-way:** when I go on leave, I want to leave a hand-over note (which stage, what is left, what has been decided) for the person taking over.
+**G4 Team overview:** the design lead sees which work is stuck and why (waiting on a request, waiting on review, failed checks), not who is fast or slow.
+**G5 Each person's Claude does not clash:** my Claude works only in my worktree and respects claims. If told to touch work someone else holds, it must stop and say so.
 
 ---
 
-## 9. แยกออกมา: dev environment (ไม่ใช่งานของ designer แต่ต้องรู้ขอบเขต)
+## 5. The same jobs, but different by team size
 
-สิ่งที่อยู่ฝั่ง dev และ Loom ไม่แตะ:
-- repo จริงของ MFE ทั้งหมด, build ด้วย package จาก Nexus, CI บน runner ของบริษัท, deploy ผ่าน Helm ไป dev / test / preprod (ทีม dev เป็นคนกด)
-- shell CHAMP และ MFE ทีมอื่น เป็นของทีมเจ้าของ
+- **1 person:** no enforced claiming (just a note). Review yourself after a break. Requests to other teams are still needed (locked layers are always locked, however small the team). Claude's Build mode is the default.
+- **2 people:** see each other's claims, warn on clashes, no blocking. Cross review. Touching the Kit only warns.
+- **3 to 5 people:** enforced claiming. Touching the Kit needs the owner's approval. Maker and reviewer are different people. Claude is blocked from changing work someone else holds.
+- **6 to 10 people:** areas and owners, a freeze queue, a daily summary. Requests to other teams go through the area owner first (so the CHAMP team does not get duplicate requests from several people).
 
-ความต่างที่ designer ต้องเข้าใจ:
-- prototype คือแอปเดียวที่จำลองทั้งหน้า ข้อมูลเป็น mock ทั้งหมด ไม่มี backend
-- ของจริงประกอบจากหลาย MFE ในเปลือก CHAMP ข้อมูลมาจาก API จริง
-- สิ่งที่ prototype ทำได้ง่าย (ย้ายของข้ามชั้น, แก้ shell) ในของจริงอาจต้องคุยข้ามทีมหรือทำไม่ได้ Loom จึงต้องติดป้ายชั้นตั้งแต่ตอนดีไซน์ ไม่ใช่ตอนส่งให้ dev
+What does not depend on team size: locked layers, Jira data never goes out on public links, dev refers only to frozen versions.
 
-จุดส่งต่อระหว่างสองฝั่ง (สัญญา):
-1. version ที่แช่แข็ง (ลิงก์ไม่เปลี่ยน) + ลิงก์ใน Jira
-2. รายการเปลี่ยนแยกตามชั้น และ request ที่ยังรอ
-3. case ต่อ AC ที่เปิดดูได้ทีละข้อ
-4. ไม่มีอะไรจากเครื่องมือ prototype (L6) ปนไปในสิ่งที่ส่ง
+---
 
-สิ่งที่ dev ได้ประโยชน์ (โดยไม่ต้องใช้ Loom): Claude review ใน CI ของบริษัทอ่าน PR ได้อยู่แล้ว ถ้าวันหลังอยากให้มันตรวจด้วยว่า "PR นี้แก้ชั้นที่ไม่ใช่ของทีมไหม" ใช้แผนที่เจ้าของไฟล์เดียวกัน
+## 6. Test scenarios (continuing from S1 to S11 in designer-seat.md)
+
+Built 2026-11-26: S12 (pick a case on the real prototype) and S13 (Show owners on the real screen) in the Preview page. Test with `node tools/walk-preview.mjs`.
+
+- **S12** Open a case: pick BMPCC-22666 AC-03, persona Klaus, laptop screen, and see that screen in the Preview panel.
+- **S13** Show owners: turn on layer labels on the Claim overview page. The header and right panel show as "CHAMP shell (cannot be changed)", Policy overview as "Other team", the cards on the page as "Ours".
+- **S14** Point and instruct: click the Tasks card, type "Make an empty state", see a plan affecting 2 cases, press Do it, get before and after pictures.
+- **S15** Instruct a shell change: click the header, type "Move the notification button to the left". Claude answers that it is the CHAMP shell and offers to make a proposal + request. Accept, and get a proposal with a label and a one-page request.
+- **S16** Just ask: in Ask mode ask "Where is Card used?", get an answer, no file is changed.
+- **S17** Go back: after S14 press back and return to the previous screen.
+- **S18** Impact: open Card and see 14 pages, 11 counted + 3 that could not be counted, and the holder of each page.
+- **S19** Shared piece clash: Designer 2 holds Card. I tell Claude to change Card. Claude stops and says Designer 2 holds it, and offers wait / ask to join / make a proposal.
+- **S20** Figma next to the prototype: open a case and see the paired frame, status Approved, and a list of 2 mismatches saying which side is newer.
+- **S21** Freeze: get v4 with a list of changes by layer "3 ours, 1 proposal to CHAMP waiting for an answer".
+- **S22** Old stand-in: the real shell changed. Loom shows "CHAMP shell stand-in may not match the real product (the real one changed 3 days ago)".
+- **S23** Solo: a team of 1, no blocking, but S15 is still a proposal + request as before.
+- **S24** Hand over mid-way: Designer 2 goes on leave and leaves a note. I take over the work and see the note and the open stage.
+
+---
+
+## 7. Effect on Loom's screens (what must be added to what exists)
+
+1. **Preview:** a prototype panel in the app + five-field case picker + Show owners button + a source bar (main link / vN / proposal).
+2. **Figma side by side:** switch Preview into two sides, prototype | frame, with a list of mismatches.
+3. **Claude panel:** an input tied to the selection, Ask / Propose / Build modes, plan before acting, progress, permission buttons, results as before and after pictures, go back.
+4. **Impact:** per shared component.
+5. **Requests:** the list of requests sent to other teams, their status, and the work waiting on each.
+6. **Ticket:** ACs as a list of cases with layer labels.
+
+Proposed order (fastest value first): Preview + case picker, Show owners, Claude panel in Ask mode, then Build / Propose, Impact, Requests, Figma side by side.
+
+---
+
+## 8. Assumptions (decided for now, recorded, can be changed)
+
+- **[L-1]** Six layers as in section 1. L3 and L4 are told apart by the owning repo.
+- **[L-2]** The prototype's left panel is that menu. It is not yet known where Commercial shows its menu in the real product (CHAMP's portal frame has no left menu), so it is labelled "Owner unknown" until confirmed.
+- **[L-3]** case = ticket + AC + persona + data set + screen size, using the mechanisms the prototype already has (ticket runner, View as, stateOverrides). No new system is built.
+- **[L-4]** Pairing a case with a Figma frame needs a person to confirm the first time. Loom can suggest but does not pair on its own, because the team file has duplicates in many places.
+- **[L-5]** Each person's Claude works only in that person's worktree.
+- **[L-6]** Claude's defaults: Ask on work not held, Build on work held.
+- **[L-7]** In the first version, a request to another team is a document Loom creates, and the designer sends it themselves through the channel that team uses (Jira, Teams). Loom does not send it yet, because sending outside needs the designer to press.
+- **[L-8]** L3/L4 stand-ins are tied to the date of the source repo, and are checked for staleness when Loom opens.
+
+---
+
+## 9. Kept apart: the dev environment (not the designer's job, but the boundary must be known)
+
+Things on the dev side that Loom does not touch:
+- all the real MFE repos, builds with packages from Nexus, CI on company runners, deploys through Helm to dev / test / preprod (the dev team presses).
+- the CHAMP shell and other teams' MFEs belong to their owning teams.
+
+Differences the designer must understand:
+- the prototype is one app imitating the whole page. All data is mock. There is no backend.
+- the real product is put together from many MFEs in the CHAMP shell. Data comes from real APIs.
+- things that are easy in the prototype (moving things across layers, changing the shell) may need cross-team talks in the real product, or may not be possible. So Loom must label layers from design time, not at hand-over to dev.
+
+Hand-over points between the two sides (the contract):
+1. the frozen version (link never changes) + the link in Jira
+2. the list of changes by layer, and requests still waiting
+3. a case per AC that can be opened one at a time
+4. nothing from the prototype tools (L6) mixed into what is handed over
+
+What dev gains (without using Loom): the Claude review in the company CI can already read PRs. If later we want it to also check "does this PR change a layer the team does not own", it uses the same owner map file.

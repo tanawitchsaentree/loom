@@ -1,0 +1,56 @@
+// BLESSED: cards of label/value rows. Spacing follows .claude/FORM_RHYTHM.md (section > card >
+// row > label/value).
+.rd-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: var(--space-xl);
+}
+
+.rd-card {
+  padding: var(--space-xl);
+  background: var(--ui-01);
+  border: 1px solid var(--ui-03);
+  border-radius: var(--radius-s);
+
+  &__title {
+    margin: 0 0 var(--space-base);
+    font-size: var(--paragraph-01-font-size);
+    font-weight: 600;
+    color: var(--text-01);
+  }
+}
+
+.rd-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-base) var(--space-xl);
+  margin: 0;
+}
+
+.rd-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+
+  dt {
+    font-size: var(--paragraph-04-font-size);
+    color: var(--text-muted);
+  }
+
+  dd {
+    margin: 0;
+    font-size: var(--paragraph-03-font-size);
+    color: var(--text-01);
+  }
+}
+
+.rd-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.rd-notes {
+  margin: 0;
+  font-size: var(--paragraph-03-font-size);
+  line-height: 1.5;
+  color: var(--text-01);
+}

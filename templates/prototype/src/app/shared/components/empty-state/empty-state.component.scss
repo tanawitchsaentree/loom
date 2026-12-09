@@ -1,0 +1,68 @@
+// Text-only variant — canonical shape, matches the dominant pre-existing
+// pattern (cl-empty / lel-empty / me-empty / cnp__empty / lit-empty / etc).
+.empty-state--text {
+  margin: 0;
+  padding: var(--space-xl) 0;
+  text-align: center;
+
+  .empty-state__message {
+    margin: 0;
+    font-size: var(--paragraph-04-font-size);
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  .empty-state__hint {
+    margin: var(--space-xs) 0 0;
+    font-size: var(--paragraph-04-font-size);
+    color: var(--text-muted);
+    font-style: normal;
+  }
+}
+
+// Icon variant — for the minority of sites with a search/investigation-style
+// empty state (icon + title + optional hint + optional action).
+.empty-state--icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-sm);
+  padding: var(--space-4xl) var(--space-xl);
+
+  .empty-state__icon {
+    font-size: var(--heading-01-font-size);
+    color: var(--text-muted);
+    margin-bottom: var(--space-xs);
+  }
+
+  .empty-state__message {
+    margin: 0;
+    font-size: var(--paragraph-01-font-size);
+    font-weight: 600;
+    color: var(--text-01);
+    font-style: normal;
+  }
+
+  .empty-state__hint {
+    margin: 0;
+    max-width: 420px;
+    font-size: var(--paragraph-04-font-size);
+    color: var(--text-muted);
+  }
+
+  ::ng-deep [body] {
+    text-align: left;
+    max-width: 400px;
+    font-size: var(--paragraph-04-font-size);
+    color: var(--text-muted);
+  }
+
+  ::ng-deep [action] {
+    display: flex;
+    gap: var(--space-md);
+    margin-top: var(--space-sm);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

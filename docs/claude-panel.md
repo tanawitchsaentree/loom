@@ -1,62 +1,62 @@
-# แผง Claude: ใช้งานจริง (2026-11-26)
+# The Claude panel: real use (2026-11-26)
 
-ผู้ใช้: "มันเป็น shell เปล่า ... ต้องมีการใช้งานที่ดีแม่นยำ ตอบโจทย์กว่านี้ ดู state ด้วย อย่าห่วง data mock" แผงนี้จึงต่อ Claude Agent SDK จริง ไม่มีบทสนทนาตัวอย่างอีก
+User: "มันเป็น shell เปล่า ... ต้องมีการใช้งานที่ดีแม่นยำ ตอบโจทย์กว่านี้ ดู state ด้วย อย่าห่วง data mock" [it's an empty shell ... it needs good, precise use that answers the need better than this, look at the states too, don't worry about mock data]. So this panel connects to the real Claude Agent SDK, with no sample conversation any more.
 
-## ทำงานยังไง
+## How it works
 
-- Agent SDK รันใน main process ของ Electron เรียก Claude Code ตัวที่ติดตั้งในเครื่อง (login gateway ของบริษัทตัวเดิม ไม่ต้องมี API key)
-- ทำงานใน repo ของ prototype อ่าน CLAUDE.md และกฎของ repo เหมือน session ปกติ
-- หนึ่งห้อง = หนึ่ง session ของ Claude ห้องจำ session id ไว้ ส่งข้อความต่อได้ (resume)
-- บริบทจาก Loom (หน้า, ticket, case, ส่วนที่ชี้, ชั้นเจ้าของ) แนบไปกับข้อความทุกครั้ง ไม่ต้องพิมพ์เอง
-- ภาพหน้าจอวาง (paste) หรือลากเข้าช่องพิมพ์ได้ Loom เก็บไฟล์ไว้ในเครื่องแล้วส่ง path ให้ Claude เปิดดู
+- The Agent SDK runs in Electron's main process and calls the Claude Code installed on the machine (the same company gateway login, no API key needed)
+- It works in the prototype repo and reads CLAUDE.md and the repo's rules like a normal session
+- One room = one Claude session. The room remembers the session id, so messages can continue (resume)
+- Context from Loom (page, ticket, case, the pointed-at part, owner layer) is attached to every message, no need to type it
+- Screenshots can be pasted or dragged into the input. Loom keeps the file on the machine and sends the path for Claude to open
 
-## โหมด
+## Modes
 
-- **Ask** (ค่าเริ่มต้น): อ่าน ค้น อธิบาย วางแผน แก้ไฟล์ไม่ได้ (permission mode plan)
-- **Build**: แก้ไฟล์และรันคำสั่งได้ ทุกครั้งที่จะแก้หรือรัน Claude ต้องขอ และ Loom ขึ้นการ์ดให้กด Allow หรือ Deny
-- คำสั่งที่ออกนอกเครื่อง (git push, npm run deploy, ส่งเข้า Jira หรือ Confluence, เปิด PR) ขึ้นการ์ด "Leaves this machine" เสมอ แม้ใน Build
+- **Ask** (default): read, search, explain, plan; cannot change files (permission mode plan)
+- **Build**: can change files and run commands. Every time it is about to change or run something, Claude must ask, and Loom shows a card to press Allow or Deny
+- Commands that leave the machine (git push, npm run deploy, sending to Jira or Confluence, opening a PR) always show a "Leaves this machine" card, even in Build
 
-## State ของห้อง (ทุก state มีหน้าตาของตัวเอง)
+## Room states (every state has its own look)
 
-1. **ว่าง**: ยังไม่มีข้อความ แสดงบริบทที่จะแนบ และตัวอย่างสิ่งที่ถามได้จากหน้านั้น
-2. **กำลังเริ่ม**: เปิด session (ครั้งแรกอาจช้า) ปุ่ม Stop ใช้ได้
-3. **กำลังทำ**: บอกเป็นภาษาคนว่ากำลังทำอะไร (อ่านไฟล์ไหน ค้นอะไร รันอะไร) ข้อความตอบไหลเข้ามาเรื่อยๆ
-4. **รอคุณ**: Claude ขออนุญาต หรือถามคำถาม การ์ดอยู่ท้ายห้อง ช่องพิมพ์บอกว่ารออะไร ตัวเลขบนปุ่ม Claude และใน Today นับจากตรงนี้
-5. **เสร็จ**: คำตอบสุดท้าย + ไฟล์ที่แก้ (ถ้ามี) + ปุ่มไปดูใน Preview
-6. **หยุด**: ผู้ใช้กด Stop บอกว่าหยุดที่ขั้นไหน ส่งต่อได้
-7. **ผิดพลาด**: บอกสาเหตุเป็นภาษาคน (ยังไม่ login, หา Claude Code ไม่เจอ, เน็ต, gateway) พร้อมวิธีแก้และปุ่มลองใหม่
+1. **Empty**: no messages yet; shows the context to be attached, and examples of what can be asked from that page
+2. **Starting**: opening the session (the first time may be slow); the Stop button works
+3. **Working**: says in plain words what it is doing (which file it reads, what it searches, what it runs); the reply streams in
+4. **Waiting on you**: Claude asks permission or asks a question. The card sits at the end of the room, the input says what it is waiting for, and the count on the Claude button and in Today counts from here
+5. **Done**: the final answer + changed files (if any) + a button to view it in Preview
+6. **Stopped**: the user pressed Stop; says which step it stopped at; can continue
+7. **Error**: says the cause in plain words (not logged in, Claude Code not found, network, gateway) with how to fix it and a retry button
 
-## คำสั้นที่นับเป็นการตอบ
+## Short words that count as an answer
 
-ถ้ามีการ์ดขออนุญาตค้างอยู่ "เออ", "เอาเลย", "ได้", "ok", "go" = Allow, "ไม่", "no", "stop" = Deny นอกจากนั้นถือเป็นข้อความธรรมดา
+If a permission card is pending, "เออ" [yeah], "เอาเลย" [go ahead], "ได้" [OK], "ok", "go" = Allow; "ไม่" [no], "no", "stop" = Deny. Anything else is treated as a normal message.
 
-## ไม่ทำ
+## Does not
 
-- ไม่ส่งอะไรออกนอกเครื่องเองโดยไม่ได้กด
-- ไม่แสดงข้อมูลจาก jira.json เป็นชื่อคน
-- ไม่มีบทสนทนาตัวอย่างหรือข้อมูลแต่ง
+- Send anything off the machine by itself without a press
+- Show data from jira.json as people's names
+- Have sample conversations or invented data
 
-## ทดสอบจริง 2026-11-27
+## Real test 2026-11-27
 
-- ถามจาก ticket BMPCC-22666 (Ask): ตอบจากข้อมูล ticket จริง บอกว่าไม่ได้แก้ไฟล์
-- Build สั่งเพิ่มบรรทัดใน README: ขึ้นการ์ดขออนุญาตก่อน กด No แล้วไฟล์ไม่เปลี่ยน (เช็ค md5 แล้ว) Claude ตอบเป็นไทยว่าไม่ได้ทำเพราะไม่ได้อนุญาต
-- Stop ระหว่างทำ: ขึ้น "Stopped" อย่างเดียว ไม่มีการ์ด error ตามมา
-- บั๊กที่เจอ: ข้อความแรกขึ้น "This room is still working" ทุกครั้ง ที่จริงคือ package ของ SDK หายจาก console/node_modules และ error ทุกแบบถูกแสดงเป็น busy ตอนนี้ error จริงขึ้นตามจริง และ Check machine มีข้อ "Claude inside Loom" ไว้จับเรื่องนี้
-- การ์ดขออนุญาตของคำสั่ง shell ตัด `cd <repo> &&` ออก และถ้าคำสั่งเขียนไฟล์ (>>, sed -i, rm, mv, cp) จะบอกว่าเป็นการแก้ไฟล์
+- Asked from ticket BMPCC-22666 (Ask): answered from the real ticket data, said it did not change files
+- Build, told to add a line to README: the permission card showed first, pressed No, and the file did not change (md5 checked). Claude answered in Thai that it did not do it because it was not allowed
+- Stop while working: shows "Stopped" only, no error card follows
+- Bug found: the first message always showed "This room is still working". In fact the SDK package was missing from console/node_modules and every kind of error was shown as busy. Now real errors show as they are, and Check machine has a "Claude inside Loom" item to catch this
+- The permission card for shell commands strips `cd <repo> &&`, and if the command writes files (>>, sed -i, rm, mv, cp) it says it is a file change
 
-## เลือก model และ Adjust คำตอบ (2026-11-27)
+## Choosing the model and Adjust the answer (2026-11-27)
 
-- **Model ต่อห้อง:** รายชื่อมาจาก Claude Code ในเครื่องเอง (supportedModels ผ่าน gateway) ตอนนี้ Default (Sonnet 5.5), Opus 5.5, Sonnet 5.5, Haiku 5.5 ทุกคำตอบบอกว่ามาจาก model ไหน
-- **Adjust:** ใต้คำตอบมี Copy, Adjust และ ‹ 1/2 › กด Adjust แล้วเลือก Shorter, Simpler words, More detail, As steps, Only the decision, In Thai/English หรือพิมพ์เอง เลือกข้อความบางส่วนในคำตอบก่อน = แก้แค่ส่วนนั้น
-- คำตอบใหม่เขียนทับในที่เดิม ห้องไม่ยาวขึ้น ทุก version เก็บไว้ สลับได้ด้วยลูกศร แต่ละ version มีป้ายว่าแก้แบบไหน
-- Adjust รันเป็นงานแยก ไม่มี tool แก้ไฟล์ไม่ได้ ไม่แตะ session ของห้อง version ที่เลือกไว้จะบอก Claude พร้อมข้อความถัดไป ("kept versions") เพื่อให้คุยต่อจากคำตอบที่เลือก
-- **Animation:** รอ = แสงวิ่งผ่านคำตอบเดิม, เขียน = คำใหม่ค่อยๆ เรืองแสงม่วงแล้วจางเป็นสีปกติทีละคำ ทับคำตอบเดิมที่จางรออยู่ข้างล่าง (ตัดที่ขึ้นบรรทัด ไม่ตัดกลางคำ), เสร็จ = แสงผ่านหนึ่งครั้ง ความสูงขยาย/หดนุ่มๆ, prefers-reduced-motion ปิดทั้งหมด
-- คำตอบปกติที่กำลังไหลเข้ามาก็ใช้คำเรืองแสงแบบเดียวกัน และคง format (list, ตัวหนา, code) ตลอด ไม่กระโดดตอนจบ
-- ทดสอบด้วยการกดจริง: เลือก model, ถาม, Adjust Shorter ได้ 2/2, กลับไป 1/2 ได้ข้อความเดิมตรงทุกตัว, จำนวนคำตอบในห้องเท่าเดิม, เลือกข้อความแล้วขึ้น "Only this part"
+- **Model per room:** the list comes from the Claude Code on the machine itself (supportedModels through the gateway). Now Default (Sonnet 5.5), Opus 5.5, Sonnet 5.5, Haiku 5.5. Every answer says which model it came from
+- **Adjust:** under an answer there are Copy, Adjust and ‹ 1/2 ›. Press Adjust, then choose Shorter, Simpler words, More detail, As steps, Only the decision, In Thai/English, or type your own. Selecting part of the answer first = change only that part
+- The new answer is written over the old one in place, so the room does not get longer. Every version is kept and can be switched with the arrows. Each version has a label saying how it was changed
+- Adjust runs as a separate task with no tools, cannot change files, and does not touch the room's session. The selected version is told to Claude with the next message ("kept versions"), so the conversation continues from the chosen answer
+- **Animation:** waiting = a light sweeps over the old answer; writing = new words glow purple and fade to the normal colour one word at a time, over the old answer that waits faded below (cut at line breaks, never mid-word); done = one light sweep, height grows/shrinks smoothly; prefers-reduced-motion turns it all off
+- A normal answer that is streaming in uses the same glowing words and keeps its format (list, bold, code) throughout, with no jump at the end
+- Tested by real clicks: choose model, ask, Adjust Shorter gives 2/2, back to 1/2 gives the original text exactly, the number of answers in the room stays the same, selecting text shows "Only this part"
 
-## Navigation ของแผง (2026-11-27)
+## Panel navigation (2026-11-27)
 
-- header แถวเดียว: ชื่อห้องเป็นตัวสลับห้อง (dropdown) มี "Waiting on you" อยู่บนสุด ตามด้วยทุกห้องพร้อมจุดสี state, ปุ่มเขียนใหม่, ปิด ไม่มีหน้า list แยกให้ต้องกดย้อนกลับแล้ว
-- เปิด Claude = กลับไปห้องที่รอเราอยู่ก่อน ไม่งั้นห้องล่าสุด
-- New conversation ใช้ห้องว่างเดิมซ้ำ ห้องตั้งชื่อตามคำถามแรก
-- รายชื่อ model ขอใหม่ทุกครั้งที่เปิดถ้ายังว่าง ขึ้น error จริงพร้อมปุ่มลองใหม่ (ก่อนนี้ค้างที่ Starting... ตลอด)
+- One-row header: the room name is the room switcher (dropdown), with "Waiting on you" at the top, then every room with a state dot, a new-message button, close. There is no separate list page to go back from any more
+- Opening Claude = go back to the room waiting on us first, otherwise the latest room
+- New conversation reuses the existing empty room. A room is named after its first question
+- The model list is requested again on every open if it is still empty, and shows a real error with a retry button (before, it stayed on Starting... forever)

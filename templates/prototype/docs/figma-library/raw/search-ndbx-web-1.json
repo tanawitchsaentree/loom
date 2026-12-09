@@ -1,0 +1,1865 @@
+{
+ "results": [
+  {
+   "entity": "component",
+   "query": "input field",
+   "components": [
+    {
+     "name": "Date Field 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2025-10-27T12:28:34Z",
+     "assetId": "SymbolId:6aec4674ab8a3ee8492afa967a0ed88ddc0f9a70/44794:4",
+     "componentKey": "6aec4674ab8a3ee8492afa967a0ed88ddc0f9a70",
+     "description": "Date Field 👔 \n\nThis is a preconfigured input field. Detach it if you like.",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Date Field __"
+    },
+    {
+     "name": "Date Field 🛍⚠️",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2026-02-27T03:48:50Z",
+     "assetId": "SymbolId:7d296f72ae68cb6763c9736ab65e9553a595113c/69403:31",
+     "componentKey": "7d296f72ae68cb6763c9736ab65e9553a595113c",
+     "description": "Date Field 🛍\n\nThis is a preconfigured input field. Detach it if you like.\n\n⚠️ Retail formfields are no longer recommended. See https://one.allianz.com/document/1771#/ndbx-design-principles/formfield-consolidation",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Date Field ____"
+    },
+    {
+     "name": "Table Signal Input",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2026-02-27T03:48:50Z",
+     "assetId": "SymbolId:3187a7f6e97966e76fa1e7a64bdb7c9a3e5bd7db/66599:331",
+     "componentKey": "3187a7f6e97966e76fa1e7a64bdb7c9a3e5bd7db",
+     "description": "📘 Table\n· Cells with Signal Input Fields\n· Clicking the Signal Button triggers the Popover",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Table Signal Input"
+    },
+    {
+     "name": "Date Picker with Flyout 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-11-10T09:50:53Z",
+     "assetId": "StateGroupId:6622f728645ee8d628b5debeba10ded599fda4c2/57921:7",
+     "componentSetKey": "6622f728645ee8d628b5debeba10ded599fda4c2",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Date Picker with Flyout __"
+    }
+   ]
+  },
+  {
+   "entity": "component",
+   "query": "dropdown",
+   "components": [
+    {
+     "name": "Dropdown 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-27T05:42:00Z",
+     "assetId": "StateGroupId:47c18dcc9aec6d5f27d456b823c721cbaa27ea3f/46365:8536",
+     "componentSetKey": "47c18dcc9aec6d5f27d456b823c721cbaa27ea3f",
+     "description": "Dropdown 👔",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Dropdown __"
+    },
+    {
+     "name": "Dropdown Flyout 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-27T12:15:23Z",
+     "assetId": "StateGroupId:52c9f98171bb2d155996aaf6ea92871691f5c9fe/42841:51501",
+     "componentSetKey": "52c9f98171bb2d155996aaf6ea92871691f5c9fe",
+     "description": "Dropdown Flyout 👔",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Dropdown Flyout __"
+    },
+    {
+     "name": "Dropdown 🛍⚠️ ",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2026-02-27T03:48:49Z",
+     "assetId": "StateGroupId:29f965c7916c936382b22cbf928704ced21bd9a5/69403:1726",
+     "componentSetKey": "29f965c7916c936382b22cbf928704ced21bd9a5",
+     "description": "Dropdown 🛍\n\n⚠️ Retail formfields are no longer recommended. See https://one.allianz.com/document/1771#/ndbx-design-principles/formfield-consolidation",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Dropdown ____"
+    },
+    {
+     "name": "Dropdown Flyout 🛍",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-27T05:42:16Z",
+     "assetId": "StateGroupId:1f26d77f2dbafc31df7081080f35b6597972381e/42841:51562",
+     "componentSetKey": "1f26d77f2dbafc31df7081080f35b6597972381e",
+     "description": "Dropdown Flyout 🛍",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Dropdown Flyout __"
+    },
+    {
+     "name": "Divider",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-28T09:00:36Z",
+     "assetId": "StateGroupId:9498f5f558f5f6c87dcaced34d9f08d1a1435a69/13666:444",
+     "componentSetKey": "9498f5f558f5f6c87dcaced34d9f08d1a1435a69",
+     "description": "🧩 Dropdown\n\n· Context: Flyout\n· Type: Divider",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Divider"
+    },
+    {
+     "name": "Input 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-27T10:40:10Z",
+     "assetId": "StateGroupId:8e39a525379d405bf7fd39dc90ae09273e4effcb/46365:7675",
+     "componentSetKey": "8e39a525379d405bf7fd39dc90ae09273e4effcb",
+     "description": "Input 👔",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Input __"
+    },
+    {
+     "name": "Dropdown Error 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2025-10-31T11:06:57Z",
+     "assetId": "SymbolId:24091108d34434f76dbf2df3d5638e0d831f6e7d/46365:7245",
+     "componentKey": "24091108d34434f76dbf2df3d5638e0d831f6e7d",
+     "description": "📘 Dropdown 👔\n\n· With error message",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Dropdown Error __"
+    },
+    {
+     "name": "Header Dropdown Toggle",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-28T15:03:55Z",
+     "assetId": "StateGroupId:7f4c59d746d12f52f2a4b15e7332fe6c8454d813/6590:171",
+     "componentSetKey": "7f4c59d746d12f52f2a4b15e7332fe6c8454d813",
+     "description": "🧩 Header\n\n· Type: Header Dropdown",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Header Dropdown Toggle"
+    },
+    {
+     "name": "Checkbox 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-27T10:45:19Z",
+     "assetId": "StateGroupId:39cf0eca71dfa004c23a5fc0abb9372f89ac3dce/42841:51267",
+     "componentSetKey": "39cf0eca71dfa004c23a5fc0abb9372f89ac3dce",
+     "description": "🧩 Dropdown\n\n· Context: Flyout 👔\n· Type: Checkbox",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Checkbox __"
+    },
+    {
+     "name": "Input 🛍⚠️",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2026-02-27T03:47:44Z",
+     "assetId": "StateGroupId:855b61a859121d07fe200206d8abcc29f43b061b/69346:1180",
+     "componentSetKey": "855b61a859121d07fe200206d8abcc29f43b061b",
+     "description": "Input 🛍\n\n⚠️ Retail formfields are no longer recommended. See https://one.allianz.com/document/1771#/ndbx-design-principles/formfield-consolidation",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Input ____"
+    },
+    {
+     "name": "Dropdown Error 🛍⚠️",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2026-02-27T03:48:50Z",
+     "assetId": "SymbolId:5d7a709c21d960db4082bff1a9a36c7bffb1d932/69403:1837",
+     "componentKey": "5d7a709c21d960db4082bff1a9a36c7bffb1d932",
+     "description": "📘 Dropdown 🛍\n\n· With error message\n\n⚠️ Retail formfields are no longer recommended. See https://one.allianz.com/document/1771#/ndbx-design-principles/formfield-consolidation",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Dropdown Error ____"
+    },
+    {
+     "name": "Filter 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-11-10T09:53:20Z",
+     "assetId": "StateGroupId:129f7fc71bd98130a022a69bfe073b67476ec21b/14942:39",
+     "componentSetKey": "129f7fc71bd98130a022a69bfe073b67476ec21b",
+     "description": "🧩 Dropdown\n\n· Context: Flyout 👔\n· Type: Filter",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Filter __"
+    },
+    {
+     "name": "Checkbox 🛍",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-27T13:54:46Z",
+     "assetId": "StateGroupId:ffe2ec70e83823d07856c52e25527ceae1b34f63/42841:51585",
+     "componentSetKey": "ffe2ec70e83823d07856c52e25527ceae1b34f63",
+     "description": "🧩 Dropdown\n\n· Context: Flyout 🛍\n· Type: Checkbox",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Checkbox __"
+    },
+    {
+     "name": "Header 🛍",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2026-01-16T06:15:14Z",
+     "assetId": "SymbolId:8d5e0ddb3d4bfadc88fe41443141350e28ce9956/5035:7644",
+     "componentKey": "8d5e0ddb3d4bfadc88fe41443141350e28ce9956",
+     "description": "🧩 Dropdown\n\n· Context: Flyout 🛍\n· Type: Header",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Header __"
+    },
+    {
+     "name": "Section Headline 🛍",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2025-11-25T11:11:39Z",
+     "assetId": "SymbolId:aaa6556efe7d05b023d9522643dec9ea7c882466/14942:2",
+     "componentKey": "aaa6556efe7d05b023d9522643dec9ea7c882466",
+     "description": "🧩 Dropdown\n\n· Context: Flyout 🛍\n· Type: Section Headline",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Section Headline __"
+    },
+    {
+     "name": "Language Switch",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-26T14:17:20Z",
+     "assetId": "StateGroupId:3fa70902675c538ba5f91145729f463aa0d7a170/6590:164",
+     "componentSetKey": "3fa70902675c538ba5f91145729f463aa0d7a170",
+     "description": "🧩 Header\n\n· Type: Header Dropdown Language",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Language Switch"
+    },
+    {
+     "name": "Autocomplete Input 🛍",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2026-02-27T03:48:50Z",
+     "assetId": "SymbolId:1bf57599f4f6a44adab1df483ed5cb01fb42d70f/69346:1538",
+     "componentKey": "1bf57599f4f6a44adab1df483ed5cb01fb42d70f",
+     "description": "📘 Autocomplete 🛍\n\n· Suggestion on type",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Autocomplete Input __"
+    },
+    {
+     "name": "Header 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2025-10-28T06:20:44Z",
+     "assetId": "SymbolId:0eb5a5c40501faccd6dd08b0e39282d08078c642/5035:7690",
+     "componentKey": "0eb5a5c40501faccd6dd08b0e39282d08078c642",
+     "description": "🧩 Dropdown\n\n· Context: Flyout 👔\n· Type: Header",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Header __"
+    },
+    {
+     "name": "Cell Content/Body",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-17T04:05:43Z",
+     "assetId": "StateGroupId:488d86114dc10966b2771db16a4bfb3f479af1f7/62323:1850",
+     "componentSetKey": "488d86114dc10966b2771db16a4bfb3f479af1f7",
+     "description": "🧩 Table\n\n· Type: Cell Content\n· Content: Body\n· Style: Default",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Cell Content/Body"
+    },
+    {
+     "name": "Section Headline 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2025-11-25T11:11:49Z",
+     "assetId": "SymbolId:80b7f4fbebfee3f899e34fd3511fdbf85e797fee/14942:0",
+     "componentKey": "80b7f4fbebfee3f899e34fd3511fdbf85e797fee",
+     "description": "🧩 Dropdown\n\n· Context: Flyout 👔\n· Type: Section Headline",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Section Headline __"
+    }
+   ]
+  },
+  {
+   "entity": "component",
+   "query": "table",
+   "components": [
+    {
+     "name": "Table",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2026-02-27T03:48:50Z",
+     "assetId": "SymbolId:1324b24f1c7a3352c193ed161fd3606360bbcc4d/66599:330",
+     "componentKey": "1324b24f1c7a3352c193ed161fd3606360bbcc4d",
+     "description": "Table\n\n· Detach the table to adjust the column width. \n· Detach the columns and duplicate the cells to add additional rows.\n· Double click a cell to change the content type",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Table"
+    },
+    {
+     "name": "Comparison Table 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-27T13:54:47Z",
+     "assetId": "StateGroupId:4bf87b4eb7badd6081b9dd362ffe864fe44c6545/46365:9466",
+     "componentSetKey": "4bf87b4eb7badd6081b9dd362ffe864fe44c6545",
+     "description": "Comparison Table 👔\n\nTo add rows, you can detach the table component and duplicate rows.",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Comparison Table __"
+    },
+    {
+     "name": "Comparison Table 🛍",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2026-02-27T03:47:57Z",
+     "assetId": "StateGroupId:e9828716862a58f937c9bfe9af23ef6b9153ef5a/69403:1814",
+     "componentSetKey": "e9828716862a58f937c9bfe9af23ef6b9153ef5a",
+     "description": "Comparison Table 🛍\n\nTo add rows, you can detach the table component and duplicate rows.",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Comparison Table __"
+    },
+    {
+     "name": "Table Condensed",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2025-10-17T04:07:17Z",
+     "assetId": "SymbolId:b3cd385ab4f2690ffc1a9546b8e0fe2b6d0880d6/63732:61",
+     "componentKey": "b3cd385ab4f2690ffc1a9546b8e0fe2b6d0880d6",
+     "description": "Table Condensed\n\n· Detach the table to adjust the column width. \n· Detach the columns and duplicate the cells to add additional rows.\n· Double click a cell to change the content type",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Table Condensed"
+    },
+    {
+     "name": "Table Editable",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2026-02-27T03:48:50Z",
+     "assetId": "SymbolId:40d981ea4bfb4ea0383f081e418a8c729bf1d8d2/66599:332",
+     "componentKey": "40d981ea4bfb4ea0383f081e418a8c729bf1d8d2",
+     "description": "📘 Table\n\n· Editable cells with rows that can be added or removed",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Table Editable"
+    },
+    {
+     "name": "Table Sortable",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2026-02-27T03:48:50Z",
+     "assetId": "SymbolId:8203cd4af333739f7492e71b86be7a432ad92656/66599:339",
+     "componentKey": "8203cd4af333739f7492e71b86be7a432ad92656",
+     "description": "📘 Table\n\n· Sortable header columns",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Table Sortable"
+    },
+    {
+     "name": "Table Checkable",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2026-02-27T03:48:50Z",
+     "assetId": "SymbolId:126656619a1b4fa81408d530e345904e7f89efab/66599:334",
+     "componentKey": "126656619a1b4fa81408d530e345904e7f89efab",
+     "description": "📘 Table\n\n· Leading columns with checkboxes",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Table Checkable"
+    },
+    {
+     "name": "Table Paginated",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2026-02-27T03:48:50Z",
+     "assetId": "SymbolId:b05cefbf3a00333e124b6d3088f8d6281d9bc0e2/66599:337",
+     "componentKey": "b05cefbf3a00333e124b6d3088f8d6281d9bc0e2",
+     "description": "📘 Table\n\n· With pagination",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Table Paginated"
+    },
+    {
+     "name": "Table Expandable",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2026-02-27T03:48:50Z",
+     "assetId": "SymbolId:6c6b1dda94e2ffc07c10f6e6e532941d1aa33f88/66599:335",
+     "componentKey": "6c6b1dda94e2ffc07c10f6e6e532941d1aa33f88",
+     "description": "📘 Table\n\n· Leading columns with expandable option",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Table Expandable"
+    },
+    {
+     "name": "Table Zebra Mode",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2026-02-27T03:48:50Z",
+     "assetId": "SymbolId:444661223c68b7a7d1dd24afe89c769895e92ea3/66599:336",
+     "componentKey": "444661223c68b7a7d1dd24afe89c769895e92ea3",
+     "description": "📘 Table\n\n· Rows in Zebra mode",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Table Zebra Mode"
+    },
+    {
+     "name": "Cell Content/Body",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-17T04:05:43Z",
+     "assetId": "StateGroupId:488d86114dc10966b2771db16a4bfb3f479af1f7/62323:1850",
+     "componentSetKey": "488d86114dc10966b2771db16a4bfb3f479af1f7",
+     "description": "🧩 Table\n\n· Type: Cell Content\n· Content: Body\n· Style: Default",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Cell Content/Body"
+    },
+    {
+     "name": "Table Signal Input",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2026-02-27T03:48:50Z",
+     "assetId": "SymbolId:3187a7f6e97966e76fa1e7a64bdb7c9a3e5bd7db/66599:331",
+     "componentKey": "3187a7f6e97966e76fa1e7a64bdb7c9a3e5bd7db",
+     "description": "📘 Table\n· Cells with Signal Input Fields\n· Clicking the Signal Button triggers the Popover",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Table Signal Input"
+    },
+    {
+     "name": "Table Selectable",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2026-02-27T03:48:50Z",
+     "assetId": "SymbolId:4227caa9cd171c4a7c64235cce975b5822a9a829/66599:333",
+     "componentKey": "4227caa9cd171c4a7c64235cce975b5822a9a829",
+     "description": "📘 Table\n\n· Leading columns with radio buttons",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Table Selectable"
+    },
+    {
+     "name": "Tablet More Item",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-11-17T11:14:52Z",
+     "assetId": "StateGroupId:a884e08e507ad00ad89669663d4fc82ac005f5e0/14577:29",
+     "componentSetKey": "a884e08e507ad00ad89669663d4fc82ac005f5e0",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Tablet More Item"
+    },
+    {
+     "name": "Cell Content/Controls Condensed",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-28T15:13:04Z",
+     "assetId": "StateGroupId:178ea65e8482306d9c37bfde60d67928d60a24af/42841:51430",
+     "componentSetKey": "178ea65e8482306d9c37bfde60d67928d60a24af",
+     "description": "🧩 Table\n\n· Type: Cell Content\n· Content: Controls\n· Style: Condensed",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Cell Content/Controls Condensed"
+    },
+    {
+     "name": "General Feature/Accordion",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-11-11T12:55:44Z",
+     "assetId": "StateGroupId:d593f7164fa24e1b8c69de500caedfd30db7e26f/38591:52308",
+     "componentSetKey": "d593f7164fa24e1b8c69de500caedfd30db7e26f",
+     "description": "🧩 Comparison Table\n\n· Area: General Feature\n· Type: Accordion",
+     "filePath": "design_systems/NDBX 🌎 Web/components/General Feature/Accordion"
+    },
+    {
+     "name": "Body/Content",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-17T04:05:43Z",
+     "assetId": "StateGroupId:ad136f05c876df9cd5e3ab300f20f0e03dc1abe4/62323:1953",
+     "componentSetKey": "ad136f05c876df9cd5e3ab300f20f0e03dc1abe4",
+     "description": "🧩 Table\n\n· Type: Cell\n· Area: Body\n· Style: Default",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Body/Content"
+    },
+    {
+     "name": "Product Navigation 🛍",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-27T11:13:14Z",
+     "assetId": "StateGroupId:b9bf5804c2a49ec3c1c6beea357846afa719863b/62905:3",
+     "componentSetKey": "b9bf5804c2a49ec3c1c6beea357846afa719863b",
+     "description": "Product Navigation 🛍 \n\nSize usage:\n· Desktop: 1184px\n· Tablet: 704px\n· Mobile: 320px",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Product Navigation __"
+    },
+    {
+     "name": "Cell Content/Controls",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-29T08:40:41Z",
+     "assetId": "StateGroupId:b479b1ec8748120732973c7241d661ea7f8bb620/42841:51435",
+     "componentSetKey": "b479b1ec8748120732973c7241d661ea7f8bb620",
+     "description": "🧩 Table\n\n· Type: Cell Content\n· Content: Controls\n· Style: Default",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Cell Content/Controls"
+    },
+    {
+     "name": "General Feature/List",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-27T13:55:40Z",
+     "assetId": "StateGroupId:a9637e216bf4322101dfe7576af0c9aacc0c8df1/38591:49859",
+     "componentSetKey": "a9637e216bf4322101dfe7576af0c9aacc0c8df1",
+     "description": "🧩 Comparison Table\n\n· Area: General Feature\n· Type: List",
+     "filePath": "design_systems/NDBX 🌎 Web/components/General Feature/List"
+    }
+   ]
+  },
+  {
+   "entity": "component",
+   "query": "message",
+   "components": [
+    {
+     "name": "Message Toast",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-17T04:07:17Z",
+     "assetId": "StateGroupId:a9be17922281d1e9cc2fd7165ba346ff5505c07d/62323:2066",
+     "componentSetKey": "a9be17922281d1e9cc2fd7165ba346ff5505c07d",
+     "description": "Message Toast",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Message Toast"
+    },
+    {
+     "name": "Error Message 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2025-10-28T11:48:38Z",
+     "assetId": "SymbolId:8cdcdae786c90ece4228db7b4ccd2b7d7160e7b1/5035:10511",
+     "componentKey": "8cdcdae786c90ece4228db7b4ccd2b7d7160e7b1",
+     "description": "Error Message 👔",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Error Message __"
+    },
+    {
+     "name": "Message Banner",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-17T04:05:43Z",
+     "assetId": "StateGroupId:e080ece5de7d79c0c1d3ca4c62cae9f63c72503e/62323:1728",
+     "componentSetKey": "e080ece5de7d79c0c1d3ca4c62cae9f63c72503e",
+     "description": "Message Banner",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Message Banner"
+    },
+    {
+     "name": "Error Message 🛍",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-17T04:05:54Z",
+     "assetId": "StateGroupId:0091c2c4e2b8b26d6fc94c4743cff3e550fee663/62323:2012",
+     "componentSetKey": "0091c2c4e2b8b26d6fc94c4743cff3e550fee663",
+     "description": "Error Message 🛍",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Error Message __"
+    },
+    {
+     "name": "Radio Group Error Message 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2025-10-31T11:06:57Z",
+     "assetId": "SymbolId:36d8bf113f21d6986a3ed798a60450dd7c2494ea/42836:61961",
+     "componentKey": "36d8bf113f21d6986a3ed798a60450dd7c2494ea",
+     "description": "📘 Radio Button 👔\n\n· Group error message",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Radio Group Error Message __"
+    },
+    {
+     "name": "Message Banner Angular",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2025-10-17T04:07:19Z",
+     "assetId": "SymbolId:5b9bae316fed9ffb4c23ab668232c09412442ce9/62323:1377",
+     "componentKey": "5b9bae316fed9ffb4c23ab668232c09412442ce9",
+     "description": "📘 Message Banner\n\n· Current Angular Link Placement",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Message Banner Angular"
+    },
+    {
+     "name": "Input Error 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2025-10-29T03:06:39Z",
+     "assetId": "SymbolId:edf951fb554212b98a684f46ebda6d7cd8b85309/46365:7270",
+     "componentKey": "edf951fb554212b98a684f46ebda6d7cd8b85309",
+     "description": "📘 Input 👔\n\n· With error message",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Input Error __"
+    },
+    {
+     "name": "Card Error 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2025-11-11T10:18:26Z",
+     "assetId": "SymbolId:c7ec9047dabd696c6b43611473dce3dfa1b6362f/49909:7",
+     "componentKey": "c7ec9047dabd696c6b43611473dce3dfa1b6362f",
+     "description": "📘 Card 👔\n\n· With error message",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Card Error __"
+    },
+    {
+     "name": "Dropdown Error 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2025-10-31T11:06:57Z",
+     "assetId": "SymbolId:24091108d34434f76dbf2df3d5638e0d831f6e7d/46365:7245",
+     "componentKey": "24091108d34434f76dbf2df3d5638e0d831f6e7d",
+     "description": "📘 Dropdown 👔\n\n· With error message",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Dropdown Error __"
+    },
+    {
+     "name": "Item/Icon",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-27T10:38:41Z",
+     "assetId": "StateGroupId:dd07b197074609da2584c67abea3aa1b117a58c1/35044:3300",
+     "componentSetKey": "dd07b197074609da2584c67abea3aa1b117a58c1",
+     "description": "🧩 Side Navigation\n\n\n\n\n\n\n· Type: Item\n\n\n· Variant: Icon",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Item/Icon"
+    },
+    {
+     "name": "Radio Group Error Message 🛍",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2025-10-17T04:07:20Z",
+     "assetId": "SymbolId:d752bc8f5ffa189044b6e389f3cd49e96e5009c4/62323:1241",
+     "componentKey": "d752bc8f5ffa189044b6e389f3cd49e96e5009c4",
+     "description": "📘 Radio Button 🛍\n\n· Group error message",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Radio Group Error Message __"
+    },
+    {
+     "name": "Checkbox Group Error 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2025-11-06T14:08:47Z",
+     "assetId": "SymbolId:7ff32f58af27de95f845e9d180df5890e43df855/42841:50998",
+     "componentKey": "7ff32f58af27de95f845e9d180df5890e43df855",
+     "description": "📘 Checkbox 👔\n\n· Group with error message",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Checkbox Group Error __"
+    },
+    {
+     "name": "Input Error 🛍⚠️",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2026-02-27T03:48:50Z",
+     "assetId": "SymbolId:f31b680c140881eaa59086ae0145a2f84520fe94/69403:89",
+     "componentKey": "f31b680c140881eaa59086ae0145a2f84520fe94",
+     "description": "📘 Input 🛍\n\n· With error message\n\n⚠️ Retail formfields are no longer recommended. See https://one.allianz.com/document/1771#/ndbx-design-principles/formfield-consolidation",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Input Error ____"
+    },
+    {
+     "name": "Accordion Error 🛍",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-17T04:05:43Z",
+     "assetId": "StateGroupId:e97c3d3ed38399f6e2570395e2feedc610ef01de/62323:2208",
+     "componentSetKey": "e97c3d3ed38399f6e2570395e2feedc610ef01de",
+     "description": "📘 Accordion 🛍\n\n· With error message",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Accordion Error __"
+    },
+    {
+     "name": "Timefield Error 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2026-01-20T10:51:23Z",
+     "assetId": "SymbolId:17d9e8407181f14450efda449011236c1e432022/46367:11",
+     "componentKey": "17d9e8407181f14450efda449011236c1e432022",
+     "description": "📘 Timefield Error 👔\n· With error message",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Timefield Error __"
+    },
+    {
+     "name": "Accordion Error 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2025-10-17T04:07:19Z",
+     "assetId": "SymbolId:50caa59311259a1f2a8480a620908f37a645caa2/62323:1395",
+     "componentKey": "50caa59311259a1f2a8480a620908f37a645caa2",
+     "description": "📘 Accordion 👔\n\n· With error message",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Accordion Error __"
+    },
+    {
+     "name": "Accordion Extra Light Error",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2026-02-27T03:48:50Z",
+     "assetId": "SymbolId:156c029f91930972a3baf7c04f5e5fa6e3ee0409/66108:23",
+     "componentKey": "156c029f91930972a3baf7c04f5e5fa6e3ee0409",
+     "description": "📘 Accordion Extra Light \n\n· With error message",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Accordion Extra Light Error"
+    },
+    {
+     "name": "Card Error 🛍",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2025-10-17T04:07:20Z",
+     "assetId": "SymbolId:c8442616bf288e150d63d3fca449f3370d1ad437/62323:1240",
+     "componentKey": "c8442616bf288e150d63d3fca449f3370d1ad437",
+     "description": "📘 Card 🛍\n\n· With error message",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Card Error __"
+    },
+    {
+     "name": "Accordion Light Error 🛍",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-17T04:05:43Z",
+     "assetId": "StateGroupId:07db6f869d1f78550237ad86e95f2d817cd17ab9/62323:2205",
+     "componentSetKey": "07db6f869d1f78550237ad86e95f2d817cd17ab9",
+     "description": "📘 Accordion Light 🛍\n\n· With error message",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Accordion Light Error __"
+    },
+    {
+     "name": "🛍 Number Stepper Error",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-17T04:05:43Z",
+     "assetId": "StateGroupId:cfa4f3eb0e3206be4753c4e262e9e0242aa7a17d/62323:1661",
+     "componentSetKey": "cfa4f3eb0e3206be4753c4e262e9e0242aa7a17d",
+     "description": "📘 Number Stepper 🛍️\n\n\n· With error message",
+     "filePath": "design_systems/NDBX 🌎 Web/components/__ Number Stepper Error"
+    }
+   ]
+  },
+  {
+   "entity": "component",
+   "query": "context menu",
+   "components": [
+    {
+     "name": "Context Menu 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-11-10T03:18:01Z",
+     "assetId": "StateGroupId:0f25eb9d25159cf317d49f806da946eca057971a/64909:8",
+     "componentSetKey": "0f25eb9d25159cf317d49f806da946eca057971a",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Context Menu __"
+    },
+    {
+     "name": "Context Menu Opened",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2025-11-10T03:18:01Z",
+     "assetId": "SymbolId:6aef4eafbc3ed0aba9607461006f8b10a6754a63/64909:7",
+     "componentKey": "6aef4eafbc3ed0aba9607461006f8b10a6754a63",
+     "description": "📘 Context Menu 👔\n\n· Context Menu opened after pressing a button",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Context Menu Opened"
+    },
+    {
+     "name": "Context Menu Divider",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2025-11-10T03:18:01Z",
+     "assetId": "SymbolId:fc55a577657fd1ed677c5df4f968638f38b52b4e/64909:0",
+     "componentKey": "fc55a577657fd1ed677c5df4f968638f38b52b4e",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Context Menu Divider"
+    },
+    {
+     "name": "Side Navigation 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-25T15:09:59Z",
+     "assetId": "StateGroupId:c81e6e32c7c607bdc0c191c05f11b45565d8b93e/39564:28",
+     "componentSetKey": "c81e6e32c7c607bdc0c191c05f11b45565d8b93e",
+     "description": "Side Navigation 👔",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Side Navigation __"
+    },
+    {
+     "name": "Item",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-11-07T09:24:23Z",
+     "assetId": "StateGroupId:1b85d443a5d88d68ebcd2fcc688de5190aac9318/7802:595",
+     "componentSetKey": "1b85d443a5d88d68ebcd2fcc688de5190aac9318",
+     "description": "🧩 Context Menu\n\n· Type: Item",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Item"
+    },
+    {
+     "name": "Selection Menu Language Selection 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2025-10-31T11:06:57Z",
+     "assetId": "SymbolId:6829ddd1436ad88b66afb4ba5cd276727a04b87d/42841:50936",
+     "componentKey": "6829ddd1436ad88b66afb4ba5cd276727a04b87d",
+     "description": "📘 Selection Menu 👔\n\n\n· Example with button used for language selection",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Selection Menu Language Selection __"
+    },
+    {
+     "name": "Context Menu Header",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2025-11-10T03:18:01Z",
+     "assetId": "SymbolId:265c8ff5a8ac1b3cc64d3fcf696dc2c30ade34b7/64909:6",
+     "componentKey": "265c8ff5a8ac1b3cc64d3fcf696dc2c30ade34b7",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Context Menu Header"
+    }
+   ]
+  },
+  {
+   "entity": "component",
+   "query": "checkbox",
+   "components": [
+    {
+     "name": "Checkbox",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-25T08:01:53Z",
+     "assetId": "StateGroupId:df6100fe2d8b942b4f5fcbdd9a824ca8a5fc8278/42841:51017",
+     "componentSetKey": "df6100fe2d8b942b4f5fcbdd9a824ca8a5fc8278",
+     "description": "Checkbox",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Checkbox"
+    },
+    {
+     "name": "Checkbox Group Label 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2025-10-27T10:46:00Z",
+     "assetId": "SymbolId:1d50bcacacde80f81c23c5ac77a0306d46c9dcf1/57430:14",
+     "componentKey": "1d50bcacacde80f81c23c5ac77a0306d46c9dcf1",
+     "description": "📘 Checkbox 👔\n\n· Group with label",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Checkbox Group Label __"
+    },
+    {
+     "name": "Checkbox 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-27T10:45:19Z",
+     "assetId": "StateGroupId:39cf0eca71dfa004c23a5fc0abb9372f89ac3dce/42841:51267",
+     "componentSetKey": "39cf0eca71dfa004c23a5fc0abb9372f89ac3dce",
+     "description": "🧩 Dropdown\n\n· Context: Flyout 👔\n· Type: Checkbox",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Checkbox __"
+    },
+    {
+     "name": "Checkbox Group Vertical 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2025-11-03T10:37:52Z",
+     "assetId": "SymbolId:690c4e6977c769d9859beda7d1e8a3b80be41c94/42841:50996",
+     "componentKey": "690c4e6977c769d9859beda7d1e8a3b80be41c94",
+     "description": "📘 Checkbox 👔\n\n· Group vertical",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Checkbox Group Vertical __"
+    },
+    {
+     "name": "Circle Toggle Checkbox",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-11-25T12:41:24Z",
+     "assetId": "StateGroupId:b8662e792c2a42bc73cf502b3c9592134789940a/41987:230",
+     "componentSetKey": "b8662e792c2a42bc73cf502b3c9592134789940a",
+     "description": "Circle Toggle\n\n· Checkbox behaviour",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Circle Toggle Checkbox"
+    },
+    {
+     "name": "Checkbox Tile",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2026-02-06T08:19:43Z",
+     "assetId": "StateGroupId:fa3777d129b931bff1cdeddaf601e27e61d9662a/69649:143",
+     "componentSetKey": "fa3777d129b931bff1cdeddaf601e27e61d9662a",
+     "description": "Checkbox Tile",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Checkbox Tile"
+    },
+    {
+     "name": "Checkbox",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-27T10:46:18Z",
+     "assetId": "StateGroupId:40b6782ba760c65b9d48fda9521627b8f5760cec/42841:51255",
+     "componentSetKey": "40b6782ba760c65b9d48fda9521627b8f5760cec",
+     "description": "🧩 Selection Menu\n\n· Type: Checkbox",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Checkbox"
+    },
+    {
+     "name": "Checkbox Group Wrap 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2025-10-27T10:45:02Z",
+     "assetId": "SymbolId:0749c2714cb0a5a929be13862942b4784b390e72/57705:12",
+     "componentKey": "0749c2714cb0a5a929be13862942b4784b390e72",
+     "description": "📘 Checkbox 👔\n\n· Group wrap with label",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Checkbox Group Wrap __"
+    },
+    {
+     "name": "Checkbox 🛍",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-27T13:54:46Z",
+     "assetId": "StateGroupId:ffe2ec70e83823d07856c52e25527ceae1b34f63/42841:51585",
+     "componentSetKey": "ffe2ec70e83823d07856c52e25527ceae1b34f63",
+     "description": "🧩 Dropdown\n\n· Context: Flyout 🛍\n· Type: Checkbox",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Checkbox __"
+    },
+    {
+     "name": "Checkbox Group Error 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2025-11-06T14:08:47Z",
+     "assetId": "SymbolId:7ff32f58af27de95f845e9d180df5890e43df855/42841:50998",
+     "componentKey": "7ff32f58af27de95f845e9d180df5890e43df855",
+     "description": "📘 Checkbox 👔\n\n· Group with error message",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Checkbox Group Error __"
+    },
+    {
+     "name": "Checkbox Group Horizontal 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2025-10-27T10:46:07Z",
+     "assetId": "SymbolId:407bcfc0a2d2670f2f9c098b3bcab2d40cd33764/42841:51016",
+     "componentKey": "407bcfc0a2d2670f2f9c098b3bcab2d40cd33764",
+     "description": "📘 Checkbox 👔\n\n· Group horizontal",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Checkbox Group Horizontal __"
+    },
+    {
+     "name": "Checkbox Draggable 🔭",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-12-23T04:03:10Z",
+     "assetId": "StateGroupId:2d915742c6e526319e3ba08b9273be0eb10ef80c/42841:51087",
+     "componentSetKey": "2d915742c6e526319e3ba08b9273be0eb10ef80c",
+     "description": "🧩 Selection Menu\n\n· Type: Checkbox draggable\n· Drag and drop variants can be implemented locally.",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Checkbox Draggable __"
+    },
+    {
+     "name": "Checkbox Group Label 🛍",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2026-01-12T12:11:24Z",
+     "assetId": "SymbolId:fd21c70f36769b4c76c6e2299a67c0fdbc7500ef/42841:50946",
+     "componentKey": "fd21c70f36769b4c76c6e2299a67c0fdbc7500ef",
+     "description": "📘 Checkbox 🛍\n\n· Group with label",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Checkbox Group Label __"
+    },
+    {
+     "name": "Circle Toogle Checkbox 🛍",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2026-01-30T09:21:53Z",
+     "assetId": "SymbolId:c4de562fa3702762a98a22f76b36c78443e8cd66/41987:228",
+     "componentKey": "c4de562fa3702762a98a22f76b36c78443e8cd66",
+     "description": "📘 Circle Toggle Checkbox 🛍\n\n· Group horizontal",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Circle Toogle Checkbox __"
+    },
+    {
+     "name": "Checkbox Tile Group 🛍️",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2026-02-06T08:19:43Z",
+     "assetId": "StateGroupId:3037ce1aa8433dc978a923e05516aba65772ce69/69649:208",
+     "componentSetKey": "3037ce1aa8433dc978a923e05516aba65772ce69",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Checkbox Tile Group ___"
+    },
+    {
+     "name": "Checkbox Tile Group 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2026-02-06T08:19:43Z",
+     "assetId": "StateGroupId:b75cc68a33849cdea550d948bf0fc6b36701a1bd/69649:210",
+     "componentSetKey": "b75cc68a33849cdea550d948bf0fc6b36701a1bd",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Checkbox Tile Group __"
+    },
+    {
+     "name": "Card Selectable",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-27T09:15:13Z",
+     "assetId": "StateGroupId:6d667d5f5841ff96ea7d050ab6c453a0e34edd02/42841:51198",
+     "componentSetKey": "6d667d5f5841ff96ea7d050ab6c453a0e34edd02",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Card Selectable"
+    },
+    {
+     "name": "Circle Toggle Checkbox 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2025-10-27T15:41:34Z",
+     "assetId": "SymbolId:54104697c7206312bb17d2129ea1341cf45a9111/41987:229",
+     "componentKey": "54104697c7206312bb17d2129ea1341cf45a9111",
+     "description": "📘 Circle Toggle Checkbox 👔\n\n· Group horizontal",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Circle Toggle Checkbox __"
+    },
+    {
+     "name": "Checkbox Group Vertical 🛍",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2026-01-12T12:11:10Z",
+     "assetId": "SymbolId:a05d969c81f16d02304e5aec6c7f6ab3b2b9bf35/42841:50945",
+     "componentKey": "a05d969c81f16d02304e5aec6c7f6ab3b2b9bf35",
+     "description": "📘 Checkbox 🛍\n\n· Group vertical",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Checkbox Group Vertical __"
+    },
+    {
+     "name": "Checkbox Group Error 🛍",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2025-10-17T04:07:19Z",
+     "assetId": "SymbolId:a9237b8c6422fb00b11b3fc66d75af58dafbfa1c/62323:1244",
+     "componentKey": "a9237b8c6422fb00b11b3fc66d75af58dafbfa1c",
+     "description": "📘 Checkbox 🛍\n\n· Group with error message",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Checkbox Group Error __"
+    }
+   ]
+  },
+  {
+   "entity": "component",
+   "query": "accordion",
+   "components": [
+    {
+     "name": "Accordion Extra Light",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2026-02-27T03:48:50Z",
+     "assetId": "SymbolId:3375a87fea608b82fa6f7b1db0ddeafdcae72fb6/66108:22",
+     "componentKey": "3375a87fea608b82fa6f7b1db0ddeafdcae72fb6",
+     "description": "Accordion Extra Light",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Accordion Extra Light"
+    },
+    {
+     "name": "Accordion Light 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-29T07:35:55Z",
+     "assetId": "StateGroupId:ffa2e6366f42eb6fe7d3e8f2af04107187926209/41978:25",
+     "componentSetKey": "ffa2e6366f42eb6fe7d3e8f2af04107187926209",
+     "description": "Accordion Light 👔\n\n\nOn small screen, Accordion Light Expert have 0px padding even it doesn't have flush configuration applied.",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Accordion Light __"
+    },
+    {
+     "name": "Accordion 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-27T13:55:40Z",
+     "assetId": "StateGroupId:f76d9091c753054d6f4be4fd0c9c61436685df10/41978:20",
+     "componentSetKey": "f76d9091c753054d6f4be4fd0c9c61436685df10",
+     "description": "Accordion 👔",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Accordion __"
+    },
+    {
+     "name": "Accordion Light 🛍",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-27T13:54:46Z",
+     "assetId": "StateGroupId:aba103dd32ce02a21018d9cbd20fda034f8825d1/62900:15",
+     "componentSetKey": "aba103dd32ce02a21018d9cbd20fda034f8825d1",
+     "description": "Accordion Light 🛍\n\n\nOn small screen, Accordion Light Retail have 0px padding even it doesn't have flush configuration applied.",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Accordion Light __"
+    },
+    {
+     "name": "Accordion 🛍",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-28T13:43:50Z",
+     "assetId": "StateGroupId:4897beeb3d64af2c3b9828d88c65d7ae8a48b331/41978:15",
+     "componentSetKey": "4897beeb3d64af2c3b9828d88c65d7ae8a48b331",
+     "description": "Accordion 🛍",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Accordion __"
+    },
+    {
+     "name": "Tabs 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-27T16:38:10Z",
+     "assetId": "StateGroupId:c6cc348689863b90ccf78ffd9c0b0417cb514b25/7087:2008",
+     "componentSetKey": "c6cc348689863b90ccf78ffd9c0b0417cb514b25",
+     "description": "Tabs 👔\n\nYou can use the small screen Accordion component as an alternative small screen state to the horizontal swipable tabs",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Tabs __"
+    },
+    {
+     "name": "General Feature/Accordion",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-11-11T12:55:44Z",
+     "assetId": "StateGroupId:d593f7164fa24e1b8c69de500caedfd30db7e26f/38591:52308",
+     "componentSetKey": "d593f7164fa24e1b8c69de500caedfd30db7e26f",
+     "description": "🧩 Comparison Table\n\n· Area: General Feature\n· Type: Accordion",
+     "filePath": "design_systems/NDBX 🌎 Web/components/General Feature/Accordion"
+    },
+    {
+     "name": "Accordion Error 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2025-10-17T04:07:19Z",
+     "assetId": "SymbolId:50caa59311259a1f2a8480a620908f37a645caa2/62323:1395",
+     "componentKey": "50caa59311259a1f2a8480a620908f37a645caa2",
+     "description": "📘 Accordion 👔\n\n· With error message",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Accordion Error __"
+    },
+    {
+     "name": "Tabs 🛍",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-27T09:26:13Z",
+     "assetId": "StateGroupId:03d5dab62954513c9514f8b2a5da7f5ef5d46e36/19832:2140",
+     "componentSetKey": "03d5dab62954513c9514f8b2a5da7f5ef5d46e36",
+     "description": "Tabs 🛍\n\nYou can use the small screen Accordion component as an alternative small screen state to the horizontal swipable tabs",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Tabs __"
+    },
+    {
+     "name": "Accordion Light Error 🛍",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-17T04:05:43Z",
+     "assetId": "StateGroupId:07db6f869d1f78550237ad86e95f2d817cd17ab9/62323:2205",
+     "componentSetKey": "07db6f869d1f78550237ad86e95f2d817cd17ab9",
+     "description": "📘 Accordion Light 🛍\n\n· With error message",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Accordion Light Error __"
+    },
+    {
+     "name": "Accordion Light Error 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2025-10-17T04:07:19Z",
+     "assetId": "SymbolId:60b0ffef59873c62342d2b88032ade89c09cc96e/62323:1394",
+     "componentKey": "60b0ffef59873c62342d2b88032ade89c09cc96e",
+     "description": "📘 Accordion Light 👔\n\n· With error message",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Accordion Light Error __"
+    },
+    {
+     "name": "Accordion Error 🛍",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-17T04:05:43Z",
+     "assetId": "StateGroupId:e97c3d3ed38399f6e2570395e2feedc610ef01de/62323:2208",
+     "componentSetKey": "e97c3d3ed38399f6e2570395e2feedc610ef01de",
+     "description": "📘 Accordion 🛍\n\n· With error message",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Accordion Error __"
+    },
+    {
+     "name": "Accordion Extra Light Error",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2026-02-27T03:48:50Z",
+     "assetId": "SymbolId:156c029f91930972a3baf7c04f5e5fa6e3ee0409/66108:23",
+     "componentKey": "156c029f91930972a3baf7c04f5e5fa6e3ee0409",
+     "description": "📘 Accordion Extra Light \n\n· With error message",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Accordion Extra Light Error"
+    },
+    {
+     "name": "Item/Extra Light",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-11-10T05:28:17Z",
+     "assetId": "StateGroupId:7eb105c9c3289c2d832af848130c64f897eda6a1/10028:294",
+     "componentSetKey": "7eb105c9c3289c2d832af848130c64f897eda6a1",
+     "description": "🧩 Accordion\n\n· Type: Item\n· Style: Extra Light",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Item/Extra Light"
+    },
+    {
+     "name": "Item/Extra Light/True + Placeholder/🛑 Default",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2025-10-27T11:10:13Z",
+     "assetId": "SymbolId:db8af19239506cc1e0448e6f4b97fa8a9beba983/7087:52",
+     "componentKey": "db8af19239506cc1e0448e6f4b97fa8a9beba983",
+     "description": "🛑 This component is deprecated. Please swap to the latest version.",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Item/Extra Light/True _ Placeholder/__ Default"
+    },
+    {
+     "name": "Item 👔/Solid",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-27T13:54:46Z",
+     "assetId": "StateGroupId:b8466b073a1b42cbeca8e5aea8b70b0278b79523/41859:100",
+     "componentSetKey": "b8466b073a1b42cbeca8e5aea8b70b0278b79523",
+     "description": "🧩 Accordion\n\n· Type: Item 👔\n· Style: Solid",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Item __/Solid"
+    },
+    {
+     "name": "Item 👔/Light",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-31T13:57:32Z",
+     "assetId": "StateGroupId:094a071a2e1b6a6ad4c96a3b29b3e9fc5792c730/41859:132",
+     "componentSetKey": "094a071a2e1b6a6ad4c96a3b29b3e9fc5792c730",
+     "description": "🧩 Accordion\n\n· Type: Item 👔\n· Style: Light",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Item __/Light"
+    },
+    {
+     "name": "Item 🛍/Light/Large Screen",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-28T16:38:18Z",
+     "assetId": "StateGroupId:a12dacd21ce93641fca0db571f2fbdca71f3f6d3/62900:0",
+     "componentSetKey": "a12dacd21ce93641fca0db571f2fbdca71f3f6d3",
+     "description": "🧩 Accordion\n\n· Type: Item 🛍\n· Style: Light\n· Screen Size: Large Screen",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Item __/Light/Large Screen"
+    },
+    {
+     "name": "Item 🛍/Light/Small Screen",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-11-06T16:30:20Z",
+     "assetId": "StateGroupId:5eb0eb33bc0176df380642d1b578335e32ac2aa6/62900:20",
+     "componentSetKey": "5eb0eb33bc0176df380642d1b578335e32ac2aa6",
+     "description": "🧩 Accordion\n\n· Type: Item 🛍\n· Style: Light\n· Screen Size: Small Screen",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Item __/Light/Small Screen"
+    },
+    {
+     "name": "Item 🛍/Solid/Small Screen",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-11-19T17:03:43Z",
+     "assetId": "StateGroupId:0b91c643e3a5df4bb195272a3dec8d704d9fa7c2/41863:804",
+     "componentSetKey": "0b91c643e3a5df4bb195272a3dec8d704d9fa7c2",
+     "description": "🧩 Accordion\n\n· Type: Item 🛍\n· Style: Solid\n· Screen Size: Small Screen",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Item __/Solid/Small Screen"
+    }
+   ]
+  },
+  {
+   "entity": "component",
+   "query": "badge",
+   "components": [
+    {
+     "name": "Badge",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-27T15:08:44Z",
+     "assetId": "StateGroupId:a69fc58f9b1dffb9dbb67e45c1d9d1755f98b6d2/5032:1979",
+     "componentSetKey": "a69fc58f9b1dffb9dbb67e45c1d9d1755f98b6d2",
+     "description": "Badge",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Badge"
+    },
+    {
+     "name": "Cell Content/Body",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-17T04:05:43Z",
+     "assetId": "StateGroupId:488d86114dc10966b2771db16a4bfb3f479af1f7/62323:1850",
+     "componentSetKey": "488d86114dc10966b2771db16a4bfb3f479af1f7",
+     "description": "🧩 Table\n\n· Type: Cell Content\n· Content: Body\n· Style: Default",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Cell Content/Body"
+    },
+    {
+     "name": "Cell Content/Body Condensed",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-17T04:05:43Z",
+     "assetId": "StateGroupId:cc2da80b367b64c23213a74cfc301d89ff508169/62323:1695",
+     "componentSetKey": "cc2da80b367b64c23213a74cfc301d89ff508169",
+     "description": "🧩 Table\n\n· Type: Cell Content\n· Content: Body\n· Style: Condensed",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Cell Content/Body Condensed"
+    },
+    {
+     "name": "🛍 Tab/Small Screen",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-11-10T07:58:18Z",
+     "assetId": "StateGroupId:18730515decff33d615173e4bf5e523af4bcef4a/19832:2123",
+     "componentSetKey": "18730515decff33d615173e4bf5e523af4bcef4a",
+     "description": "🧩 Tabs\n\n· Type: Tab 🛍\n· Screen Size: Small Screen",
+     "filePath": "design_systems/NDBX 🌎 Web/components/__ Tab/Small Screen"
+    },
+    {
+     "name": "Label 🛍",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2025-11-13T08:36:43Z",
+     "assetId": "SymbolId:0d576bfe8d75f4d2229f339d200ee2d8a910d3a2/5032:2344",
+     "componentKey": "0d576bfe8d75f4d2229f339d200ee2d8a910d3a2",
+     "description": "Label 🛍",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Label __"
+    }
+   ]
+  },
+  {
+   "entity": "component",
+   "query": "datepicker",
+   "components": [
+    {
+     "name": "Date Field 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2025-10-27T12:28:34Z",
+     "assetId": "SymbolId:6aec4674ab8a3ee8492afa967a0ed88ddc0f9a70/44794:4",
+     "componentKey": "6aec4674ab8a3ee8492afa967a0ed88ddc0f9a70",
+     "description": "Date Field 👔 \n\nThis is a preconfigured input field. Detach it if you like.",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Date Field __"
+    },
+    {
+     "name": "Date Range Picker",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-11-10T09:50:25Z",
+     "assetId": "StateGroupId:aacbe1c53268db077def4f6944b3d57f576551e0/56342:74",
+     "componentSetKey": "aacbe1c53268db077def4f6944b3d57f576551e0",
+     "description": "Date Picker",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Date Range Picker"
+    },
+    {
+     "name": "Date Picker",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-27T13:55:40Z",
+     "assetId": "StateGroupId:93ed6bb46445f1083e12a3812852b4dd526e712c/57921:0",
+     "componentSetKey": "93ed6bb46445f1083e12a3812852b4dd526e712c",
+     "description": "Date Picker",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Date Picker"
+    }
+   ]
+  },
+  {
+   "entity": "component",
+   "query": "tab",
+   "components": [
+    {
+     "name": "Table",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2026-02-27T03:48:50Z",
+     "assetId": "SymbolId:1324b24f1c7a3352c193ed161fd3606360bbcc4d/66599:330",
+     "componentKey": "1324b24f1c7a3352c193ed161fd3606360bbcc4d",
+     "description": "Table\n\n· Detach the table to adjust the column width. \n· Detach the columns and duplicate the cells to add additional rows.\n· Double click a cell to change the content type",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Table"
+    },
+    {
+     "name": "Tabs 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-27T16:38:10Z",
+     "assetId": "StateGroupId:c6cc348689863b90ccf78ffd9c0b0417cb514b25/7087:2008",
+     "componentSetKey": "c6cc348689863b90ccf78ffd9c0b0417cb514b25",
+     "description": "Tabs 👔\n\nYou can use the small screen Accordion component as an alternative small screen state to the horizontal swipable tabs",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Tabs __"
+    },
+    {
+     "name": "Checkbox",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-25T08:01:53Z",
+     "assetId": "StateGroupId:df6100fe2d8b942b4f5fcbdd9a824ca8a5fc8278/42841:51017",
+     "componentSetKey": "df6100fe2d8b942b4f5fcbdd9a824ca8a5fc8278",
+     "description": "Checkbox",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Checkbox"
+    },
+    {
+     "name": "Tabs 🛍",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-27T09:26:13Z",
+     "assetId": "StateGroupId:03d5dab62954513c9514f8b2a5da7f5ef5d46e36/19832:2140",
+     "componentSetKey": "03d5dab62954513c9514f8b2a5da7f5ef5d46e36",
+     "description": "Tabs 🛍\n\nYou can use the small screen Accordion component as an alternative small screen state to the horizontal swipable tabs",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Tabs __"
+    },
+    {
+     "name": "Table Condensed",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2025-10-17T04:07:17Z",
+     "assetId": "SymbolId:b3cd385ab4f2690ffc1a9546b8e0fe2b6d0880d6/63732:61",
+     "componentKey": "b3cd385ab4f2690ffc1a9546b8e0fe2b6d0880d6",
+     "description": "Table Condensed\n\n· Detach the table to adjust the column width. \n· Detach the columns and duplicate the cells to add additional rows.\n· Double click a cell to change the content type",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Table Condensed"
+    },
+    {
+     "name": "Table Editable",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2026-02-27T03:48:50Z",
+     "assetId": "SymbolId:40d981ea4bfb4ea0383f081e418a8c729bf1d8d2/66599:332",
+     "componentKey": "40d981ea4bfb4ea0383f081e418a8c729bf1d8d2",
+     "description": "📘 Table\n\n· Editable cells with rows that can be added or removed",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Table Editable"
+    },
+    {
+     "name": "Comparison Table 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-27T13:54:47Z",
+     "assetId": "StateGroupId:4bf87b4eb7badd6081b9dd362ffe864fe44c6545/46365:9466",
+     "componentSetKey": "4bf87b4eb7badd6081b9dd362ffe864fe44c6545",
+     "description": "Comparison Table 👔\n\nTo add rows, you can detach the table component and duplicate rows.",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Comparison Table __"
+    },
+    {
+     "name": "Comparison Table 🛍",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2026-02-27T03:47:57Z",
+     "assetId": "StateGroupId:e9828716862a58f937c9bfe9af23ef6b9153ef5a/69403:1814",
+     "componentSetKey": "e9828716862a58f937c9bfe9af23ef6b9153ef5a",
+     "description": "Comparison Table 🛍\n\nTo add rows, you can detach the table component and duplicate rows.",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Comparison Table __"
+    },
+    {
+     "name": "👔 Tab",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-11-10T07:58:00Z",
+     "assetId": "StateGroupId:1802d026d74a240f39922cf43a7146bf68b6d9c2/5201:9",
+     "componentSetKey": "1802d026d74a240f39922cf43a7146bf68b6d9c2",
+     "description": "🧩 Tabs\n\n· Type: Tab 👔",
+     "filePath": "design_systems/NDBX 🌎 Web/components/__ Tab"
+    },
+    {
+     "name": "Table Expandable",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2026-02-27T03:48:50Z",
+     "assetId": "SymbolId:6c6b1dda94e2ffc07c10f6e6e532941d1aa33f88/66599:335",
+     "componentKey": "6c6b1dda94e2ffc07c10f6e6e532941d1aa33f88",
+     "description": "📘 Table\n\n· Leading columns with expandable option",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Table Expandable"
+    },
+    {
+     "name": "Table Sortable",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2026-02-27T03:48:50Z",
+     "assetId": "SymbolId:8203cd4af333739f7492e71b86be7a432ad92656/66599:339",
+     "componentKey": "8203cd4af333739f7492e71b86be7a432ad92656",
+     "description": "📘 Table\n\n· Sortable header columns",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Table Sortable"
+    },
+    {
+     "name": "Table Checkable",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2026-02-27T03:48:50Z",
+     "assetId": "SymbolId:126656619a1b4fa81408d530e345904e7f89efab/66599:334",
+     "componentKey": "126656619a1b4fa81408d530e345904e7f89efab",
+     "description": "📘 Table\n\n· Leading columns with checkboxes",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Table Checkable"
+    },
+    {
+     "name": "Table Paginated",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2026-02-27T03:48:50Z",
+     "assetId": "SymbolId:b05cefbf3a00333e124b6d3088f8d6281d9bc0e2/66599:337",
+     "componentKey": "b05cefbf3a00333e124b6d3088f8d6281d9bc0e2",
+     "description": "📘 Table\n\n· With pagination",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Table Paginated"
+    },
+    {
+     "name": "Table Zebra Mode",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2026-02-27T03:48:50Z",
+     "assetId": "SymbolId:444661223c68b7a7d1dd24afe89c769895e92ea3/66599:336",
+     "componentKey": "444661223c68b7a7d1dd24afe89c769895e92ea3",
+     "description": "📘 Table\n\n· Rows in Zebra mode",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Table Zebra Mode"
+    },
+    {
+     "name": "Cell Content/Body",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-17T04:05:43Z",
+     "assetId": "StateGroupId:488d86114dc10966b2771db16a4bfb3f479af1f7/62323:1850",
+     "componentSetKey": "488d86114dc10966b2771db16a4bfb3f479af1f7",
+     "description": "🧩 Table\n\n· Type: Cell Content\n· Content: Body\n· Style: Default",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Cell Content/Body"
+    },
+    {
+     "name": "Table Signal Input",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2026-02-27T03:48:50Z",
+     "assetId": "SymbolId:3187a7f6e97966e76fa1e7a64bdb7c9a3e5bd7db/66599:331",
+     "componentKey": "3187a7f6e97966e76fa1e7a64bdb7c9a3e5bd7db",
+     "description": "📘 Table\n· Cells with Signal Input Fields\n· Clicking the Signal Button triggers the Popover",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Table Signal Input"
+    },
+    {
+     "name": "Table Selectable",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2026-02-27T03:48:50Z",
+     "assetId": "SymbolId:4227caa9cd171c4a7c64235cce975b5822a9a829/66599:333",
+     "componentKey": "4227caa9cd171c4a7c64235cce975b5822a9a829",
+     "description": "📘 Table\n\n· Leading columns with radio buttons",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Table Selectable"
+    },
+    {
+     "name": "Cell Content/Controls Condensed",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-28T15:13:04Z",
+     "assetId": "StateGroupId:178ea65e8482306d9c37bfde60d67928d60a24af/42841:51430",
+     "componentSetKey": "178ea65e8482306d9c37bfde60d67928d60a24af",
+     "description": "🧩 Table\n\n· Type: Cell Content\n· Content: Controls\n· Style: Condensed",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Cell Content/Controls Condensed"
+    },
+    {
+     "name": "General Feature/Accordion",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-11-11T12:55:44Z",
+     "assetId": "StateGroupId:d593f7164fa24e1b8c69de500caedfd30db7e26f/38591:52308",
+     "componentSetKey": "d593f7164fa24e1b8c69de500caedfd30db7e26f",
+     "description": "🧩 Comparison Table\n\n· Area: General Feature\n· Type: Accordion",
+     "filePath": "design_systems/NDBX 🌎 Web/components/General Feature/Accordion"
+    },
+    {
+     "name": "Body/Content",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-17T04:05:43Z",
+     "assetId": "StateGroupId:ad136f05c876df9cd5e3ab300f20f0e03dc1abe4/62323:1953",
+     "componentSetKey": "ad136f05c876df9cd5e3ab300f20f0e03dc1abe4",
+     "description": "🧩 Table\n\n· Type: Cell\n· Area: Body\n· Style: Default",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Body/Content"
+    }
+   ]
+  },
+  {
+   "entity": "component",
+   "query": "card",
+   "components": [
+    {
+     "name": "Card",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-27T07:36:43Z",
+     "assetId": "StateGroupId:203473c8e0d559d99c39a39ef8dc223a19667379/33325:191",
+     "componentSetKey": "203473c8e0d559d99c39a39ef8dc223a19667379",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Card"
+    },
+    {
+     "name": "Card Selectable",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-27T09:15:13Z",
+     "assetId": "StateGroupId:6d667d5f5841ff96ea7d050ab6c453a0e34edd02/42841:51198",
+     "componentSetKey": "6d667d5f5841ff96ea7d050ab6c453a0e34edd02",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Card Selectable"
+    },
+    {
+     "name": "Card Selectable Example Content 🛍",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-28T08:51:19Z",
+     "assetId": "StateGroupId:e48f9927fc7fbcce71fef4d70ee2f32dc55e31d6/38591:49825",
+     "componentSetKey": "e48f9927fc7fbcce71fef4d70ee2f32dc55e31d6",
+     "description": "📘 Card Selectable 🛍\n\n· Example product option content\n\nThis content is to be used as a replacement of the content placeholder of a card.",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Card Selectable Example Content __"
+    },
+    {
+     "name": "Link",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-17T04:06:04Z",
+     "assetId": "StateGroupId:0f7a542ad2bb107f6823dd38fb2132c4521046a1/62323:1398",
+     "componentSetKey": "0f7a542ad2bb107f6823dd38fb2132c4521046a1",
+     "description": "Link\n\n\nSize · X-Small 🔭 should only be used specifically for displaying Link inside another component (e.g. Card, Data Display)\n\n\nSize · Small Caps 🛍️🔭 could be archive in code implementation by using size 'Small'.",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Link"
+    },
+    {
+     "name": "Card Error 🛍",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2025-10-17T04:07:20Z",
+     "assetId": "SymbolId:c8442616bf288e150d63d3fca449f3370d1ad437/62323:1240",
+     "componentKey": "c8442616bf288e150d63d3fca449f3370d1ad437",
+     "description": "📘 Card 🛍\n\n· With error message",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Card Error __"
+    },
+    {
+     "name": "Card Editing",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2026-02-27T03:48:50Z",
+     "assetId": "SymbolId:fb6d548e9a34bfa49d0a3cb199c870af7232441d/64425:11",
+     "componentKey": "fb6d548e9a34bfa49d0a3cb199c870af7232441d",
+     "description": "📄 Card Editing\n\nLearn how to create cards with custom content without the need for detaching.",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Card Editing"
+    },
+    {
+     "name": "Card Selectable Example Content 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-28T08:49:43Z",
+     "assetId": "StateGroupId:46fb23fe86ce966eb6021dc674c00aaab0c83aa8/38591:51865",
+     "componentSetKey": "46fb23fe86ce966eb6021dc674c00aaab0c83aa8",
+     "description": "📘 Card Selectable 👔\n\n· Example product option content\n\nThis content is to be used as a replacement of the content placeholder of a card.",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Card Selectable Example Content __"
+    },
+    {
+     "name": "Card Error 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2025-11-11T10:18:26Z",
+     "assetId": "SymbolId:c7ec9047dabd696c6b43611473dce3dfa1b6362f/49909:7",
+     "componentKey": "c7ec9047dabd696c6b43611473dce3dfa1b6362f",
+     "description": "📘 Card 👔\n\n· With error message",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Card Error __"
+    },
+    {
+     "name": "Highlight 👔 🔭",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-11-09T15:10:20Z",
+     "assetId": "StateGroupId:6f920aa1f52a574c25b8cc9097860287879c59e2/12030:582",
+     "componentSetKey": "6f920aa1f52a574c25b8cc9097860287879c59e2",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Highlight __ __"
+    },
+    {
+     "name": "Background 👔 ",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-12-11T11:31:01Z",
+     "assetId": "StateGroupId:259c2a685905c1b3dd57f8c9fcf44086fd4d56e6/5032:4588",
+     "componentSetKey": "259c2a685905c1b3dd57f8c9fcf44086fd4d56e6",
+     "description": "🧩 Comparison Table\n\n· Area: Header and Footer\n· Type: Background 👔",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Background __"
+    },
+    {
+     "name": "Highlight 🛍 🔭",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-03-04T14:35:04Z",
+     "assetId": "StateGroupId:49bdbeb7a460a0f12b0ddf8f65d3fe30d9380c3d/12030:262",
+     "componentSetKey": "49bdbeb7a460a0f12b0ddf8f65d3fe30d9380c3d",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Highlight __ __"
+    },
+    {
+     "name": "Highlight",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-03-04T14:35:05Z",
+     "assetId": "StateGroupId:ac627664ed713750e06a44abe99c07fcfba3c703/24084:19",
+     "componentSetKey": "ac627664ed713750e06a44abe99c07fcfba3c703",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Highlight"
+    }
+   ]
+  },
+  {
+   "entity": "component",
+   "query": "link",
+   "components": [
+    {
+     "name": "Link",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-17T04:06:04Z",
+     "assetId": "StateGroupId:0f7a542ad2bb107f6823dd38fb2132c4521046a1/62323:1398",
+     "componentSetKey": "0f7a542ad2bb107f6823dd38fb2132c4521046a1",
+     "description": "Link\n\n\nSize · X-Small 🔭 should only be used specifically for displaying Link inside another component (e.g. Card, Data Display)\n\n\nSize · Small Caps 🛍️🔭 could be archive in code implementation by using size 'Small'.",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Link"
+    },
+    {
+     "name": "Inline Notification",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-17T04:05:54Z",
+     "assetId": "StateGroupId:3e37861ca6507a9530c5898e5a0bd5efacc3ee39/62323:2140",
+     "componentSetKey": "3e37861ca6507a9530c5898e5a0bd5efacc3ee39",
+     "description": "Inline Notification",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Inline Notification"
+    },
+    {
+     "name": "Data Display 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-17T04:07:17Z",
+     "assetId": "StateGroupId:7bc7072b2d461faca9a6483d6a5e44086f047844/64145:58",
+     "componentSetKey": "7bc7072b2d461faca9a6483d6a5e44086f047844",
+     "description": "Data Display 👔",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Data Display __"
+    },
+    {
+     "name": "Toolbar Back Link Left 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2025-10-17T04:07:19Z",
+     "assetId": "SymbolId:330fca255d3a9bd97e707cfc22e93782481115aa/62323:1230",
+     "componentKey": "330fca255d3a9bd97e707cfc22e93782481115aa",
+     "description": "📘 Toolbar 👔\n\nThe composition with the back link on the left is used within internal applications.",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Toolbar Back Link Left __"
+    },
+    {
+     "name": "Message Banner",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-17T04:05:43Z",
+     "assetId": "StateGroupId:e080ece5de7d79c0c1d3ca4c62cae9f63c72503e/62323:1728",
+     "componentSetKey": "e080ece5de7d79c0c1d3ca4c62cae9f63c72503e",
+     "description": "Message Banner",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Message Banner"
+    },
+    {
+     "name": "Message Banner Angular",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2025-10-17T04:07:19Z",
+     "assetId": "SymbolId:5b9bae316fed9ffb4c23ab668232c09412442ce9/62323:1377",
+     "componentKey": "5b9bae316fed9ffb4c23ab668232c09412442ce9",
+     "description": "📘 Message Banner\n\n· Current Angular Link Placement",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Message Banner Angular"
+    },
+    {
+     "name": "Data Display 🛍",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-17T04:05:43Z",
+     "assetId": "StateGroupId:40a21aac044b6dc2660ae31e6386ea00e72eb52c/64145:0",
+     "componentSetKey": "40a21aac044b6dc2660ae31e6386ea00e72eb52c",
+     "description": "Data Display 🛍",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Data Display __"
+    },
+    {
+     "name": "Error Message 🛍",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-17T04:05:54Z",
+     "assetId": "StateGroupId:0091c2c4e2b8b26d6fc94c4743cff3e550fee663/62323:2012",
+     "componentSetKey": "0091c2c4e2b8b26d6fc94c4743cff3e550fee663",
+     "description": "Error Message 🛍",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Error Message __"
+    },
+    {
+     "name": "Toolbar with Description 👔",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2026-02-27T03:48:50Z",
+     "assetId": "SymbolId:3bb0acb646b4207017d248a1ba4c159ef3cb2d08/66592:0",
+     "componentKey": "3bb0acb646b4207017d248a1ba4c159ef3cb2d08",
+     "description": "📘 Toolbar 👔\n\nThe composition with description and back link on the left is used within internal applications.",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Toolbar with Description __"
+    },
+    {
+     "name": "Metabar/Link",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2025-11-13T08:32:07Z",
+     "assetId": "SymbolId:7b572e26c17a065e4d4631ab3e54be11f15edbc8/6583:14",
+     "componentKey": "7b572e26c17a065e4d4631ab3e54be11f15edbc8",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Metabar/Link"
+    },
+    {
+     "name": "Cell Content/Body",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-17T04:05:43Z",
+     "assetId": "StateGroupId:488d86114dc10966b2771db16a4bfb3f479af1f7/62323:1850",
+     "componentSetKey": "488d86114dc10966b2771db16a4bfb3f479af1f7",
+     "description": "🧩 Table\n\n· Type: Cell Content\n· Content: Body\n· Style: Default",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Cell Content/Body"
+    },
+    {
+     "name": "Cell Content/Body Condensed",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component_set",
+     "updatedAt": "2025-10-17T04:05:43Z",
+     "assetId": "StateGroupId:cc2da80b367b64c23213a74cfc301d89ff508169/62323:1695",
+     "componentSetKey": "cc2da80b367b64c23213a74cfc301d89ff508169",
+     "description": "🧩 Table\n\n· Type: Cell Content\n· Content: Body\n· Style: Condensed",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Cell Content/Body Condensed"
+    },
+    {
+     "name": "Context Menu Divider",
+     "libraryName": "NDBX 🌎 Web",
+     "libraryKey": "lk-cd648341f285d001294e00ac44a06585faa4687f1d8e52f03f91d90dc48b27bd79cc07f01afbbfa34ea3f75df01e83ba26daf70aeb87fef78e5107b2637a50ea",
+     "assetType": "component",
+     "updatedAt": "2025-11-10T03:18:01Z",
+     "assetId": "SymbolId:fc55a577657fd1ed677c5df4f968638f38b52b4e/64909:0",
+     "componentKey": "fc55a577657fd1ed677c5df4f968638f38b52b4e",
+     "filePath": "design_systems/NDBX 🌎 Web/components/Context Menu Divider"
+    }
+   ]
+  }
+ ]
+}

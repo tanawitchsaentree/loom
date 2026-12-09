@@ -1,72 +1,72 @@
-# Loom ทำงานแบบ Claude Code โดยไม่ต้องเปิด VS Code (ศึกษา 2026-11-26)
+# Loom works like Claude Code without opening VS Code (study 2026-11-26)
 
-เป้าหมาย: designer เปิด Loom ที่เดียว พิมพ์หรือกดปุ่ม แล้ว agent อ่าน แก้ไฟล์ รันตรวจ commit push เปิด PR ให้ เห็น CI และดู demo ได้ในหน้าเดียว
+Goal: a designer opens Loom in one place, types or presses a button, and the agent reads, changes files, runs checks, commits, pushes and opens a PR for them, with CI visible and the demo viewable on one page.
 
-## 1. สิ่งที่มีอยู่แล้ว (ตรวจจริง ไม่ได้เดา)
+## 1. What already exists (checked for real, not guessed)
 
-- **เครื่องนี้ login Claude ผ่าน gateway ของบริษัท** `managed-settings.json` บังคับ `forceLoginMethod: gateway` (อนุญาต provider: gateway, anthropic) ไม่มี API key ในเครื่อง โมเดลเป็นแบบ `eu.anthropic.*` (Bedrock EU)
-- **repo จริงของทีม (`commercial-claims/claims-management` บน github.developer.allianz.io) มี CI อยู่แล้ว** 25 workflow, 1,807 runs, environments: dev, test, preprod (+ approval)
-- **บริษัทต่อ Claude กับ CI สำเร็จแล้ว** `ci-claude-review.yaml` (รีวิว PR อัตโนมัติ ข้ามถ้าเกิน 1,000 บรรทัด) และ `ci-claude-tag.yaml` (เรียก `@claude` ใน comment) รูปแบบ: runner `adp-runner-small` (self-hosted เข้า Nexus ได้), AWS OIDC role ต่อ Bedrock `eu-central-1`, ลง claude-code จาก Nexus, `anthropics/claude-code-action` pin ด้วย commit SHA, `use_bedrock: true`
-- **deploy ของทีม** `cd-deployment.yaml` กดเองเลือก dev/test, อัปเดต Helm chart (fe, be, mcp) ผ่าน action กลาง `cwb/.github` ไม่มี preview ต่อ branch
-- **prototype ส่วนตัวบน github.com ไม่มี CI** เพราะ runner ของ github.com เข้า Nexus ไม่ได้ (ลองมา 20 กว่าครั้ง ดู memory deploy) deploy เป็น GitHub Pages จากเครื่อง
+- **This machine logs in to Claude through the company gateway.** `managed-settings.json` forces `forceLoginMethod: gateway` (allowed providers: gateway, anthropic). There is no API key on the machine. Models are of the form `eu.anthropic.*` (Bedrock EU)
+- **The team's real repo (`commercial-claims/claims-management` on github.developer.allianz.io) already has CI.** 25 workflows, 1,807 runs, environments: dev, test, preprod (+ approval)
+- **The company has already connected Claude to CI.** `ci-claude-review.yaml` (automatic PR review, skipped above 1,000 lines) and `ci-claude-tag.yaml` (calling `@claude` in a comment). Pattern: runner `adp-runner-small` (self-hosted, can reach Nexus), an AWS OIDC role to Bedrock `eu-central-1`, claude-code installed from Nexus, `anthropics/claude-code-action` pinned by commit SHA, `use_bedrock: true`
+- **The team's deploy:** `cd-deployment.yaml`, triggered by hand choosing dev/test, updates the Helm chart (fe, be, mcp) through the shared action `cwb/.github`. No preview per branch
+- **The personal prototype on github.com has no CI**, because github.com runners cannot reach Nexus (tried more than 20 times, see the deploy memory). It deploys to GitHub Pages from the machine
 
-## 2. Claude Agent SDK คือหัวใจ (จากเอกสาร code.claude.com/docs/en/agent-sdk)
+## 2. The Claude Agent SDK is the core (from the docs at code.claude.com/docs/en/agent-sdk)
 
-- ติดตั้ง `npm install @anthropic-ai/claude-agent-sdk` ต้องการ Node 18.14 ขึ้นไป
-- ข้างในมันเรียกโปรแกรม `claude` (Claude Code ตัวเดียวกับที่ใช้อยู่) เป็น process ลูก **จึงรันในเบราว์เซอร์ล้วนไม่ได้** ต้องมี process Node ฝั่งเครื่อง (server เล็กๆ ในเครื่อง หรือแอปเดสก์ท็อป Electron/Tauri)
-- เพราะมันเรียก `claude` ตัวเดิม การ login ผ่าน gateway ของบริษัทน่าจะใช้ได้ทันที (อนุมาน ต้องลองจริง) designer ไม่ต้องมี API key
-- `query({ prompt, options })` ส่งข้อความกลับมาเป็นสายให้แสดงใน UI ได้ทีละขั้น
-- `canUseTool` เรียกทุกครั้งที่ agent ขอทำสิ่งที่ต้องขออนุญาต ใช้ทำปุ่ม "อนุญาต / ไม่อนุญาต" ใน Loom
-- `cwd` ชี้ไปที่ repo ของงาน, `settingSources: ['project']` ให้โหลด CLAUDE.md, skills, audits ของ repo นั้น, `plugins` ใส่กฎของ Loom เอง, `hooks` ใช้กั้นไม่ให้ข้ามขั้น, `resume` ทำต่อจากครั้งก่อน, `agents` แยก agent ย่อย
-- ข้อควรระวังจากเอกสาร: ห้ามแอปบุคคลที่สามเสนอ login ด้วยบัญชี claude.ai ส่วนตัวโดยไม่ได้รับอนุญาต กรณีเราใช้ gateway ของบริษัท ไม่ใช่บัญชีส่วนตัว แต่ควรยืนยันกับทีม GenAI / Developer Platform (เจ้าของ Azimuth) ก่อนแจกให้ทีม
+- Install with `npm install @anthropic-ai/claude-agent-sdk`; needs Node 18.14 or later
+- Inside, it calls the `claude` program (the same Claude Code already in use) as a child process, **so it cannot run in a pure browser**. It needs a Node process on the machine (a small local server, or an Electron/Tauri desktop app)
+- Because it calls the same `claude`, login through the company gateway should work straight away (inferred, must be tried for real). The designer does not need an API key
+- `query({ prompt, options })` sends messages back as a stream that the UI can show step by step
+- `canUseTool` is called every time the agent asks to do something that needs permission; used to make the "Allow / Deny" buttons in Loom
+- `cwd` points at the work's repo, `settingSources: ['project']` loads that repo's CLAUDE.md, skills and audits, `plugins` adds Loom's own rules, `hooks` blocks skipping steps, `resume` continues from last time, `agents` splits off sub-agents
+- Caution from the docs: third-party apps must not offer login with a personal claude.ai account without permission. In our case we use the company gateway, not a personal account, but this should be confirmed with the GenAI / Developer Platform team (owners of Azimuth) before handing it to the team
 
-## 3. ทางเลือกที่ไม่ต้องสร้างเอง และเหตุที่ไม่พอ
+## 3. Options that need no building, and why they are not enough
 
-- **Claude desktop app แท็บ Code** มีโฟลเดอร์งาน worktree preview server และติดตาม PR แต่หน้าตาเป็นของ developer ฝังหรือสั่งจากแอปอื่นไม่ได้ และไม่รู้เรื่องจอง งานชน รีวิวภาพ
-- **Claude Code บนเว็บ** ใช้กับ Bedrock และ gateway ไม่ได้ บริษัทจึงน่าจะใช้ไม่ได้
-- สรุป: ใช้เป็นทางสำรองได้ แต่ Loom ต้องมี UI ของตัวเองบน Agent SDK
+- **The Claude desktop app, Code tab**, has a work folder, worktree, preview server and PR tracking, but its look is for developers, it cannot be embedded or driven from another app, and it knows nothing about claims, work clashes or visual review
+- **Claude Code on the web** does not work with Bedrock and the gateway, so the company probably cannot use it
+- Summary: usable as a fallback, but Loom needs its own UI on the Agent SDK
 
-## 4. โครงที่เสนอ
+## 4. Proposed structure
 
 ```
 designer
-  └─ Loom แอป Electron
-       ├─ หน้าต่าง: Angular + spartan/ui (ทำแล้ว)
-       └─ main process (Node) คุยกับหน้าต่างผ่าน preload/IPC
-            ├─ Claude Agent SDK → claude → gateway บริษัท → Bedrock
-            ├─ git: worktree ต่อคนต่องาน, branch loom/<งาน>/<คน>, push ด้วย token GHES
-            ├─ checks: รัน audit ของ repo ในเครื่องก่อน push
-            ├─ CI: อ่านสถานะ checks ของ PR จาก GHES API มาแสดง
-            └─ preview: รัน dev server ของ worktree แล้วเปิดในแผงของ Loom
+  └─ Loom Electron app
+       ├─ window: Angular + spartan/ui (done)
+       └─ main process (Node) talks to the window through preload/IPC
+            ├─ Claude Agent SDK → claude → company gateway → Bedrock
+            ├─ git: a worktree per person per task, branch loom/<task>/<person>, push with the GHES token
+            ├─ checks: run the repo's audits locally before push
+            ├─ CI: read the PR's check status from the GHES API and show it
+            └─ preview: run the worktree's dev server and open it in a Loom pane
 ```
 
-ติดตั้งสำหรับ designer (เป้า: ทำครั้งเดียว)
-1. มี git, Node, Claude Code (login gateway ครั้งเดียว) ซึ่งเครื่องบริษัทมีอยู่แล้วเป็นส่วนใหญ่
-2. ลง Loom เป็นแอป .dmg (ยังไม่ได้ทำตัวห่อ ตอนนี้เปิดด้วย `npm run app` ใน `console/`)
-3. ครั้งแรกที่เปิด `loom doctor` ตรวจ git, license Xcode, token GHES, login Claude, Node แล้วบอกวิธีแก้เป็นภาษาคน (หน้า Check machine ที่มีแล้ว)
+Install for a designer (goal: do it once)
+1. Have git, Node and Claude Code (gateway login once), which company machines mostly have already
+2. Install Loom as a .dmg app (the wrapper is not made yet; for now it opens with `npm run app` in `console/`)
+3. On first open, `loom doctor` checks git, the Xcode license, the GHES token, the Claude login and Node, then says how to fix things in plain words (the Check machine page that already exists)
 
-## 5. CI/CD กับ GitHub
+## 5. CI/CD with GitHub
 
-- **repo บริษัท:** ไม่ต้องสร้าง CI ใหม่ ใช้ของที่มี Loom ทำแค่ push branch เปิด PR (`gh` กับ `GH_HOST=github.developer.allianz.io`) แล้ว PR จะได้ Claude review อัตโนมัติจาก workflow เดิม Loom ดึงผลมาแสดงในแผงขวา ถ้าอยากให้ Claude ตรวจกฎของ designer ใน CI ด้วย ให้เพิ่ม workflow แบบเดียวกับ `ci-claude-review.yaml` (runner, OIDC role, action pin SHA เหมือนเดิม) ต้องผ่านเจ้าของ repo
-- **prototype บน github.com:** ไม่มี CI ต่อไป (Nexus) Loom รัน `npm run pre-commit` ในเครื่องแทน และนับเป็นด่านตรวจ
+- **Company repo:** no new CI needed, use what exists. Loom only pushes a branch and opens a PR (`gh` with `GH_HOST=github.developer.allianz.io`), and the PR gets an automatic Claude review from the existing workflow. Loom pulls the result into the right pane. If Claude should also check the designer's rules in CI, add a workflow like `ci-claude-review.yaml` (same runner, OIDC role, action pinned by SHA). This must go through the repo owner
+- **Prototype on github.com:** stays without CI (Nexus). Loom runs `npm run pre-commit` locally instead and counts it as a checkpoint
 
-## 6. Demo environment สามระดับ
+## 6. Demo environment in three levels
 
-1. **ดูเองระหว่างทำ:** Loom รัน dev server ของ worktree นั้น แล้วเปิดในแผงของ Loom ไม่ต้องรอใคร (แบบเดียวกับ preview ของ Claude desktop)
-2. **ส่งให้คนอื่นดู:** build แบบ static แล้วขึ้นลิงก์ที่ไม่เปลี่ยน (vN ที่แช่แข็ง) prototype ส่วนตัวใช้ GitHub Pages แบบที่ทำอยู่ ส่วนโค้ดบริษัท ห้ามขึ้น github.com หรือ Pages ส่วนตัว ต้องหาที่ภายใน (GHES Pages หรือ hosting ภายใน ยังไม่ได้ตรวจว่าเปิดไหม)
-3. **environment ของทีม (dev, test, preprod):** ใช้ CD เดิมผ่าน Helm ทีม dev เป็นคนกด Loom แสดงแค่ลิงก์และเวอร์ชัน ไม่ deploy เอง
+1. **Look yourself while working:** Loom runs that worktree's dev server and opens it in a Loom pane, no waiting for anyone (like the Claude desktop preview)
+2. **Send for others to see:** a static build on a link that does not change (a frozen vN). The personal prototype uses GitHub Pages as now. Company code must never go on github.com or personal Pages; an internal place is needed (GHES Pages or internal hosting, not yet checked whether it is available)
+3. **The team's environments (dev, test, preprod):** use the existing CD through Helm, triggered by the dev team. Loom only shows the link and version and does not deploy itself
 
-## 7. ลำดับลงมือ
+## 7. Build order
 
-1. Spike หนึ่งวัน: เรียก `query()` ใน main process ของ Electron บน prototype repo, แสดงข้อความสดในแผงขวา, ปุ่มอนุญาตจาก `canUseTool` และยืนยันว่า login gateway ใช้ได้โดยไม่มี API key
-2. ต่อ git: worktree ต่องาน, Claim = สร้าง branch, Send for review = push + เปิด PR
-3. preview ในแอป (ระดับ 1)
-4. อ่านสถานะ CI ของ PR จาก GHES
-5. ห่อเป็นแอปเดสก์ท็อป และคำสั่งติดตั้งเดียว
+1. One-day spike: call `query()` in Electron's main process on the prototype repo, show live messages in the right pane, an allow button from `canUseTool`, and confirm the gateway login works without an API key
+2. Connect git: a worktree per task, Claim = create a branch, Send for review = push + open a PR
+3. Preview in the app (level 1)
+4. Read the PR's CI status from GHES
+5. Wrap as a desktop app with a single install command
 
-## 8. ยังไม่รู้ ต้องยืนยัน
+## 8. Unknown, needs confirming
 
-- gateway ของบริษัทใช้กับ Agent SDK ได้จริงไหม (ลองใน spike)
-- ทีม GenAI อนุญาตให้แจกเครื่องมือที่สร้างบน Agent SDK ให้ designer ไหม
-- GHES เปิด Pages หรือมี hosting ภายในสำหรับลิงก์ demo ไหม
-- designer มีสิทธิ์ push branch และเปิด PR ใน repo บริษัทไหม
+- Does the company gateway really work with the Agent SDK (try in the spike)
+- Does the GenAI team allow handing designers a tool built on the Agent SDK
+- Does GHES have Pages, or is there internal hosting for demo links
+- Do designers have the right to push branches and open PRs in the company repo

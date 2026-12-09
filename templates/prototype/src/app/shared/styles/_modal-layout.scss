@@ -1,0 +1,119 @@
+// Universal modal layout — every NxDialogService-opened component uses this.
+//
+// Spacing comes from NDBX's NxModalContainer (padding: var(--modal-padding) = 40px).
+// Component-side mixins ONLY handle structure: flex, borders, gaps. NEVER add
+// horizontal padding here — the wrapper already pads 40px on each side.
+//
+// Usage:
+//   @use '../../shared/styles/modal-layout' as modal;
+//   :host { @include modal.shell; }
+//   .my-header { @include modal.header; }
+//   .my-body   { @include modal.body; }
+//   .my-footer { @include modal.footer; }
+//
+// Vertical rhythm (NDBX wrapper already pads 40px on all 4 sides):
+//   - header: 20px padding-bottom + bottom-border
+//   - body:   24px padding-top + 24px padding-bottom + 20px gap between blocks
+//   - footer: 20px padding-top + top-border, right-aligned actions, 8px gap
+//
+// Why 20/24 (not 16): in a 40px-padded shell, 16px below a divider reads as
+// "stuck" against the line. 20–24 gives the title/footer the same visual
+// gravity as the wrapper's 40px outer padding. Body gets symmetric pt/pb so
+// content never touches the footer divider.
+
+$header-pb: var(--space-lg);
+$body-pt: var(--space-xl);
+$body-pb: var(--space-xl);
+$content-gap: var(--space-lg);
+$footer-pt: var(--space-lg);
+$action-gap: var(--space-sm);
+
+@mixin shell {
+  // NxModalContainer (NDBX wrapper) owns padding (40px). Component shell stacks
+  // header/body/footer vertically and caps total height so the BODY scrolls
+  // internally instead of the whole dialog growing past the viewport.
+  //
+  // 100vh minus: 80px wrapper padding (40px top+bottom) + ~32px breathing room
+  // so the dialog never touches the screen edges on a 14" notebook (~800px tall).
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-height: calc(100vh - 112px);
+  // REQUIRED pairing with max-height (BLESSED.md pre-ship checklist) — without
+  // this, a host that briefly exceeds max-height (e.g. before the body's own
+  // overflow-y:auto kicks in on first paint) can flash a scrollbar on :host
+  // itself instead of staying contained to the body.
+  overflow: hidden;
+}
+
+@mixin header {
+  // Mirror footer trick: pull header out to wrapper edges so the bottom-border
+  // is full-width and top-spacing is just NDBX's wrapper top-padding (40px).
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-ndbx-6);
+  padding: 0 var(--modal-padding) $header-pb;
+  margin: 0 calc(-1 * var(--modal-padding)) 0;
+  border-bottom: 1px solid var(--ui-04);
+  flex-shrink: 0;
+}
+
+@mixin header-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+@mixin title {
+  flex: 1;
+  margin: 0;
+  font-size: var(--paragraph-01-font-size);
+  font-weight: 600;
+  color: var(--text-heading);
+}
+
+@mixin subtitle {
+  margin: 0;
+  font-size: var(--paragraph-03-font-size);
+  color: var(--text-muted);
+}
+
+@mixin body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto; // body is the scroll container — header/footer stay sticky
+  padding-top: $body-pt;
+  padding-bottom: $body-pb; // symmetric — content never touches footer divider
+  display: flex;
+  flex-direction: column;
+  gap: $content-gap;
+}
+
+@mixin footer {
+  // Pull footer out to the wrapper's LEFT/RIGHT edges only (NDBX pattern) —
+  // cancels NxModalContainer's horizontal padding so the border-top sits
+  // flush against the dialog's side edges. Deliberately NOT pulled out on
+  // the bottom too: shell's :host has overflow:hidden (required — see
+  // shell's own comment), and a negative bottom margin here would push the
+  // footer's rendered box below :host's own auto-computed height, which
+  // clip's the buttons silently regardless of viewport size (found via
+  // screenshot audit 2026-08-26 — every modal using this mixin had its
+  // footer buttons cropped to a sliver).
+  //
+  // padding-bottom is 0, not $footer-pt (fixed 2026-10-05) — mirrors header's
+  // padding-top: 0 above. header has 0 extra top padding and relies solely on
+  // the wrapper's native 40px, so the gap above the title is exactly 40px;
+  // footer previously added its own 20px UNDERNEATH that same 40px, making
+  // the gap below the buttons 60px — a visible, unbalanced-looking mismatch
+  // against the top. padding-top stays $footer-pt to separate the buttons
+  // from the border-top/body content above, same role header's padding-bottom
+  // plays below the title.
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: $action-gap;
+  padding: $footer-pt var(--modal-padding) 0;
+  margin: 0 calc(-1 * var(--modal-padding));
+  border-top: 1px solid var(--ui-04);
+  flex-shrink: 0;
+}

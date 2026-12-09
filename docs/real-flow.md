@@ -1,54 +1,54 @@
-# Flow การทำงานจริงของผู้ใช้ (2026-11-26)
+# How the user really works (2026-11-26)
 
-ถามจาก session ของ prototype สองตัว (claim-management-c9 ทำ /workspace, claim-management-a4 ทำ cookbook ใน Figma Kit) ประกอบกับ git log ของ claim-management สัปดาห์นี้ เอกสารนี้คือสิ่งที่ Loom ต้องรองรับก่อนอย่างอื่น
+Asked from two prototype sessions (claim-management-c9 builds /workspace, claim-management-a4 builds the cookbook in the Figma Kit), together with this week's git log of claim-management. This document is what Loom has to support before anything else.
 
-## ภาพรวม: คนเดียว หลายเรื่องพร้อมกัน แต่ละเรื่องมี Claude session ของตัวเอง
+## Overview: one person, many things at once, each with its own Claude session
 
-วันนี้มีสามเรื่อง: workspace (c9), Figma Kit และ cookbook (a4), Loom (7d) แต่ละ session ทำเรื่องของตัวเอง คุยกันเองได้ผ่านข้อความ ผู้ใช้เป็นคนคุมทิศ ไม่ใช่ designer ที่รับ ticket ทีละใบ
+Today there are three things: workspace (c9), the Figma Kit and cookbook (a4), Loom (7d). Each session works on its own thing, and they can talk to each other through messages. The user steers the direction. He is not a designer who takes one ticket at a time.
 
-## 1. งานเริ่มยังไง
+## 1. How work starts
 
-- ภาพหน้าจอ (path จาก /var/folders) กับข้อความบรรทัดเดียว เช่น "title คือ epic ใช่ไหม", "build คืออะไร", "ไม่เป็นระเบียบ กูเองยังดูไม่รู้เรื่อง"
-- ลิงก์ Confluence / Jira / Figma พร้อมสิ่งที่อยากได้ เช่น หน้า open points PI 2026.5
-- ปัญหาที่เห็นในแอปจริง ("demo/test env ไม่ consistent"), ไฟล์ Figma ของทีมอื่นให้วิจารณ์
-- คำถามความหมาย (MFE, shell, CHAMP, build) เพราะมาจากฝั่ง Figma ไม่ใช่ dev อุปมาแบบ Figma ได้ผลที่สุด
-- วันนี้ไม่มีงานไหนเริ่มจาก ticket ใน Jira
+- A screenshot (a path from /var/folders) with a one-line message, for example "title คือ epic ใช่ไหม" [is the title the epic?], "build คืออะไร" [what is build?], "ไม่เป็นระเบียบ กูเองยังดูไม่รู้เรื่อง" [it's a mess, even I can't make sense of it]
+- A Confluence / Jira / Figma link with what he wants, for example the PI 2026.5 open points page
+- A problem seen in the real app ("demo/test env ไม่ consistent" [demo/test env is not consistent]), another team's Figma file to critique
+- Questions about meaning (MFE, shell, CHAMP, build), because he comes from the Figma side, not dev. Figma analogies work best.
+- Today no work started from a Jira ticket
 
-## 2. ลำดับที่คาดหวังจาก Claude
+## 2. The order expected from Claude
 
-หาให้กว้างก่อน (อ่านต้นทางจริง: Confluence, Jira, repo บริษัท, ไฟล์ Figma ทีละ section ห้ามหยุดที่ timeout) แล้ววางโครง แล้วค่อยสร้าง ถามเฉพาะเรื่องที่เขาต้องตัดสินจริง งาน UI ต้องบอกก่อนว่าลอก pattern ไหน ตอบอนุมัติสั้นๆ ("เออ", "เอาเลย") สร้าง ถ่ายรูปดูเอง แก้ที่เห็น ตรวจ (pre-commit) บันทึก commit ทุกขั้น ไม่ deploy ถ้าไม่สั่ง
+Search wide first (read the real sources: Confluence, Jira, the company repo, the Figma file one section at a time, never stop at a timeout), then lay out the structure, then build. Ask only about what he really has to decide. For UI work, say first which pattern is being copied. He approves briefly ("เออ" [yeah], "เอาเลย" [go ahead]). Build, take screenshots and look yourself, fix what you see, check (pre-commit), record, commit every step. Do not deploy unless told.
 
-## 3. ตรวจผลที่ไหน
+## 3. Where he checks the result
 
-- localhost:4200 (ขอ link แล้ว Claude เปิด ng serve ให้) แล้วส่งภาพสิ่งที่เห็นกลับมา
-- ลิงก์ Figma ไปที่ node ในไฟล์ Kit แล้วส่งภาพจุดที่งง
-- ลิงก์ที่แชร์ให้ทีม deploy ล่าสุด 24-11 17:02 ก่อนมี /workspace จึงยังไม่มีใครนอกจากเขาเห็นงานสองวันนี้
+- localhost:4200 (he asks for the link and Claude starts ng serve for him), then sends back screenshots of what he sees
+- A Figma link to a node in the Kit file, then a screenshot of the spot that confuses him
+- The link shared with the team was last deployed 24-11 17:02, before /workspace existed, so nobody but him has seen these two days of work
 
-## 4. feedback และการตัดสิน
+## 4. Feedback and decisions
 
-- feedback หลักคือการอ่านภาพของเขาเอง ทุกความงงที่พูดออกมาเป็นปัญหาชื่อหรือลำดับความสำคัญ (label, hierarchy) ตัวเลขที่ขัดกัน
-- ขอความเห็นตรงๆ ("คิดว่าตอบโจทย์ไหม") รับคำตอบว่า "ยัง" ได้
-- design notes และ idea branch มีแล้ว (BMPCC-22666: 7 notes รอ, 3 ideas) แต่วงจร BA หรือ comment ใน Jira ยังไม่ได้ใช้จริงสัปดาห์นี้
+- The main feedback is his own visual read. Every confusion he voices is a naming or priority problem (label, hierarchy), or numbers that contradict each other
+- He asks for a direct opinion ("คิดว่าตอบโจทย์ไหม" [do you think it answers the brief?]) and accepts "not yet" as an answer
+- Design notes and idea branches exist (BMPCC-22666: 7 notes waiting, 3 ideas), but the BA loop or Jira comments were not really used this week
 
-## 5. ส่งออก
+## 5. Export
 
-สร้างครบแล้ว (save version, build, announce preview, confluence preview) แต่ยังไม่เคยใช้: 0 version, ไม่มีอะไรส่งเข้า Jira หรือ Confluence, D1 (ใครกด Final) ยังเปิด สิ่งที่ BA ต้องการตามคำของเขา: ลิงก์ไปเล่น ticket และตรวจ กับการติดตามความต่างของ version พร้อมรายละเอียด
+All built (save version, build, announce preview, confluence preview) but never used yet: 0 versions, nothing sent to Jira or Confluence, D1 (who presses Final) still open. What the BA needs, in his words: a link to play with the ticket and check, and tracking of the differences between versions with details.
 
-## 6. ติดตรงไหน และสิ่งที่ห้ามเห็น
+## 6. Where he gets stuck, and what he must never see
 
-- ติด: ศัพท์ dev, หน้าจอรก ("ไม่เป็นระเบียบ"), ตัวเลขขัดกัน, กำแพงข้อความ, section น้ำหนักเท่ากันหมด, กล่องสีเติมพื้น
-- ห้าม: ขอ token ที่ให้ไปแล้ว, บอกว่า "เข้าไม่ได้" ก่อนลองทุกทาง, ถาม "ให้แก้ไหม" กับบั๊กของตัวเอง, จบด้วย "เจอ X ยังไม่ทำ จะให้ทำไหม", วาดของใหม่แทนการลอก pattern, em dash, ตารางยาวในร่าง, ข้อมูล Jira บนลิงก์สาธารณะ, ส่งออก (Jira, Confluence, deploy) โดยไม่ได้สั่ง, ตอบอังกฤษเมื่อเขาเขียนไทย, ให้เตือนกฎเดิมสองครั้ง
+- Stuck: dev jargon, cluttered screens ("ไม่เป็นระเบียบ" [it's a mess]), contradicting numbers, walls of text, sections that all have the same weight, filled colour boxes
+- Never: asking for a token already given, saying "can't access" before trying every way, asking "should I fix it?" about your own bug, ending with "found X, not done, do you want me to do it?", drawing something new instead of copying a pattern, em dash, long tables in drafts, Jira data on a public link, exporting (Jira, Confluence, deploy) without being told, answering in English when he writes Thai, making him repeat an old rule twice
 
-## สิ่งที่ Loom ทำตามแล้ว (หน้า Today)
+## What Loom already does (Today page)
 
-- แถบเตือนว่าลิงก์ที่แชร์เก่ากว่างานกี่ commit (จาก gh-pages จริง) พร้อมคำสั่ง share ที่ต้องรันเอง
-- "Start something": เริ่มด้วยภาพ ลิงก์ หรือบรรทัดเดียว เข้าแผง Claude
-- "What you are running": เรื่องที่รันอยู่ แต่ละเรื่องบอก session, การเปลี่ยนล่าสุด (จาก git จัดกลุ่มตามไฟล์ที่แก้), ที่ไปตรวจผล (localhost, Figma, Preview)
-- "Waiting on you": ticket ที่มีเรื่องต้องตัดสิน และ D1, D2
-- ใช้คำว่า save / agreed ตามที่ตัดสินไว้ 25-11 ไม่ใช้ freeze
+- A bar that warns how many commits the shared link is behind the work (from the real gh-pages), with the share command he has to run himself
+- "Start something": start with a screenshot, a link or one line, into the Claude panel
+- "What you are running": the things running now, each showing the session, the latest change (from git, grouped by changed files), where to check the result (localhost, Figma, Preview)
+- "Waiting on you": tickets with something to decide, and D1, D2
+- Uses the words save / agreed as decided on 25-11, not freeze
 
-## ยังไม่ได้ทำ
+## Not done yet
 
-- Loom ยังอ่านรายชื่อ Claude session สดๆ ไม่ได้ ชื่อ session ในหน้า Today ใส่ไว้ตามวันนี้ ต้องรอ Agent SDK
-- การวางภาพหน้าจอในแผง Claude ยังเป็นปุ่มจำลอง
-- หน้า Map, To review, Check machine ยังเป็นข้อมูลตัวอย่าง (มีป้าย Sample data)
+- Loom cannot read the list of Claude sessions live yet. The session names on the Today page are filled in as of today. This needs the Agent SDK.
+- Pasting a screenshot into the Claude panel is still a mock button
+- The Map, To review and Check machine pages are still sample data (with a Sample data label)

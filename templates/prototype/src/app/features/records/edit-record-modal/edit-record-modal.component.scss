@@ -1,0 +1,31 @@
+@use '../../../shared/styles/modal-layout' as modal;
+
+:host {
+  @include modal.shell;
+}
+
+.erm-header {
+  @include modal.header;
+}
+
+.erm-header-row {
+  @include modal.header-row;
+}
+
+.erm-title {
+  @include modal.title;
+}
+
+.erm-body {
+  @include modal.body;
+}
+
+.erm-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xl);
+}
+
+.erm-footer {
+  @include modal.footer;
+}

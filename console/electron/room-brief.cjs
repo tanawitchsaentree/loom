@@ -70,7 +70,7 @@ ${String(answer ?? '').slice(0, 6000)}
 Files changed: ${(files ?? []).join(', ') || 'none'}${ticket ? `\nTicket: ${ticket}` : ''}
 
 Reply with the new brief only.`;
-  const q = query({ prompt, options: { cwd, pathToClaudeCodeExecutable: exe, env, model: 'haiku', settingSources: [], strictMcpConfig: true, mcpServers: {}, tools: [], maxTurns: 1, effort: 'low', systemPrompt: 'You write short, exact briefs.' } });
+  const q = query({ prompt, options: { cwd, pathToClaudeCodeExecutable: exe, env, model: 'haiku', settingSources: ['user'], strictMcpConfig: true, mcpServers: {}, tools: [], maxTurns: 1, effort: 'low', systemPrompt: 'You write short, exact briefs.' } });
   let text = '', usd = 0, usage = null;
   for await (const m of q) {
     if (m.type === 'result') { usd = m.total_cost_usd ?? 0; if (m.subtype === 'success') text = m.result; usage = m.usage; }

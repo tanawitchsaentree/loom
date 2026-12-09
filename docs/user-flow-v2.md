@@ -1,123 +1,142 @@
-# User flow v2: ticket นี้อยู่ตรงไหนของงานจริง (แผน 2026-12-09)
+# User flow v2: where this ticket sits in the real work (plan 2026-12-09)
 
-คำสั่ง: "user flow มันกระจอกไป ... สำคัญตรงบอกว่า point ของ ticket มันคือส่วนไหนใน userflow หรือบางอันไม่มี user flow ... state ยังไง context ยังไงก็ต้องคิดก่อน"
+Instruction: "user flow มันกระจอกไป ... สำคัญตรงบอกว่า point ของ ticket มันคือส่วนไหนใน userflow หรือบางอันไม่มี user flow ... state ยังไง context ยังไงก็ต้องคิดก่อน" (the user flow is too weak ... what matters is saying which part of the user flow the point of the ticket is, or that some have no user flow ... what the states are and what the context is must be thought through first)
 
-## 1. ของเดิมคืออะไร (ตรงๆ)
+## 1. What the old one is (plainly)
 
-แท็บ User flow ไม่ได้วิเคราะห์อะไร มันคือ **ตัวอ่านข้อความ** (`console/src/app/flows.ts`) ที่หยิบหัวข้อ `## Journey` ใน `docs/ux/<key>.md` มาวาดเป็นกล่องเรียงต่อกัน
-- ถ้า doc เขียน Journey เป็นลิสต์ 7 บรรทัด ก็ได้ 7 กล่องเรียงเส้นตรง (BMPCC-22395 คือภาพที่ผู้ใช้ส่งมา)
-- ไม่รู้ว่า ticket เปลี่ยนอะไร, ไม่รู้ว่าอยู่ตรงไหนของงานทั้งหมด, ไม่รู้ว่ามีคนกี่บทบาท, ไม่รู้ว่าบาง ticket ไม่มี flow เลย
-- ticket ที่ไม่มี doc ใน `docs/ux` (ส่วนใหญ่ของ 46 ticket) ไม่มีอะไรให้ดู
+The User flow tab does not analyse anything. It is a **text reader** (`console/src/app/flows.ts`) that takes the `## Journey` heading in `docs/ux/<key>.md` and draws it as boxes in a row
+- If the doc writes the Journey as a 7-line list, you get 7 boxes in a straight line (BMPCC-22395 is the picture the user sent)
+- It does not know what the ticket changes, where it sits in the whole work, how many roles there are, or that some tickets have no flow at all
+- Tickets with no doc in `docs/ux` (most of the 46 tickets) have nothing to show
 
-การเข้าใจ flow จริงต้องอ่านหลายแหล่งแล้วคิด (Jira, AC, UX doc, หน้าจอใน prototype, ภาพรวมของ domain) ซึ่ง parser ทำไม่ได้ จึงต้องเป็น **AI analyze** ที่มีโครงผลลัพธ์ตายตัว แล้ว Loom วาดจากโครงนั้น
+Understanding the real flow needs reading several sources and thinking (Jira, AC, UX doc, screens in the prototype, the domain overview), which a parser cannot do. So it has to be **AI analyze** with a fixed output shape, and Loom draws from that shape
 
-## 2. คำถามที่หน้านี้ต้องตอบ (เรียงตามความสำคัญ)
+## 2. Questions this page must answer (in order of importance)
 
-1. **ticket นี้แตะตรงไหนของงานจริง** ช่วงไหนของวงจรเคลม ใครทำ บนจอไหน
-2. **มันเปลี่ยนอะไรตรงนั้น** ขั้นใหม่, ขั้นที่เปลี่ยน, ทางแยกใหม่, กฎที่จุดตัดสินใจ, สถานะใหม่ หรือแค่หน้าตา
-3. **ก่อนกับหลังต่างกันยังไง** งานของคนเร็วขึ้น ลดขั้น หรือเพิ่มขั้น
-4. **AC แต่ละข้อพิสูจน์ส่วนไหน** และส่วนไหนของ flow ที่ไม่มี AC รองรับ (ช่องโหว่)
-5. **อะไรยังไม่รู้** คำถามที่เปิดอยู่ ผูกกับขั้นที่มันกระทบ
-6. **ชนกับ ticket อื่นไหม** ticket อื่นที่แตะขั้นเดียวกัน
-7. **ถ้าไม่มี user flow** บอกตรงๆ ว่าเป็น ticket ชนิดไหน และคนจะเจอมันตรงไหน
+1. **Where this ticket touches the real work:** which part of the claim lifecycle, who does it, on which screen
+2. **What it changes there:** a new step, a changed step, a new branch, a rule at a decision point, a new state, or only looks
+3. **How before and after differ:** is the person's work faster, fewer steps or more steps
+4. **Which part each AC proves**, and which parts of the flow have no AC behind them (gaps)
+5. **What is still unknown:** open questions, tied to the step they affect
+6. **Does it clash with other tickets:** other tickets that touch the same step
+7. **If there is no user flow:** say plainly what kind of ticket it is and where people will meet it
 
-## 3. flow มีหลายแบบ (ticket หนึ่งมีได้มากกว่าหนึ่ง)
+## 3. There are several kinds of flow (one ticket can have more than one)
 
-| แบบ | ตอบอะไร | ตัวอย่าง |
+| Kind | Answers | Example |
 |---|---|---|
-| Lifecycle | ticket อยู่ช่วงไหนของวงจรเคลม | FNOL, triage, assign, investigate, reserve, pay, recover, close |
-| Task | คนหนึ่งคนทำงานหนึ่งอย่างจนจบ บนจอไหน | reassign เคลมของตัวเอง |
-| Roles (swimlane) | ใครส่งต่อให้ใคร | handler, claims manager, broker, ระบบ |
-| State | สิ่งของเปลี่ยนสถานะยังไง ticket เปลี่ยนกฎตรงไหน | claim: open, pending, closed, reopened |
-| Navigation | เข้าจอนี้จากไหน ไปต่อไหน | dashboard ไป claim overview ไป edit |
-| Decision | ทางแยก, กรณีผิดปกติ, สิทธิ์, ข้อมูลว่าง | มีงานค้าง ปิดเคลมไม่ได้ |
+| Lifecycle | which part of the claim lifecycle the ticket is in | FNOL, triage, assign, investigate, reserve, pay, recover, close |
+| Task | one person doing one job to the end, on which screen | reassign your own claim |
+| Roles (swimlane) | who hands over to whom | handler, claims manager, broker, system |
+| State | how a thing changes state, where the ticket changes the rules | claim: open, pending, closed, reopened |
+| Navigation | where you come into this screen from, where you go next | dashboard to claim overview to edit |
+| Decision | branches, unusual cases, permissions, empty data | open tasks left, the claim cannot be closed |
 
-**ไม่มี user flow** (ระบุชนิดให้ชัด ไม่ปล่อยว่าง):
-- **Content / template / document** เช่น จดหมายยืนยัน, template แจ้งเตือน: แสดงว่าใครได้รับ ได้ตอนไหนในวงจร
-- **Rule / config** เช่น เกณฑ์อนุมัติ: แสดงจุดตัดสินใจที่กฎนี้ไปเปลี่ยน
-- **Visual / polish** เช่น UI enhancements: แสดงจอที่โดนแตะ ไม่สร้าง flow ปลอม
-- **Data / backend / integration**: แสดงขั้นที่ข้อมูลนี้ไปโผล่ให้คนเห็น
-- **Research / spike**: แสดงคำถามที่มันตอบ และขั้นที่รอคำตอบนั้น
+**No user flow** (state the kind clearly, never leave it blank):
+- **Content / template / document**, for example a confirmation letter or a notification template: show who receives it and when in the lifecycle
+- **Rule / config**, for example approval thresholds: show the decision point this rule changes
+- **Visual / polish**, for example UI enhancements: show the screens touched, do not make up a fake flow
+- **Data / backend / integration**: show the step where this data appears for people to see
+- **Research / spike**: show the question it answers and the step waiting for that answer
 
-## 4. ภาพหลัก: "Big picture" ที่ใหญ่พอ
+## 4. Main picture: a "Big picture" that is big enough
 
-### 4.1 แผนที่ domain (สร้างครั้งเดียว ใช้ร่วมทุก ticket)
-- วงจรเคลม commercial ทั้งเส้น แบ่งเป็นช่วง (stage) และขั้น (step) พร้อมบทบาท, จอ (route ใน prototype), และ domain/ทีมเจ้าของ (15 domain จาก Commercial Claims Master Deck)
-- สร้างด้วย AI จาก: Master Deck, Lead_Designer_Overview.md, cookbook screen map, route ของ prototype, Jira epic ทั้งหมด
-- เก็บใน repo ของโปรเจกต์ `docs/ux/flows/domain.json` (ทีมเห็นตรงกัน, git เก็บประวัติ) designer แก้ได้ใน Loom
-- ticket ทุกใบผูกกับ id ของขั้นในแผนที่นี้ จึงเรียงอยู่บนแผนที่เดียวกันได้
+### 4.1 Domain map (built once, shared by every ticket)
+- The whole commercial claim lifecycle, split into stages and steps, with roles, screens (routes in the prototype), and owning domain/team (15 domains from the Commercial Claims Master Deck)
+- Built by AI from: Master Deck, Lead_Designer_Overview.md, cookbook screen map, prototype routes, all Jira epics
+- Kept in the project repo at `docs/ux/flows/domain.json` (the team sees the same thing, git keeps history). Designers can edit it in Loom
+- Every ticket is tied to step ids in this map, so they can all be laid out on the same map
 
-### 4.2 สามระดับของการดู (ซูมจากใหญ่ไปเล็ก)
-1. **Portfolio:** แผนที่ domain ทั้งเส้น มีจุดของทุก ticket ใน PI วางตามขั้นที่แตะ เห็นว่าช่วงไหนแน่น ช่วงไหนว่าง ticket ไหนชนกัน (ใช้ในหน้า Tickets ด้วย)
-2. **Ticket in context:** แผนที่เดิม แต่จางทุกอย่างยกเว้นช่วงที่ ticket นี้แตะ ช่วงนั้นขยายออกพร้อมป้าย "This ticket" และบอกชนิดการเปลี่ยน (new step, changed, new branch, rule, state, visual only)
-3. **Ticket flows:** flow ของ ticket เอง แท็บตามแบบที่มีจริงเท่านั้น (Task, Roles, State, Decision) ไม่มีแท็บว่าง
+### 4.2 Three levels of viewing (zoom from big to small)
+1. **Portfolio:** the whole domain map, with a dot for every ticket in the PI placed at the step it touches. You see which parts are crowded, which are empty, which tickets clash (also used on the Tickets page)
+2. **Ticket in context:** the same map, but everything is faded except the part this ticket touches. That part expands with a "This ticket" label and says the kind of change (new step, changed, new branch, rule, state, visual only)
+3. **Ticket flows:** the ticket's own flows, with tabs only for the kinds that really exist (Task, Roles, State, Decision). No empty tabs
 
-### 4.3 สิ่งที่อยู่บนแต่ละกล่อง
-- ป้ายการเปลี่ยน: New, Changed, Same, Removed (สีตามความหมาย ไม่ใช่สีสุ่ม)
-- AC ที่พิสูจน์ขั้นนี้ (กดแล้วเปิดเคสใน Preview)
-- คำถามที่เปิดอยู่ที่กระทบขั้นนี้ (จุดส้ม)
-- จอ: route ของ prototype และปุ่ม Try
-- เจ้าของ: ชั้น L1 ถึง L6 (ใช้ owners.ts เดิม)
-- **ที่มาและความมั่นใจ:** ทุกกล่องบอกว่ามาจากไหน (AC-3, comment ใน Jira, บรรทัดใน UX doc, route) กล่องที่ AI เดาเป็นเส้นประ และถูกนับในรายการ "Assumed"
+### 4.3 What is on each box
+- Change label: New, Changed, Same, Removed (colours by meaning, not random colours)
+- The AC that proves this step (click to open the case in Preview)
+- Open questions that affect this step (orange dot)
+- Screen: the prototype route and a Try button
+- Owner: layer L1 to L6 (uses the existing owners.ts)
+- **Source and confidence:** every box says where it comes from (AC-3, a Jira comment, a line in the UX doc, a route). Boxes the AI guessed are dashed and counted in the "Assumed" list
 
 ### 4.4 Before / After
-สลับดูได้ทันที ขั้นที่ถูกเพิ่มหรือตัดเห็นเป็นเงา, ด้านบนบอกผลสั้นๆ เช่น "2 steps fewer for the handler, 1 new decision"
+Switch instantly. Steps added or removed show as shadows. At the top, a short result, for example "2 steps fewer for the handler, 1 new decision"
 
-### 4.5 ช่องโหว่ (Gaps)
-รายการที่ AI หาเจอ: ขั้นที่ไม่มี AC, ทางแยกที่ไม่มีใครเขียนว่าเกิดอะไร (สิทธิ์ไม่พอ, ข้อมูลว่าง, error, หลายเคลมพร้อมกัน), บทบาทที่ถูกพูดถึงแต่ไม่มีขั้น กดแล้วได้คำถามที่ copy ไปถาม BA หรือ PO ได้
+### 4.5 Gaps
+A list the AI finds: steps with no AC, branches where nobody wrote what happens (not enough permission, empty data, error, several claims at once), roles mentioned but with no step. Click to get a question you can copy to ask the BA or PO
 
-## 5. ปุ่ม AI analyze: state
+## 5. The AI analyze button: states
 
-| state | เห็นอะไร | ทำอะไรได้ |
+| state | What you see | What you can do |
 |---|---|---|
-| Not analysed | flow จาก UX doc ถ้ามี (ติดป้าย "From the UX doc, not analysed") หรือว่าง พร้อมปุ่ม "Analyse the flow" และราคาโดยประมาณ | วิเคราะห์ |
-| Needs the domain map | ยังไม่มี domain.json | "Build the domain map first" (ทำครั้งเดียวต่อโปรเจกต์) |
-| Analysing | ขั้นที่ทำอยู่ทีละแถว (อ่าน Jira, อ่าน AC, ดูจอ, วางบนแผนที่, หาช่องโหว่), มิเตอร์ราคา, หยุดได้ | หยุด |
-| Analysed | ทั้งหมดในข้อ 4 พร้อมวันที่และแหล่งที่ใช้ | แก้, วิเคราะห์ใหม่ |
-| Stale | แหล่งเปลี่ยนหลังวิเคราะห์ (Jira, AC, UX doc, route) แถบบอกว่าอะไรเปลี่ยน | "Update" วิเคราะห์เฉพาะส่วนที่เปลี่ยน |
-| No user flow | การ์ดชนิดของ ticket (ข้อ 3) และจุดที่คนจะเจอมัน | ยืนยันหรือแย้ง |
-| Needs answers | วิเคราะห์ได้แต่ติดคำถามสำคัญ บอกว่าคำตอบไหนจะเปลี่ยน flow | copy คำถาม |
-| Failed | เหตุผลเป็นภาษาคน และส่วนที่ได้แล้ว | ลองใหม่ |
+| Not analysed | the flow from the UX doc if there is one (labelled "From the UX doc, not analysed") or empty, with an "Analyse the flow" button and an estimated price | analyse |
+| Needs the domain map | no domain.json yet | "Build the domain map first" (once per project) |
+| Analysing | the step being done, one row at a time (reading Jira, reading AC, looking at screens, placing on the map, finding gaps), price meter, can stop | stop |
+| Analysed | everything in section 4, with the date and the sources used | edit, analyse again |
+| Stale | a source changed after the analysis (Jira, AC, UX doc, route). A bar says what changed | "Update" analyses only the changed part |
+| No user flow | a card with the ticket kind (section 3) and where people will meet it | confirm or dispute |
+| Needs answers | could analyse but is stuck on key questions. It says which answer would change the flow | copy the questions |
+| Failed | the reason in plain words, and the part already done | try again |
 
-**designer แก้ได้:** ลากจุดของ ticket ไปขั้นอื่น, เปลี่ยนชนิดการเปลี่ยน, เปลี่ยน "No user flow" เป็นมี flow, แก้ชื่อขั้น ทุกการแก้ถูกเก็บเป็น `overrides` แยกจากผลของ AI วิเคราะห์ใหม่แล้วไม่ทับของที่คนแก้ และการแก้ที่ซ้ำกันกลายเป็นกฎใน Learn
+**Designers can edit:** drag a ticket's dot to another step, change the kind of change, change "No user flow" to having a flow, rename steps. Every edit is kept as `overrides`, separate from the AI result. A new analysis does not overwrite what people edited, and repeated edits become rules in Learn
 
-## 6. context: AI ได้อะไร และเท่าไหร่
+## 6. Context: what the AI gets, and how much
 
-**ต่อโปรเจกต์ (ครั้งเดียว, แผนที่ domain):** Master Deck (ส่วนที่เกี่ยว), Lead_Designer_Overview.md, cookbook screen map, รายการ route, epic ทั้งหมดใน Jira ใช้ Opus หรือ Sonnet ครั้งเดียว คาดว่าไม่เกิน $1 ผลถูก review โดย designer แล้วค่อยใช้
+**Per project (once, the domain map):** Master Deck (the relevant parts), Lead_Designer_Overview.md, cookbook screen map, the route list, all epics in Jira. Uses Opus or Sonnet once, expected to cost no more than $1. The result is reviewed by a designer before use
 
-**ต่อ ticket:**
-- Jira: summary, description, AC ทั้งหมด, comment ล่าสุด, epic, ticket ที่ link (`public/tickets/<key>.json` และ Jira API)
-- UX doc ของ ticket ถ้ามี (`docs/ux/<key>.md`)
-- แผนที่ domain แบบย่อ (id, ชื่อ, บทบาท, route เท่านั้น ประมาณ 3k token)
-- จอที่เกี่ยว: route กับชื่อ component จาก screen map (ไม่ส่ง screenshot เว้นแต่ขอ)
-- ticket อื่นที่แตะขั้นเดียวกัน: ชื่อกับจุดที่แตะ (จาก analysis ที่มีแล้ว)
-- รวมประมาณ 10k ถึง 25k token ใช้ Sonnet 5.5 ราคาต่อ ticket ประมาณ $0.05 ถึง $0.15 (วัดจริงหลังทำ)
-- ทำตามหลักใน cheap-runs.md: session ใหม่ทุกครั้ง, ฐานบาง, ผลกลับเป็น JSON ตาม schema ไม่ใช่ข้อความ
+**Per ticket:**
+- Jira: summary, description, all AC, latest comments, epic, linked tickets (`public/tickets/<key>.json` and the Jira API)
+- The ticket's UX doc if there is one (`docs/ux/<key>.md`)
+- A short version of the domain map (id, name, role, route only, about 3k tokens)
+- Related screens: route and component name from the screen map (no screenshots unless asked)
+- Other tickets that touch the same step: name and the point they touch (from existing analyses)
+- In total about 10k to 25k tokens, using Sonnet 5.5, about $0.05 to $0.15 per ticket (measure for real after building)
+- Follow the principles in cheap-runs.md: a new session every time, a thin base, results come back as JSON to the schema, not text
 
-**ผลลัพธ์:** `docs/ux/flows/<key>.json` ใน repo ของโปรเจกต์
-- `kind`: มี flow หรือชนิดที่ไม่มี (ข้อ 3)
-- `anchors`: id ของขั้นในแผนที่ domain ที่ ticket แตะ พร้อมชนิดการเปลี่ยน
-- `flows[]`: แบบ, ขั้น, ทางแยก, บทบาท, before/after
-- ทุกชิ้นมี `source` (AC id, jira field, doc line, route) และ `confidence`
+**Output:** `docs/ux/flows/<key>.json` in the project repo
+- `kind`: has a flow, or which no-flow kind (section 3)
+- `anchors`: ids of the domain map steps the ticket touches, with the kind of change
+- `flows[]`: kind, steps, branches, roles, before/after
+- every piece has `source` (AC id, jira field, doc line, route) and `confidence`
 - `gaps[]`, `questions[]`, `overlaps[]`
-- `inputs`: hash ของแต่ละแหล่ง ใช้ตัดสินว่า Stale
-- `overrides`: สิ่งที่ designer แก้
+- `inputs`: a hash of each source, used to decide Stale
+- `overrides`: what the designer edited
 
-ไฟล์นี้ใช้ต่อได้: Preview เปิดเคสตาม AC, ticket readiness, cookbook, และส่งออกเป็น mermaid ใน UX doc ให้ทีมเห็นบน GitHub
+This file can be reused: Preview opens cases by AC, ticket readiness, the cookbook, and export as mermaid in the UX doc so the team sees it on GitHub
 
-## 7. ที่เดาไว้ (ASSUMPTION)
+## 7. Guesses (ASSUMPTION)
 
-- U1: แผนที่ domain หนึ่งอันต่อโปรเจกต์พอ ถ้าทีม Retail กับ Commercial ต่างกันมาก แยกเป็นหลายอันได้ภายหลัง
-- U2: ผลเก็บใน repo ของโปรเจกต์ ไม่ใช่ในเครื่อง เพราะทีมต้องเห็นตรงกัน การเขียนเป็นการแก้ไฟล์ในเครื่องเหมือนเดิม push เมื่อผู้ใช้สั่ง
-- U3: ห้ามชื่อคนจาก Jira ลงไฟล์ (กฎเดิมใน workspace-contract.md) ใช้บทบาทแทน
-- U4: ไม่ส่ง screenshot ในการวิเคราะห์ปกติ ใช้ route กับชื่อ component พอ
-- U5: flow จาก UX doc ที่มีอยู่ยังแสดงได้ แต่ติดป้ายว่าไม่ได้วิเคราะห์ และถูกใช้เป็น input ของ AI
+- U1: one domain map per project is enough. If the Retail and Commercial teams differ a lot, it can be split into several later
+- U2: results are kept in the project repo, not on the machine, because the team must see the same thing. Writing is a local file edit as before, pushed when the user says so
+- U3: no people's names from Jira in the files (existing rule in workspace-contract.md). Use roles instead
+- U4: no screenshots in normal analysis. Route and component name are enough
+- U5: flows from existing UX docs can still be shown, but labelled as not analysed, and they are used as input to the AI
 
-## 8. ลำดับทำ
+## 8. Build order
 
-1. schema ของ `domain.json` กับ `<key>.json` และตัวตรวจ (validate) ก่อนอย่างอื่น
-2. สร้างแผนที่ domain ครั้งแรก แล้วให้ designer ดูและแก้ในหน้า Big picture
-3. ปุ่ม Analyse ต่อ ticket ครบทุก state ในข้อ 5 ลองกับ 3 ticket ที่ต่างกัน: BMPCC-22395 (dashboard, มีหลายบทบาท), BMPCC-22666 (มี flow map อยู่แล้ว ใช้เทียบ), BMPCC-22635 (เอกสาร: ไม่มี user flow)
-4. มุมมอง Ticket in context และ Ticket flows, Before/After, Gaps
-5. Portfolio บนหน้า Tickets และ overlap ระหว่าง ticket
-6. Stale และการวิเคราะห์เฉพาะส่วนที่เปลี่ยน, overrides, กฎใน Learn
+1. The schema of `domain.json` and `<key>.json`, and the validator, before anything else
+2. Build the first domain map, then have a designer review and edit it on the Big picture page
+3. The Analyse button per ticket with every state in section 5. Try it with 3 different tickets: BMPCC-22395 (dashboard, several roles), BMPCC-22666 (already has a flow map, use it to compare), BMPCC-22635 (document: no user flow)
+4. The Ticket in context and Ticket flows views, Before/After, Gaps
+5. Portfolio on the Tickets page and overlaps between tickets
+6. Stale and analysing only the changed part, overrides, rules in Learn
+
+## 9. Built (2026-12-09)
+
+| Part | Where |
+|---|---|
+| Schema and checks for both files, plain-word reasons | `console/electron/flow-schema.cjs`, `tools/test-flow-v2.mjs` (17 checks, no Claude) |
+| Map of the work and per-ticket analysis: Loom gathers the inputs, one fresh Sonnet turn with no tools, the answer is checked, one retry with the reasons, then the file is written | `console/electron/flow-analysis.cjs` |
+| The tab: every state of section 5 (needs the map, not analysed, analysing with Stop, analysed, out of date with what changed, no user flow, needs answers, failed) | `console/src/app/screens/flow-v2.*` |
+| Where it sits in the work (lit steps with the kind of change, other tickets on the same steps), its flows on the board (changed boxes coloured, assumed boxes dashed), before and after, gaps with the question to copy | `flow-v2.html`, `flow-map.ts`, `flow-canvas.html` |
+| The designer's changes (kind, move or add or remove a step, change type) kept in `overrides`; Back to Claude's answer | `flow-v2.ts` |
+| Portfolio: every analysed ticket on the map, on the Tickets overview | `tickets.html` (`data-portfolio`) |
+| Real walk: builds the map, analyses 3 tickets, checks files and screen, edits and resets | `tools/walk-flow-v2.mjs` |
+
+Decided while building (ASSUMPTION):
+
+- U6: "Update" analyses the whole ticket again rather than only the part that changed. One analysis costs about $0.13, so the saving is small and a partial update could leave the parts out of step. The designer's overrides are kept either way.
+- U7: the map of the work is built from what is in the repo (routes, screens, ticket files, UX docs, epic titles from the Jira snapshot). The Master Deck is a confidential PDF outside the repo, so it is not sent. A designer can add `docs/ux/flows/domain-notes.md`; its words win over everything else.
+- U8: the map is changed through Claude ("The map itself is wrong" opens a room), not with an editor in Loom. Step ids that tickets already use must stay.
+- U9: rules in Learn from repeated designer edits are not built yet: there are no repeated edits to learn from.

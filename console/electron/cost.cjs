@@ -267,7 +267,7 @@ const round = (v) => Math.round((v ?? 0) * 1e6) / 1e6;
 
 /** What a command was, from what it really did. */
 function kindOf(sum, hint) {
-  if (hint === 'review' || hint === 'adjust') return hint;
+  if (hint === 'review' || hint === 'adjust' || hint === 'flow') return hint;
   if ((sum.by['figma-write'] ?? 0) > 0) return 'figma-build';
   if ((sum.by['figma-read'] ?? 0) > 0) return 'figma-check';
   if (sum.writes > 0 || (sum.tools.code ?? 0) > 0) return 'prototype-code';

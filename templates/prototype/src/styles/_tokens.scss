@@ -1,0 +1,167 @@
+/* ==============================================================
+ * Project tokens: values not provided by NDBX or A1.
+ *
+ * Defaults below are the NDBX-era values. themes/_a1.scss re-maps
+ * them onto A1 semantic tokens, so anything that uses var(--...)
+ * from this file follows the theme switch. A raw hex/px in a
+ * component does not, which is what `npm run audit:theme` catches.
+ *
+ * Components MUST reference these via var(--...). Never write the
+ * raw values in component .scss files. See .claude/THEMING.md.
+ * Token names follow the pattern: --app-<category>-<variant>-<role>
+ * ============================================================== */
+:root {
+  /* ── App chrome ─────────────────────────────────────────────── */
+  --app-background: #f5f5f5;
+
+  /* ── Text ───────────────────────────────────────────────────── */
+  /* Grey secondary text on white. Use this for grey labels, NOT  */
+  /* --text-02 (that one is white, for text on dark fills).        */
+  --text-muted: #767676;
+  /* Text roles. NDBX uses one grey for all three; A1 separates them (heading */
+  /* navy, content slate, label grey) so the page has a visible hierarchy.    */
+  --text-heading: var(--text-01);
+  --text-label: var(--text-01);
+  --font-weight-label: 600;
+  --font-weight-value: 400;
+  --message-error-color: #721c24;
+
+  /* ── Hover (read by ng-aquila; neither theme file defines it) ─ */
+  --action-hover-background: #f2f2f2;
+
+  /* ── Spacing scale (4px base) — see .claude/SPACING.md ────────── */
+  /* Layout margin/padding/gap only — NOT pill/badge/chip padding    */
+  /* (those pair with border-radius and are exempt, see VIOLATIONS.md) */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-base: 16px;
+  --space-lg: 20px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+  --space-3xl: 40px;
+  --space-4xl: 48px;
+  --space-5xl: 64px;
+
+  /* ── NDBX density values between scale steps ────────────────── */
+  /* Hand-tuned in NDBX layouts (chip padding, icon gaps, Figma   */
+  /* offsets). Kept exact here; _a1.scss snaps each one to the    */
+  /* nearest A1 grid step. Prefer a scale step in new code.       */
+  --space-ndbx-5: 5px;
+  --space-ndbx-6: 6px;
+  --space-ndbx-7: 7px;
+  --space-ndbx-10: 10px;
+  --space-ndbx-14: 14px;
+  --space-ndbx-18: 18px;
+  --space-ndbx-28: 28px;
+
+  /* ── Button next to an nx-formfield ─────────────────────────── */
+  /* Lines a button row up with the input box: nx-formfield reserves */
+  /* space under (hint/error) and over (label) the input. Measured in */
+  /* both NDBX and A1 (same result). Re-measure if formfield changes. */
+  --formfield-align-bottom: 23px;
+  --formfield-align-top: 22px;
+
+  /* ── Display text (above the paragraph/heading tokens) ──────── */
+  /* Page titles, KPI figures. A1 maps them onto its headline scale. */
+  --display-s-font-size: 24px;
+  --display-m-font-size: 28px;
+  --display-l-font-size: 32px;
+
+  /* ── Corner radius ──────────────────────────────────────────── */
+  /* NDBX values. A1 re-maps these the way the library itself     */
+  /* re-maps its own component radii (4px -> 8px, see _a1.scss).   */
+  --radius-xs: 2px;
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --radius-ndbx-3: 3px;
+  --radius-ndbx-6: 6px;
+  --radius-ndbx-12: 12px;
+  --radius-pill: 999px;
+  /* Status chips / badges (24px tall): NDBX 10px corners, A1 fully round, */
+  /* matching how the library re-maps its own badge radius.                */
+  --radius-chip: 10px;
+
+
+  --row-recently-added-bg: #fef9c3;
+
+  /* ── Dev helper banner (dev builds only) ────────────────────────── */
+  --dev-helper-bg: #fafafa;
+  --dev-helper-border: #e0e0e0;
+  --dev-helper-active-bg: #f1f8e9;
+  --dev-helper-active-border: #aed581;
+  --dev-helper-badge-color: #9e9e9e;
+  --dev-helper-done-bg: #c8e6c9;
+  --dev-helper-done-color: #1b5e20;
+  /* Amber tint for the banner itself (distinguishable from page bg) */
+  --dev-banner-bg: #fff8e1;
+  --dev-banner-border: #f5d76e;
+  /* Result toast states — reuse message tokens */
+  --dev-banner-success-bg: var(--dev-helper-done-bg);
+  --dev-banner-success-color: var(--dev-helper-done-color);
+  --dev-banner-error-bg: var(--message-error-background-color);
+  --dev-banner-error-color: var(--message-error-color);
+  --dev-banner-warn-bg: #fdf3d6;
+  --dev-banner-warn-color: #7a5200;
+
+
+
+  --app-info-card-border: #b3d4f0;
+  --app-info-card-bg: #eaf4fb;
+  --app-danger-card-border: #f5c6cb;
+  --app-danger-card-bg: #fdecea;
+
+  /* ── Overlay / shadow ────────────────────────────────────────── */
+  /* Interactive hover on white — primary blue tint at 6% opacity  */
+  --app-overlay-hover: rgba(0, 97, 146, 0.06);
+  /* Sidebar nav item hover — dark scrim at 5% opacity             */
+  --app-overlay-nav-hover: rgba(0, 0, 0, 0.05);
+  /* Dropdown / modal shadow                                        */
+  --app-overlay-shadow: rgba(0, 0, 0, 0.12);
+  /* Lighter card/panel shadow — inline popovers, floating cards    */
+  --app-overlay-shadow-light: rgba(0, 0, 0, 0.08);
+  /* Heavier panel shadow — search popovers, reference panel        */
+  --app-overlay-shadow-heavy: rgba(0, 0, 0, 0.14);
+  /* Navbar box-shadow scrim                                        */
+  --app-overlay-navbar-shadow: rgba(0, 0, 0, 0.15);
+  /* Navbar search input — white at 20% opacity (on dark header)   */
+  --app-overlay-navbar-input: rgba(255, 255, 255, 0.2);
+  /* Navbar secondary text — white at 75% opacity (on dark header) */
+  --app-overlay-navbar-muted: rgba(255, 255, 255, 0.75);
+  --app-overlay-backdrop: rgba(0, 0, 0, 0.25);
+
+  /* ── Table tree indent ───────────────────────────────────────── */
+  /* L1→L2: past one chevron (28px button + 4px gap)              */
+  --tree-child-indent: 32px;
+  /* L1→L3: past two chevrons (two levels deep)                   */
+  --tree-grandchild-indent: 64px;
+
+  /* ── Tour overlay z-index ─────────────────────────────────────── */
+  /* Dedicated token, not reused from any existing value — the z-index    */
+  /* audit (tour-system, 2026-08-20) found navbar/dashboard-widget/tracker */
+  /* detail-panel already double-booking both 1000 and 100. Sits above    */
+  /* the exploration banner (2000) so a tour is never hidden behind it,   */
+  /* well below the access-gate lock screen (9999) since a tour only ever */
+  /* runs after the gate is passed. */
+  --tour-overlay-z: 5000;
+
+  /* ── Page chrome → content gap ────────────────────────────────── */
+  /* Single canonical value for the gap between top chrome (navbar +  */
+  /* optional toolbar/breadcrumb) and page content (eyebrow/h1/etc.). */
+  /* Equals blessed step-1-search stack: layout-inset-base 32 + 8 = 40. */
+  --page-content-top: 40px;
+
+  /* ── Bottom-sheet modal (Mass Event edit pattern) ─────────────── */
+  /* Modal docks to viewport bottom; 32px gutter top/left/right.     */
+  /* Width = min(viewport - 2*gutter, max-width).                    */
+  --bottom-sheet-max-width: 1408px;
+
+
+  /* ── Page / layout chrome ──────────────────────────────────── */
+  /* Slightly blue-tinted page content area background.          */
+  --page-content-bg: #f4f6f9;
+
+  /* ── User avatar ───────────────────────────────────────────── */
+  /* Slate-blue fill for the initials avatar in the header.      */
+  --avatar-bg: #49648c;
+}

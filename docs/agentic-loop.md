@@ -1,34 +1,34 @@
-# ลูปที่เรียนรู้จากความผิดพลาด (2026-11-29)
+# A loop that learns from mistakes (2026-11-29)
 
-ผู้ใช้: "อยากให้เป็น agentic workflow ที่ไม่ธรรมดา เรียนรู้จากข้อผิดพลาดและมองหาช่องทางพัฒนาเสมอ ไม่ว่าทำอะไร ต้องมีการอ่าน แก้ไข มองหาความผิดพลาดจากเล็กไปใหญ่ จนเก่งขึ้นเรื่อยๆ"
+User: "อยากให้เป็น agentic workflow ที่ไม่ธรรมดา เรียนรู้จากข้อผิดพลาดและมองหาช่องทางพัฒนาเสมอ ไม่ว่าทำอะไร ต้องมีการอ่าน แก้ไข มองหาความผิดพลาดจากเล็กไปใหญ่ จนเก่งขึ้นเรื่อยๆ" (I want an agentic workflow that is not ordinary, that learns from mistakes and always looks for ways to improve. Whatever it does, it must read, fix, and look for mistakes from small to big, so it keeps getting better.)
 
-## ความรู้ไปอยู่ที่ไหน (ตรวจแล้ว)
+## Where the knowledge lives (checked)
 
-- Claude ใน Loom รันใน repo prototype ด้วย settings ของ user, project และ local มันจึงเห็น CLAUDE.md, กฎใน .claude/, skill ของ repo และความจำ (MEMORY.md) ชุดเดียวกับ session ที่คุยกับผู้ใช้ ทดสอบแล้ว: มันบอกรายการความจำได้ครบ
-- ความจำอยู่แค่เครื่องนี้ เพื่อนในทีมไม่ได้ ของที่ทีมได้คือสิ่งที่อยู่ใน git: CLAUDE.md, docs/recurring-failures.md, docs/lessons.md, ตัวตรวจ และ git hook
-- กฎที่หน้า Learn "Keep for me" อยู่แค่ในเครื่องนี้ (ส่งให้ Claude ทุกห้องในเครื่องนี้)
+- Claude in Loom runs in the prototype repo with the user, project and local settings, so it sees the same CLAUDE.md, rules in .claude/, repo skills and memory (MEMORY.md) as the session that talks with the user. Tested: it could list all the memories.
+- Memory lives only on this machine. Teammates do not get it. What the team gets is what is in git: CLAUDE.md, docs/recurring-failures.md, docs/lessons.md, the checks and the git hook.
+- Rules from the Learn page's "Keep for me" live only on this machine (sent to Claude in every room on this machine).
 
-## ลูปหลังงานทุกชิ้น (ห้อง Build ที่แก้ไฟล์)
+## The loop after every piece of work (a Build room that changed files)
 
-1. **ตรวจแข็ง:** Loom รัน `npm run pre-commit` ของ repo (ตัวเดียวกับ git hook) ถ้าไม่ผ่าน ส่งสิ่งที่ล้มกลับให้ Claude เอง
-2. **รีวิว:** Claude ตัวที่สองที่อ่านได้อย่างเดียว อ่าน diff แล้วหาจากเล็กไปใหญ่
-   - เล็ก: คำผิด, em dash, สีหรือ px ดิบ, ระยะนอก scale, aria
-   - กลาง: ไม่ได้ลอก pattern จาก BLESSED, ใช้ NDBX ผิด, ไฟล์เกินขนาด, โค้ดซ้ำ, mock data, ตัวตรวจที่จะล้ม
-   - ใหญ่: แตะของที่ไม่ใช่ของเรา (L1, L3, L4), UX ขัดกับ AC หรือ docs/ux, ขาด state
-   - เทียบกับ docs/recurring-failures.md และ docs/lessons.md ว่าซ้ำของเดิมไหม
-3. **แก้เอง:** ข้อเล็กและกลางส่งกลับให้ Claude เองได้สูงสุด 2 รอบ ทุกการแก้ยังขึ้นการ์ดขออนุญาตเหมือนเดิม ข้อใหญ่รอผู้ใช้ตัดสิน
-4. **เก็บบทเรียน:** reviewer เสนอบทเรียนบรรทัดเดียวเมื่อความผิดนั้นเกิดซ้ำได้ ไปอยู่ที่ Learn ผู้ใช้เลือกได้ว่าจะ Share with the team (เขียนลง docs/lessons.md ใน repo แล้ว commit), Keep for me (เป็นกฎของเครื่องนี้) หรือ Drop
-5. **เปลี่ยนเป็นตัวตรวจ:** บทเรียนที่ script ตรวจได้ ควรกลายเป็น audit (ดู "When a new failure repeats" ใน docs/recurring-failures.md)
+1. **Hard check:** Loom runs the repo's `npm run pre-commit` (the same one as the git hook). If it fails, Loom sends what failed back to Claude by itself.
+2. **Review:** a second, read-only Claude reads the diff and looks from small to big.
+   - Small: typos, em dash, raw colour or px, spacing off the scale, aria
+   - Medium: pattern not copied from BLESSED, NDBX used wrong, file over size, duplicate code, mock data, checks that will fail
+   - Big: touching things that are not ours (L1, L3, L4), UX that conflicts with the AC or docs/ux, missing states
+   - Compare with docs/recurring-failures.md and docs/lessons.md to see if it repeats an old one
+3. **Fix by itself:** small and medium points are sent back to Claude automatically, at most 2 rounds. Every fix still shows the permission card as before. Big points wait for the user to decide.
+4. **Keep the lesson:** the reviewer proposes a one-line lesson when the mistake could happen again. It goes to Learn. The user chooses Share with the team (written to docs/lessons.md in the repo and committed), Keep for me (a rule for this machine) or Drop.
+5. **Turn it into a check:** a lesson a script can check should become an audit (see "When a new failure repeats" in docs/recurring-failures.md).
 
-ปิดได้ทีละห้อง: ปุ่ม Self-check ในกล่องพิมพ์ (เห็นเฉพาะ Build)
+Can be turned off per room: the Self-check button in the input box (shown only in Build).
 
-## ทดสอบจริง
+## Real test
 
-- ห้อง Build สร้างไฟล์ทดสอบที่มี em dash ตามคำสั่ง: ตรวจแข็งผ่าน 26/26, reviewer เจอ em dash (เล็ก), Loom ส่งกลับเอง, Claude แก้เป็นจุลภาค, reviewer รอบ 2 เตือนว่าเปลี่ยนคำโดยไม่บอก และไฟล์ทดสอบไม่ควร commit, ได้บทเรียน 2 ข้อใน Learn ใช้เวลาราว 70 วินาที แล้วลบไฟล์ทิ้ง
-- ใช้กับงานตัวเอง: reviewer อ่านตัวตรวจ token-traps ที่เพิ่งเขียน เจอว่าอ่านทีละบรรทัดแล้วหลุดหลายแบบ แก้ ปลูกเคสพิสูจน์ แล้ว commit (7408e3b2) บทเรียนข้อแรกของ docs/lessons.md มาจากตรงนี้
+- A Build room created a test file with an em dash on purpose: the hard check passed 26/26, the reviewer found the em dash (small), Loom sent it back by itself, Claude changed it to a comma, the round 2 reviewer warned that a word was changed without saying so and that the test file should not be committed, and 2 lessons came out in Learn. It took about 70 seconds, then the file was deleted.
+- Used on its own work: the reviewer read the token-traps check that was just written and found that reading line by line missed several cases. Fixed, planted proof cases, then committed (7408e3b2). The first lesson in docs/lessons.md came from this.
 
-## onboard เพื่อนในทีม
+## Onboard a teammate
 
-ปุ่ม "Onboard a teammate" ในแชท (หน้าห้อง และในตัวสลับห้อง) copy ข้อความที่เพื่อนวางใน Claude Code ของตัวเอง แล้วมันพาตั้งค่า prototype (clone จาก repo บริษัท, Nexus .npmrc ตาม CONTRIBUTING.md, npm install ซึ่งเปิด git hook, workspace:sync, pre-commit), Loom, Figma MCP, ไฟล์ token (ตรวจว่ามีเท่านั้น) แล้วจบที่ Machine ใน Loom ข้อความไม่มี token หรือข้อมูลส่วนตัว
+The "Onboard a teammate" button in chat (on the room page, and in the room switcher) copies a message the teammate pastes into their own Claude Code. It then walks them through setting up the prototype (clone from the company repo, Nexus .npmrc per CONTRIBUTING.md, npm install which turns on the git hook, workspace:sync, pre-commit), Loom, Figma MCP, token files (only checks that they exist), and ends at Machine in Loom. The message has no tokens or personal data.
 
-ช่องโหว่ที่ยังมี: Loom ยังไม่อยู่ใน repo ที่แชร์ได้ ข้อความจึงให้เพื่อนขอโฟลเดอร์ loom จากผู้ใช้ จะแก้ได้เมื่อเอา Loom เข้า git ของบริษัท (ออกนอกเครื่อง ต้องให้ผู้ใช้สั่ง)
+Gap still open: Loom is not yet in a repo that can be shared, so the message tells the teammate to ask the user for the loom folder. This can be fixed once Loom goes into the company git (leaving this machine needs the user's go).

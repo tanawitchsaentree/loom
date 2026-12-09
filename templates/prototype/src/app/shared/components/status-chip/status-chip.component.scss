@@ -1,0 +1,16 @@
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--space-ndbx-10);
+  border-radius: var(--radius-chip);
+  font-size: var(--paragraph-04-font-size);
+  font-weight: 500;
+  white-space: nowrap;
+  // background and color come from the component (tone tokens), never hardcoded here.
+
+  &--text {
+    padding: 0;
+    border-radius: 0;
+    gap: var(--space-xs);
+  }
+}

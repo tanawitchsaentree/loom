@@ -1,0 +1,16 @@
+{
+  "name": "my-prototype",
+  "productName": "My product",
+  "productArea": "Commercial Claims",
+  "jira": { "baseUrl": "https://jira.example.org", "projectKey": "KEY" },
+  "confluence": { "baseUrl": "https://confluence.example.org", "spaceKey": "SPACE", "pages": [] },
+  "prototype": { "deployedUrl": "https://pages.example.org/my-prototype/" },
+  "figma": {
+    "kit": "https://www.figma.com/design/<your-kit-file-key>/My-Kit",
+    "team": "https://www.figma.com/design/<your-team-file-key>/Team-file",
+    "libraries": [],
+    "prefix": "KIT/"
+  },
+  "knowledge": ["commercial-claims"],
+  "cookbook": "commercial-claims"
+}

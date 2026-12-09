@@ -14,7 +14,7 @@
 import type { Flow } from './flows';
 
 export type Shape = 'step' | 'terminal' | 'decision' | 'point';
-export interface GNode { id: string; text: string; shape: Shape; group: string | null; acs: string[] }
+export interface GNode { id: string; text: string; shape: Shape; group: string | null; acs: string[]; change?: 'new' | 'changed' | 'rule' | 'state' | 'visual' | 'same' | 'removed'; assumed?: boolean; role?: string }
 export interface GEdge { from: string; to: string; label: string; dotted: boolean }
 export interface GGroup { id: string; title: string; where: string | null }
 export interface Graph { dir: 'LR' | 'TD'; nodes: GNode[]; edges: GEdge[]; groups: GGroup[]; source: 'mermaid' | 'journey' }

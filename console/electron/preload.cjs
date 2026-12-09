@@ -19,6 +19,19 @@ contextBridge.exposeInMainWorld('loom', {
   shot: (ticket, set, file) => ipcRenderer.invoke('loom:shot', String(ticket), String(set), String(file)),
   doctor: () => ipcRenderer.invoke('loom:doctor'),
   uxDoc: (key) => ipcRenderer.invoke('loom:ux-doc', String(key)),
+  flow: {
+    status: (key) => ipcRenderer.invoke('loom:flow-status', String(key)),
+    all: () => ipcRenderer.invoke('loom:flow-all'),
+    buildDomain: () => ipcRenderer.invoke('loom:flow-domain'),
+    analyse: (key) => ipcRenderer.invoke('loom:flow-analyse', String(key)),
+    stop: () => ipcRenderer.invoke('loom:flow-stop'),
+    overrides: (key, o) => ipcRenderer.invoke('loom:flow-overrides', String(key), JSON.parse(JSON.stringify(o ?? {}))),
+    onEvent: (cb) => {
+      const fn = (_e, ev) => cb(ev);
+      ipcRenderer.on('loom:flow', fn);
+      return () => ipcRenderer.removeListener('loom:flow', fn);
+    },
+  },
   ideas: {
     list: () => ipcRenderer.invoke('loom:ideas-list'),
     show: (branch) => ipcRenderer.invoke('loom:ideas-show', branch ? String(branch) : null),
@@ -29,6 +42,42 @@ contextBridge.exposeInMainWorld('loom', {
       ipcRenderer.on('loom:ideas', fn);
       return () => ipcRenderer.removeListener('loom:ideas', fn);
     },
+  },
+  // The prototype's own dev server for the Workspace page: found if it runs, started if not.
+  proto: {
+    state: () => ipcRenderer.invoke('loom:proto-state'),
+    look: () => ipcRenderer.invoke('loom:proto-look'),
+    ensure: () => ipcRenderer.invoke('loom:proto-ensure'),
+    stop: () => ipcRenderer.invoke('loom:proto-stop'),
+    data: () => ipcRenderer.invoke('loom:proto-data'),
+    open: (url) => ipcRenderer.invoke('loom:proto-open', String(url)),
+    onState: (cb) => {
+      const fn = (_e, s) => cb(s);
+      ipcRenderer.on('loom:proto', fn);
+      return () => ipcRenderer.removeListener('loom:proto', fn);
+    },
+  },
+  // Get the latest tickets and plan (Jira, Confluence) and a ticket's Confluence docs. Read only.
+  refresh: {
+    state: () => ipcRenderer.invoke('loom:refresh-state'),
+    run: (key) => ipcRenderer.invoke('loom:refresh-run', key ? String(key) : ''),
+    auto: () => ipcRenderer.invoke('loom:refresh-auto'),
+    docs: (key) => ipcRenderer.invoke('loom:docs-list', String(key)),
+    refreshDocs: (key) => ipcRenderer.invoke('loom:docs-refresh', String(key)),
+    openDoc: (id) => ipcRenderer.invoke('loom:docs-open', String(id)),
+    onState: (cb) => {
+      const fn = (_e, s) => cb(s);
+      ipcRenderer.on('loom:refresh', fn);
+      return () => ipcRenderer.removeListener('loom:refresh', fn);
+    },
+  },
+  // Versions and ideas (proto:version), committed by Loom. Never publishes or deploys.
+  versions: {
+    freeze: (a) => ipcRenderer.invoke('loom:version-freeze', a),
+    propose: (a) => ipcRenderer.invoke('loom:idea-propose', a),
+    preview: (id) => ipcRenderer.invoke('loom:idea-preview', String(id)),
+    merge: (a) => ipcRenderer.invoke('loom:idea-merge', a),
+    reject: (a) => ipcRenderer.invoke('loom:idea-reject', a),
   },
   // The built-in terminal: a real shell per tab. Output arrives in batches; the window answers with how much it drew.
   term: {

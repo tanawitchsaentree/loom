@@ -1,0 +1,38 @@
+<div class="erm-header">
+  <div class="erm-header-row">
+    <h2 class="erm-title">Edit {{ reference }}</h2>
+    <button nxIconButton="tertiary small" type="button" (click)="cancel()" aria-label="Close">
+      <nx-icon name="close"></nx-icon>
+    </button>
+  </div>
+</div>
+
+<form class="erm-body" [formGroup]="form" (ngSubmit)="save()">
+  <nx-formfield label="Title">
+    <input nxInput formControlName="title" />
+    <nx-error nxFormfieldError>Enter a title of up to 120 characters.</nx-error>
+  </nx-formfield>
+
+  <div class="erm-row">
+    <nx-formfield label="Team">
+      <input nxInput formControlName="team" />
+      <nx-error nxFormfieldError>Enter a team.</nx-error>
+    </nx-formfield>
+    <nx-formfield label="Status">
+      <nx-dropdown formControlName="status">
+        @for (o of statusOptions; track o.value) {
+          <nx-dropdown-item [value]="o.value">{{ o.label }}</nx-dropdown-item>
+        }
+      </nx-dropdown>
+    </nx-formfield>
+  </div>
+
+  <nx-formfield label="Notes" optionalLabel="optional">
+    <textarea nxInput formControlName="notes" rows="3"></textarea>
+  </nx-formfield>
+</form>
+
+<div class="erm-footer">
+  <button nxButton="secondary small" type="button" (click)="cancel()">Cancel</button>
+  <button nxButton="primary small" type="button" (click)="save()">Save</button>
+</div>

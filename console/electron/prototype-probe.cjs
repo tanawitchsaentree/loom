@@ -1,6 +1,12 @@
-// Runs inside the Preview (the real prototype). It only measures: where each part of the screen
-// sits, so Loom can draw who owns it. It exposes nothing to the page and changes nothing.
+// Runs inside the Preview (the real prototype). It measures where each part of the screen sits, so
+// Loom can draw who owns it, and opens the access screen (below). It exposes nothing to the page.
 const { ipcRenderer } = require('electron');
+
+// The prototype's access screen (src/app/features/access-gate in the prototype) lets a browser in once
+// 'app:access-granted' is '1' in its storage. Inside Loom the designer is already in their own tool, so
+// every prototype view opens unlocked: set the key before the app boots. The password itself is never
+// typed or kept. Only the prototype's own origins get this preload (main.cjs will-attach-webview).
+try { if (localStorage.getItem('app:access-granted') !== '1') localStorage.setItem('app:access-granted', '1'); } catch { /* storage off */ }
 
 let spec = null; // { regions: [{ id, selector, max }] } or null when Show owners is off
 let queued = false;

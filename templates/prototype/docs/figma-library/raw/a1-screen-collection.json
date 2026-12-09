@@ -1,0 +1,12 @@
+{
+  "_note": "Read-only scan of '[A1] Local Screen Collection' (fileKey KxE2vwYKWNqsGmaBteziAU, linked from Confluence UXODE 'A1 - Get started'), 2026-11-25. Nothing edited.",
+  "fileKey": "KxE2vwYKWNqsGmaBteziAU",
+  "pages": ["Cover", "☑️ Final / Ready for Dev (empty top level)", "A1 Questions (names of tribe contacts only, no question text)", "A1 Learnings (grid)", "[Tribe] templates", "🚧 tribe work in progress: Digital Sales VT Homepage, LifePortals KuKo / RoPo / Beku, PRISMA Privatschutz / SMC, Unfall Gruppenunfall, GSMD AZ Signature, AGI Global Website, Motor Retail RVR", "QS"],
+  "gridLearnings": {
+    "L-3XL (1472 and smaller)": "12 columns, gutter 32, margin 64, stretch; bound to A1 grid variables",
+    "1472 and wider (fixed / max width)": "12 columns, gutter 32, centered, column 82.67 (content max width 1408)",
+    "M (704)": "8 columns, gutter 32, margin 48",
+    "XS-S (375)": "4 columns, gutter 16, margin 24",
+    "Expert screen with side panel (inner content)": "12 columns, gutter 24, margin 28 (compact) or gutter 32, margin 64"
+  }
+}

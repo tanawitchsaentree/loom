@@ -1,0 +1,9 @@
+{
+  "name": "example-pack",
+  "title": "Example pack: copy me",
+  "version": "0.1.0",
+  "covers": ["Replace with one line per thing this pack teaches"],
+  "sources": [],
+  "entry": [{ "path": "cookbook/recipes.json", "what": "the recipes" }],
+  "rules": "Knowledge only. No tickets, no people, no project links or file keys."
+}
