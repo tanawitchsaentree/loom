@@ -120,6 +120,10 @@ export class FlowCanvas {
         setTimeout(() => this.fit(), 30);
       });
     });
+    // Drawn while hidden (another tab), the board had no size: fit once it gets one.
+    let wasW = 0;
+    const ro = new ResizeObserver(() => { const w = this.board()?.nativeElement.clientWidth ?? 0; if (w && !wasW) setTimeout(() => this.fit()); wasW = w; });
+    setTimeout(() => { const el = this.board()?.nativeElement; if (el) ro.observe(el); });
     const esc = (ev: KeyboardEvent) => { if (ev.key === 'Escape' && this.full()) this.full.set(false); };
     window.addEventListener('keydown', esc);
   }
@@ -137,13 +141,18 @@ export class FlowCanvas {
   }
   protected fit(): void {
     const el = this.board()?.nativeElement;
-    if (!el) return;
-    const e = this.extent();
-    const left = this.listOpen() ? 316 : 24; // the flow list lies over the left of the board
-    const k = Math.min(1.2, Math.max(0.25, Math.min((el.clientWidth - left - 40) / (e.w - 160), (el.clientHeight - 140) / (e.h - 120))));
+    const ns = this.nodes();
+    if (!el || !el.clientWidth || !ns.length) return;
+    // Fit the boxes' real outline into the free part of the board: right of the flow list when it is open,
+    // under the toolbar, above the legend. Nothing may sit under the list.
+    const left = this.listOpen() ? 316 : 24, right = 24, top = 72, bottom = 56;
+    const minX = Math.min(...ns.map((n) => n.x)), maxX = Math.max(...ns.map((n) => n.x + n.w));
+    const minY = Math.min(...ns.map((n) => n.y)), maxY = Math.max(...ns.map((n) => n.y + n.h));
+    const w = el.clientWidth - left - right, h = el.clientHeight - top - bottom;
+    const k = Math.min(1.2, Math.max(0.25, Math.min(w / Math.max(1, maxX - minX), h / Math.max(1, maxY - minY))));
     this.k.set(k);
-    this.tx.set(left + Math.max(0, (el.clientWidth - left - 24 - (e.w - 200) * k) / 2));
-    this.ty.set(Math.max(72, (el.clientHeight - (e.h - 200) * k) / 2));
+    this.tx.set(left + (w - (maxX - minX) * k) / 2 - minX * k);
+    this.ty.set(top + Math.max(0, (h - (maxY - minY) * k) / 2) - minY * k);
   }
   protected tidy(): void { localStorage.removeItem(this.storeKey()); this.moved.set({}); setTimeout(() => this.fit()); }
 

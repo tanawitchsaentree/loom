@@ -2,9 +2,10 @@ import { ChangeDetectionStrategy, Component, computed, effect, inject, input, ou
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideBot, lucideCheck, lucideCopy, lucideMap, lucideRotateCw, lucideSquare, lucideTriangleAlert, lucideX } from '@ng-icons/lucide';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
+import { NgTemplateOutlet } from '@angular/common';
 import { copyText } from '../clipboard';
 import { type Estimate, usd } from '../cost';
-import { type Anchor, type Analysis, CHANGE_LABEL, type Change, type FlowStatus, FlowV2Service, KIND_LABEL, KIND_WHERE, type Kind, TYPE_LABEL, confidence, merged, toGraph } from '../flow-v2';
+import { type Anchor, type Analysis, CHANGE_LABEL, type Change, type FlowStatus, FlowV2Service, KIND_LABEL, KIND_WHERE, type Kind, TYPE_LABEL, confidence, merged, toBoard } from '../flow-v2';
 import type { Graph } from '../flowgraph';
 import { FlowCanvas } from './flow-canvas';
 import { FlowMap } from './flow-map';
@@ -16,7 +17,7 @@ import { FlowMap } from './flow-map';
  */
 @Component({
   selector: 'loom-flow-v2',
-  imports: [HlmButtonImports, NgIcon, FlowCanvas, FlowMap],
+  imports: [HlmButtonImports, NgIcon, FlowCanvas, FlowMap, NgTemplateOutlet],
   providers: [provideIcons({ lucideBot, lucideCheck, lucideCopy, lucideMap, lucideRotateCw, lucideSquare, lucideTriangleAlert, lucideX })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './flow-v2.html',
@@ -30,11 +31,12 @@ export class FlowV2 {
   readonly openTicket = output<string>();
   /** Ask Claude in a room, with this text ready to send. */
   readonly ask = output<string>();
+  /** Tells the page whether an analysis exists, so the UX doc's Journey is not shown as a second flow beside it. */
+  readonly analysed = output<boolean>();
 
   protected readonly svc = inject(FlowV2Service);
   protected readonly st = signal<FlowStatus | null>(null);
   protected readonly others = signal<Record<string, string[]>>({});
-  protected readonly flowIx = signal(0);
   protected readonly editing = signal(false);
   protected readonly copied = signal<string | null>(null);
   protected readonly side = signal<'before' | 'after'>('after');
@@ -56,27 +58,30 @@ export class FlowV2 {
     void est?.then((e) => this.estimate.set(e));
     if (key !== this.ticket()) return;
     this.st.set(s);
+    this.analysed.emit(!!s?.analysis);
     const others: Record<string, string[]> = {};
     for (const a of Object.values(all.analyses)) {
       if (a.key === key) continue;
-      for (const an of merged(a).anchors) (others[an.step] ??= []).push(a.key);
+      for (const an of merged(a).anchors) { const l = (others[an.step] ??= []); if (!l.includes(a.key)) l.push(a.key); }
     }
     this.others.set(others);
-    this.flowIx.set(0);
   }
 
   protected readonly a = computed<Analysis | null>(() => { const x = this.st()?.analysis; return x ? merged(x) : null; });
   protected readonly running = computed(() => { const r = this.svc.running(); return r && (r.key === this.ticket() || r.key === 'domain') ? r : null; });
   protected readonly busyElsewhere = computed(() => { const r = this.svc.running(); return !!r && !this.running(); });
   protected readonly failed = computed(() => { const f = this.svc.failure(); return f && (f.key === this.ticket() || f.key === 'domain') ? f.message : null; });
-  protected readonly graph = computed(() => { const f = this.a()?.flows[this.flowIx()]; return f ? toGraph(f) : null; });
+  /** Every flow of the analysis on one board (the board's list moves between them). */
+  protected readonly graph = computed(() => toBoard(this.a()?.flows ?? []));
   protected readonly conf = computed(() => (this.a() ? confidence(this.a()!) : { stated: 0, assumed: 0 }));
   /** Other tickets on the steps this one touches. */
   protected readonly overlaps = computed(() => {
     const a = this.a();
     if (!a) return [];
     const steps = new Map(this.st()?.domain?.stages.flatMap((s) => s.steps.map((x) => [x.id, x.title] as const)) ?? []);
-    return a.anchors.filter((x) => this.others()[x.step]?.length).map((x) => ({ step: steps.get(x.step) ?? x.step, keys: this.others()[x.step] }));
+    // One line per step, each other ticket once.
+    const seen = new Set<string>();
+    return a.anchors.filter((x) => this.others()[x.step]?.length && !seen.has(x.step) && seen.add(x.step)).map((x) => ({ step: steps.get(x.step) ?? x.step, keys: this.others()[x.step] }));
   });
   protected readonly stepTitle = computed(() => {
     const m = new Map<string, string>(this.st()?.domain?.stages.flatMap((s) => s.steps.map((x) => [x.id, x.title] as [string, string])) ?? []);

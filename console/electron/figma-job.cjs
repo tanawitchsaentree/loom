@@ -106,10 +106,10 @@ class FigmaJob {
     if (f.code !== 0 || !f.out.trim()) fail('fit', 'Building the update from the numbers', (f.err || 'fit-run printed nothing').slice(-600));
     step('fit', `Built the update (${Math.round(f.out.length / 1000)}k characters, sent to Figma by Loom, not by Claude)`, 'done'); check();
 
-    step('run', 'Updating the Claims Kit', 'running');
+    step('run', 'Updating the Kit', 'running');
     const r = await this.exec.run(f.out, { description: `Loom: fit the Kit to the prototype (${screen.name})` });
-    if (!r.ok) fail('run', 'Updating the Claims Kit', r.error ?? 'Figma did not answer.');
-    step('run', `Updated the Claims Kit (${r.via === 'bridge' ? 'Desktop Bridge' : 'Figma MCP'}, ${Math.round(r.ms / 1000)} s)`, 'done'); check();
+    if (!r.ok) fail('run', 'Updating the Kit', r.error ?? 'Figma did not answer.');
+    step('run', `Updated the Kit (${r.via === 'bridge' ? 'Desktop Bridge' : 'Figma MCP'}, ${Math.round(r.ms / 1000)} s)`, 'done'); check();
 
     step('read', 'Reading the Figma frame back', 'running');
     const b = await node(repo, ['scripts/figma-verify.mjs', 'figma-body', screen.name]);

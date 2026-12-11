@@ -14,8 +14,10 @@ const { Briefs, decide, withBrief, writeBrief, roomServer, capHook, SCOUT, LIMIT
 /** Built-in tools a room gets (docs/cheap-runs.md C1). ToolSearch must stay: without it every MCP schema is loaded up front (measured 88k tokens). */
 /** Loom tools that change something, so they do not run without a card. */
 const LOOM_ASKS = new Set(['mcp__loom__git_push', 'mcp__loom__git_pull']);
-const ROOM_TOOLS = ['Read', 'Edit', 'Write', 'Bash', 'Grep', 'Glob', 'Skill', 'Agent', 'AskUserQuestion', 'ExitPlanMode', 'ToolSearch', 'TodoWrite', 'WebFetch', 'NotebookEdit'];
+const ROOM_TOOLS = ['Read', 'Edit', 'Write', 'Bash', 'Grep', 'Glob', 'Skill', 'Agent', 'AskUserQuestion', 'ExitPlanMode', 'ToolSearch', 'TodoWrite', 'TaskCreate', 'TaskUpdate', 'TaskList', 'TaskGet', 'WebFetch', 'NotebookEdit'];
 /** The cap on one command when the room has not set one (docs/cost.md C1). */
+const WARM_IDLE_MS = 10 * 60 * 1000; // an open room session closes after 10 quiet minutes
+const WARM_MAX = 3; // open sessions at once (each is a Claude Code process)
 const DEFAULT_CAP = Number(process.env.LOOM_DEFAULT_CAP) > 0 ? Number(process.env.LOOM_DEFAULT_CAP) : 2; // LOOM_DEFAULT_CAP: walk tests only
 const OUTWARD = /git\s+push|npm\s+run\s+deploy|gh-pages|version-build[^\n]*--publish|proto:announce[^\n]*--send|workspace:confluence[^\n]*--send|\bgh\s+(pr|issue|release)\s+(create|comment|merge|edit)|curl\b[^\n]*-X\s*(POST|PUT|PATCH|DELETE)/i;
 const CHANGES = new Set(['Edit', 'Write', 'NotebookEdit', 'MultiEdit']);
@@ -31,20 +33,27 @@ const READ_BASH = /^\s*(git (diff|show|log|status|branch|rev-parse|ls-files)\b|c
 /** The machine's temp folders. Claude writes logs and use_figma script bodies there; it is never the repo. */
 const SCRATCH = [...new Set(['/tmp', '/private/tmp', os.tmpdir(), require('node:fs').realpathSync(os.tmpdir())])];
 const isScratch = (abs) => SCRATCH.some((d) => abs === d || abs.startsWith(`${d}/`));
+/** One piece of a command line that only reads (a command, or an inline python/node script that never writes). */
+const READ_ONE = /^\s*(cd\s|echo\b|printf\b|true\b|git (diff|show|log|status|branch|rev-parse|ls-files|blame|grep)\b|cat\b|ls\b|head\b|tail\b|wc\b|pwd\b|grep\b|rg\b|sort\b|uniq\b|cut\b|tr\b|jq\b|file\b|stat\b|du\b|basename\b|dirname\b|sed\s+-n\b|awk\b|find\b|npm run (--silent )?audit:|npm run (shots|smoke|verify:live)\b|npm (start|run start)\b|node scripts\/audit-|[a-z_]+=\$\()/; // shots and smoke only write pictures to git-ignored folders; npm start only serves
+const WRITES_INLINE = /open\([^)]*['"][wax+]['"]|\.write\(|writeFile|appendFile|unlink|rmSync|rmdir|mkdir|rename|shutil|os\.remove|subprocess|child_process|execSync|spawn|>\s*[^&|\s]|\bsed\s[^|;&]*-i\b|\bperl\s[^|;&]*-i|-delete|-exec/;
 const isReadBash = (cmd) => {
-  const c = String(cmd).replace(/2>\/dev\/null/g, '').replace(/\|\s*(head|tail|wc|grep|sort|uniq)\b[^|;&>]*/g, '');
-  return READ_BASH.test(c) && !/[;&|>`]|\$\(/.test(c);
+  const c = String(cmd).replace(/\d?>\s*\/dev\/null/g, '').replace(/2>&1/g, '');
+  if (WRITES_INLINE.test(c.replace(/python3?\s+(-I\s+)?-c\s+"[\s\S]*?"|node\s+-e\s+"[\s\S]*?"/g, (m) => m))) return false;
+  if (/`/.test(c)) return false;
+  // Inline scripts that only read (python3 -c "...", node -e "..."): checked above for writes, then treated as one read.
+  const flat = c.replace(/(python3?\s+(-I\s+)?-c|node\s+-e)\s+("[\s\S]*?"|'[\s\S]*?')/g, 'cat SCRIPT');
+  const bare = flat.replace(/'[^']*'|"(?:[^"\\]|\\.)*"/g, 'Q'); // a | or ; inside quotes (a grep pattern) is not a pipe
+  const parts = bare.split(/\s*(?:&&|\|\||;|\||\n)\s*/).map((x) => x.replace(/^\$\(|\)$/g, '').trim()).filter(Boolean);
+  return parts.length > 0 && parts.every((x) => READ_ONE.test(x) || READ_BASH.test(x));
 };
 
 // Figma: which files are which. Our Kit may be written (always after a press); the team file and the
-// Allianz libraries are never written, so a write there is refused without asking.
-const FIGMA_FILES = {
-  EjNi6o8f17n4Xg9CbKpQ8N: { name: 'Claims Kit', write: true },
-  SEaqxbB0mm9SixeyOP2G9D: { name: 'the team file', write: false },
-  '9y6ELcWWB89H6SZct3UbKN': { name: 'NDBX Web library', write: false },
-  tpV5MXk9BqKoWnPvKHH6Ny: { name: 'NDBX Icons library', write: false },
-  lp7p5wPxcwF1IvsbLlSkW1: { name: 'A1 Components library', write: false },
-};
+// Design system libraries are never written, so a write there is refused without asking.
+// Figma files and which may be written: the project's (loom.project.json figma), set by main.cjs.
+let FIGMA_FILES = {};
+const setFigmaFiles = (files) => { FIGMA_FILES = files ?? {}; };
+/** The Kit's own name (the one writable Figma file), for cards and prompts; never a fixed project name. */
+const kitName = () => Object.values(FIGMA_FILES).find((f) => f?.write)?.name || 'the Kit';
 /** Figma tools that only look. They run without a card. */
 const FIGMA_READ = /^mcp__figma__(whoami|create_session|get_metadata|get_screenshot|get_design_context|search_design_system|get_libraries|get_variable_defs|get_figjam|get_comments|get_code_connect_map|get_motion_context)$/;
 const FIGMA_WRITE = /^mcp__figma__(use_figma|create_new_file|generate_figma_design|upload_assets|add_code_connect_map|send_code_connect_mappings|create_branch|generate_diagram)$/;
@@ -59,11 +68,14 @@ const LOOM_RULES = [
   'You are working for a designer inside Loom, a desktop console. The designer is not a developer.',
   'Answer in the language the designer writes in (Thai if they write Thai). Short, plain words, no jargon without its plain meaning. Never use an em dash.',
   'Shape every answer so the eye finds it (Loom draws each part differently): first line = the answer itself in one sentence (shown larger). Then only what helps: a table for anything compared, counted or priced (before/after, options, files, numbers); numbered steps for things to do in order; "- [x]" / "- [ ]" for done and still open; "> [!WARNING]" for a risk or something that did not work, "> [!TIP]" for a good-to-know, "> [!NOTE]" for context; "## " headings only when the answer has 3 or more parts. Every link as [name it by what it opens](url), never a bare URL; file paths and commands in `code`; **bold** only for the one or two words that matter. No wall of paragraphs.',
+  'When the designer asks where something is, or for a page or a link: the first line is the link itself, [the page name](/the/route) with real ids (for example [Order detail](/orders/1042)), never a route pattern with :id and never a path to type. Loom opens it in Preview. Steps to reach a state come after the link, only if the link alone does not show it.',
   'There is no Ask or Build mode. Decide from the message: a question gets an answer and no changes; a request to make or change something gets done. Do not ask which one it is, and do not ask for approval in words: Loom shows one Go card at your first change.',
-  'Before you change any file, say in two or three lines what you will change and why.',
+  'Before you change any file, say in two or three lines what you will change and why. For anything on screen, name the pattern you copy from the Project index Patterns list (its file and doc line) and copy that file; build nothing new when a blessed pattern fits. If none fits, say so in that line.',
   'Every message starts with a "Context from Loom" block: the page, ticket, case and the part of the screen the designer points at, with its owner layer. Use it; do not ask for what it already says.',
-  'Owner layers: L5 ours (may change), L2 team kit (needs the kit owner), L3 CHAMP shell and L4 other teams (copies only: make a proposal, never treat a change there as real), L1 NDBX library (locked), L6 prototype tools (not product), "?" owner not known (ask first).',
-  'Do not stop to ask. When something is unclear but a safe choice exists, take it and end your answer with a line "Assumed: ..." that names it. Use AskUserQuestion only when a "?" owner changes what you would edit, or when the choice cannot be undone.',
+  'Owner layers come from the project and show in the Context: change only what is ours. A part owned by a design system library, a shared shell or another team is a copy here: make a proposal, never treat a change there as real. If the owner is not known, say so before changing it.',
+  'When the task changes anything, your first step is the checklist: one TaskCreate per step (or TodoWrite where TaskCreate does not exist), then TaskUpdate each to in_progress and completed as you go. Write the steps in the designer\'s words (what changes on screen, not file names), 3 to 7 of them, and keep it updated as you go: Loom shows it as the live checklist. The last step is always checking the result on the page.',
+  'Finish the job. The designer hands you work to be done, not to be discussed: you stop only when it is done and checked. Never end with an offer ("if you want, tell me", "I can also", "shall I"), never with "I did not check" or "I guessed", and never hand a step back to the designer (they do not run commands). If something can be checked, check it before you answer: read the code and the ticket file, run the repo checks, and for what a page shows run shots on that case with the dev server address the Context gives (BASE_URL=<address> npm run shots -- <TICKET> --ac <AC>; if it is still starting, wait for it with curl) and Read the PNG it writes. A state that comes after actions (after Submit, an error, in progress) is a case of the ticket: link it as [AC-02: what it shows](#/preview/<TICKET>:AC-02), which opens with that state already set up, instead of telling the designer the steps to get there. Say what you saw, not what should be there.',
+  'When something is unclear and a sensible choice exists, take it, build on it, and say it as done in one line at the end: "Chose: ..." with why. That line is a fact, not a question. Use AskUserQuestion only when a "?" owner changes what you would edit, or when the choice cannot be undone.',
   'Loom shows the designer one "Go" card at your first change. After Go, finish the whole task in one run: edit, run the repo checks, fix what they report, with no questions between steps.',
   'Figma screens in the Kit: a screen that has a route, fit-run.mjs and a baseline is matched by Loom itself (the "Match the prototype" button); never redo that by hand. For a screen Loom cannot match yet (Flow B in Loom docs/cheap-runs.md): send the scout to find the prototype route and the closest existing screen spec, then write its entry in scripts/figma-doc/specs.json screens[] (name, route, page, frame) and say what is still missing for Loom to match it (a fit part in scripts/figma-doc/fit/ and a baseline). Never paste a long Plugin API script into use_figma: put it in a file under scripts/figma-doc/ first. Stop at the baseline; do not chase single pixels round after round.',
   'Searching across several files or folders: hand it to the scout agent (Agent tool, subagent_type "scout"); it reads and returns a short summary, which keeps this conversation small.',
@@ -71,8 +83,8 @@ const LOOM_RULES = [
   'Write scratch files (logs, script bodies) only under /tmp. That needs no card.',
   'Never deploy, push, or send anything to Jira, Confluence or GitHub unless the designer asked for exactly that.',
   'To see where the work is or to push, use mcp__loom__git_sync, mcp__loom__git_push_preview and mcp__loom__git_push (Loom names each destination, blocks Jira data and names going to a public one, and shows the designer the push card). Never force push and never push tags. If the destination is unclear, push to the remote the branch tracks; never pick the public one by guess.',
-  'If you cannot do something or do not know, say so plainly and say what you can do instead.',
-  'Loom shows the designer what you are doing from the description of each Bash call. Always give Bash a description that a designer understands, in the designer\'s language, saying what you look at and why (for example "อ่าน ticket BMPCC-22666 ใน Jira ว่า PO ขออะไร"), never the command itself.',
+  'If something truly cannot be done here (no access, the owner is another team), do every part that can be done, then say in one line what is left and who owns it. Never stop at the first obstacle: try the next way first.',
+  'Loom shows the designer what you are doing from the description of each Bash call. Always give Bash a description that a designer understands, in the designer\'s language, saying what you look at and why (for example "อ่าน ticket PROJ-123 ใน Jira ว่า PO ขออะไร"), never the command itself.',
 ].join('\n');
 
 const home = os.homedir();
@@ -234,6 +246,8 @@ class AgentManager {
     this.adjusts = new Map(); // adjId -> AbortController
     this.modelList = null;
     this.undos = new Map(); // undoId -> Map(file -> original content)
+    this.warm = new Map(); // roomId -> a Claude session kept open between messages (see openWarm)
+    this.index = new (require('./project-index.cjs').ProjectIndex)();
   }
 
   /** The rooms' briefs (docs/cheap-runs.md C2), kept in Loom's data folder. */
@@ -337,6 +351,7 @@ class AgentManager {
       }
       this.send(roomId, { t: 'adjust-done', adjId, text: text.trim() });
     } catch (err) {
+      w.dead = true;
       const msg = String(err?.message ?? err);
       this.send(roomId, abort.signal.aborted ? { t: 'adjust-stopped', adjId } : { t: 'adjust-error', adjId, code: /auth|login|401|403/i.test(msg) ? 'auth' : /ENOTFOUND|ECONN|network|fetch failed/i.test(msg) ? 'network' : 'other', message: msg.slice(0, 300) });
     } finally {
@@ -369,8 +384,8 @@ class AgentManager {
       `Files it changed: ${(files ?? []).join(', ')}`,
       'Review it. Read the diff (git diff -- <files>) and the files around it. Look from small to large:',
       '- small: typos, em dashes in screen text, raw colours or px, spacing or text sizes off the scale, missing aria labels, leftover debug code',
-      '- medium: a pattern not copied from BLESSED.md or NDBX_RECIPES, NDBX misuse, a file over its size limit, duplicated code, mock data or STATE_VERSION, a check that would fail',
-      '- large: changing something whose owner is not us (NDBX L1, shell L3, other teams L4), UX that contradicts the ticket ACs or docs/ux, missing states (empty, loading, error, long text, narrow screen)',
+      '- medium: a pattern not copied from the project\'s own references (the Patterns list in the Project index), misuse of the project\'s design system, a file over its size limit, duplicated code, stale mock data, a check that would fail',
+      '- large: changing something whose owner is not us (a design system library, a shared shell, another team), UX that contradicts the ticket ACs or docs/ux, missing states (empty, loading, error, long text, narrow screen)',
       'Also compare with docs/recurring-failures.md and docs/lessons.md if they exist: say when this repeats a known failure.',
       'For screen or UI changes, also read docs/design-taste.md if it exists and report anything that goes against what the designers said they like or hate (medium).',
       'Only report what you can point to (file and line). If it is right, say so; do not invent problems.',
@@ -453,15 +468,95 @@ class AgentManager {
     if (this.rooms.has(roomId)) throw new Error('This room is still working. Wait, or press Stop.');
     const screen = matchable(this.repo).find((s) => s.name === name);
     if (!screen) { this.send(roomId, { t: 'error', code: 'other', message: `Loom cannot match "${name}" by itself: it needs a route, fit-run.mjs and a baseline.` }); this.send(roomId, { t: 'ended' }); return; }
-    return runFigmaJob(this, roomId, screen, { text: `Match ${name} in the Claims Kit to the prototype`, title, exe: claudePath(), env: cleanEnv(), dataDir: this.dataDir, shotsDir: SHOTS, go });
+    return runFigmaJob(this, roomId, screen, { text: `Match ${name} in ${kitName()} to the prototype`, title, exe: claudePath(), env: cleanEnv(), dataDir: this.dataDir, shotsDir: SHOTS, go });
   }
   matchable() { return matchable(this.repo).map((s) => ({ name: s.name, baseline: s.baseline })); }
+
+  /** What every room session is opened with (shared by a message and by warming while the designer types). */
+  async warmOptions(roomId, { sessionId, model }) {
+    const exe = claudePath();
+    const briefs = this.briefStore();
+    return {
+        cwd: this.repo,
+        pathToClaudeCodeExecutable: exe,
+        env: cleanEnv(),
+        // No Ask or Build switch: reads run freely, the first change shows the one Go card.
+        permissionMode: 'default',
+        // A thin base (C1): the project's CLAUDE.md, skills and MCP; not every skill on this machine.
+        settingSources: ['project', 'local'],
+        tools: ROOM_TOOLS,
+        ...(await roomServer(() => briefs?.get(roomId)?.sessions ?? [], this.gitSync ? (tool, z) => require('./git.cjs').gitTools(tool, z, this.gitSync) : null).then((loom) => (loom ? { mcpServers: { loom } } : {}))),
+        mcpServersDelivery: 'argv',
+        agents: SCOUT,
+        settings: { autoCompactWindow: LIMITS.compactAt },
+        systemPrompt: { type: 'preset', preset: 'claude_code', append: LOOM_RULES },
+        includePartialMessages: true,
+        ...(sessionId ? { resume: sessionId } : {}),
+        ...(model && model !== 'default' ? { model } : {}),
+      };
+  }
+
+  /** Open the room's session while the designer is still typing, so the first word comes as fast as the next. */
+  async prewarm(roomId, { sessionId, model } = {}) {
+    if (!this.repo || this.rooms.has(roomId) || !claudePath()) return;
+    const key = `${model || 'default'}`;
+    const w = this.warm.get(roomId);
+    if (w && !w.dead && w.key === key && (w.sessionId ?? null) === (sessionId ?? null)) return;
+    if (w) this.closeWarm(roomId);
+    const { query } = await import('@anthropic-ai/claude-agent-sdk');
+    const nw = this.openWarm(roomId, query, { key, sessionId, options: await this.warmOptions(roomId, { sessionId, model }) });
+    nw.idle = setTimeout(() => this.closeWarm(roomId), WARM_IDLE_MS);
+  }
+
+  /** Open a room's Claude session that takes messages as they come (Agent SDK streaming input). */
+  openWarm(roomId, query, { key, sessionId, options }) {
+    // Keep only the few rooms in use warm: each open session is a Claude Code process.
+    const open = [...this.warm.entries()].filter(([, x]) => !x.dead).sort((a, b) => a[1].lastUsed - b[1].lastUsed);
+    while (open.length >= WARM_MAX) this.closeWarm(open.shift()[0]);
+    const inbox = [];
+    let wake = null;
+    const w = { key, sessionId, dead: false, ended: false, total: null, lastUsed: Date.now(), turn: null, idle: null, abort: new AbortController() };
+    async function* input() {
+      for (;;) {
+        while (inbox.length) yield inbox.shift();
+        if (w.ended) return;
+        await new Promise((r) => { wake = r; });
+      }
+    }
+    w.push = (text) => { inbox.push({ type: 'user', message: { role: 'user', content: text }, parent_tool_use_id: null, session_id: w.sessionId ?? '' }); wake?.(); };
+    w.end = () => { w.ended = true; wake?.(); };
+    w.q = query({
+      prompt: input(),
+      options: {
+        ...options,
+        abortController: w.abort,
+        canUseTool: (tool, inp, o) => w.turn.canUseTool(tool, inp, o),
+        hooks: { PreToolUse: [{ hooks: [(h, id, o) => w.turn.guard(h, id, o)] }], PostToolUse: [{ hooks: [capHook(), (h, id, o) => w.turn.taskHook(h, id, o)] }] }, // one key: a second hooks: replaces the first
+      },
+    });
+    w.it = w.q[Symbol.asyncIterator]();
+    this.warm.set(roomId, w);
+    return w;
+  }
+
+  /** Close a room's open session (idle, replaced, or Loom quits). */
+  closeWarm(roomId) {
+    const w = this.warm.get(roomId);
+    if (!w) return;
+    this.warm.delete(roomId);
+    clearTimeout(w.idle);
+    w.dead = true;
+    w.end?.();
+    setTimeout(() => { try { w.abort.abort(); } catch { /* gone */ } }, 3000);
+  }
+  closeAllWarm() { for (const id of [...this.warm.keys()]) this.closeWarm(id); }
 
   async stop(roomId) {
     const r = this.rooms.get(roomId);
     if (!r) return;
     r.stopping = true;
-    try { await r.q.interrupt(); } catch { r.abort.abort(); }
+    r.abort.abort(); // ends what waits on the designer (cards) for this message
+    try { await r.q.interrupt(); } catch { this.closeWarm(roomId); }
   }
 
   /** Put every file this task changed back as it was (created files are removed). */
@@ -481,6 +576,13 @@ class AgentManager {
   }
 
   async start(roomId, { text, mode, context, shots, sessionId, model, kept, rules, go: goAlready, cap, title, roomKey }) {
+    // The page Claude may need to look at is there when it looks (found if running, else started; never awaited).
+    // Found in a second when it already runs; a start takes longer and goes on in the background.
+    try { const up = this.ensurePrototype?.(); if (up) await Promise.race([up.catch(() => undefined), new Promise((r) => setTimeout(r, 4000))]); } catch { /* no server: Claude reads the code */ }
+    // A run that already answered may still be closing (cost line, brief): the next message waits for that,
+    // instead of being refused (a quick follow-up after Done failed with "still working", 2026-12-09).
+    const prev = this.rooms.get(roomId);
+    if (prev?.answered && prev.closed) await Promise.race([prev.closed, new Promise((r) => setTimeout(r, 15000))]);
     if (this.rooms.has(roomId)) throw new Error('This room is still working. Wait, or press Stop.');
     if (!this.repo) {
       this.send(roomId, { t: 'error', code: 'no-repo', message: 'No prototype folder is picked yet.' });
@@ -517,8 +619,12 @@ class AgentManager {
     const live = (force) => {
       if (!tally || (!force && Date.now() - lastLive < 400)) return;
       lastLive = Date.now();
-      this.send(roomId, { t: 'cost-live', usd: round(tally.compute().usd), cap: limit });
+      const usd = tally.compute().usd;
+      this.send(roomId, { t: 'cost-live', usd: round(usd), cap: limit });
+      // The SDK's own budget counts the whole open session, so the per-message cap is Loom's.
+      if (limit && usd > limit && !run_ref.budget) { run_ref.budget = true; void this.warm.get(roomId)?.q.interrupt().catch(() => undefined); }
     };
+    const run_ref = { budget: false };
     const ask = (event) => new Promise((resolve) => {
       const reqId = `r${++this.seq}`;
       this.pending.set(reqId, resolve);
@@ -526,8 +632,49 @@ class AgentManager {
       this.send(roomId, { ...event, reqId });
     });
 
+    // Loop guard (docs/chat-ux-research.md #7): the same read a third time in one task is refused with a
+    // reason, so Claude works from what it has instead of going round. What it looked at is kept for Done.
+    const seen = new Map();
+    const looked = new Set();
+    // Claude's checklist (TaskCreate / TaskUpdate in this Claude Code; TodoWrite in older ones) as Loom's live card.
+    const tasks = new Map();
+    let askedForList = false;
+    const sendTasks = () => this.send(roomId, { t: 'todos', todos: [...tasks.values()].filter((x) => x.status !== 'deleted').map((x) => ({ text: x.text, status: x.status, now: x.now })) });
+    const taskHook = async (h) => {
+      const input = h?.tool_input ?? {};
+      if (h?.tool_name === 'TaskCreate') {
+        const id = String(h?.tool_response?.task?.id ?? `t${tasks.size + 1}`);
+        tasks.set(id, { text: String(input.subject ?? h?.tool_response?.task?.subject ?? ''), status: 'pending', now: String(input.activeForm ?? '') });
+        sendTasks();
+      } else if (h?.tool_name === 'TaskUpdate' && tasks.has(String(input.taskId))) {
+        const t = tasks.get(String(input.taskId));
+        tasks.set(String(input.taskId), { ...t, ...(input.status ? { status: input.status } : {}), ...(input.subject ? { text: input.subject } : {}), ...(input.activeForm ? { now: input.activeForm } : {}) });
+        sendTasks();
+      }
+      return {};
+    };
+    // Read, Grep and Glob never reach canUseTool (the SDK allows them), so this runs as a PreToolUse hook.
+    const guard = async (h) => {
+      const tool = h?.tool_name;
+      const input = h?.tool_input ?? {};
+      // The checklist comes before the first change (rules alone were skipped): sent back once per message.
+      if (['Edit', 'Write', 'NotebookEdit', 'MultiEdit'].includes(tool) && !tasks.size && !askedForList) {
+        askedForList = true;
+        return { hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: 'Loom: before the first change, write the checklist the designer sees: one TaskCreate per step in plain words (what changes on screen), the last one checking the page. Then make this change again.' } };
+      }
+      if (!['Read', 'Grep', 'Glob'].includes(tool)) return {};
+      if (tool === 'Read' && /\.png$/i.test(String(input.file_path ?? ''))) looked.add(rel(this.repo, String(input.file_path)));
+      const sig = `${tool}:${JSON.stringify(input)}`;
+      const n = (seen.get(sig) ?? 0) + 1;
+      seen.set(sig, n);
+      // A picture is read again after a new shot on purpose; only text reads are guarded.
+      if (n <= 2 || /\.png$/i.test(String(input.file_path ?? ''))) return {};
+      this.send(roomId, { t: 'activity', text: `Already read this twice in this task, using what it has: ${describe(this.repo, tool, input)}` });
+      return { hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: 'Loom: you already did exactly this read twice in this task. Work from what you have. If the file changed since, read a different range and say why.' } };
+    };
     const canUseTool = async (tool, input) => {
       const summary = describe(this.repo, tool, input);
+
       if (tool === 'Read' && String(input?.file_path ?? '').startsWith(SHOTS)) return { behavior: 'allow', updatedInput: input };
       if (tool === 'AskUserQuestion') {
         const a = await ask({ t: 'question', questions: input?.questions ?? [] });
@@ -542,12 +689,12 @@ class AgentManager {
         return a.allow ? { behavior: 'allow', updatedInput: input } : { behavior: 'deny', message: a.message || 'Not yet. Keep planning, change nothing.' };
       }
       if (tool === 'ToolSearch' || FIGMA_READ.test(tool) || FIGMA_CONSOLE_READ.test(tool) || (tool.startsWith('mcp__loom__') && !LOOM_ASKS.has(tool))) return { behavior: 'allow', updatedInput: input };
-      if (['WebFetch', 'WebSearch', 'TodoWrite', 'Task', 'Agent', 'Read', 'Grep', 'Glob', 'Skill', 'ReadMcpResourceTool', 'ListMcpResourcesTool'].includes(tool)) return { behavior: 'allow', updatedInput: input };
+      if (['WebFetch', 'WebSearch', 'TodoWrite', 'TaskCreate', 'TaskUpdate', 'TaskList', 'TaskGet', 'Task', 'Agent', 'Read', 'Grep', 'Glob', 'Skill', 'ReadMcpResourceTool', 'ListMcpResourcesTool'].includes(tool)) return { behavior: 'allow', updatedInput: input };
       const yes = { behavior: 'allow', updatedInput: input };
       const no = (a) => ({ behavior: 'deny', message: a.message || 'The designer said no.' });
       /** The one Go card of the task. */
       const goCard = async (figma) => {
-        const a = await ask({ t: 'permission', go: true, tool, summary, detail: figma ? `The Claims Kit in Figma` : '', outward: false, change: true, figma, estimate: this.estimate(kindBefore({ figma: !!figma, change: true })), cap: limit });
+        const a = await ask({ t: 'permission', go: true, tool, summary, detail: figma ? `${kitName()} in Figma` : '', outward: false, change: true, figma, estimate: this.estimate(kindBefore({ figma: !!figma, change: true })), cap: limit });
         if (a.allow) go = true;
         return a.allow ? yes : no(a);
       };
@@ -568,14 +715,13 @@ class AgentManager {
 
       if (tool.startsWith('mcp__figma__')) {
         const f = figmaFile(input);
-        if (!f.write) return { behavior: 'deny', message: `Loom never writes to ${f.name}. Only the Claims Kit may be changed; read it with get_metadata or get_screenshot instead.` };
+        if (!f.write) return { behavior: 'deny', message: `Loom never writes to ${f.name}. Only ${kitName()} may be changed; read it with get_metadata or get_screenshot instead.` };
         const code = String(input?.code ?? input?.script ?? '');
         const detail = code ? code.slice(0, 1200) : JSON.stringify(input ?? {}).slice(0, 400);
-        if (f.name !== 'Claims Kit') return hardCard(`This touches ${f.name}, not the Kit.`, detail, true);
-        return go ? yes : goCard('Claims Kit');
+        return go ? yes : goCard(kitName());
       }
       // figma-console writes into whatever file is open in the desktop app; it gets the same one Go.
-      if (tool.startsWith('mcp__figma-console__')) return go ? yes : goCard('Claims Kit');
+      if (tool.startsWith('mcp__figma-console__')) return go ? yes : goCard(kitName());
 
       const command = tool === 'Bash' ? String(input?.command ?? '') : '';
       const plain = tool === 'Bash' ? plainCommand(this.repo, command) : '';
@@ -606,43 +752,46 @@ class AgentManager {
       return yes;
     };
 
-    const contextBlock = context ? `Context from Loom:\n${context}\n\n` : '';
+    const ps = this.protoState?.() ?? null;
+    const devLine = ps ? (ps.status === 'up' && ps.url ? `Prototype dev server: ${ps.url} (BASE_URL=${ps.url} npm run shots -- <TICKET> --ac <AC>)` : `Prototype dev server: ${ps.status === 'failed' ? `could not start (${ps.note})` : 'starting, about 20 s'}`) : '';
+    // The project index (electron/project-index.cjs): the ticket's cases, the files that draw them, the patterns to copy.
+    let indexBlock = '';
+    try { indexBlock = this.index.slice(this.repo, ticket); } catch { /* no index: Claude searches as before */ }
+    const ctx = [context, devLine, indexBlock ? `Project index:\n${indexBlock}` : ''].filter(Boolean).join('\n');
+    const contextBlock = ctx ? `Context from Loom:\n${ctx}\n\n` : '';
     const keptBlock = kept?.length ? `The designer adjusted earlier answers of yours and kept these versions (treat them as what you said):\n${kept.map((k) => `<kept>\n${k}\n</kept>`).join('\n')}\n\n` : '';
     const shotsBlock = shots?.length ? `Screenshots from the designer (look at them first):\n${shots.join('\n')}\n\n` : '';
     // The rules from Learn change often, so they ride in the message, not the system prompt (keeps the cache whole).
     const rulesBlock = rules?.length ? `The designer asked, from what went wrong before:\n${rules.map((r) => `- ${r}`).join('\n')}\n\n` : '';
     const message = `${contextBlock}${rulesBlock}${keptBlock}${shotsBlock}${text}`;
-    const q = query({
-      prompt: fromBrief ? withBrief(last.brief, message) : message,
-      options: {
-        cwd: this.repo,
-        pathToClaudeCodeExecutable: exe,
-        env: cleanEnv(),
-        abortController: abort,
-        // No Ask or Build switch: reads run freely, the first change shows the one Go card.
-        permissionMode: 'default',
-        canUseTool,
-        // A thin base (C1): the project's CLAUDE.md, skills and MCP; not every skill on this machine.
-        settingSources: ['project', 'local'],
-        tools: ROOM_TOOLS,
-        ...(await roomServer(() => briefs?.get(roomId)?.sessions ?? [], this.gitSync ? (tool, z) => require('./git.cjs').gitTools(tool, z, this.gitSync) : null).then((loom) => (loom ? { mcpServers: { loom } } : {}))),
-        mcpServersDelivery: 'argv',
-        agents: SCOUT,
-        hooks: { PostToolUse: [{ hooks: [capHook()] }] },
-        settings: { autoCompactWindow: LIMITS.compactAt },
-        systemPrompt: { type: 'preset', preset: 'claude_code', append: LOOM_RULES },
-        includePartialMessages: true,
-        ...(limit ? { maxBudgetUsd: limit } : {}),
-        ...(sessionId ? { resume: sessionId } : {}),
-        ...(model && model !== 'default' ? { model } : {}),
-      },
-    });
-    const run = { q, abort, stopping: false };
+    // Warm session (docs/architecture/loom-v2.md): the room's Claude stays open between messages, so a new
+    // message goes straight in (first word ~0.7 s instead of ~2.6 s). It is reused only for the same session
+    // and model; a fresh start from the brief, or a different model, opens a new one.
+    const turn = { canUseTool, guard, taskHook };
+    const key = `${model || 'default'}`;
+    let w = this.warm.get(roomId);
+    const reuse = w && !w.dead && w.key === key && !fromBrief && (sessionId ? w.sessionId === sessionId : !w.sessionId && !w.used);
+    if (!reuse) {
+      if (w) this.closeWarm(roomId);
+      w = this.openWarm(roomId, query, { key, sessionId, options: await this.warmOptions(roomId, { sessionId, model }) });
+    }
+    w.turn = turn;
+    w.used = true;
+    w.lastUsed = Date.now();
+    clearTimeout(w.idle);
+    const q = w.q;
+    w.push(fromBrief ? withBrief(last.brief, message) : message);
+    const run = { q, abort, stopping: false, warm: w };
+    let closedNow;
+    run.closed = new Promise((r) => { closedNow = r; });
     this.rooms.set(roomId, run);
     this.send(roomId, { t: 'started' });
     const touched = new Set();
     try {
-      for await (const m of q) {
+      for (;;) {
+        const next = await w.it.next();
+        if (next.done) { w.dead = true; break; }
+        const m = next.value;
         AgentManager.feed(tally, m);
         if (m.type === 'assistant') live(false);
         if (m.type === 'system' && m.subtype === 'init') this.send(roomId, { t: 'session', id: m.session_id, model: m.model });
@@ -654,12 +803,16 @@ class AgentManager {
             if (b.type === 'text' && b.text) this.send(roomId, { t: 'text', text: b.text });
             if (b.type === 'tool_use') {
               if (CHANGES.has(b.name)) touched.add(rel(this.repo, b.input?.file_path ?? b.input?.notebook_path));
-              if (b.name !== 'AskUserQuestion' && b.name !== 'ExitPlanMode') this.send(roomId, { t: 'activity', text: describe(this.repo, b.name, b.input) });
+              if (b.name === 'TodoWrite' && Array.isArray(b.input?.todos)) { for (const [ix, x] of b.input.todos.entries()) tasks.set(`todo${ix}`, { text: String(x.content ?? ''), status: String(x.status ?? 'pending'), now: String(x.activeForm ?? '') }); } if (b.name === 'TodoWrite' && Array.isArray(b.input?.todos)) this.send(roomId, { t: 'todos', todos: b.input.todos.map((x) => ({ text: String(x.content ?? ''), status: String(x.status ?? 'pending'), now: String(x.activeForm ?? '') })) });
+              else if (!['AskUserQuestion', 'ExitPlanMode', 'TaskCreate', 'TaskUpdate', 'TaskList', 'TaskGet'].includes(b.name)) this.send(roomId, { t: 'activity', text: describe(this.repo, b.name, b.input) });
             }
           }
         } else if (m.type === 'result') {
           // A resumed session's total includes what came before; the command is the difference.
-          const base = sessionId ? this.book?.baseline(sessionId) : 0;
+          // In an open session every result carries the running total: this message is the difference.
+          const base = w.total != null ? w.total : sessionId ? this.book?.baseline(sessionId) : 0;
+          w.total = typeof m.total_cost_usd === 'number' ? m.total_cost_usd : w.total;
+          w.sessionId = m.session_id || w.sessionId;
           const total = typeof m.total_cost_usd === 'number' && base != null && m.total_cost_usd >= base ? m.total_cost_usd - base : null;
           const budget = m.subtype === 'error_max_budget_usd';
           const row = await this.record(tally, {
@@ -671,13 +824,15 @@ class AgentManager {
           live(true);
           if (row) this.send(roomId, { t: 'cost', row });
           void this.foldRoom(roomId, { sessionId: m.session_id, ctx: row?.ctx, ticket, message: text, answer: m.subtype === 'success' ? m.result : '', files: [...touched], title });
-          if (budget) { run.budget = true; this.send(roomId, { t: 'budget-stop', usd: row?.usd ?? 0, cap: limit, sessionId: m.session_id }); continue; }
-          if (run.stopping) continue;
+          if (budget || run.budget || run_ref.budget) { run.budget = true; this.send(roomId, { t: 'budget-stop', usd: row?.usd ?? 0, cap: limit, sessionId: m.session_id }); break; }
+          if (run.stopping) break;
+          run.answered = true;
           this.send(roomId, {
             t: 'result', ok: m.subtype === 'success' && !m.is_error, text: m.subtype === 'success' ? m.result : '',
-            errors: m.errors ?? [], files: [...touched, ...[...snaps.keys()].map((f) => rel(this.repo, f))].filter((f, i, a) => f && a.indexOf(f) === i), sessionId: m.session_id,
+            errors: m.errors ?? [], files: [...touched, ...[...snaps.keys()].map((f) => rel(this.repo, f))].filter((f, i, a) => f && a.indexOf(f) === i), sessionId: m.session_id, looked: [...looked],
             ...(snaps.size ? { undo: undoId } : {}),
           });
+          break; // the session stays open for the next message
         }
       }
     } catch (err) {
@@ -693,10 +848,12 @@ class AgentManager {
       }
       if (run.stopping) this.send(roomId, { t: 'stopped' });
       this.rooms.delete(roomId);
+      if (w.dead) this.closeWarm(roomId); else w.idle = setTimeout(() => this.closeWarm(roomId), WARM_IDLE_MS);
+      closedNow();
       if (!snaps.size) this.undos.delete(undoId);
       this.send(roomId, { t: 'ended' });
     }
   }
 }
 
-module.exports = { AgentManager, SHOTS, claudePath, describe, cleanEnv };
+module.exports = { AgentManager, SHOTS, claudePath, describe, cleanEnv, setFigmaFiles };

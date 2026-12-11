@@ -27,8 +27,8 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
+  --primary: var(--brand);
+  --primary-foreground: var(--brand-ink);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
@@ -190,6 +190,276 @@
   --shadow-surface: 0 0 0 0.5px oklch(0.25 0.012 260 / 0.1), 0 1px 1px oklch(0.25 0.012 260 / 0.03), 0 12px 32px -20px oklch(0.25 0.012 260 / 0.22);
   --shadow-card: 0 0 0 0.5px oklch(0.25 0.012 260 / 0.11), 0 1px 2px oklch(0.25 0.012 260 / 0.05);
   --shadow-pill: 0 0 0 0.5px oklch(0.25 0.012 260 / 0.13), 0 1px 2px oklch(0.25 0.012 260 / 0.06), inset 0 1px 0 0 oklch(1 0 0 / 0.9);
+  --raised-hover: oklch(0.99 0.001 260);
+  /* Meaning colours: ok (green), need (amber, waits on you), bad (red); text, tint, edge, dot */
+  --tone-ok-ink: oklch(0.45 0.1 160); --tone-ok-bg: oklch(0.965 0.03 160); --tone-ok-edge: oklch(0.88 0.06 160); --tone-ok-dot: oklch(0.62 0.15 160);
+  --tone-need-ink: oklch(0.47 0.12 60); --tone-need-bg: oklch(0.965 0.035 80); --tone-need-edge: oklch(0.88 0.07 75); --tone-need-dot: oklch(0.72 0.17 60);
+  --tone-bad-ink: oklch(0.5 0.18 25); --tone-bad-bg: oklch(0.965 0.025 25); --tone-bad-edge: oklch(0.88 0.06 25); --tone-bad-dot: oklch(0.6 0.2 25);
+  --accent-edge: oklch(0.86 0.05 262);
+  --find-bg: oklch(0.975 0.002 260);
+  --shadow-logo: 0 1px 2px oklch(0.2 0.01 260 / 0.18);
+  /* Brand: the dark purple of the Loom logo (public/loom-logo.png, rgb 39 35 57). Every dark button uses it. */
+  --brand: oklch(0.271 0.041 292);
+  --brand-hover: oklch(0.33 0.05 292);
+  --brand-ink: oklch(0.97 0.006 292);
+  --brand-ink-2: oklch(0.84 0.02 292);
+  /* Dark pills: slate, never black, so they sit on the grey chrome without a hole in it */
+  --pill-dark: oklch(0.33 0.045 292); /* the brand purple, a step lighter so it is never a black hole */
+  --pill-dark-hover: oklch(0.38 0.05 292);
+  --pill-dark-ink: var(--brand-ink);
+  --pill-dark-ink-2: var(--brand-ink-2);
+  --shadow-pill-dark: 0 0 0 0.5px oklch(0.2 0.012 260 / 0.35), 0 1px 2px oklch(0.2 0.012 260 / 0.2), inset 0 1px 0 0 oklch(1 0 0 / 0.08);
+}
+
+/* ── Dark mode (ThemeService puts .dark on <html>) ───────────────────────────────────────────────
+   Dark, never black: surfaces lean to the logo's purple. Only tokens change, no screen knows about it.
+   Palettes keep their meaning: tints become the colour mixed into the dark surface, deep text becomes
+   the colour mixed toward white, mid tones (400 to 600, solid buttons with white text) stay. */
+:root.dark {
+  --hair: oklch(0.34 0.012 286);
+  --hair-strong: oklch(0.42 0.014 286);
+  --ink: oklch(0.95 0.005 286);
+  --ink-2: oklch(0.78 0.01 286);
+  --ink-3: oklch(0.62 0.012 286);
+  --paper: oklch(0.225 0.012 286);
+  --accent: oklch(0.72 0.13 262);
+  --accent-soft: oklch(0.32 0.06 262);
+  --chrome: oklch(0.2 0.013 286);
+  --chrome-hover: oklch(0.25 0.014 286);
+  --chrome-current: oklch(0.28 0.016 286);
+  --surface: oklch(0.235 0.013 286);
+  --raised: oklch(0.275 0.014 286);
+  --raised-hover: oklch(0.3 0.015 286);
+  --tone-ok-ink: oklch(0.82 0.11 160); --tone-ok-bg: oklch(0.3 0.05 160); --tone-ok-edge: oklch(0.42 0.07 160); --tone-ok-dot: oklch(0.7 0.15 160);
+  --tone-need-ink: oklch(0.86 0.12 75); --tone-need-bg: oklch(0.32 0.05 70); --tone-need-edge: oklch(0.45 0.08 70); --tone-need-dot: oklch(0.78 0.16 65);
+  --tone-bad-ink: oklch(0.82 0.12 25); --tone-bad-bg: oklch(0.31 0.06 25); --tone-bad-edge: oklch(0.45 0.09 25); --tone-bad-dot: oklch(0.68 0.19 25);
+  --accent-edge: oklch(0.45 0.08 262);
+  --find-bg: oklch(0.26 0.013 286);
+  --shadow-logo: 0 1px 2px oklch(0 0 0 / 0.4);
+  --inset: oklch(0.215 0.012 286);
+  --edge-light: inset 0 1px 0 0 oklch(1 0 0 / 0.05);
+  --shadow-surface: 0 0 0 0.5px oklch(0 0 0 / 0.5), 0 12px 32px -20px oklch(0 0 0 / 0.6);
+  --shadow-card: 0 0 0 0.5px oklch(1 0 0 / 0.08), 0 1px 2px oklch(0 0 0 / 0.35);
+  --shadow-pill: 0 0 0 0.5px oklch(1 0 0 / 0.1), 0 1px 2px oklch(0 0 0 / 0.35), inset 0 1px 0 0 oklch(1 0 0 / 0.05);
+  /* Buttons: the logo's purple, lifted so it reads on a dark surface */
+  --brand: oklch(0.52 0.12 292);
+  --brand-hover: oklch(0.58 0.13 292);
+  --pill-dark: oklch(0.42 0.09 292);
+  --pill-dark-hover: oklch(0.48 0.1 292);
+  --shadow-pill-dark: 0 0 0 0.5px oklch(1 0 0 / 0.12), 0 1px 2px oklch(0 0 0 / 0.4);
+  /* shadcn's names, pointed at Loom's tokens */
+  --background: var(--surface);
+  --foreground: var(--ink);
+  --card: var(--raised);
+  --card-foreground: var(--ink);
+  --popover: var(--raised);
+  --popover-foreground: var(--ink);
+  --primary: var(--brand);
+  --primary-foreground: var(--brand-ink);
+  --secondary: var(--inset);
+  --secondary-foreground: var(--ink);
+  --muted: var(--inset);
+  --muted-foreground: var(--ink-3);
+  --border: var(--hair);
+  --input: var(--hair-strong);
+  --ring: var(--accent);
+  --color-amber-50: color-mix(in oklch, var(--color-amber-600) 14%, var(--surface));
+  --color-amber-100: color-mix(in oklch, var(--color-amber-600) 20%, var(--surface));
+  --color-amber-200: color-mix(in oklch, var(--color-amber-600) 30%, var(--surface));
+  --color-amber-300: color-mix(in oklch, var(--color-amber-500) 45%, var(--surface));
+  --color-amber-700: color-mix(in oklch, var(--color-amber-500) 55%, white);
+  --color-amber-800: color-mix(in oklch, var(--color-amber-500) 42%, white);
+  --color-amber-900: color-mix(in oklch, var(--color-amber-500) 32%, white);
+  --color-amber-950: color-mix(in oklch, var(--color-amber-500) 22%, white);
+  --color-indigo-50: color-mix(in oklch, var(--color-indigo-600) 14%, var(--surface));
+  --color-indigo-100: color-mix(in oklch, var(--color-indigo-600) 20%, var(--surface));
+  --color-indigo-200: color-mix(in oklch, var(--color-indigo-600) 30%, var(--surface));
+  --color-indigo-300: color-mix(in oklch, var(--color-indigo-500) 45%, var(--surface));
+  --color-indigo-700: color-mix(in oklch, var(--color-indigo-500) 55%, white);
+  --color-indigo-800: color-mix(in oklch, var(--color-indigo-500) 42%, white);
+  --color-indigo-900: color-mix(in oklch, var(--color-indigo-500) 32%, white);
+  --color-indigo-950: color-mix(in oklch, var(--color-indigo-500) 22%, white);
+  --color-emerald-50: color-mix(in oklch, var(--color-emerald-600) 14%, var(--surface));
+  --color-emerald-100: color-mix(in oklch, var(--color-emerald-600) 20%, var(--surface));
+  --color-emerald-200: color-mix(in oklch, var(--color-emerald-600) 30%, var(--surface));
+  --color-emerald-300: color-mix(in oklch, var(--color-emerald-500) 45%, var(--surface));
+  --color-emerald-700: color-mix(in oklch, var(--color-emerald-500) 55%, white);
+  --color-emerald-800: color-mix(in oklch, var(--color-emerald-500) 42%, white);
+  --color-emerald-900: color-mix(in oklch, var(--color-emerald-500) 32%, white);
+  --color-emerald-950: color-mix(in oklch, var(--color-emerald-500) 22%, white);
+  --color-red-50: color-mix(in oklch, var(--color-red-600) 14%, var(--surface));
+  --color-red-100: color-mix(in oklch, var(--color-red-600) 20%, var(--surface));
+  --color-red-200: color-mix(in oklch, var(--color-red-600) 30%, var(--surface));
+  --color-red-300: color-mix(in oklch, var(--color-red-500) 45%, var(--surface));
+  --color-red-700: color-mix(in oklch, var(--color-red-500) 55%, white);
+  --color-red-800: color-mix(in oklch, var(--color-red-500) 42%, white);
+  --color-red-900: color-mix(in oklch, var(--color-red-500) 32%, white);
+  --color-red-950: color-mix(in oklch, var(--color-red-500) 22%, white);
+  --color-sky-50: color-mix(in oklch, var(--color-sky-600) 14%, var(--surface));
+  --color-sky-100: color-mix(in oklch, var(--color-sky-600) 20%, var(--surface));
+  --color-sky-200: color-mix(in oklch, var(--color-sky-600) 30%, var(--surface));
+  --color-sky-300: color-mix(in oklch, var(--color-sky-500) 45%, var(--surface));
+  --color-sky-700: color-mix(in oklch, var(--color-sky-500) 55%, white);
+  --color-sky-800: color-mix(in oklch, var(--color-sky-500) 42%, white);
+  --color-sky-900: color-mix(in oklch, var(--color-sky-500) 32%, white);
+  --color-sky-950: color-mix(in oklch, var(--color-sky-500) 22%, white);
+  --color-violet-50: color-mix(in oklch, var(--color-violet-600) 14%, var(--surface));
+  --color-violet-100: color-mix(in oklch, var(--color-violet-600) 20%, var(--surface));
+  --color-violet-200: color-mix(in oklch, var(--color-violet-600) 30%, var(--surface));
+  --color-violet-300: color-mix(in oklch, var(--color-violet-500) 45%, var(--surface));
+  --color-violet-700: color-mix(in oklch, var(--color-violet-500) 55%, white);
+  --color-violet-800: color-mix(in oklch, var(--color-violet-500) 42%, white);
+  --color-violet-900: color-mix(in oklch, var(--color-violet-500) 32%, white);
+  --color-violet-950: color-mix(in oklch, var(--color-violet-500) 22%, white);
+  --color-rose-50: color-mix(in oklch, var(--color-rose-600) 14%, var(--surface));
+  --color-rose-100: color-mix(in oklch, var(--color-rose-600) 20%, var(--surface));
+  --color-rose-200: color-mix(in oklch, var(--color-rose-600) 30%, var(--surface));
+  --color-rose-300: color-mix(in oklch, var(--color-rose-500) 45%, var(--surface));
+  --color-rose-700: color-mix(in oklch, var(--color-rose-500) 55%, white);
+  --color-rose-800: color-mix(in oklch, var(--color-rose-500) 42%, white);
+  --color-rose-900: color-mix(in oklch, var(--color-rose-500) 32%, white);
+  --color-rose-950: color-mix(in oklch, var(--color-rose-500) 22%, white);
+  --color-orange-50: color-mix(in oklch, var(--color-orange-600) 14%, var(--surface));
+  --color-orange-100: color-mix(in oklch, var(--color-orange-600) 20%, var(--surface));
+  --color-orange-200: color-mix(in oklch, var(--color-orange-600) 30%, var(--surface));
+  --color-orange-300: color-mix(in oklch, var(--color-orange-500) 45%, var(--surface));
+  --color-orange-700: color-mix(in oklch, var(--color-orange-500) 55%, white);
+  --color-orange-800: color-mix(in oklch, var(--color-orange-500) 42%, white);
+  --color-orange-900: color-mix(in oklch, var(--color-orange-500) 32%, white);
+  --color-orange-950: color-mix(in oklch, var(--color-orange-500) 22%, white);
+  --color-slate-50: color-mix(in oklch, var(--color-slate-600) 14%, var(--surface));
+  --color-slate-100: color-mix(in oklch, var(--color-slate-600) 20%, var(--surface));
+  --color-slate-200: color-mix(in oklch, var(--color-slate-600) 30%, var(--surface));
+  --color-slate-300: color-mix(in oklch, var(--color-slate-500) 45%, var(--surface));
+  --color-slate-700: color-mix(in oklch, var(--color-slate-500) 55%, white);
+  --color-slate-800: color-mix(in oklch, var(--color-slate-500) 42%, white);
+  --color-slate-900: color-mix(in oklch, var(--color-slate-500) 32%, white);
+  --color-slate-950: color-mix(in oklch, var(--color-slate-500) 22%, white);
+  --color-teal-50: color-mix(in oklch, var(--color-teal-600) 14%, var(--surface));
+  --color-teal-100: color-mix(in oklch, var(--color-teal-600) 20%, var(--surface));
+  --color-teal-200: color-mix(in oklch, var(--color-teal-600) 30%, var(--surface));
+  --color-teal-300: color-mix(in oklch, var(--color-teal-500) 45%, var(--surface));
+  --color-teal-700: color-mix(in oklch, var(--color-teal-500) 55%, white);
+  --color-teal-800: color-mix(in oklch, var(--color-teal-500) 42%, white);
+  --color-teal-900: color-mix(in oklch, var(--color-teal-500) 32%, white);
+  --color-teal-950: color-mix(in oklch, var(--color-teal-500) 22%, white);
+  --color-blue-50: color-mix(in oklch, var(--color-blue-600) 14%, var(--surface));
+  --color-blue-100: color-mix(in oklch, var(--color-blue-600) 20%, var(--surface));
+  --color-blue-200: color-mix(in oklch, var(--color-blue-600) 30%, var(--surface));
+  --color-blue-300: color-mix(in oklch, var(--color-blue-500) 45%, var(--surface));
+  --color-blue-700: color-mix(in oklch, var(--color-blue-500) 55%, white);
+  --color-blue-800: color-mix(in oklch, var(--color-blue-500) 42%, white);
+  --color-blue-900: color-mix(in oklch, var(--color-blue-500) 32%, white);
+  --color-blue-950: color-mix(in oklch, var(--color-blue-500) 22%, white);
+  --color-green-50: color-mix(in oklch, var(--color-green-600) 14%, var(--surface));
+  --color-green-100: color-mix(in oklch, var(--color-green-600) 20%, var(--surface));
+  --color-green-200: color-mix(in oklch, var(--color-green-600) 30%, var(--surface));
+  --color-green-300: color-mix(in oklch, var(--color-green-500) 45%, var(--surface));
+  --color-green-700: color-mix(in oklch, var(--color-green-500) 55%, white);
+  --color-green-800: color-mix(in oklch, var(--color-green-500) 42%, white);
+  --color-green-900: color-mix(in oklch, var(--color-green-500) 32%, white);
+  --color-green-950: color-mix(in oklch, var(--color-green-500) 22%, white);
+  --color-yellow-50: color-mix(in oklch, var(--color-yellow-600) 14%, var(--surface));
+  --color-yellow-100: color-mix(in oklch, var(--color-yellow-600) 20%, var(--surface));
+  --color-yellow-200: color-mix(in oklch, var(--color-yellow-600) 30%, var(--surface));
+  --color-yellow-300: color-mix(in oklch, var(--color-yellow-500) 45%, var(--surface));
+  --color-yellow-700: color-mix(in oklch, var(--color-yellow-500) 55%, white);
+  --color-yellow-800: color-mix(in oklch, var(--color-yellow-500) 42%, white);
+  --color-yellow-900: color-mix(in oklch, var(--color-yellow-500) 32%, white);
+  --color-yellow-950: color-mix(in oklch, var(--color-yellow-500) 22%, white);
+  --color-purple-50: color-mix(in oklch, var(--color-purple-600) 14%, var(--surface));
+  --color-purple-100: color-mix(in oklch, var(--color-purple-600) 20%, var(--surface));
+  --color-purple-200: color-mix(in oklch, var(--color-purple-600) 30%, var(--surface));
+  --color-purple-300: color-mix(in oklch, var(--color-purple-500) 45%, var(--surface));
+  --color-purple-700: color-mix(in oklch, var(--color-purple-500) 55%, white);
+  --color-purple-800: color-mix(in oklch, var(--color-purple-500) 42%, white);
+  --color-purple-900: color-mix(in oklch, var(--color-purple-500) 32%, white);
+  --color-purple-950: color-mix(in oklch, var(--color-purple-500) 22%, white);
+  --color-cyan-50: color-mix(in oklch, var(--color-cyan-600) 14%, var(--surface));
+  --color-cyan-100: color-mix(in oklch, var(--color-cyan-600) 20%, var(--surface));
+  --color-cyan-200: color-mix(in oklch, var(--color-cyan-600) 30%, var(--surface));
+  --color-cyan-300: color-mix(in oklch, var(--color-cyan-500) 45%, var(--surface));
+  --color-cyan-700: color-mix(in oklch, var(--color-cyan-500) 55%, white);
+  --color-cyan-800: color-mix(in oklch, var(--color-cyan-500) 42%, white);
+  --color-cyan-900: color-mix(in oklch, var(--color-cyan-500) 32%, white);
+  --color-cyan-950: color-mix(in oklch, var(--color-cyan-500) 22%, white);
+  --color-lime-50: color-mix(in oklch, var(--color-lime-600) 14%, var(--surface));
+  --color-lime-100: color-mix(in oklch, var(--color-lime-600) 20%, var(--surface));
+  --color-lime-200: color-mix(in oklch, var(--color-lime-600) 30%, var(--surface));
+  --color-lime-300: color-mix(in oklch, var(--color-lime-500) 45%, var(--surface));
+  --color-lime-700: color-mix(in oklch, var(--color-lime-500) 55%, white);
+  --color-lime-800: color-mix(in oklch, var(--color-lime-500) 42%, white);
+  --color-lime-900: color-mix(in oklch, var(--color-lime-500) 32%, white);
+  --color-lime-950: color-mix(in oklch, var(--color-lime-500) 22%, white);
+  --color-pink-50: color-mix(in oklch, var(--color-pink-600) 14%, var(--surface));
+  --color-pink-100: color-mix(in oklch, var(--color-pink-600) 20%, var(--surface));
+  --color-pink-200: color-mix(in oklch, var(--color-pink-600) 30%, var(--surface));
+  --color-pink-300: color-mix(in oklch, var(--color-pink-500) 45%, var(--surface));
+  --color-pink-700: color-mix(in oklch, var(--color-pink-500) 55%, white);
+  --color-pink-800: color-mix(in oklch, var(--color-pink-500) 42%, white);
+  --color-pink-900: color-mix(in oklch, var(--color-pink-500) 32%, white);
+  --color-pink-950: color-mix(in oklch, var(--color-pink-500) 22%, white);
+  --color-zinc-50: oklch(0.215 0.012 286);
+  --color-zinc-100: oklch(0.245 0.012 286);
+  --color-zinc-200: oklch(0.31 0.012 286);
+  --color-zinc-300: oklch(0.39 0.012 286);
+  --color-zinc-400: oklch(0.53 0.012 286);
+  --color-zinc-500: oklch(0.62 0.012 286);
+  --color-zinc-600: oklch(0.72 0.012 286);
+  --color-zinc-700: oklch(0.8 0.012 286);
+  --color-zinc-800: oklch(0.87 0.012 286);
+  --color-zinc-900: oklch(0.94 0.012 286);
+  --color-zinc-950: oklch(0.97 0.012 286);
+}
+/* A white card is the raised surface in dark mode; text-white on solid buttons stays white. */
+:root.dark .bg-white { background-color: var(--raised); }
+:root.dark .bg-white\/95 { background-color: color-mix(in oklch, var(--raised) 95%, transparent); }
+:root.dark .hover\:bg-white:hover { background-color: var(--raised-hover); }
+
+
+/* Cost categories (src/app/cost.ts CAT_COLOR): Figma violet, code blue, the rest quieter; both modes */
+:root {
+  --cat-figma-write: oklch(0.55 0.2 295); --cat-figma-read: oklch(0.75 0.12 295); --cat-code: oklch(0.58 0.17 258); --cat-read: oklch(0.72 0.11 230);
+  --cat-checks: oklch(0.66 0.13 165); --cat-jira: oklch(0.75 0.14 70); --cat-web: oklch(0.72 0.1 195); --cat-helpers: oklch(0.68 0.15 15);
+  --cat-prompt: oklch(0.8 0.02 260); --cat-answer: oklch(0.7 0.08 275); --cat-context: oklch(0.88 0.01 260); --cat-other: oklch(0.62 0.02 260);
+  --cat-unallocated: oklch(0.94 0.005 260);
+}
+:root.dark { --cat-prompt: oklch(0.55 0.02 286); --cat-context: oklch(0.45 0.015 286); --cat-unallocated: oklch(0.32 0.01 286); --cat-other: oklch(0.5 0.02 286); }
+
+@property --frame-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+@keyframes loom-frame-turn { to { --frame-angle: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .loom-frame.is-on::before { animation: none; background: var(--accent); } }
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; --rise: 0px; }
+}
+
+/* ── Layout algorithm (docs/ui-rules.md) ──────────────────────────────────────────────────────────
+   Spacing is never picked per screen: it comes from where a thing sits in the hierarchy. Each level is
+   tighter than the one around it (proximity: what belongs together sits closer), so a gap tells the eye
+   how two things relate. tools/audit-ui.mjs checks that a nested level is always smaller than its parent. */
+:root {
+  --gap-page: 32px;    /* between the big regions of a screen */
+  --gap-section: 24px; /* between sections */
+  --gap-group: 16px;   /* between groups inside a section (cards in a list, fields in a form) */
+  --gap-item: 8px;     /* between items inside a group (rows, a label and its control) */
+  --gap-inline: 4px;   /* inside one line (icon and its word, a chip and its count) */
+  --pad-page: 24px 32px 40px;
+  --pad-card: 16px;
+  --pad-tight: 12px;
+  --pad-inline: 4px 8px;
+  /* Grid: columns come from the room there is, never a fixed count */
+  --col-card: 280px;   /* a card in a card grid */
+  --col-field: 220px;  /* a field in a form grid */
+  --col-wide: 420px;   /* a wide card */
+  --page-max: 1280px;
+  --page-read: 880px;  /* text-heavy pages */
+  /* Motion: every interaction moves, everything that renders arrives (tokens only) */
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 260ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --rise: 6px;         /* how far a thing travels as it arrives */
 }
 [data-slot='button'] { border-width: 0.5px; box-shadow: none; }
 .loom-paper { background-color: var(--surface); }
@@ -199,33 +469,112 @@
      Top bar and menu on the grey chrome, no borders; the work on one white surface floating on it. */
   .loom-chrome { background: var(--chrome); }
   .loom-top { @apply flex h-14 shrink-0 items-center gap-2 px-3; }
-  .loom-logo { @apply grid size-8 shrink-0 place-items-center rounded-lg; box-shadow: 0 1px 2px oklch(0.2 0.01 260 / 0.18); }
+  .loom-logo { @apply grid size-8 shrink-0 place-items-center rounded-lg; box-shadow: var(--shadow-logo); }
   .loom-logo img { @apply size-8 rounded-lg; display: block; }
   .loom-top-icon { @apply grid size-8 shrink-0 place-items-center rounded-lg outline-none; color: var(--ink-3); transition: background-color 120ms, color 120ms; }
   .loom-top-icon:hover { color: var(--ink); background: var(--chrome-hover); }
   .loom-slash { @apply px-0.5 text-[15px] select-none; color: var(--hair-strong); }
   /* A raised white pill on the chrome: hairline, a light top edge, the faintest shadow */
   .loom-pill { @apply inline-flex h-8 shrink-0 items-center gap-2 rounded-full px-3 text-[13px] whitespace-nowrap outline-none; color: var(--ink); background: var(--raised); box-shadow: var(--shadow-pill); transition: background-color 120ms, color 120ms; }
-  .loom-pill:hover { background: oklch(0.99 0.001 260); }
+  .loom-pill:hover { background: var(--raised-hover); }
   .loom-pill:focus-visible { box-shadow: var(--shadow-pill), 0 0 0 2px var(--accent-soft), 0 0 0 3px var(--accent); }
   .loom-pill:disabled { opacity: 0.5; }
-  .loom-pill.is-on { color: white; background: var(--ink); box-shadow: var(--edge-light), 0 1px 2px oklch(0.2 0.01 260 / 0.25); }
-  .loom-pill.is-on .loom-icon { color: oklch(0.85 0.005 260); }
+  .loom-pill.is-on { color: var(--brand-ink); background: var(--brand); box-shadow: var(--shadow-pill-dark); }
+  .loom-pill.is-on .loom-icon { color: var(--pill-dark-ink-2); }
+  /* The machine status: dark, the dot keeps its colour */
+  .loom-pill.is-dark { color: var(--pill-dark-ink); background: var(--pill-dark); box-shadow: var(--shadow-pill-dark); }
+  .loom-pill.is-dark:hover { background: var(--pill-dark-hover); }
   .loom-pill-tag { @apply rounded-md px-1.5 py-0.5 text-[11px] tabular-nums; color: var(--ink-3); background: var(--inset); box-shadow: inset 0 0 0 0.5px var(--hair); }
   .loom-status-dot { @apply size-2 shrink-0 rounded-full; background: var(--hair-strong); }
-  .loom-status-dot.is-ok { background: oklch(0.66 0.15 155); box-shadow: 0 0 0 3px oklch(0.66 0.15 155 / 0.14); }
-  .loom-status-dot.is-bad { background: oklch(0.6 0.2 27); box-shadow: 0 0 0 3px oklch(0.6 0.2 27 / 0.14); }
-  .loom-status-dot.is-need { background: oklch(0.74 0.15 65); box-shadow: 0 0 0 3px oklch(0.74 0.15 65 / 0.16); }
+  .loom-status-dot.is-ok { background: var(--tone-ok-dot); box-shadow: 0 0 0 3px color-mix(in oklch, var(--tone-ok-dot) 14%, transparent); }
+  .loom-status-dot.is-bad { background: var(--tone-bad-dot); box-shadow: 0 0 0 3px color-mix(in oklch, var(--tone-bad-dot) 14%, transparent); }
+  .loom-status-dot.is-need { background: var(--tone-need-dot); box-shadow: 0 0 0 3px color-mix(in oklch, var(--tone-need-dot) 16%, transparent); }
   /* Counts: quiet grey; cobalt for what waits on you; red for a machine problem */
   .loom-count-pill { @apply ml-auto grid h-[18px] min-w-[18px] shrink-0 place-items-center rounded-full px-1.5 text-[11px] leading-none font-semibold tabular-nums; color: var(--ink-2); background: var(--chrome-current); }
-  .loom-count-pill.is-you { color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 0.5px oklch(0.85 0.05 262); }
-  .loom-count-pill.is-bad { color: oklch(0.5 0.18 27); background: oklch(0.95 0.03 27); }
+  .loom-count-pill.is-you { color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 0.5px var(--accent-edge); }
+  .loom-count-pill.is-bad { color: var(--tone-bad-ink); background: var(--tone-bad-bg); }
   .loom-pill .loom-count-pill { @apply ml-0; }
 
+
+  /* The thing being worked on shows it: a frame with a light moving along its edge (User flow while Claude analyses).
+     Colours are tokens; with reduced motion the frame stands still. */
+  .loom-frame { position: relative; border-radius: 0.75rem; }
+  .loom-frame.is-on::before {
+    content: ''; position: absolute; inset: -2px; z-index: 20; border-radius: calc(0.75rem + 2px); padding: 2px; pointer-events: none;
+    background: conic-gradient(from var(--frame-angle), var(--accent) 0deg, var(--brand) 90deg, transparent 160deg, transparent 300deg, var(--accent) 360deg);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+    animation: loom-frame-turn 2.4s linear infinite;
+  }
+  .loom-frame.is-on::after { content: ''; position: absolute; inset: 0; z-index: 19; border-radius: 0.75rem; pointer-events: none; background: color-mix(in oklch, var(--accent) 5%, transparent); }
+  /* The frame's label sits on its top edge (like a selected frame's name), so it covers nothing on the board */
+  .loom-frame.is-on { margin-top: 16px; }
+  .loom-frame-status {
+    @apply absolute top-0 left-1/2 z-30 flex max-w-[min(520px,60%)] -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-full py-1 pr-1 pl-3 text-[13px];
+    color: var(--ink); background: var(--raised); box-shadow: var(--shadow-pill);
+  }
+
+  /* ── Layout parts: the only way a screen sets gaps, padding and columns (docs/ui-rules.md) ──
+     <div loom-stack="section">  vertical, gap by level: page | section | group | item | inline
+     <div loom-row="item" align="between">  horizontal, wraps, centred; align: start | center | end | between | baseline
+     <div loom-grid="cards">  columns from the room: cards | fields | wide | facts | split
+     <div loom-pad="card">  padding: page | card | tight | inline
+     <div loom-page="read">  a screen: page grid, max width (wide | read), page padding */
+  [loom-stack] { display: flex; flex-direction: column; min-width: 0; }
+  [loom-row] { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; min-width: 0; }
+  [loom-row][nowrap] { flex-wrap: nowrap; }
+  [loom-stack='page'], [loom-row='page'], [loom-grid][gap='page'] { gap: var(--gap-page); }
+  [loom-stack='section'], [loom-row='section'], [loom-grid][gap='section'] { gap: var(--gap-section); }
+  [loom-stack='group'], [loom-row='group'], [loom-grid], [loom-grid][gap='group'] { gap: var(--gap-group); }
+  [loom-stack='item'], [loom-row='item'], [loom-grid][gap='item'] { gap: var(--gap-item); }
+  [loom-stack='inline'], [loom-row='inline'], [loom-grid][gap='inline'] { gap: var(--gap-inline); }
+  [loom-row][align='start'] { align-items: flex-start; }
+  [loom-row][align='end'] { justify-content: flex-end; }
+  [loom-row][align='between'] { justify-content: space-between; }
+  [loom-row][align='baseline'] { align-items: baseline; }
+  [loom-row] > [grow], [loom-stack] > [grow] { flex: 1 1 0%; min-width: 0; }
+  [loom-row] > [keep] { flex-shrink: 0; }
+  [loom-grid] { display: grid; min-width: 0; }
+  [loom-grid='cards'] { grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--col-card)), 1fr)); }
+  [loom-grid='fields'] { grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--col-field)), 1fr)); }
+  [loom-grid='wide'] { grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--col-wide)), 1fr)); }
+  [loom-grid='facts'] { grid-template-columns: max-content minmax(0, 1fr); column-gap: var(--gap-section); row-gap: var(--gap-item); align-items: baseline; }
+  [loom-grid='split'] { grid-template-columns: minmax(0, 1fr) minmax(0, var(--col-wide)); }
+  @container (max-width: 760px) { [loom-grid='split'] { grid-template-columns: minmax(0, 1fr); } }
+  [loom-pad='page'] { padding: var(--pad-page); }
+  [loom-pad='card'] { padding: var(--pad-card); }
+  [loom-pad='tight'] { padding: var(--pad-tight); }
+  [loom-pad='inline'] { padding: var(--pad-inline); }
+  [loom-page] { display: flex; flex-direction: column; gap: var(--gap-section); padding: var(--pad-page); width: 100%; max-width: var(--page-max); container-type: inline-size; }
+  [loom-page='read'] { max-width: var(--page-read); }
+
+  /* ── Motion: nothing appears or changes without moving (tokens; off with reduced motion) ── */
+  /* Every interactive thing eases between states */
+  :where(button, a, [role='button'], [role='tab'], [role='radio'], [role='switch'], summary, select, input, textarea, .loom-row, .loom-pill, .loom-chip, .loom-card, .loom-tab, .loom-side-row) {
+    transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+    transition-duration: var(--dur-fast); transition-timing-function: var(--ease-out);
+  }
+  /* A press is felt */
+  :where(button, [role='button'], .loom-pill):active:not(:disabled) { transform: translateY(1px) scale(0.985); }
+  /* Everything a layout part renders arrives: fades in and rises, children one after another */
+  :where([loom-stack], [loom-grid], [loom-row]:not([loom-row='inline'])) > * {
+    transition-property: opacity, transform, color, background-color, border-color, box-shadow;
+    transition-duration: var(--dur-base); transition-timing-function: var(--ease-out);
+    @starting-style { opacity: 0; transform: translateY(var(--rise)); }
+  }
+  :where([loom-stack], [loom-grid]) > :nth-child(2) { transition-delay: 20ms; }
+  :where([loom-stack], [loom-grid]) > :nth-child(3) { transition-delay: 40ms; }
+  :where([loom-stack], [loom-grid]) > :nth-child(4) { transition-delay: 60ms; }
+  :where([loom-stack], [loom-grid]) > :nth-child(5) { transition-delay: 80ms; }
+  :where([loom-stack], [loom-grid]) > :nth-child(n + 6) { transition-delay: 100ms; }
+  /* What opens over the page arrives too */
+  :where([data-slot='popover-content'], [data-slot='dialog-content'], hlm-popover-content, .loom-pop) {
+    transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+    @starting-style { opacity: 0; transform: translateY(calc(var(--rise) * -1)) scale(0.98); }
+  }
   /* Menu */
   .loom-side { @apply flex w-[232px] shrink-0 flex-col gap-0.5 overflow-y-auto px-3 pb-3; transition: width 160ms ease; }
   .loom-side.is-folded { @apply w-[64px] items-center px-2; }
-  .loom-find { @apply mb-1 flex h-9 w-full cursor-text items-center gap-2 rounded-lg px-2.5; background: oklch(0.975 0.002 260); box-shadow: inset 0 0 0 0.5px var(--hair-strong), var(--edge-light); }
+  .loom-find { @apply mb-1 flex h-9 w-full cursor-text items-center gap-2 rounded-lg px-2.5; background: var(--find-bg); box-shadow: inset 0 0 0 0.5px var(--hair-strong), var(--edge-light); }
   .loom-find:focus-within { background: var(--raised); box-shadow: inset 0 0 0 1px var(--accent), 0 0 0 3px var(--accent-soft); }
   .loom-find input { @apply min-w-0 flex-1 bg-transparent text-[13px] outline-none; color: var(--ink); }
   .loom-find input::placeholder { color: var(--ink-3); }
@@ -236,7 +585,7 @@
   .loom-side-row > ng-icon { @apply shrink-0; color: var(--ink-3); }
   .loom-side-row:hover { color: var(--ink); background: var(--chrome-hover); }
   .loom-side-row:focus-visible { box-shadow: inset 0 0 0 1.5px var(--accent); }
-  .loom-side-row[aria-current='page'] { color: var(--ink); font-weight: 500; background: var(--chrome-current); box-shadow: inset 0 0 0 0.5px oklch(0.86 0.005 260); }
+  .loom-side-row[aria-current='page'] { color: var(--ink); font-weight: 500; background: var(--chrome-current); box-shadow: inset 0 0 0 0.5px var(--hair-strong); }
   .loom-side-row[aria-current='page'] > ng-icon { color: var(--ink); }
   .is-folded .loom-side-row { @apply size-10 justify-center px-0; }
   .is-folded .loom-side-word { display: none; }
@@ -262,21 +611,21 @@
   .loom-picked-line { @apply flex w-full items-center gap-2 text-[11px]; color: var(--ink-3); }
   .loom-picked-line:hover { color: var(--ink-2); }
   .loom-picked-rule { @apply flex-1; height: 0.5px; background: var(--hair); }
-  .loom-picked-body { @apply mt-2 space-y-2 rounded-lg bg-white p-3 text-xs leading-relaxed; color: var(--ink-2); box-shadow: inset 0 0 0 0.5px var(--hair); }
+  .loom-picked-body { @apply mt-2 space-y-2 rounded-lg p-3 text-xs leading-relaxed; background: var(--raised); color: var(--ink-2); box-shadow: inset 0 0 0 0.5px var(--hair); }
 
   /* A job Loom ran by itself: grey card, white inner panel of rows, hairlines (activity-stream reference). */
-  .loom-job { @apply overflow-hidden rounded-xl text-[13px]; background: oklch(0.975 0.003 260); box-shadow: inset 0 0 0 0.5px var(--hair); }
+  .loom-job { @apply overflow-hidden rounded-xl text-[13px]; background: var(--inset); box-shadow: inset 0 0 0 0.5px var(--hair); }
   .loom-job-head { @apply flex items-center gap-2 px-3 py-2.5; color: var(--ink); }
   .loom-job-tag { @apply rounded-full px-2 py-0.5 text-[11px] font-medium; }
-  .loom-job-tag.is-ok { color: oklch(0.45 0.12 155); background: oklch(0.95 0.04 155); }
-  .loom-job-tag.is-bad { color: oklch(0.5 0.17 35); background: oklch(0.95 0.04 50); }
-  .loom-job-panel { @apply mx-2 mb-2 overflow-hidden rounded-lg bg-white; box-shadow: 0 0 0 0.5px var(--hair); }
+  .loom-job-tag.is-ok { color: var(--tone-ok-ink); background: var(--tone-ok-bg); }
+  .loom-job-tag.is-bad { color: var(--tone-bad-ink); background: var(--tone-bad-bg); }
+  .loom-job-panel { @apply mx-2 mb-2 overflow-hidden rounded-lg; background: var(--raised); box-shadow: 0 0 0 0.5px var(--hair); }
   .loom-job-shot { @apply block max-h-64 overflow-hidden; border-bottom: 0.5px solid var(--hair); }
   .loom-job-shot img { @apply w-full; }
   .loom-job-row { @apply flex w-full items-center gap-2 px-3 py-2; color: var(--ink-2); }
   .loom-job-row + .loom-job-row, .loom-job-steps + .loom-job-row { border-top: 0.5px solid var(--hair); }
   .loom-job-k { color: var(--ink); font-weight: 500; }
-  .loom-job-toggle:hover { background: oklch(0.985 0.002 260); }
+  .loom-job-toggle:hover { background: var(--raised-hover); }
   .loom-job-steps { @apply space-y-1 px-3 pt-1 pb-2 text-xs; color: var(--ink-2); }
   .loom-job-steps li { @apply flex items-start gap-2; }
   .loom-job-steps li > ng-icon { @apply mt-0.5 shrink-0; }
@@ -291,7 +640,7 @@
   .loom-row { @apply relative flex h-8 w-full items-center gap-2 rounded-md px-2 text-left text-[13px] outline-none transition-colors; color: var(--ink-2); }
   .loom-row-2 { @apply relative flex w-full items-start gap-2 rounded-md px-2 py-2 text-left outline-none transition-colors; color: var(--ink-2); }
   .loom-row:hover, .loom-row-2:hover { color: var(--ink); background: var(--inset); }
-  .loom-row[aria-current='true'], .loom-row-2[aria-current='true'] { color: var(--ink); background: oklch(0.955 0.0035 255); box-shadow: inset 0 0 0 0.5px var(--hair); }
+  .loom-row[aria-current='true'], .loom-row-2[aria-current='true'] { color: var(--ink); background: var(--chrome-current); box-shadow: inset 0 0 0 0.5px var(--hair); }
     .loom-meta { @apply ml-auto shrink-0 text-xs tabular-nums; color: var(--ink-3); }
   .loom-dot { @apply size-1.5 shrink-0 rounded-full; }
   .loom-tree { @apply ml-[15px] pl-2; border-left: 0.5px solid var(--hair); }
@@ -342,12 +691,12 @@
   .ws-cell + .ws-cell { border-left: 0.5px solid var(--hair); }
   .ws-cell-name { @apply text-[11px]; color: var(--ink-3); }
   .ws-cell-value { @apply text-[13px]; color: var(--ink-2); }
-  .ws-cell[data-tone='ok'] .ws-cell-value { color: oklch(0.45 0.11 155); }
+  .ws-cell[data-tone='ok'] .ws-cell-value { color: var(--tone-ok-ink); }
   .ws-cell[data-tone='wait'] .ws-cell-value { color: var(--ink); }
-  .ws-cell.is-break { background: oklch(0.97 0.02 25); }
-  .ws-cell.is-break .ws-cell-value, .ws-cell.is-break .ws-cell-name { color: oklch(0.5 0.17 27); }
+  .ws-cell.is-break { background: var(--tone-bad-bg); }
+  .ws-cell.is-break .ws-cell-value, .ws-cell.is-break .ws-cell-name { color: var(--tone-bad-ink); }
   .ws-teams { @apply flex flex-wrap gap-x-2 text-[11px] tabular-nums; color: var(--ink-3); }
-  .ws-break-chip { @apply inline-flex h-6 shrink-0 items-center rounded-full px-2.5 text-xs font-medium whitespace-nowrap; color: oklch(0.47 0.17 27); background: oklch(0.97 0.02 25); box-shadow: inset 0 0 0 0.5px oklch(0.87 0.06 25); }
+  .ws-break-chip { @apply inline-flex h-6 shrink-0 items-center rounded-full px-2.5 text-xs font-medium whitespace-nowrap; color: var(--tone-bad-ink); background: var(--tone-bad-bg); box-shadow: inset 0 0 0 0.5px oklch(0.87 0.06 25); }
   .ws-dev { @apply space-y-1 rounded-lg p-2 text-[13px]; background: var(--inset); }
   .ws-dev > li { @apply flex items-center gap-3 px-1 py-0.5; color: var(--ink-2); }
   /* A quiet text action (Refresh, Refresh docs): reads as a link, works as a button. */
@@ -360,15 +709,15 @@
   .loom-chip { @apply inline-flex h-6 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-xs font-medium whitespace-nowrap; background: var(--chrome); box-shadow: inset 0 0 0 0.5px var(--hair); color: var(--ink-2); }
   .loom-chip > ng-icon { display: none !important; }
   .loom-chip::before { content: ''; width: 5px; height: 5px; border-radius: 9999px; background: var(--ink-3); }
-  .loom-tone-need { color: oklch(0.47 0.12 60); background: oklch(0.965 0.035 80); box-shadow: inset 0 0 0 0.5px oklch(0.88 0.07 75); }
-  .loom-tone-need::before { background: oklch(0.72 0.17 60); }
-  .loom-tone-live { color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 0.5px oklch(0.88 0.05 262); }
+  .loom-tone-need { color: var(--tone-need-ink); background: var(--tone-need-bg); box-shadow: inset 0 0 0 0.5px var(--tone-need-edge); }
+  .loom-tone-need::before { background: var(--tone-need-dot); }
+  .loom-tone-live { color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 0.5px var(--accent-edge); }
   .loom-tone-live::before { background: var(--accent); }
-  .loom-tone-ok { color: oklch(0.45 0.1 160); background: oklch(0.965 0.03 160); box-shadow: inset 0 0 0 0.5px oklch(0.88 0.06 160); }
-  .loom-tone-ok::before { background: oklch(0.62 0.15 160); }
+  .loom-tone-ok { color: var(--tone-ok-ink); background: var(--tone-ok-bg); box-shadow: inset 0 0 0 0.5px var(--tone-ok-edge); }
+  .loom-tone-ok::before { background: var(--tone-ok-dot); }
   .loom-tone-quiet::before { background: var(--hair-strong); }
-  .loom-tone-bad { color: oklch(0.5 0.18 25); background: oklch(0.965 0.025 25); box-shadow: inset 0 0 0 0.5px oklch(0.88 0.06 25); }
-  .loom-tone-bad::before { background: oklch(0.6 0.2 25); }
+  .loom-tone-bad { color: var(--tone-bad-ink); background: var(--tone-bad-bg); box-shadow: inset 0 0 0 0.5px var(--tone-bad-edge); }
+  .loom-tone-bad::before { background: var(--tone-bad-dot); }
 
   /* Tabs: thin icon and word, a 1px cobalt line under the one in use */
   .loom-tabs { @apply inline-flex max-w-full gap-0.5 overflow-x-auto rounded-[10px] p-0.5; background: var(--chrome); box-shadow: inset 0 0 0 0.5px var(--hair); }
@@ -389,5 +738,5 @@
 .loom-term .xterm { padding: 8px 12px 4px; height: 100%; }
 .loom-term .xterm-viewport { background-color: transparent !important; }
 .loom-term .xterm-viewport::-webkit-scrollbar { width: 10px; }
-.loom-term .xterm-viewport::-webkit-scrollbar-thumb { background: var(--hair-strong); border-radius: 5px; border: 2px solid #fff; }
+.loom-term .xterm-viewport::-webkit-scrollbar-thumb { background: var(--hair-strong); border-radius: 5px; border: 2px solid var(--surface); }
 .loom-collapsed { flex: 0 0 0px; min-height: 0; overflow: hidden; visibility: hidden; }

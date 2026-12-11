@@ -5,13 +5,14 @@ import { lucideCircleCheck, lucideCircleDashed, lucideOctagonX, lucideRotateCw }
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { T } from '../content';
 import { Box } from './box';
+import { Understood } from './understood';
 
 interface Check { id: string; ok: boolean; warn?: boolean; detail: string }
 
 /** Check this machine for real (electron main process, loom:doctor). */
 @Component({
   selector: 'loom-doctor',
-  imports: [HlmButtonImports, NgIcon, Box, Brand],
+  imports: [HlmButtonImports, NgIcon, Box, Brand, Understood],
   providers: [provideIcons({ lucideCircleCheck, lucideCircleDashed, lucideOctagonX, lucideRotateCw })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -24,6 +25,7 @@ interface Check { id: string; ok: boolean; warn?: boolean; detail: string }
         <button hlmBtn variant="outline" size="sm" [disabled]="running()" (click)="run()"><ng-icon name="lucideRotateCw" [class.animate-spin]="running()" />{{ T.doctor.again }}</button>
       </div>
       @if (checks().length && allGood()) { <p class="text-sm font-medium text-emerald-800">{{ T.doctor.allGood }}</p> }
+      <loom-understood />
       <loom-box [title]="T.doctor.listTitle">
         <ol>
           @for (c of checks(); track c.id) {

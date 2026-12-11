@@ -1,4 +1,6 @@
 import { Injectable, NgZone, computed, inject, signal } from '@angular/core';
+import { PrototypeService } from './prototype';
+import { ProjectService } from './project';
 import { InsightsService } from './insights';
 import { CostService, type CostRow, type Estimate } from './cost';
 
@@ -6,6 +8,9 @@ import { CostService, type CostRow, type Estimate } from './cost';
 // transcript are kept on this machine only (localStorage), so a room goes on after a restart.
 
 export type Mode = 'ask' | 'build';
+/** Words of an answer that stopped halfway, in Thai and English. */
+const HALFWAY = /(ยัง)?ไม่ได้(เปิด|เช็ก|เช็ค|ตรวจ|ลอง|ดู|ทดสอบ|อ่าน)|ถ้า(อยาก|ต้องการ)[^\n]{0,60}(บอก|ให้ผม|ให้ฉัน|ให้ช่วย)|บอก(ผม|ฉัน)(ได้|นะ)|จะลงไป(เช็ก|เช็ค|ดู)ให้|haven'?t (opened|checked|tested|verified|looked)|did ?n[o']?t (open|check|test|verify|look)|if you('d)? (want|like)|let me know|shall i\b|want me to|i can also/i;
+
 export type RoomState = 'idle' | 'starting' | 'working' | 'waiting' | 'done' | 'stopped' | 'error';
 
 export interface Question { question: string; header: string; multiSelect?: boolean; options: { label: string; description?: string }[] }
@@ -17,7 +22,9 @@ export type Item =
   | { k: 'permission'; reqId: string; tool: string; summary: string; detail: string; outward: boolean; change: boolean; figma?: string; go?: boolean; why?: string; decided?: 'allow' | 'deny'; estimate?: Estimate; cap?: number | null }
   | { k: 'plan'; reqId: string; plan: string; decided?: 'allow' | 'deny' }
   | { k: 'question'; reqId: string; questions: Question[]; answers?: Record<string, string> }
-  | { k: 'result'; ok: boolean; files: string[]; errors: string[]; undo?: string; undone?: number; cost?: CostRow }
+  | { k: 'result'; ok: boolean; files: string[]; errors: string[]; undo?: string; undone?: number; cost?: CostRow; looked?: string[]; open?: string[] }
+  /** Claude's own checklist for this task (TodoWrite), ticked live. */
+  | { k: 'todos'; todos: { text: string; status: string; now: string }[] }
   | { k: 'error'; code: string; message: string; cost?: CostRow }
   /** Stopped by the designer, or by the cost limit (budget). */
   | { k: 'stopped'; cost?: CostRow; budget?: { usd: number; cap: number | null } }
@@ -67,6 +74,8 @@ export interface Room {
   /** A cost row that came before the card it belongs to. */
   pendingCost?: CostRow;
   items: Item[];
+  /** What the designer wrote while Claude worked: sent, in order, the moment the run ends. */
+  queued?: { text: string; shots: string[] }[];
   state: RoomState;
   now?: string;
   updatedAt: number;
@@ -81,6 +90,7 @@ interface Bridge {
   stopAdjust(adjId: string): Promise<void>;
   review?(roomId: string, reviewId: string, payload: unknown): Promise<boolean>;
   stop(roomId: string): Promise<void>;
+  prewarm?(roomId: string, o: { sessionId?: string; model?: string }): Promise<boolean>;
   undo?(undoId: string): Promise<{ restored: number; total?: number; error?: string }>;
   saveImage(base64: string): Promise<string>;
   figmaMatch?(roomId: string, name: string, payload: unknown): Promise<boolean>;
@@ -90,7 +100,9 @@ interface Bridge {
   onEvent(cb: (roomId: string, event: Event) => void): () => void;
 }
 
-const STORE = 'loom:rooms';
+const STORE = 'loom:rooms'; // legacy localStorage key: read once, then rooms live in files (electron/rooms-store.cjs)
+interface RoomStore { load(): unknown[]; save(r: unknown): void; remove(id: string): void }
+const roomStore = (): RoomStore | undefined => (window as unknown as { loom?: { rooms?: RoomStore } }).loom?.rooms;
 const YES = /^(เออ|เอา|เอาเลย|ได้|ได้เลย|โอเค|ok|okay|yes|go|ไป|ทำเลย|y)\s*[.!]*$/i;
 const NO = /^(ไม่|ไม่เอา|อย่า|no|nope|stop|n)\s*[.!]*$/i;
 
@@ -101,6 +113,8 @@ export class AgentService {
   private readonly zone = inject(NgZone);
   private readonly insights = inject(InsightsService);
   private readonly cost = inject(CostService);
+  private readonly proto = inject(PrototypeService);
+  private readonly projectSvc = inject(ProjectService);
   readonly rooms = signal<Room[]>(this.restore());
   readonly connected = !!bridge();
 
@@ -127,34 +141,80 @@ export class AgentService {
       else this.onEvent(roomId, ev);
     }));
     this.loadModels();
+    window.addEventListener('beforeunload', () => this.flushSaves());
   }
 
   private restore(): Room[] {
+    const store = roomStore();
+    let rooms: Room[] = [];
     try {
-      const rooms = JSON.parse(localStorage.getItem(STORE) ?? '[]') as Room[];
-      // A room that was working when Loom closed is not working any more.
-      return rooms.map((r) => (r.state === 'working' || r.state === 'starting' || r.state === 'waiting' ? { ...r, state: 'stopped', now: undefined, pendingCost: undefined } : r));
-    } catch { return []; }
+      rooms = store ? (store.load() as Room[]) : [];
+      // First start on files: bring the rooms over from localStorage once, then free it.
+      const legacy = localStorage.getItem(STORE);
+      if (store && !rooms.length && legacy) {
+        rooms = JSON.parse(legacy) as Room[];
+        for (const r of rooms) store.save(r);
+      }
+      if (store && legacy) localStorage.removeItem(STORE);
+      if (!store) rooms = JSON.parse(legacy ?? '[]') as Room[];
+    } catch { /* a broken store starts empty, never blocks the window */ }
+    // A room that was working when Loom closed is not working any more.
+    return rooms.map((r) => (r.state === 'working' || r.state === 'starting' || r.state === 'waiting' ? { ...r, state: 'stopped', now: undefined, pendingCost: undefined } : r));
   }
-  private save(): void {
-    const slim = this.rooms().map((r) => ({ ...r, items: r.items.slice(-300) }));
-    localStorage.setItem(STORE, JSON.stringify(slim));
+  /** Rooms waiting to be written, by id. One write per room per quiet moment, never one per streamed word. */
+  private readonly dirty = new Set<string>();
+  private saveTimer: ReturnType<typeof setTimeout> | null = null;
+  private save(id?: string, now = false): void {
+    if (id) this.dirty.add(id); else for (const r of this.rooms()) this.dirty.add(r.id);
+    if (now) { this.flushSaves(); return; }
+    this.saveTimer ??= setTimeout(() => this.flushSaves(), 400);
+  }
+  private flushSaves(): void {
+    if (this.saveTimer) { clearTimeout(this.saveTimer); this.saveTimer = null; }
+    const store = roomStore();
+    const ids = [...this.dirty];
+    this.dirty.clear();
+    for (const id of ids) {
+      const r = this.rooms().find((x) => x.id === id);
+      if (!r) { store?.remove(id); continue; }
+      if (store) store.save(r);
+    }
+    if (!store) localStorage.setItem(STORE, JSON.stringify(this.rooms().map((r) => ({ ...r, items: r.items.slice(-300) }))));
   }
   private patch(id: string, fn: (r: Room) => Room): void {
     this.rooms.update((list) => list.map((r) => (r.id === id ? { ...fn(r), updatedAt: Date.now() } : r)));
-    this.save();
+    // The end of a run is written at once; everything in between waits for a quiet moment.
+    const st = this.rooms().find((r) => r.id === id)?.state;
+    this.save(id, st === 'done' || st === 'stopped' || st === 'error' || st === 'waiting');
   }
 
-  /** The room for a context (a ticket, a screen, a part of a screen), made when first needed. */
+  /** Every conversation on one ticket, screen or part, newest first. */
+  roomsFor(key: string): Room[] {
+    return this.rooms().filter((r) => r.key === key).sort((a, b) => (b.updatedAt ?? 0) - (a.updatedAt ?? 0));
+  }
+  /**
+   * A new conversation on the same ticket, screen or part; the earlier ones stay and are listed in it
+   * (2026-12-11: one key had one room forever, so a ticket always reopened its old chat). An empty one
+   * for the same key is reused instead of piling up blank rooms.
+   */
+  freshRoom(key: string, title: string, context: string): Room {
+    const empty = this.roomsFor(key).find((r) => !r.items.length);
+    if (empty) return this.roomFor(key, title, context);
+    const room: Room = { id: `room-${Date.now()}`, key, title, context, mode: 'build', items: [], state: 'idle', updatedAt: Date.now() };
+    this.rooms.update((l) => [room, ...l]);
+    this.save(room.id);
+    return room;
+  }
+  /** The room for a context (a ticket, a screen, a part of a screen): its latest conversation, made when first needed. */
   roomFor(key: string, title: string, context: string): Room {
-    const hit = this.rooms().find((r) => r.key === key);
+    const hit = this.roomsFor(key).find((r) => !r.items.length) ?? this.roomsFor(key)[0];
     if (hit) {
       if (hit.context !== context) this.patch(hit.id, (r) => ({ ...r, context }));
       return this.rooms().find((r) => r.id === hit.id)!;
     }
     const room: Room = { id: `room-${Date.now()}`, key, title, context, mode: 'build', items: [], state: 'idle', updatedAt: Date.now() };
     this.rooms.update((l) => [room, ...l]);
-    this.save();
+    this.save(room.id);
     return room;
   }
   /** "Match the prototype" from the Figma page: Loom runs Flow A in this screen's room. */
@@ -162,7 +222,7 @@ export class AgentService {
     const b = bridge();
     if (!b?.figmaMatch) return null;
     const room = this.roomFor(`figma:${name}`, name, `Page: Figma\nScreen: ${name}`);
-    this.patch(room.id, (r) => ({ ...r, state: 'starting', now: undefined, selfRound: 0, items: [...r.items, { k: 'you', text: `Match ${name} in the Claims Kit to the prototype`, mode: r.mode }] }));
+    this.patch(room.id, (r) => ({ ...r, state: 'starting', now: undefined, selfRound: 0, items: [...r.items, { k: 'you', text: `Match ${name} in ${this.projectSvc.project().figma.kitName || 'the Kit'} to the prototype`, mode: r.mode }] }));
     this.insights.log('send', { room: 'figma', mode: room.mode, model: 'loom', shots: 0, length: 0, first: !room.items.length, auto: false });
     await b.figmaMatch(room.id, name, { title: room.title });
     return room;
@@ -171,7 +231,7 @@ export class AgentService {
   async image(file: string): Promise<string | null> { return (await bridge()?.image?.(file)) ?? null; }
   remove(id: string): void {
     this.rooms.update((l) => l.filter((r) => r.id !== id));
-    this.save();
+    this.save(id, true); // gone from the list: flushSaves removes its file
   }
   setMode(id: string, mode: Mode): void { this.patch(id, (r) => ({ ...r, mode })); }
   /** Ask Claude Code which models it offers. Asked again whenever the list is opened and still empty. */
@@ -284,6 +344,7 @@ export class AgentService {
   setSelfCheck(id: string, on: boolean): void { this.patch(id, (r) => ({ ...r, selfCheck: on })); }
   /** task: Loom's instructions for a button's job, sent in front of what the designer wrote; the room shows only their words. */
   async send(id: string, text: string, shots: string[] = [], auto?: string, task?: string): Promise<void> {
+    if (!auto) this.finishRounds.delete(id);
     const room = this.rooms().find((r) => r.id === id);
     const b = bridge();
     if (!room || !b) return;
@@ -294,7 +355,11 @@ export class AgentService {
       this.patch(id, (r) => ({ ...r, items: [...r.items, { k: 'you', text, mode: r.mode }] }));
       return this.decide(id, open.reqId, false, NO.test(text.trim()) ? undefined : text);
     }
-    if (room.state === 'working' || room.state === 'starting' || room.state === 'waiting') return;
+    if (room.state === 'working' || room.state === 'starting' || room.state === 'waiting') {
+      // Never thrown away: it waits above the box and goes as soon as this run ends.
+      if (!auto) this.patch(id, (r) => ({ ...r, queued: [...(r.queued ?? []), { text, shots }] }));
+      return;
+    }
     // A new conversation is named after what was asked first, so it can be found again.
     const title = room.key.startsWith('general:') && !room.items.length ? text.replace(/\s+/g, ' ').trim().slice(0, 60) || room.title : room.title;
     this.patch(id, (r) => ({ ...r, title, state: 'starting', now: undefined, selfRound: auto ? (r.selfRound ?? 0) + 1 : 0, items: [...r.items, { k: 'you', text, shots, mode: r.mode, ...(auto ? { auto } : {}) }] }));
@@ -397,11 +462,23 @@ export class AgentService {
     this.insights.log('review', { small: (d.findings ?? []).filter((f) => f.level === 'small').length, medium: (d.findings ?? []).filter((f) => f.level === 'medium').length, large: (d.findings ?? []).filter((f) => f.level === 'large').length, round: d.round });
     // Small and medium go back on their own (within the rounds); large ones wait for the designer.
     const own = (d.findings ?? []).filter((f) => f.level !== 'large');
-    if (room && room.selfCheck !== false && own.length && (room.selfRound ?? 0) < SELF_ROUNDS) {
+    if (room && room.selfCheck !== false && own.length && (room.selfRound ?? 0) < SELF_ROUNDS && !room.queued?.length) {
       // What happened is written on the card, so it still reads right after more rounds.
       this.patch(id, (r) => ({ ...r, items: r.items.map((i) => (i.k === 'review' && i.reviewId === rid ? { ...i, handedBack: true } : i)) }));
       void this.send(id, this.fixText(own), [], `self-review, round ${(room.selfRound ?? 0) + 1} of ${SELF_ROUNDS}`);
     }
+  }
+  /**
+   * An answer that stops halfway ("I have not opened it", "tell me if you want", "shall I") goes back
+   * once on its own: the designer handed over work to be done, not an offer (docs/claude-panel.md).
+   */
+  private readonly finishRounds = new Map<string, number>();
+  private finishCheck(id: string, items: Item[]): void {
+    const lastYou = items.map((i) => i.k).lastIndexOf('you');
+    const said = items.slice(lastYou + 1).filter((i): i is Extract<Item, { k: 'text' }> => i.k === 'text').map((i) => i.text).join('\n');
+    if (!HALFWAY.test(said) || (this.finishRounds.get(id) ?? 0) >= 1 || this.rooms().find((r) => r.id === id)?.queued?.length) return;
+    this.finishRounds.set(id, (this.finishRounds.get(id) ?? 0) + 1);
+    queueMicrotask(() => void this.send(id, 'You stopped halfway: you said you had not checked, or offered more instead of doing it. Do it now: check what you said (open the case or page with shots and read the picture, or read the code), finish the request, and answer with what you saw. No offer at the end.', [], 'finish the job'));
   }
   fixText(fs: Finding[]): string {
     return `A reviewer read your change and found:\n\n${fs.map((f) => `- [${f.level}] ${f.file ?? ''}${f.line ? ':' + f.line : ''} ${f.problem}${f.fix ? ` Fix: ${f.fix}` : ''}`).join('\n')}\n\nFix these if you agree; if one is wrong, say why instead of changing it. Then say what you changed.`;
@@ -477,6 +554,14 @@ export class AgentService {
           else items.push({ k: 'text', text: String(ev['text']), model: r.model ?? 'default' });
           return { ...r, items };
         }
+        case 'todos': {
+          const todos = (ev['todos'] as { text: string; status: string; now: string }[]) ?? [];
+          const from = items.map((x) => x.k).lastIndexOf('you') + 1;
+          const at = items.findIndex((x, ix) => ix >= from && x.k === 'todos');
+          if (at >= 0) items[at] = { k: 'todos', todos }; else items.push({ k: 'todos', todos });
+          const doing = todos.find((t) => t.status === 'in_progress');
+          return { ...r, items, state: 'working', now: doing?.now || doing?.text || r.now };
+        }
         case 'activity': {
           const step = String(ev['text']);
           if (last?.k === 'steps') items[items.length - 1] = { k: 'steps', steps: [...last.steps, step] };
@@ -494,9 +579,13 @@ export class AgentService {
           return { ...r, items, state: 'waiting', now: undefined };
         case 'result':
           this.insights.log('result', { ok: !!ev['ok'], files: ((ev['files'] as string[]) ?? []).length, mode: r.mode });
-          if (ev['ok'] && ((ev['files'] as string[]) ?? []).length && !this.stopping.has(r.id)) queueMicrotask(() => void this.runGate(r.id));
+          if (ev['ok'] && ((ev['files'] as string[]) ?? []).length && !this.stopping.has(r.id)) { queueMicrotask(() => void this.runGate(r.id)); this.proto.changed.update((n) => n + 1); }
           if (this.stopping.has(r.id)) { this.stopping.delete(r.id); items.push({ k: 'stopped', cost: r.pendingCost }); return { ...r, items, state: 'stopped', now: undefined, pendingCost: undefined }; }
-          items.push({ k: 'result', ok: !!ev['ok'], files: (ev['files'] as string[]) ?? [], errors: (ev['errors'] as string[]) ?? [], undo: ev['undo'] ? String(ev['undo']) : undefined, cost: r.pendingCost });
+          if (ev['ok']) this.finishCheck(r.id, items);
+          const from = items.map((x) => x.k).lastIndexOf('you') + 1;
+          const plan = items.slice(from).reverse().find((x): x is Extract<Item, { k: 'todos' }> => x.k === 'todos');
+          const open = (plan?.todos ?? []).filter((t) => t.status !== 'completed').map((t) => t.text);
+          items.push({ k: 'result', ok: !!ev['ok'], files: (ev['files'] as string[]) ?? [], errors: (ev['errors'] as string[]) ?? [], undo: ev['undo'] ? String(ev['undo']) : undefined, cost: r.pendingCost, looked: (ev['looked'] as string[]) ?? [], open });
           return { ...r, items, state: ev['ok'] ? 'done' : 'error', now: undefined, pendingCost: undefined, sessionId: String(ev['sessionId'] ?? r.sessionId ?? '') || r.sessionId };
         case 'stopped':
           this.stopping.delete(r.id);
@@ -511,5 +600,31 @@ export class AgentService {
         default: return r;
       }
     });
+    this.flushQueued(id);
   }
+
+  /** The run ended: what the designer queued goes now, as one message, before any automatic round. */
+  private flushQueued(id: string): void {
+    const r = this.rooms().find((x) => x.id === id);
+    if (!r?.queued?.length || !['done', 'stopped', 'error'].includes(r.state)) return;
+    const q = r.queued;
+    this.patch(id, (x) => ({ ...x, queued: [] }));
+    queueMicrotask(() => void this.send(id, q.map((m) => m.text).join('\n\n'), q.flatMap((m) => m.shots)));
+  }
+  /** The designer started typing in an idle room: open its Claude now, so Enter answers fast. */
+  private warmedAt = new Map<string, number>();
+  prewarm(id: string): void {
+    const r = this.rooms().find((x) => x.id === id);
+    if (!r || r.state === 'working' || r.state === 'starting' || r.state === 'waiting') return;
+    // At most every 30 s per room; the engine skips a session that is already open.
+    if (Date.now() - (this.warmedAt.get(id) ?? 0) < 30000) return;
+    this.warmedAt.set(id, Date.now());
+    void bridge()?.prewarm?.(id, { sessionId: r.sessionId, model: r.model });
+  }
+  /** Take one queued message back (the designer changed their mind). */
+  unqueue(id: string, index: number): void {
+    this.patch(id, (r) => ({ ...r, queued: (r.queued ?? []).filter((_, i) => i !== index) }));
+  }
+  /** Send the queue now: stop this run; the stop sends it. */
+  async sendNow(id: string): Promise<void> { await this.stop(id); }
 }

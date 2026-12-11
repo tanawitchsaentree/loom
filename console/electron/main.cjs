@@ -31,25 +31,31 @@ const INDEX = path.join(__dirname, '..', 'dist', 'console', 'browser', 'index.ht
 
 // The only places the Preview may open, and the only places Loom may read ticket data from.
 // localhost:4310 is Loom's own idea server on this machine (electron/ideas.cjs): one dev server for every idea.
-const PROTOTYPE_ORIGINS = ['https://tanawitchsaentree.github.io/claim-management-prototype/', 'http://localhost:4200/', 'http://localhost:4310/'];
+// The project's own settings (electron/project-config.cjs): shared link, real app hosts, Figma files.
+const projectConfig = () => require('./project-config.cjs').load(repoPath());
+const PROTOTYPE_ORIGINS_FIXED = ['http://localhost:4310/']; // Loom's idea server
+const prototypeOrigins = () => {
+  const c = projectConfig();
+  return [...(c.sharedLink ? [`${c.sharedLink.replace(/\/$/, '')}/`] : []), ...c.devPorts.map((p) => `http://localhost:${p}/`), ...PROTOTYPE_ORIGINS_FIXED];
+};
 // Plus the prototype's dev server on whatever port it really runs (electron/proto-server.cjs).
 const protoOrigin = () => (protoServer?.state.status === 'up' && protoServer.state.url ? `${protoServer.state.url}/` : '');
-const allowed = (url) => [...PROTOTYPE_ORIGINS, protoOrigin()].filter(Boolean).some((o) => String(url).startsWith(o));
-// The real app (Commercial Claims on DEV or TEST) opens only in its own webview, with its own cookies,
+const allowed = (url) => [...prototypeOrigins(), protoOrigin()].filter(Boolean).some((o) => String(url).startsWith(o));
+// The real app (the project's live product, from realApp) opens only in its own webview, with its own cookies,
 // and may only go to its own hosts and the company login. Nothing from it is saved by Loom.
-const REAL_URL = 'https://foundation.dev.cc.commercial.allianz/';
+const realUrl = () => projectConfig().realApp?.url ?? '';
 const realAllowed = (url) => {
   try {
     const u = new URL(String(url));
-    if (u.protocol !== 'https:') return false;
-    return /\.(dev|test)\.cc\.commercial\.allianz$/.test(u.hostname)
-      || ['login.microsoftonline.com', 'login.windows.net', 'login.live.com'].includes(u.hostname)
-      || /(^|\.)allianz\.(com|net)$/.test(u.hostname) && /login|sso|auth|adfs|idp|signin/i.test(u.hostname + u.pathname);
+    const real = projectConfig().realApp;
+    if (u.protocol !== 'https:' || !real) return false;
+    return (real.hosts ?? []).some((h) => u.hostname === h.replace(/^\./, '') || u.hostname.endsWith(h.startsWith('.') ? h : `.${h}`))
+      || (real.loginHosts ?? []).includes(u.hostname);
   } catch { return false; }
 };
 const openOutside = (url) => {
   const u = String(url);
-  if (u.startsWith('https://') || u.startsWith('http://localhost:4200/') || (protoOrigin() && u.startsWith(protoOrigin()))) shell.openExternal(u);
+  if (u.startsWith('https://') || prototypeOrigins().some((o) => o.startsWith('http://localhost') && u.startsWith(o)) || (protoOrigin() && u.startsWith(protoOrigin()))) shell.openExternal(u);
 };
 
 function createWindow() {
@@ -128,13 +134,10 @@ function createWindow() {
 // Which prototype repo this machine works on. A new machine has none until the designer picks a folder;
 // the choice is kept in Loom's own data folder (this machine only, never in the repo).
 const MACHINE = () => path.join(app.getPath('userData'), 'loom-machine.json');
-const OLD_DEFAULT = '/Users/tanawitch.saentree/Downloads/test figma mcp/claim-management';
 let machine = null;
 function readMachine() {
   if (machine) return machine;
   try { machine = JSON.parse(require('node:fs').readFileSync(MACHINE(), 'utf8')); } catch { machine = {}; }
-  // The first machine Loom ran on had the repo here before setup existed; keep it working.
-  if (!machine.repo && !process.env.LOOM_PROTOTYPE_REPO && require('node:fs').existsSync(OLD_DEFAULT)) machine.repo = OLD_DEFAULT;
   return machine;
 }
 const repoPath = () => process.env.LOOM_PROTOTYPE_REPO || readMachine().repo || '';
@@ -220,16 +223,25 @@ ipcMain.handle('loom:doctor', async () => {
   const sdk = (() => { try { require.resolve('@anthropic-ai/claude-agent-sdk'); return true; } catch { return false; } })();
   const localUrl = await protoServer.find(); // whatever port it really runs on, never assumed
   const local = !!localUrl;
+  const cfg = projectConfig();
+  const hasWorkspace = (cfg.ui?.pages ?? []).includes('workspace');
+  const hasShared = !!cfg.sharedLink || !!cfg.deploy;
+  const remotes = repoPath() ? (await run('git', ['remote', '-v'], { cwd: repoPath() })) ?? '' : '';
+  // Company GitHub = a remote on a GitHub host that is not github.com (git@host:x or https://host/x).
+  const hosts = [...remotes.matchAll(/(?:@|https?:\/\/)([^/:\s]+)[:/]/g)].map((m) => m[1].toLowerCase());
+  const companyGit = hosts.some((h) => h !== 'github.com' && /github/.test(h));
   return [
     { id: 'git', ok: !!gitV, detail: gitV ?? 'git does not run' },
     { id: 'node', ok: true, detail: `Node ${process.versions.node} inside Loom` },
     { id: 'claude', ok: !!claudeV, detail: claudeV ?? 'Claude Code is not installed or not on the path' },
     { id: 'chat', ok: sdk, detail: sdk ? 'Chat package is installed' : 'Chat package @anthropic-ai/claude-agent-sdk is missing' },
     { id: 'repo', ok: isRepo === 'true', detail: repoPath() || 'No folder picked yet' },
-    { id: 'workspace', ok: !!data, detail: data ? `workspace data from ${data}` : 'No workspace data yet' },
-    { id: 'shared', ok: !!ghPages, detail: ghPages ? `shared link deployed ${ghPages}` : 'No deploy branch found' },
-    { id: 'token', ok: token, detail: token ? 'Company GitHub token file is there (not read)' : 'No company GitHub token file' },
-    { id: 'local', ok: local, warn: !local, detail: local ? `Prototype runs on ${localUrl.replace(/^https?:\/\//, '')}` : 'Prototype is not running on your machine (npm start)' },
+    // Only what this project has (2026-12-11): a repo with no workspace, no shared link or no
+    // company GitHub is not "broken" for missing them.
+    ...(hasWorkspace ? [{ id: 'workspace', ok: !!data, detail: data ? `workspace data from ${data}` : 'No workspace data yet' }] : []),
+    ...(hasShared ? [{ id: 'shared', ok: !!ghPages, detail: ghPages ? `shared link deployed ${ghPages}` : 'No deploy branch found' }] : []),
+    ...(companyGit ? [{ id: 'token', ok: token, detail: token ? 'Company GitHub token file is there (not read)' : 'No company GitHub token file' }] : []),
+    { id: 'local', ok: local, warn: !local, detail: local ? `Prototype runs on ${localUrl.replace(/^https?:\/\//, '')}` : `Prototype is not running on your machine (${(cfg.start ?? ['npm', 'start']).join(' ')})` },
   ];
 });
 
@@ -280,6 +292,8 @@ ipcMain.handle('loom:idea-preview', (_e, id) => versions.mergePreview(repoPath()
 ipcMain.handle('loom:idea-merge', (_e, a) => versions.merge(repoPath(), a ?? {}));
 ipcMain.handle('loom:idea-reject', (_e, a) => versions.reject(repoPath(), a ?? {}));
 // The UX doc of a ticket (docs/ux/<key>.md): its Journey is the ticket's user flow. Read only.
+// Light, dark or the Mac's: the window frame and scrollbars follow Loom's choice.
+ipcMain.on('loom:theme', (_e, mode) => { const { nativeTheme } = require('electron'); nativeTheme.themeSource = ['light', 'dark'].includes(mode) ? mode : 'system'; });
 ipcMain.handle('loom:ux-doc', async (_e, key) => {
   const k = String(key ?? '').toLowerCase();
   if (!/^[a-z]+-\d+$/.test(k) || !repoPath()) return null;
@@ -288,6 +302,12 @@ ipcMain.handle('loom:ux-doc', async (_e, key) => {
 
 // Cost (docs/cost.md): one ledger line per command, plus history read from Claude Code's transcripts.
 const costBook = new CostBook(app.getPath('userData'));
+// Rooms on disk, one file each (electron/rooms-store.cjs). Load is the one sync call, at window start.
+const { RoomsStore } = require('./rooms-store.cjs');
+const roomsStore = new RoomsStore(app.getPath('userData'));
+ipcMain.on('loom:rooms-load', (e) => { try { e.returnValue = roomsStore.load(); } catch { e.returnValue = []; } });
+ipcMain.on('loom:rooms-save', (_e, room) => { try { roomsStore.save(room); } catch (err) { console.error('[rooms] save failed', err?.message); } });
+ipcMain.on('loom:rooms-remove', (_e, id) => roomsStore.remove(id));
 const history = { rows: [], state: 'idle', done: 0, total: 0, error: '', at: 0 };
 let historyRun = null;
 const tellCost = () => { if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('loom:cost', { ...history, rows: undefined, count: history.rows.length }); };
@@ -347,6 +367,7 @@ ipcMain.handle('loom:image', async (_e, file) => {
   if (!f.startsWith(SHOTS + path.sep)) return null;
   try { return 'data:image/png;base64,' + (await fs.readFile(f)).toString('base64'); } catch { return null; }
 });
+app.on('will-quit', () => { agents.closeAllWarm?.(); });
 app.on('will-quit', () => { const t = require('./figma-room.cjs').figmaTools(agents, app.getPath('userData'), SHOTS); void t.exec.close(); t.job.stop(); });
 ipcMain.handle('loom:agent-start', (_e, roomId, payload) => {
   agents.start(String(roomId), payload ?? {}).catch((err) => {
@@ -373,6 +394,7 @@ ipcMain.handle('loom:flow-overrides', (_e, key, overrides) => (flowKey(key) && r
 ipcMain.handle('loom:agent-adjust-stop', (_e, adjId) => agents.stopAdjust(String(adjId)));
 ipcMain.handle('loom:agent-undo', (_e, undoId) => agents.undo(String(undoId)));
 ipcMain.handle('loom:agent-stop', (_e, roomId) => agents.stop(String(roomId)));
+ipcMain.handle('loom:agent-prewarm', (_e, roomId, o) => { void agents.prewarm(String(roomId), o ?? {}).catch(() => undefined); return true; });
 ipcMain.handle('loom:save-image', (_e, base64) => agents.saveImage(String(base64)));
 
 // The built-in terminal (electron/terminal.cjs). Typing and resizing use send (no reply, lowest delay);
@@ -394,8 +416,11 @@ async function setupState() {
   return {
     repo, fromEnv: !!process.env.LOOM_PROTOTYPE_REPO,
     exists: repo ? await has() : false, isGit,
-    prototype: repo ? await has('package.json') && await has('public', 'tickets') : false,
-    workspace: repo ? await has('public', 'workspace', 'data.json') : false,
+    // 2026-12-11: a prototype is any app folder (package.json, index.html, or a project Loom just made
+    // from Figma), not only one with public/tickets; workspace data is needed only by a project that
+    // has a Workspace page. Before, every other repo stayed in setup on Today.
+    prototype: repo ? (await has('package.json')) || (await has('index.html')) || (await has('loom.project.json')) : false,
+    workspace: repo ? !(projectConfig().ui?.pages ?? []).includes('workspace') || (await has('public', 'workspace', 'data.json')) : false,
     pipeline: repo ? await has('scripts', 'figma-pipeline', 'manifest.json') : false,
     claude: !!require('./agent.cjs').claudePath(),
     // Where teammates clone it from: the company remote if there is one (never with credentials in it).
@@ -421,7 +446,54 @@ async function useProject(dir) {
   await fs.mkdir(path.dirname(MACHINE()), { recursive: true });
   await fs.writeFile(MACHINE(), JSON.stringify(machine, null, 1));
   agents.repo = repoPath();
+  applyProject();
+  if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('loom:project-changed');
 }
+/** The project's settings reach the parts that guard writes: the Figma Kit and which files are read-only. */
+function applyProject() {
+  const c = projectConfig();
+  require('./figma-exec.cjs').setKit(c.figma?.kit ?? '');
+  require('./agent.cjs').setFigmaFiles(c.figma?.files ?? {});
+}
+// What the window draws from the project (UI schema). Hosts of the real app stay in the main process.
+ipcMain.handle('loom:project', () => {
+  const c = projectConfig();
+  return {
+    found: c.found, problems: c.problems, name: c.name, sharedLink: c.sharedLink, firstPage: c.firstPage ?? '', defaultTicket: c.defaultTicket,
+    ticketKey: c.ticketKey, personas: c.personas, devPorts: c.devPorts, ui: c.ui,
+    figma: { kit: c.figma?.kit ?? '', kitName: c.figma?.kitName ?? '', files: Object.entries(c.figma?.files ?? {}).filter(([k]) => k !== c.figma?.kit).map(([key, v]) => ({ key, name: v?.name ?? key, from: v?.from ?? '' })) }, realApp: c.realApp ? { name: c.realApp.name ?? 'The real app', url: c.realApp.url } : null,
+    owners: c.owners ?? null,
+    streams: c.streams ?? [],
+    // What Loom worked out by itself (project-detect.cjs), in plain words, for the Machine page.
+    detected: c.detected ? { framework: c.detected.framework, designSystem: c.detected.designSystem, evidence: c.detected.evidence, routes: c.detected.routes?.length ?? 0, ms: c.detected.ms, loomChecks: !!c.detected.loomChecks } : null,
+  };
+});
+// Put Loom's own checks into the open repo (electron/checks-install.cjs).
+ipcMain.handle('loom:checks-install', () => {
+  const repo = repoPath();
+  if (!repo) return { ok: false, done: ['No project is open.'] };
+  try {
+    const r = require('./checks-install.cjs').install(repo);
+    if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('loom:project-changed');
+    return r;
+  } catch (e) { return { ok: false, done: [`Could not add the checks: ${String(e.message ?? e).slice(0, 160)}`] }; }
+});
+// Pick which linked Figma file is the Kit (the one Loom may write).
+ipcMain.handle('loom:project-set-kit', (_e, key, name) => {
+  const repo = repoPath();
+  if (!repo) return { written: false, reason: 'No project is open.' };
+  const r = require('./project-config.cjs').setKit(repo, String(key), String(name ?? ''));
+  if (r.written) { applyProject(); if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('loom:project-changed'); }
+  return r;
+});
+// Save what Loom detected as the repo's loom.project.json (never over an existing file).
+ipcMain.handle('loom:project-save-detected', () => {
+  const repo = repoPath();
+  if (!repo) return { written: false, reason: 'No project is open.' };
+  const r = require('./project-config.cjs').saveDetected(repo);
+  if (r.written && mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('loom:project-changed');
+  return r;
+});
 const knownProjects = () => {
   const m = readMachine();
   const list = [...(m.projects ?? [])];
@@ -440,6 +512,10 @@ ipcMain.handle('loom:project-use', async (_e, dir) => {
 const sendGit = (ev) => { if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('loom:git', ev); };
 const sync = new GitSync(() => repoPath(), app.getPath('userData'), sendGit);
 agents.gitSync = sync;
+applyProject();
+// A room may need to look at a page (npm run shots): have the prototype's dev server up, found or started.
+agents.protoState = () => ({ ...protoServer.state });
+agents.ensurePrototype = () => (repoPath() ? protoServer.ensure(repoPath()) : Promise.resolve(null));
 ipcMain.handle('loom:git-snapshot', () => sync.snapshot());
 ipcMain.handle('loom:git-fetch', () => sync.fetchAll());
 ipcMain.handle('loom:git-focus', () => sync.focus());
@@ -456,6 +532,12 @@ ipcMain.handle('loom:git-pick-parent', async () => {
   const r = await dialog.showOpenDialog(mainWindow, { title: 'Where to put the project', properties: ['openDirectory', 'createDirectory'], buttonLabel: 'Put it here' });
   return r.canceled ? null : r.filePaths[0] ?? null;
 });
+// A new prototype from a Figma link: folder, project file, then the window starts the build room.
+ipcMain.handle('loom:new-from-figma', async (_e, url) => {
+  const r = require('./new-from-figma.cjs').create(String(url ?? ''), process.env.LOOM_NEW_PARENT || '');
+  if (r.ok) await useProject(r.dest);
+  return r;
+});
 ipcMain.handle('loom:git-clone', async (_e, payload) => {
   const res = await sync.clone(payload ?? {}, (p) => sendGit({ t: 'progress', what: 'clone', ...p }));
   if (res.ok && payload?.use !== false) await useProject(res.dest);
@@ -468,6 +550,21 @@ app.on('will-quit', () => sync.stop());
 ipcMain.handle('loom:gate', () => new Promise((resolve) => {
   const repo = repoPath();
   if (!repo) return resolve({ ran: false, text: 'No prototype folder picked yet.' });
+  // 2026-12-11: only a repo with a pre-commit script gets the audit summary below. Any other repo gets
+  // the checks it has (Loom's escape hatches, lint, typecheck), each run on its own, instead of a failing
+  // "npm run pre-commit" in every project that is not claim-management.
+  let scripts = {};
+  try { scripts = JSON.parse(require('node:fs').readFileSync(path.join(repo, 'package.json'), 'utf8')).scripts ?? {}; } catch { /* no package.json */ }
+  if (!scripts['pre-commit']) {
+    const names = ['loom:hatches', 'lint', 'typecheck'].filter((k) => scripts[k]);
+    if (!names.length) return resolve({ ran: false, text: 'This project has no checks yet. Machine > Add Loom\'s checks adds a starter set.' });
+    const one = (n) => new Promise((done) => execFile('/bin/zsh', ['-lc', `npm run --silent ${n}`], { cwd: repo, timeout: 180000, maxBuffer: 8 * 1024 * 1024, env: { ...process.env, CI: '1' } }, (err, out, errOut) => done({ name: n, ok: !err, lines: err ? `${out ?? ''}\n${errOut ?? ''}`.split('\n').map((l) => l.trim()).filter(Boolean).slice(-8) : [] })));
+    return void Promise.all(names.map(one)).then((rs) => {
+      const result = { ran: true, ok: rs.every((r) => r.ok), passed: rs.filter((r) => r.ok).length, total: rs.length, failed: rs.filter((r) => !r.ok).map(({ name, lines }) => ({ name, lines })), tail: '' };
+      void sync.recordGate(repo, result).catch(() => {});
+      resolve(result);
+    });
+  }
   execFile('/bin/zsh', ['-lc', 'npm run --silent pre-commit'], { cwd: repo, timeout: 180000, maxBuffer: 8 * 1024 * 1024 }, (err, out, errOut) => {
     const text = `${String(out ?? '')}\n${String(errOut ?? '')}`;
     const checks = [...text.matchAll(/(✅ PASS|❌ FAIL)[^\n]*?\s(audit:[\w-]+)/g)].map((m) => ({ name: m[2], ok: m[1].includes('PASS') }));

@@ -36,8 +36,8 @@ async function runFigmaJob(manager, roomId, screen, p) {
       const decision = await new Promise((resolve) => {
         manager.pending.set(reqId, resolve);
         abort.signal.addEventListener('abort', () => manager.answer(reqId, { allow: false, message: 'Stopped by the designer.' }));
-        send({ t: 'permission', reqId, go: true, tool: 'loom_figma_match', change: true, outward: false, figma: 'Claims Kit',
-          summary: `Match ${screen.name} in the Claims Kit to the prototype`,
+        send({ t: 'permission', reqId, go: true, tool: 'loom_figma_match', change: true, outward: false, figma: 'the Kit',
+          summary: `Match ${screen.name} in the Kit to the prototype`,
           detail: `Loom measures the prototype, updates the Kit, reads it back and compares. Usually about $0.01 and 1 to 2 minutes. A small fixer starts only if more than ${screen.baseline} mismatches are left (up to $${CAP.toFixed(2)}).` });
       });
       if (!decision?.allow) { send({ t: 'stopped' }); return; }

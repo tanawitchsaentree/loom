@@ -19,7 +19,7 @@
             <a class="loom-row" [href]="pointHref(p)" [attr.aria-current]="isPointCurrent(p) ? 'true' : null" [attr.title]="p.topic">
               <span class="loom-dot" [class]="p.priority === 'High' ? 'bg-amber-500' : p.priority === 'Medium' ? 'bg-indigo-500' : 'bg-zinc-300'"></span>
               <span class="min-w-0 flex-1 truncate">{{ p.topic }}</span>
-              <span class="loom-meta">{{ p.ux[0]?.key?.replace('BMPCC-', '') ?? T.tickets.noUx }}</span>
+              <span class="loom-meta">{{ p.ux[0]?.key?.replace(keyPrefix, '') ?? T.tickets.noUx }}</span>
             </a>
           }
         }
@@ -212,9 +212,9 @@
               @case ('flow') {
     <!-- User flow: the board (big picture, then each flow), then the Journey step by step -->
     <section class="space-y-4">
-      <loom-flow-v2 [ticket]="t.key" [fallback]="graph()" [uxFile]="uxFile(t)" (tryAc)="openAc(t, $event)" (openTicket)="goTicket($event)" (ask)="askClaude(t, $event)" />
-      @if (flows()?.length) { <h3 class="pt-2 text-sm font-semibold text-zinc-900">{{ T.tickets.flowSteps2 }}</h3> }
-      @for (f of flows() ?? []; track f.letter + f.title) {
+      <loom-flow-v2 [ticket]="t.key" [fallback]="graph()" [uxFile]="uxFile(t)" (tryAc)="openAc(t, $event)" (openTicket)="goTicket($event)" (ask)="askClaude(t, $event)" (analysed)="hasAnalysis.set($event)" />
+      @if (!hasAnalysis() && flows()?.length) { <h3 class="pt-2 text-sm font-semibold text-zinc-900">{{ T.tickets.flowSteps2 }}</h3> }
+      @for (f of hasAnalysis() ? [] : flows() ?? []; track f.letter + f.title) {
         @let ac = flowAc(f, t);
         <article class="loom-card p-4">
           <header class="mb-3 flex flex-wrap items-center gap-2">

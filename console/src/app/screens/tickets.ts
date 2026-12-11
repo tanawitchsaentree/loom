@@ -144,7 +144,7 @@ export class Tickets {
   protected readonly tabIcon: Record<string, string> = { flow: 'lucideRoute', decide: 'lucideLock', versions: 'lucideHistory', ideas: 'lucideGitBranch', changes: 'lucideClock', docs: 'lucideFileText', cost: 'lucideCircleDollarSign' };
   /** One mark per module, the same everywhere a ticket shows. */
   protected moduleIcon(m: string): string { return ({ Claims: 'lucideFileStack', FNOL: 'lucideSend', Dashboard: 'lucideGauge', Portfolio: 'lucideLandmark' } as Record<string, string>)[m] ?? 'lucideFileText'; }
-  protected moduleColor(m: string): string { return ({ Claims: 'bg-indigo-600', FNOL: 'bg-teal-600', Dashboard: 'bg-zinc-800', Portfolio: 'bg-orange-600' } as Record<string, string>)[m] ?? 'bg-zinc-500'; }
+  protected moduleColor(m: string): string { return ({ Claims: 'bg-indigo-600', FNOL: 'bg-teal-600', Dashboard: 'bg-primary', Portfolio: 'bg-orange-600' } as Record<string, string>)[m] ?? 'bg-zinc-500'; }
   protected clean = cleanTitle;
   protected pointHref(p: PlanPoint): string { return p.ux[0]?.ticket ? `#/tickets/${p.ux[0].key}` : `#/tickets/point-${p.index}`; }
   protected isPointCurrent(p: PlanPoint): boolean { const id = this.id(); return !!id && (id === `point-${p.index}` || (!!p.ux[0] && id === p.ux[0].key)); }
@@ -179,6 +179,10 @@ export class Tickets {
       this.portfolio.set({ domain, others, count: Object.keys(analyses).length });
     });
   });
+  /** A ticket key without its tracker prefix (BMPCC-, PROJ-), for tight places. */
+  protected readonly keyPrefix = /^[A-Z][A-Z0-9]*-/;
+  /** The ticket has a User flow analysis: its board is the flow, the UX doc's Journey cards stay out. */
+  protected readonly hasAnalysis = signal(false);
   protected goTicket(key: string): void { location.hash = `#/tickets/${key}`; }
   protected openAc(t: TicketView, ac: string): void { location.hash = `#/preview/${t.key}:${ac}`; }
   protected readonly openStep = signal<string | null>(null);

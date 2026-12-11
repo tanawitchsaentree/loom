@@ -1,0 +1,6 @@
+#!/bin/sh
+# Loom's gate on every commit (docs/ui-rules.md). Switched on by `npm install` in console/ (prepare).
+# Never skip it with --no-verify: fix what it says, or fix the check and say why in the commit.
+cd "$(git rev-parse --show-toplevel)" || exit 1
+node tools/audit-hardcode.mjs || exit 1
+node tools/audit-ui.mjs || exit 1

@@ -18,6 +18,14 @@ export class LoomStore {
 
   /** The last thing pointed at and the room it went to; any other ask clears it (the context changed). */
   readonly pointed = signal<{ key: string; label: string } | null>(null);
+  constructor() {
+    // A room asked for just before the window reloaded for a new project (new-figma.ts PENDING).
+    const raw = localStorage.getItem('loom:pending-ask');
+    if (raw) {
+      localStorage.removeItem('loom:pending-ask');
+      try { const ctx = JSON.parse(raw) as ChatContext; setTimeout(() => this.ask(ctx), 1500); } catch { /* not a room */ }
+    }
+  }
   ask(ctx: ChatContext): void {
     this.pointed.set(ctx.pointed ? { key: ctx.key, label: ctx.pointed } : null);
     this.chatContext.set(ctx);

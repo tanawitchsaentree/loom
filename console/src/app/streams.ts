@@ -1,4 +1,5 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { ProjectService } from './project';
 
 // How the designer really works (asked from the prototype sessions, 2026-11-26, docs/real-flow.md):
 // several streams at once, each with its own Claude session, started from a screenshot, a link or
@@ -17,23 +18,13 @@ export interface Stream {
   paths: RegExp | null;
 }
 
-export const STREAMS: Stream[] = [
-  {
-    id: 'workspace', name: 'Workspace for BA and design', where: 'Prototype, /workspace page', session: 'claim-management-c9', room: 'workspace',
-    check: { label: 'Open in Loom', url: '#/workspace' },
-    paths: /^(src\/app\/features\/workspace\/|src\/app\/core\/models\/workspace|scripts\/(workspace|proto-version|version-build|proto-announce)|public\/workspace\/|docs\/ux\/prototype-versions)/,
-  },
-  {
-    id: 'cookbook', name: 'Figma work: Kit and cookbook', where: 'Claims UI Kit in Figma', session: 'claim-management-a4', room: 'figma',
-    check: { label: 'Open in Figma', url: 'https://www.figma.com/design/EjNi6o8f17n4Xg9CbKpQ8N' },
-    paths: /^(scripts\/cookbook\/|docs\/cookbook\/|scripts\/figma-|docs\/figma-library\/|docs\/ux\/figma-files|\.claude\/skills\/figma)/,
-  },
-  {
-    id: 'screens', name: 'Prototype screens', where: 'Prototype app (claims, FNOL, dashboard)', session: null, room: null,
-    check: { label: 'Open in Preview', url: '#/preview' },
-    paths: null, // everything the other streams do not claim
-  },
-];
+/** The project's work streams (loom.project.json "streams"): paths are patterns over the repo's files. */
+export interface StreamConfig extends Omit<Stream, 'paths'> { paths: string | null }
+export function streamsFrom(list: StreamConfig[] | undefined): Stream[] {
+  const out = (list ?? []).map((x) => { let paths: RegExp | null = null; try { paths = x.paths ? new RegExp(x.paths) : null; } catch { paths = null; } return { ...x, paths }; });
+  // Without streams, one stream holds everything, so Today still shows the work.
+  return out.length ? out : [{ id: 'all', name: 'All work', where: 'The prototype', session: null, room: null, check: { label: 'Open in Preview', url: '#/preview' }, paths: null }];
+}
 
 export interface Commit { sha: string; date: string; subject: string; files: string[] }
 export interface RepoStatus { repo: string; deployedAt: string | null; headAt: string | null; commits: Commit[] }
@@ -55,6 +46,7 @@ export function headline(subject: string): { kind: string; text: string } {
 
 @Injectable({ providedIn: 'root' })
 export class RepoService {
+  private readonly projectSvc = inject(ProjectService);
   readonly status = signal<RepoStatus | null>(null);
   readonly error = signal<string | null>(null);
 
@@ -62,7 +54,7 @@ export class RepoService {
     const commits = (this.status()?.commits ?? []).filter((c) => !/^Merge /.test(c.subject));
     const today = new Date().toDateString();
     const claimed = new Set<string>();
-    return STREAMS.map((s) => {
+    return streamsFrom(this.projectSvc.project().streams).map((s) => {
       const mine = commits.filter((c) => {
         if (claimed.has(c.sha)) return false;
         // A commit belongs to the stream that owns most of its files; the last stream takes the rest.

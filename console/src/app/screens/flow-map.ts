@@ -28,7 +28,7 @@ import { type Anchor, CHANGE_LABEL, CHANGE_TONE, type Domain } from '../flow-v2'
               @if (st.others.length) {
                 <div class="mt-1 flex flex-wrap gap-1">
                   @for (k of st.others.slice(0, showAll() ? 6 : 3); track k) {
-                    <button class="rounded-md bg-zinc-100 px-1.5 text-xs leading-5 text-zinc-600 tabular-nums hover:bg-zinc-200 hover:text-zinc-900" (click)="openTicket.emit(k)" [attr.title]="'Open ' + k">{{ k.replace('BMPCC-', '') }}</button>
+                    <button class="rounded-md bg-zinc-100 px-1.5 text-xs leading-5 text-zinc-600 tabular-nums hover:bg-zinc-200 hover:text-zinc-900" (click)="openTicket.emit(k)" [attr.title]="'Open ' + k">{{ short(k) }}</button>
                   }
                   @if (st.others.length > (showAll() ? 6 : 3)) { <span class="text-xs leading-5 text-zinc-500">+{{ st.others.length - (showAll() ? 6 : 3) }}</span> }
                 </div>
@@ -61,6 +61,7 @@ export class FlowMap {
     });
   }
   protected readonly tone = CHANGE_TONE;
+  protected short(k: string): string { return k.replace(/^[A-Z][A-Z0-9]*-/, ''); }
 
   protected readonly stages = computed(() => {
     const by = new Map(this.anchors().map((a) => [a.step, a]));

@@ -9,13 +9,16 @@
 //     (the whole script), and a PostToolUse hook hands the full answer to Loom and gives Claude only "ok".
 //     Measured 2026-12-09: about $0.001 and 8 s a call, first-turn context about 4k tokens.
 //
-// Write guard: every call goes to the Claims Kit file key, whatever the model wrote.
+// Write guard: every call goes to the project's Kit file key, whatever the model wrote.
 const path = require('node:path');
 const os = require('node:os');
 const fs = require('node:fs/promises');
 const { existsSync, readFileSync } = require('node:fs');
 
-const KIT = 'EjNi6o8f17n4Xg9CbKpQ8N';
+// The Kit is the project's (loom.project.json figma.kit); Loom never writes any other Figma file.
+let KIT_KEY = '';
+const setKit = (key) => { KIT_KEY = String(key ?? ''); };
+const kit = () => KIT_KEY;
 const FIGMA_MCP = { type: 'http', url: 'https://mcp.figma.com/mcp' };
 const home = os.homedir();
 const claudePath = () => [path.join(home, '.local', 'bin', 'claude'), '/opt/homebrew/bin/claude', '/usr/local/bin/claude'].find((p) => existsSync(p));
@@ -64,8 +67,8 @@ class FigmaExec {
     if (!exe) return { ok: false, content: null, text: '', error: 'Claude Code is not installed on this machine.', costUsd: 0, ms: 0, via: 'relay' };
     const full = `mcp__figma__${tool}`;
     const names = this.figmaTools();
-    const real = { ...args, fileKey: KIT }; // the write guard: always the Kit
-    const shown = tool === 'use_figma' ? { fileKey: KIT, description: args.description ?? 'Loom run', skillNames: 'resource:figma-use', code: 'LOOM_BODY' } : { ...real };
+    const real = { ...args, fileKey: kit() }; // the write guard: always the Kit
+    const shown = tool === 'use_figma' ? { fileKey: kit(), description: args.description ?? 'Loom run', skillNames: 'resource:figma-use', code: 'LOOM_BODY' } : { ...real };
     const { query } = await import('@anthropic-ai/claude-agent-sdk');
     const abort = new AbortController();
     const timer = setTimeout(() => abort.abort(), timeoutMs);
@@ -121,9 +124,9 @@ class FigmaExec {
       await client.connect(new StdioClientTransport({ command: cfg.command, args: cfg.args ?? [], env: { ...cleanEnv(), ...(cfg.env ?? {}) }, stderr: 'ignore' }));
       await new Promise((r) => setTimeout(r, 4000)); // the plugin connects a few seconds after the server starts
       const files = textOf((await client.callTool({ name: 'figma_list_open_files', arguments: {} })).content);
-      if (!files.includes(KIT)) { await client.close(); this.log({ t: 'figma-bridge', ok: false, why: 'Kit not connected' }); return null; }
+      if (!files.includes(kit())) { await client.close(); this.log({ t: 'figma-bridge', ok: false, why: 'Kit not connected' }); return null; }
       // X1: the figma-doc bodies use top-level await and return; check the bridge runs that shape.
-      const probe = textOf((await client.callTool({ name: 'figma_execute', arguments: { code: 'await Promise.resolve(); return 41 + 1;', fileKey: KIT } })).content);
+      const probe = textOf((await client.callTool({ name: 'figma_execute', arguments: { code: 'await Promise.resolve(); return 41 + 1;', fileKey: kit() } })).content);
       if (!/42/.test(probe)) { await client.close(); this.log({ t: 'figma-bridge', ok: false, why: 'probe failed' }); return null; }
       this.bridgeClient = client;
       this.log({ t: 'figma-bridge', ok: true });
@@ -140,7 +143,7 @@ class FigmaExec {
     if (b) {
       const t0 = Date.now();
       try {
-        const r = await b.callTool({ name: 'figma_execute', arguments: { code, fileKey: KIT, timeout: Math.min(timeoutMs, 300000) } }, undefined, { timeout: timeoutMs });
+        const r = await b.callTool({ name: 'figma_execute', arguments: { code, fileKey: kit(), timeout: Math.min(timeoutMs, 300000) } }, undefined, { timeout: timeoutMs });
         const text = textOf(r.content);
         const err = r.isError || /"error"\s*:/.test(text.slice(0, 200)) ? text.slice(0, 2000) : null;
         this.log({ t: 'figma-call', tool: 'figma_execute', via: 'bridge', ok: !err, ms: Date.now() - t0, costUsd: 0, chars: text.length });
@@ -179,6 +182,6 @@ function unwrapBridge(text) {
   return text;
 }
 
-const figmaLink = (nodeId) => `https://www.figma.com/design/${KIT}/?node-id=${String(nodeId).replace(':', '-')}`;
+const figmaLink = (nodeId) => `https://www.figma.com/design/${kit()}/?node-id=${String(nodeId).replace(':', '-')}`;
 
-module.exports = { FigmaExec, KIT, figmaLink, textOf };
+module.exports = { FigmaExec, kit, setKit, figmaLink, textOf };

@@ -10,6 +10,9 @@ const { checkDomain, checkTicket, jsonFrom, KINDS, CHANGES, FLOW_TYPES } = requi
 const { AgentManager, claudePath, cleanEnv } = require('./agent.cjs');
 
 const DIR = (repo) => path.join(repo, 'docs', 'ux', 'flows');
+// This project's ticket keys (loom.project.json ticketKey); any other tracker key is another project's.
+let projectKey = '[A-Z][A-Z0-9]+-\\d+';
+const useProjectKey = (repo) => { try { projectKey = require('./project-config.cjs').load(repo).ticketKey || projectKey; } catch { /* default */ } };
 const read = (f) => { try { return fs.readFileSync(f, 'utf8'); } catch { return null; } };
 const readJson = (f) => { const t = read(f); try { return t ? JSON.parse(t) : null; } catch { return null; } };
 const hash = (s) => (s == null ? '' : crypto.createHash('sha1').update(String(s)).digest('hex').slice(0, 12));
@@ -32,6 +35,7 @@ function jiraIssues(repo) {
  * names, keys of other Jira projects, and people from the snapshot (workspace-contract.md).
  */
 function forbidden(repo) {
+  useProjectKey(repo);
   const j = readJson(path.join(repo, 'public', 'workspace', 'jira.json'));
   const words = new Set();
   for (const i of j?.issues ?? []) {
@@ -49,11 +53,12 @@ function forbidden(repo) {
   const said = (w) => new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(known);
   return [...words].filter((w) => w && w.length >= 4 && !said(w));
 }
-function leaks(data, words) {
+function leaks(data, words, ownKey = projectKey) {
   const text = JSON.stringify(data);
   const out = [];
-  const other = text.match(/\b(?!BMPCC-)[A-Z][A-Z0-9]+-\d{3,}\b/g);
-  if (other) out.push(`It names keys from other Jira projects (${[...new Set(other)].slice(0, 3).join(', ')}); leave them out, these files can be public.`);
+  const own = new RegExp(`^(?:${ownKey})$`);
+  const other = (text.match(/\b[A-Z][A-Z0-9]+-\d{3,}\b/g) ?? []).filter((k) => !own.test(k));
+  if (other.length) out.push(`It names keys from other Jira projects (${[...new Set(other)].slice(0, 3).join(', ')}); leave them out, these files can be public.`);
   for (const w of words) if (new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(text)) { out.push(`It names "${w}" from the Jira snapshot (a team or a person); use the work area or the role, these files can be public.`); if (out.length > 4) break; }
   return out;
 }
@@ -107,17 +112,17 @@ function status(repo, key) {
 const DOMAIN_SHAPE = `{
   "version": 1,
   "title": "short name of the work, e.g. Commercial claims",
-  "roles": ["Claims handler", "..."],
+  "roles": ["Customer", "..."],
   "stages": [
-    { "id": "fnol", "title": "First notice of loss", "steps": [
-      { "id": "fnol-capture", "title": "Capture the loss", "roles": ["Claims handler"], "route": "/fnol", "domain": "area of the work in plain words, e.g. Financials" }
+    { "id": "order", "title": "Place an order", "steps": [
+      { "id": "order-capture", "title": "Fill in the order", "roles": ["Customer"], "route": "/order", "domain": "area of the work in plain words, e.g. Financials" }
     ] }
   ],
   "sources": ["what each part came from, in words"]
 }`;
 
 const TICKET_SHAPE = `{
-  "key": "BMPCC-12345",
+  "key": "PROJ-12345",
   "kind": "${KINDS.join(' | ')}",
   "kindWhy": "one line: why this kind (only when kind is not flow, say where people meet it)",
   "summary": "one line: what this ticket changes in the work",
@@ -125,8 +130,8 @@ const TICKET_SHAPE = `{
   "flows": [ { "type": "${FLOW_TYPES.join(' | ')}", "title": "short title", "where": "screen or route",
     "nodes": [ { "id": "n1", "text": "what happens, in the person's words", "shape": "step | decision | terminal", "role": "who does it", "route": "/route", "change": "new | changed | same | removed", "acs": ["AC-01"], "source": "AC-01", "confidence": "stated | assumed" } ],
     "edges": [ { "from": "n1", "to": "n2", "label": "only for a way out of a decision" } ] } ],
-  "beforeAfter": { "summary": "e.g. 2 steps fewer for the handler, 1 new decision", "before": ["how the work went before, short"], "after": ["how it goes now, short"] },
-  "gaps": [ { "text": "what nobody wrote down (a step without an AC, a decision with no outcome for no rights, empty data, an error, many claims at once, a role named but given no step)", "step": "map step id or flow box id", "question": "the question to ask the BA or PO, ready to paste" } ],
+  "beforeAfter": { "summary": "e.g. 2 steps fewer for the user, 1 new decision", "before": ["how the work went before, short"], "after": ["how it goes now, short"] },
+  "gaps": [ { "text": "what nobody wrote down (a step without an AC, a decision with no outcome for no rights, empty data, an error, many items at once, a role named but given no step)", "step": "map step id or flow box id", "question": "the question to ask the BA or PO, ready to paste" } ],
   "questions": [ { "text": "an open question already known", "step": "map step id or flow box id", "changesFlow": true } ]
 }`;
 

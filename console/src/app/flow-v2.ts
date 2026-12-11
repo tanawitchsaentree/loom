@@ -62,6 +62,23 @@ export function toGraph(f: FFlow): Graph {
   };
 }
 
+/**
+ * All of a ticket's flows on one board: each flow is a group (A, B, C...) titled with its kind, so the
+ * board's own list is the one way to move between them (Big picture first, then open a flow).
+ */
+export function toBoard(flows: FFlow[]): Graph | null {
+  if (!flows.length) return null;
+  const letter = (i: number) => String.fromCharCode(65 + (i % 26)) + (i >= 26 ? String(Math.floor(i / 26)) : '');
+  const g: Graph = { dir: 'LR', groups: [], nodes: [], edges: [], source: 'mermaid' };
+  flows.forEach((f, i) => {
+    const id = letter(i);
+    g.groups.push({ id, title: `${TYPE_LABEL[f.type]}: ${f.title}`, where: f.where ?? null });
+    for (const n of f.nodes) g.nodes.push({ id: `${id}_${n.id}`, text: n.text, shape: n.shape ?? 'step', group: id, acs: n.acs ?? [], change: n.change, assumed: n.confidence === 'assumed', role: n.role });
+    for (const e of f.edges) g.edges.push({ from: `${id}_${e.from}`, to: `${id}_${e.to}`, label: e.label ?? '', dotted: false });
+  });
+  return g;
+}
+
 /** Everything the analysis says it took from somewhere, and how much of it Claude assumed. */
 export function confidence(a: Analysis): { stated: number; assumed: number } {
   const all = [...a.anchors, ...a.flows.flatMap((f) => f.nodes)];

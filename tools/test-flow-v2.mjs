@@ -44,8 +44,8 @@ const st = fa.status(repo, 'BMPCC-1');
 ok(st.state === 'stale' && st.changed.includes('the ticket file'), `ticket file changed: stale (${st.changed.join(', ')})`);
 ok(fa.saveOverrides(repo, 'BMPCC-1', { kind: 'visual' }) && fa.status(repo, 'BMPCC-1').analysis.overrides.kind === 'visual', 'overrides are saved apart');
 // Nothing from the Jira snapshot that is not already public: teams, people, other projects' keys.
-ok(fa.leaks({ s: 'Owned by Titans, see MPDI-464066' }, ['Titans']).length === 2, 'a Jira team and another project key are refused');
-ok(fa.leaks({ s: 'BMPCC-22395 opens the dashboard' }, ['Titans']).length === 0, 'this project own keys are fine');
+ok(fa.leaks({ s: 'Owned by Titans, see MPDI-464066' }, ['Titans'], 'BMPCC-\\d+').length === 2, 'a Jira team and another project key are refused');
+ok(fa.leaks({ s: 'BMPCC-22395 opens the dashboard' }, ['Titans'], 'BMPCC-\\d+').length === 0, 'this project own keys are fine');
 mkdirSync(join(repo, 'public', 'workspace'), { recursive: true });
 writeFileSync(join(repo, 'public', 'workspace', 'jira.json'), JSON.stringify({ issues: [{ team: 'Claims - Titans', assignee: 'Doe, Jane (Allianz)' }, { team: 'Claims - Commercial' }] }));
 writeFileSync(join(repo, 'public', 'tickets', 'known.json'), '{"t":"Commercial claims"}');

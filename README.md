@@ -56,6 +56,8 @@ Checks (from the Loom folder, after a build):
 | `node tools/test-flow-v2.mjs` | User flow checks and states, no Claude |
 | `node tools/walk-flow-v2.mjs` | User flow for real: the map and 3 analyses (about $0.60) |
 | `node tools/walk-outward.mjs` | Paste feedback, Deploy and Publish for real, on a throwaway clone whose origin is a folder (about $2) |
+| `node tools/walk-detect.mjs` | Loom works out a repo with no Loom file by itself (a Next.js repo it makes in /tmp), and claim-management keeps what it has |
+| `node tools/walk-new-figma.mjs` | a new project from a Figma link: folder, Kit, the switch and the build room (in /tmp, room closed at once) |
 | `node tools/walk-header.mjs`, `node tools/test-proto-port.mjs` | the ticket header, and My machine on any port |
 
 A new prototype starts from `templates/prototype/` (its `SETUP.md`), with knowledge packs from `knowledge/`. The Commercial Claims pack is Allianz-internal and is not in the GitHub copy.

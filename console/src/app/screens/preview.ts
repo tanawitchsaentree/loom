@@ -1,4 +1,5 @@
 import { ProtoServerService } from '../proto-server';
+import { RouteService } from '../route';
 import {
   ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, computed, effect, inject, input,
   signal, untracked, viewChild,
@@ -7,7 +8,6 @@ import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideAppWindow, lucideBot, lucideBuilding2, lucideChevronDown, lucideArrowLeft, lucideColumns2, lucideCrosshair, lucideExternalLink, lucideGitBranch, lucideTriangleAlert, lucideKeyRound, lucideLock, lucideMaximize2, lucideMinimize2, lucideOctagonX, lucideRotateCw, lucideX } from '@ng-icons/lucide';
 
 /** The real Commercial Claims app on DEV (the CC app shell). Opened only in its own webview with its own login. */
-const REAL_URL = 'https://foundation.dev.cc.commercial.allianz/';
 import { HlmPopoverImports } from '@spartan-ng/helm/popover';
 import { LoomStore } from '../store';
 import { NavState } from '../nav-state';
@@ -23,7 +23,8 @@ import { T } from '../content';
 import { LAYERS, type Layer, type LayerId, type Owner, REGIONS, pageOwner } from '../owners';
 import { type Identity, P, type Picked, type PointHover, identify, pointContext } from '../point';
 import { IDEA_WORDS, IdeasService } from '../ideas';
-import { type AcRef, PERSONAS, PrototypeService, SIZES, SOURCES, type Ticket, type TicketRef, inApp, plain } from '../prototype';
+import { type AcRef, PrototypeService, SIZES, type Ticket, type TicketRef, inApp, plain } from '../prototype';
+import { ProjectService } from '../project';
 
 interface Box { x: number; y: number; w: number; h: number; label: string }
 interface Measured { id: string; boxes: Box[] }
@@ -42,7 +43,8 @@ interface WebviewEl extends HTMLElement {
 }
 
 const ORDER: LayerId[] = ['shell', 'other', 'unknown', 'ours', 'kit', 'library', 'tools'];
-const FIRST_PAGE = '/claims/CLM-2024-001/overview';
+// The page Preview opens on: the project's firstPage, else '/' (2026-12-11, was one project's claim page).
+const firstPage = (p: { firstPage?: string }): string => p.firstPage || '/';
 
 @Component({
   selector: 'loom-preview',
@@ -62,6 +64,9 @@ export class Preview {
   protected readonly proto = inject(PrototypeService);
   /** This machine's dev server, started when the designer asks for My machine and it is not running. */
   private readonly server = inject(ProtoServerService);
+  private readonly route = inject(RouteService);
+  /** Left Preview: anything still waiting must not touch the webview. */
+  private gone = false;
   protected readonly starting = computed(() => ['checking', 'starting'].includes(this.server.state().status));
   protected readonly ideas = inject(IdeasService);
   protected readonly W = IDEA_WORDS;
@@ -73,8 +78,17 @@ export class Preview {
   protected readonly store = inject(LoomStore);
   private readonly nav = inject(NavState);
   protected readonly inApp = inApp();
-  protected readonly sources = SOURCES;
-  protected readonly personas = PERSONAS;
+  private readonly projectSvc = inject(ProjectService);
+  protected readonly sources = computed(() => this.proto.sources());
+  protected readonly personas = computed(() => this.proto.personas());
+  /** The real app to compare with, from the project's local settings (company hosts never ship in the repo). */
+  private readonly realUrl = computed(() => this.projectSvc.project().realApp?.url ?? '');
+  /** The project's design system in a word (NDBX, MUI, ...) from what Loom detected, else "Library". */
+  protected readonly libName = computed(() => {
+    const ds = this.projectSvc.project().detected?.designSystem?.[0] ?? '';
+    // "Allianz NDBX (ng-aquila)" -> "NDBX", "shadcn/ui (Radix)" -> "shadcn/ui", "MUI" -> "MUI".
+    return ds.replace(/\s*\(.*\)$/, '').replace(/^Allianz /, '') || T.preview.libraryShort;
+  });
   protected readonly sizes = SIZES;
   protected readonly layers = LAYERS;
 
@@ -119,7 +133,7 @@ export class Preview {
   ];
   protected readonly realLoading = signal(false);
   protected readonly realFailed = signal<string | null>(null);
-  protected readonly realHref = signal(REAL_URL);
+  protected readonly realHref = signal('');
   protected readonly realHost = computed(() => { try { return new URL(this.realHref()).host; } catch { return ''; } });
   private realWv: WebviewEl | null = null;
   protected setMode(m: 'proto' | 'real' | 'both'): void {
@@ -134,7 +148,8 @@ export class Preview {
       if (!host || this.realWv) return;
       const wv = document.createElement('webview') as WebviewEl;
       wv.setAttribute('partition', 'persist:real');
-      wv.setAttribute('src', REAL_URL);
+      wv.setAttribute('src', this.realUrl() || 'about:blank');
+      this.realHref.set(this.realUrl());
       wv.style.width = '100%';
       wv.style.height = '100%';
       wv.addEventListener('did-start-loading', () => { this.realLoading.set(true); this.realFailed.set(null); });
@@ -164,7 +179,7 @@ export class Preview {
   protected readonly ac = computed(() => this.ticket()?.acceptanceCriteria.find((a) => a.id === this.acId()) ?? null);
   protected readonly casePersona = computed(() => {
     const id = this.ac()?.setup?.stateOverrides?.activePersona;
-    return PERSONAS.find((p) => p.id === id) ?? null;
+    return this.personas().find((p) => p.id === id) ?? null;
   });
   /** A case that sets its own persona always opens as that person, so Loom does not pretend otherwise. */
   protected readonly personaFixed = computed(() => !!this.casePersona());
@@ -177,7 +192,7 @@ export class Preview {
   protected readonly sizeName = computed(() => SIZES.find((s) => s.id === this.sizeId())!.name);
   /** The case in one line: ticket, AC, who it is seen as, and the size. */
   protected readonly caseLabel = computed(() => {
-    const who = this.personaFixed() ? this.casePersona()?.name : PERSONAS.find((p) => p.id === this.persona())?.name;
+    const who = this.personaFixed() ? this.casePersona()?.name : this.personas().find((p) => p.id === this.persona())?.name;
     const size = this.sizeId() === 'fill' ? T.preview.fill : this.sizeName();
     return [this.ticketId() || T.preview.noTicket, this.acId(), who, size].filter(Boolean).join(' · ');
   });
@@ -217,6 +232,7 @@ export class Preview {
 
   constructor() {
     const destroy = inject(DestroyRef);
+    destroy.onDestroy(() => { this.gone = true; });
     afterNextRender(() => {
       const vp = this.viewport()?.nativeElement;
       if (vp) {
@@ -229,6 +245,18 @@ export class Preview {
       this.wire();
     });
     if (this.inApp) void this.start();
+    // A room changed files: show them now, on this Mac's copy unless the designer chose another one.
+    effect(() => {
+      if (!this.proto.changed() || !this.inApp) return;
+      untracked(() => void (async () => {
+        if (!this.proto.picked() && this.proto.sourceId() === 'main' && (await this.server.look()).status === 'up') this.proto.sourceId.set('local');
+        if (!this.gone && this.wv && this.ready && this.proto.sourceId() === 'local') this.reload();
+      })());
+    });
+    // A page asked for while Preview is already open (a link in an answer): open it now.
+    effect(() => {
+      if (this.proto.wantedPath() && this.inApp) untracked(() => { if (this.wv && this.ready) void this.start(); });
+    });
     // Opening Owners closes Claude: one side panel at a time.
     effect(() => {
       if (this.ownersOn()) untracked(() => { this.store.chatOpen.set(false); this.listOpen.set(true); this.pointOn.set(false); this.pointed.set(null); });
@@ -272,6 +300,16 @@ export class Preview {
 
   /** keep: stay on the ticket and case already open (a source switch), else open what the link asked for. */
   private async start(keep = false): Promise<void> {
+    // The latest copy is the one to look at: Claude works on this Mac, the shared link only changes on
+    // deploy (on 2026-12-09 the designer kept checking the shared link and saw none of the room's work).
+    // A link from Claude's answer always means this Mac; otherwise only until the designer picks a source.
+    const fromAnswer = !keep && untracked(() => this.route.fromAnswer());
+    if (fromAnswer || (!keep && !untracked(() => this.proto.picked()) && untracked(() => this.proto.sourceId()) === 'main')) {
+      this.route.fromAnswer.set(false);
+      const s = await this.server.look();
+      if (this.gone) return;
+      if (s.status === 'up') this.proto.sourceId.set('local');
+    }
     // Try it from a ticket means "show me this case": the prototype alone, whatever view was left on last time
     // (Side by side with the real app stays one click away and is not forgotten).
     // (Read from the address: start() runs from the constructor, before the ticket input is set.)
@@ -290,9 +328,12 @@ export class Preview {
     const path = untracked(() => this.proto.wantedPath());
     if (path && !keep) {
       this.proto.wantedPath.set(null);
-      this.proto.sourceId.set('local');
+      // The workspace page is never deployed: it needs this machine. Any other page opens on the source in use.
+      if (path.startsWith('/workspace') || this.proto.sourceId() === 'local') {
+        this.proto.sourceId.set('local');
+        await this.server.ensure();
+      }
       this.mode.set('proto');
-      await this.server.ensure();
       // The view must have drawn its first (blank) page before it takes an address.
       for (let i = 0; i < 50 && !(this.wv && this.ready); i++) await new Promise((r) => setTimeout(r, 100));
       await this.load(this.proto.pageUrl(path));
@@ -302,7 +343,7 @@ export class Preview {
     const list = this.proto.tickets() ?? [];
     if (this.proto.error()) return; // nothing to open; the panel says why
     const [asked, askedAc] = keep && this.ticketId() ? [this.ticketId(), this.acId()] : (untracked(() => this.openTicket()) ?? '').split(':');
-    const first = list.find((t) => t.id === asked) ?? list.find((t) => t.id === 'BMPCC-22666') ?? list[0];
+    const first = list.find((t) => t.id === asked) ?? list.find((t) => t.id === this.projectSvc.project().defaultTicket) ?? list[0];
     if (first) await this.pickTicket(first.id, askedAc);
     else this.open();
   }
@@ -333,7 +374,7 @@ export class Preview {
       if (this.pendingPersona) {
         const id = this.pendingPersona;
         this.pendingPersona = null;
-        void wv.executeJavaScript(`localStorage.setItem('dashboard:persona', ${JSON.stringify(id)})`).then(() => wv.reload());
+        void wv.executeJavaScript(`localStorage.setItem('dashboard:persona', ${JSON.stringify(id)})`).then(() => wv.reload(), () => undefined);
       }
     });
     wv.addEventListener('did-start-loading', () => this.loading.set(true));
@@ -356,13 +397,16 @@ export class Preview {
   private toolsKey: string | null = null;
   private async applyTools(on: boolean): Promise<void> {
     const wv = this.wv;
-    if (!wv) return;
-    if (!on && !this.toolsKey) {
-      this.toolsKey = await wv.insertCSS('.dev-banner-row, app-arrival-panel, app-tour-step-renderer { display: none !important; }');
-    } else if (on && this.toolsKey) {
-      await wv.removeInsertedCSS(this.toolsKey);
-      this.toolsKey = null;
-    }
+    if (!wv || this.gone) return;
+    // The page can be swapped while this runs (a new address, leaving Preview): the next dom-ready applies it again.
+    try {
+      if (!on && !this.toolsKey) {
+        this.toolsKey = await wv.insertCSS('.dev-banner-row, app-arrival-panel, app-tour-step-renderer { display: none !important; }');
+      } else if (on && this.toolsKey) {
+        await wv.removeInsertedCSS(this.toolsKey);
+        this.toolsKey = null;
+      }
+    } catch { this.toolsKey = null; }
   }
 
   private sendSpec(on: boolean): void {
@@ -398,7 +442,7 @@ export class Preview {
   private async load(url: string): Promise<void> {
     this.urlToOpen = url;
     const wv = this.wv;
-    if (!wv) return;
+    if (!wv || this.gone) return;
     this.failed.set(null);
     this.measured.set([]);
     this.page.set({ href: '', gate: false });
@@ -414,7 +458,7 @@ export class Preview {
   protected open(): void {
     const ac = this.ac();
     this.nav.setCase(ac ? { ticket: this.ticketId(), ac: ac.id } : null);
-    void this.load(ac ? this.proto.caseUrl(this.ticketId(), ac) : this.proto.pageUrl(FIRST_PAGE));
+    void this.load(ac ? this.proto.caseUrl(this.ticketId(), ac) : this.proto.pageUrl(firstPage(this.projectSvc.project())));
   }
 
   protected async pickTicket(id: string | null | undefined, wantAc?: string): Promise<void> {
@@ -456,6 +500,7 @@ export class Preview {
     const next = id === 'local' ? 'local' : id === 'ideas' ? 'ideas' : 'main';
     if (next === 'local') await this.server.look(); // find the port it really runs on first
     this.proto.sourceId.set(next);
+    this.proto.picked.set(true);
     if (next === 'ideas') {
       await this.ideas.load();
       await this.ideas.show(this.proto.idea());

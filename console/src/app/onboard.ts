@@ -6,7 +6,7 @@ import type { Setup } from './setup';
 
 export function onboardPrompt(s: Setup | null): string {
   const repo = s?.remote || '<the prototype repo link: ask the designer who sent you this>';
-  return `You are helping me, a designer on the Commercial Claims team, set up two things on this Mac: the claim-management prototype and Loom (a desktop console for designers that runs Claude inside it). I am not a developer: explain each step in one plain line before you do it.
+  return `You are helping me, a designer on my team, set up two things on this Mac: our prototype and Loom (a desktop console for designers that runs Claude inside it). I am not a developer: explain each step in one plain line before you do it.
 
 Rules while you work:
 - Check first, change second. Tell me what you found before you install or change anything.

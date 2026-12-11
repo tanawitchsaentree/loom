@@ -8,8 +8,9 @@ const fsp = require('node:fs/promises');
 const path = require('node:path');
 const os = require('node:os');
 
-const JIRA = 'https://jmp.allianz.net';
-const CONFLUENCE = 'https://cmp.allianz.net';
+// The tracker hosts are the project's (loom.project.local.json: jira.host, confluence.host), never Loom's:
+// before 2026-12-11 the company hosts were fixed here and went into the public copy.
+const hosts = (repo) => { const c = require('./project-config.cjs').load(repo); return { JIRA: (c.jira?.host ?? '').replace(/\/$/, ''), CONFLUENCE: (c.confluence?.host ?? '').replace(/\/$/, '') }; };
 // LOOM_TOKEN_DIR lets the walk test point at a folder without tokens; it is never set for real use.
 const tokenFile = (name) => path.join(process.env.LOOM_TOKEN_DIR || os.homedir(), name);
 const hasToken = (name) => fs.existsSync(tokenFile(name));
@@ -87,6 +88,9 @@ class Refresh {
   autoRun(repo) {
     const at = this.times(repo).jiraAt;
     if (!repo || !hasToken('.jira_pat')) return null;
+    // A project with no sync script has nothing to refresh: say nothing (2026-12-11, it showed a
+    // red bar on every project that is not claim-management).
+    if (!fs.existsSync(path.join(repo, 'scripts', 'workspace-sync.mjs'))) return null;
     if (at && Date.now() - Date.parse(at) < 6 * 3600 * 1000) return null;
     return this.run(repo, { auto: true });
   }
@@ -100,9 +104,12 @@ class Refresh {
 
   /** Confluence links for a ticket: its UX doc, its ticket file, and in Jira its description and remote links. */
   async links(repo, key) {
+    const { JIRA, CONFLUENCE } = hosts(repo);
     const found = new Map(); // url -> where it was found
     const add = (text, from) => {
-      for (const m of String(text ?? '').matchAll(/https?:\/\/cmp\.allianz\.net\/[^\s)"'<>\]|]+/g)) {
+      if (!CONFLUENCE) return;
+      const re = new RegExp(`${CONFLUENCE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/[^\\s)"'<>\\]|]+`, 'g');
+      for (const m of String(text ?? '').matchAll(re)) {
         const url = m[0].replace(/[.,;]+$/, '');
         if (!found.has(url)) found.set(url, from);
       }
@@ -111,7 +118,7 @@ class Refresh {
     try { add(await fsp.readFile(path.join(repo, 'docs', 'ux', `${k.toLowerCase()}.md`), 'utf8'), 'UX doc'); } catch { /* none */ }
     try { add(await fsp.readFile(path.join(repo, 'public', 'tickets', `${k.toLowerCase()}.json`), 'utf8'), 'Ticket file'); } catch { /* none */ }
     let jiraProblem = null;
-    if (hasToken('.jira_pat')) {
+    if (JIRA && hasToken('.jira_pat')) {
       const h = { Authorization: `Bearer ${token('.jira_pat')}`, Accept: 'application/json' };
       try {
         const [issue, remote] = await Promise.all([
@@ -127,7 +134,7 @@ class Refresh {
   }
 
   /** A Confluence page id from its address, asking Confluence for /display/SPACE/Title addresses. */
-  async pageId(url, h) {
+  async pageId(url, h, CONFLUENCE) {
     const id = /[?&]pageId=(\d+)/.exec(url)?.[1] ?? /\/pages\/(\d+)/.exec(url)?.[1];
     if (id) return id;
     const d = /\/display\/([^/?#]+)\/([^?#]+)/.exec(url);
@@ -157,6 +164,7 @@ class Refresh {
   /** Look again: find the links, then read each page (title, version, edited time, body) into Loom's data folder. */
   async refreshDocs(repo, key) {
     const k = String(key).toUpperCase();
+    const { CONFLUENCE } = hosts(repo);
     await fsp.mkdir(this.docsDir(), { recursive: true });
     const { links, jiraProblem } = await this.links(repo, k);
     const problems = jiraProblem ? [jiraProblem] : [];
@@ -167,7 +175,7 @@ class Refresh {
     for (const l of links) {
       if (!h || confProblem) { docs.push({ id: null, url: l.url, from: l.from }); continue; }
       try {
-        const id = await this.pageId(l.url, h);
+        const id = await this.pageId(l.url, h, CONFLUENCE);
         if (!id) { docs.push({ id: null, url: l.url, from: l.from, problem: 'Not a page address Loom can read.' }); continue; }
         if (docs.some((d) => d.id === id)) continue;
         const r = await fetch(`${CONFLUENCE}/rest/api/content/${id}?expand=version,space,body.storage`, { headers: h, signal: AbortSignal.timeout(20000) });

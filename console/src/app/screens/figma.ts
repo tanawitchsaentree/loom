@@ -1,10 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ProjectService } from '../project';
 import { Brand } from '../brand';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideArrowRight, lucideCircleCheck, lucideLayoutDashboard, lucideLink, lucideLoaderCircle, lucideMessageSquare, lucideOctagonX, lucidePenTool, lucideScanSearch, lucideSparkles } from '@ng-icons/lucide';
 import { HlmBadgeImports } from '@spartan-ng/helm/badge';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { T } from '../content';
+import { FigmaPick } from './figma-pick';
 import { LoomStore } from '../store';
 import { AgentService } from '../agent';
 
@@ -20,7 +22,7 @@ const bridge = (): Bridge | undefined => (window as unknown as { loom?: Bridge }
 
 @Component({
   selector: 'loom-figma',
-  imports: [HlmBadgeImports, HlmButtonImports, NgIcon, Brand],
+  imports: [HlmBadgeImports, HlmButtonImports, NgIcon, Brand, FigmaPick],
   providers: [provideIcons({ lucideArrowRight, lucideCircleCheck, lucideLayoutDashboard, lucideLink, lucideLoaderCircle, lucideMessageSquare, lucideOctagonX, lucidePenTool, lucideScanSearch, lucideSparkles })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'flex min-h-0 flex-1 flex-col' },
@@ -30,6 +32,7 @@ export class Figma {
   protected readonly T = T;
   private readonly store = inject(LoomStore);
   private readonly agent = inject(AgentService);
+  protected readonly projectSvc = inject(ProjectService);
   /** Screens Loom can match by itself (a route, fit-run.mjs and a baseline in the repo). */
   protected readonly matchable = signal<string[]>([]);
   protected readonly pipe = signal<Pipe | null>(null);
@@ -77,13 +80,13 @@ export class Figma {
     this.checking.set(false);
   }
   protected checkFigma(): void {
-    this.store.ask({ key: 'figma:audit', title: T.figma.auditTitle, context: this.context('the whole Claims Kit'), send: T.figma.auditPrompt });
+    this.store.ask({ key: 'figma:audit', title: T.figma.auditTitle, context: this.context('the whole Kit'), send: T.figma.auditPrompt });
   }
   protected planChange(a?: Artifact): void {
     this.store.ask({
       key: a ? `figma:${a.id}` : 'figma:plan',
       title: a ? `Figma · ${a.figma.name}` : `Figma · ${T.figma.planChange}`,
-      context: this.context(a ? `${a.figma.name} (${a.kind}, ${a.figma.page}), manifest id ${a.id}, spec ${a.spec}` : 'a change in the Claims Kit'),
+      context: this.context(a ? `${a.figma.name} (${a.kind}, ${a.figma.page}), manifest id ${a.id}, spec ${a.spec}` : 'a change in the Kit'),
     });
   }
   private context(about: string): string {
@@ -91,8 +94,18 @@ export class Figma {
       'Page: Figma',
       `About: ${about}`,
       'Use the figma-pipeline skill. Plan first with `node scripts/figma-pipeline/cli.mjs plan ...` and show the plan JSON exactly as printed, in a ```json block, so Loom shows it as a card. Build nothing until the designer presses Go.',
-      'Only the Claims Kit (EjNi6o8f17n4Xg9CbKpQ8N) may be written. The team file and the libraries are read-only.',
+      `Only ${this.projectSvc.project().figma.kitName || 'the Kit'} (${this.projectSvc.project().figma.kit}) may be written. Every other Figma file is read-only.`,
     ].join('\n');
+  }
+  /** Without a Kit pipeline: read the Kit, or check the prototype against it, through Claude and the Figma connection. */
+  protected askKit(which: 'read' | 'check'): void {
+    const p = this.projectSvc.project().figma;
+    this.store.ask({
+      key: `figma:${which}`,
+      title: `Figma · ${which === 'read' ? T.figma.noRepoRead : T.figma.noRepoCheck}`,
+      context: [`Page: Figma`, `Kit: ${p.kitName || 'the Kit'} (Figma file key ${p.kit}), read only.`].join('\n'),
+      send: which === 'read' ? T.figma.noRepoReadPrompt : T.figma.noRepoCheckPrompt,
+    });
   }
   protected name(id: string): string { return this.byId()[id]?.figma.name ?? id; }
   protected specLabel(spec: string): string {

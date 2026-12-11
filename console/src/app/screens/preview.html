@@ -18,7 +18,7 @@
     <div class="flex rounded-md p-0.5" style="box-shadow: inset 0 0 0 0.5px var(--hair-strong)" role="tablist" [attr.aria-label]="T.preview.view">
       @for (m of modes; track m.id) {
         <button class="flex h-7 items-center gap-1.5 rounded-md px-2.5 text-[13px] transition-colors" role="tab" [attr.aria-selected]="mode() === m.id"
-          [class]="mode() === m.id ? 'bg-zinc-900 text-white' : 'text-zinc-500 hover:text-zinc-900'" (click)="setMode(m.id)"><ng-icon [name]="m.icon" size="14" />{{ m.label }}</button>
+          [class]="mode() === m.id ? 'bg-primary text-primary-foreground' : 'text-zinc-500 hover:text-zinc-900'" (click)="setMode(m.id)"><ng-icon [name]="m.icon" size="14" />{{ m.label }}</button>
       }
     </div>
     @if (mode() !== 'real') {
@@ -31,7 +31,7 @@
           <div class="grid gap-1">
             <label hlmLabel class="text-muted-foreground text-xs" for="pv-source">{{ T.preview.source }}</label>
             <hlm-native-select size="sm" selectId="pv-source" selectClass="w-full" [value]="proto.sourceId()" (valueChange)="pickSource($event)">
-              @for (s of sources; track s.id) { <option hlmNativeSelectOption [value]="s.id">{{ s.name }}</option> }
+              @for (s of sources(); track s.id) { <option hlmNativeSelectOption [value]="s.id">{{ s.name }}</option> }
             </hlm-native-select>
           </div>
           @if (proto.sourceId() === 'ideas') {
@@ -76,7 +76,7 @@
                 <option hlmNativeSelectOption value="case">{{ T.preview.asCase(casePersona()?.name ?? '') }}</option>
               } @else {
                 <option hlmNativeSelectOption value="case">{{ T.preview.personaDefault }}</option>
-                @for (p of personas; track p.id) { <option hlmNativeSelectOption [value]="p.id">{{ p.name }}, {{ p.role }}</option> }
+                @for (p of personas(); track p.id) { <option hlmNativeSelectOption [value]="p.id">{{ p.name }}, {{ p.role }}</option> }
               }
             </hlm-native-select>
             @if (personaFixed()) { <p class="text-muted-foreground text-xs">{{ T.preview.personaFixed }}</p> }
@@ -113,7 +113,7 @@
       }
       <label class="flex items-center gap-2 text-sm"><hlm-switch [checked]="ownersOn()" (checkedChange)="ownersOn.set($event)" aria-label="Show owners" />{{ T.preview.owners }}</label>
       @if (ownersOn()) {
-        <label class="flex items-center gap-2 text-sm"><hlm-switch [checked]="libraryOn()" (checkedChange)="libraryOn.set($event)" aria-label="NDBX pieces too" />{{ T.preview.libraryShort }}</label>
+        <label class="flex items-center gap-2 text-sm"><hlm-switch [checked]="libraryOn()" (checkedChange)="libraryOn.set($event)" [aria-label]="T.preview.library(libName())" />{{ libName() }}</label>
       }
       <label class="flex items-center gap-2 text-sm" [attr.title]="T.preview.toolsHint"><hlm-switch [checked]="toolsOn()" (checkedChange)="toolsOn.set($event)" aria-label="Prototype tools" />{{ T.preview.tools }}</label>
       @if (tooBig()) {
@@ -279,7 +279,7 @@
         @if (rows().lib.length) {
           <section class="border-b px-4 py-3" (mouseenter)="hover.set('lib')" (mouseleave)="hover.set(null)">
             <span class="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs leading-4 font-medium" [class]="layers.library.chip"><ng-icon name="lucideLock" size="10" />{{ layers.library.code }} {{ layers.library.name }}</span>
-            <p class="pt-2 text-sm font-medium">{{ T.preview.pieces(rows().lib.length) }}</p>
+            <p class="pt-2 text-sm font-medium">{{ T.preview.pieces(rows().lib.length, libName()) }}</p>
             <p class="text-muted-foreground text-xs">{{ layers.library.can }}</p>
           </section>
         }

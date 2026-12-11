@@ -18,6 +18,7 @@
   </div>
 
   @if (ticket(); as t) {
+    @if (columns().length < 2) { <p class="text-muted-foreground border-b text-sm" loom-pad="tight">{{ T.compare.onlyOne }}</p> }
     <div class="min-h-0 flex-1 overflow-auto">
       <table class="w-full border-separate border-spacing-0 text-sm">
         <thead class="bg-background sticky top-0 z-10">
@@ -31,7 +32,7 @@
                   @if (c.idea) { <span hlmBadge variant="outline">{{ c.idea.status }}</span> }
                 </div>
                 @if (c.sub) { <div class="text-muted-foreground line-clamp-2 text-xs">{{ c.sub }}</div> }
-                <div class="text-muted-foreground text-xs">{{ T.compare.taken(when(t.shots[c.set]?.takenAt)) }}</div>
+                @if (t.shots[c.set]?.takenAt) { <div class="text-muted-foreground text-xs">{{ T.compare.taken(when(t.shots[c.set]?.takenAt)) }}</div> }
                 @if (c.idea && c.idea.status === 'open') {
                   <div class="flex gap-2 pt-2">
                     <hlm-dialog>
@@ -68,7 +69,7 @@
                   <button class="block w-full text-left" (click)="big.set({ ac: r.ac.id, set: x.col.set })" [attr.aria-label]="T.compare.enlarge(r.ac.id)">
                     <loom-shot [ticket]="t.key" [set]="x.col.set" [file]="x.shot?.file ?? null" [alt]="r.ac.id + ', ' + x.col.label" />
                   </button>
-                  @if (i > 0 && x.shot) {
+                  @if (i > 0 && x.compared) {
                     <span class="loom-chip mt-2" [class]="x.same ? 'loom-tone-quiet' : 'loom-tone-live'">{{ x.same ? T.compare.same : T.compare.changed }}</span>
                   }
                 </td>

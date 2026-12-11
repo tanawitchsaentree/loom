@@ -41,7 +41,7 @@ async function fix({ repo, exec, screen, start, step, signal, exe, env, dryRun =
   const loom = createSdkMcpServer({
     name: 'loom', version: '0.1',
     tools: [
-      tool('figma_run', 'Run scripts/figma-doc/fit-run.mjs (fit-text, the fit/ parts, fit-text) in the Claims Kit. Loom sends the script; you get one line back.', {}, async () => {
+      tool('figma_run', 'Run scripts/figma-doc/fit-run.mjs (fit-text, the fit/ parts, fit-text) in the Kit. Loom sends the script; you get one line back.', {}, async () => {
         if (++runs > MAX_RUNS) return text(`Limit reached: ${MAX_RUNS} runs. Stop and list what is left.`);
         if (dryRun) return text('Dry run: nothing was sent to Figma. Stop now and list what you would change.');
         step('fix-run', `Fixer: running the update in Figma (${runs} of ${MAX_RUNS})`, 'running');
@@ -71,7 +71,7 @@ for (const p of props) { try { const v = n[p]; r[p] = v === figma.mixed ? 'mixed
     ],
   });
 
-  const brief = (d) => `Screen "${screen.name}" in the Claims Kit has ${d.count} mismatches against the measured prototype; the baseline allows ${screen.baseline}.
+  const brief = (d) => `Screen "${screen.name}" in the Kit has ${d.count} mismatches against the measured prototype; the baseline allows ${screen.baseline}.
 Top mismatches:
 ${(d.mismatches ?? []).slice(0, 10).map(line).join('\n')}
 

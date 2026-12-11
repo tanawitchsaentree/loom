@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, inject, signal, untracked } from '@angular/core';
+import { ThemeService } from './theme';
+import { type Page, ProjectService } from './project';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { lucideAppWindow, lucideBot, lucideChartLine, lucideCheck, lucideCircleDollarSign, lucideChevronDown, lucideCloudDownload, lucideFolderGit2, lucideGitBranch, lucideFolderOpen, lucideColumns2, lucideHouse, lucideLayers, lucideLayoutDashboard, lucideLayoutGrid, lucideMonitor, lucidePanelLeft, lucidePanelLeftClose, lucidePenTool, lucideRotateCw, lucideSearch, lucideShare2, lucideSquareTerminal, lucideWaypoints } from '@ng-icons/lucide';
+import { lucideSun, lucideMoon, lucideAppWindow, lucideBot, lucideChartLine, lucideCheck, lucideCircleDollarSign, lucideChevronDown, lucideCloudDownload, lucideFolderGit2, lucideGitBranch, lucideFolderOpen, lucideColumns2, lucideHouse, lucideLayers, lucideLayoutDashboard, lucideLayoutGrid, lucideMonitor, lucidePanelLeft, lucidePanelLeftClose, lucidePenTool, lucideRotateCw, lucideSearch, lucideShare2, lucideSquareTerminal, lucideWaypoints } from '@ng-icons/lucide';
 import { HlmBadgeImports } from '@spartan-ng/helm/badge';
 import { HlmPopoverImports } from '@spartan-ng/helm/popover';
 import { SetupService } from './setup';
@@ -30,6 +32,7 @@ import { WorkspaceView } from './screens/workspace-view';
 import { RefreshBar } from './screens/refresh-bar';
 import { RefreshService } from './refresh';
 import { LoomStore } from './store';
+import { NewFigma } from './new-figma';
 import { NavState } from './nav-state';
 import { buildScreens } from './screen-list';
 import { RepoService, type StreamView, ago } from './streams';
@@ -40,9 +43,8 @@ import { InsightsService } from './insights';
   selector: 'loom-root',
   imports: [
     HlmBadgeImports, HlmBreadcrumbImports, HlmButtonImports, HlmPopoverImports, HlmSeparatorImports, HlmToasterImports, NgIcon,
-    Today, Tickets, Screens, Preview, Compare, Doctor, Figma, Learn, Cost, Sync, WorkspaceView, RefreshBar, ChatPanel, TerminalDock,
-  ],
-  providers: [provideIcons({ lucideAppWindow, lucideBot, lucideChartLine, lucideCheck, lucideCircleDollarSign, lucideChevronDown, lucideCloudDownload, lucideFolderGit2, lucideGitBranch, lucideFolderOpen, lucideColumns2, lucideHouse, lucideLayers, lucideLayoutDashboard, lucideLayoutGrid, lucideMonitor, lucidePanelLeft, lucidePanelLeftClose, lucidePenTool, lucideRotateCw, lucideSearch, lucideShare2, lucideSquareTerminal, lucideWaypoints })],
+    Today, Tickets, Screens, Preview, Compare, Doctor, Figma, Learn, Cost, Sync, WorkspaceView, RefreshBar, ChatPanel, TerminalDock, NewFigma],
+  providers: [provideIcons({ lucideSun, lucideMoon, lucideAppWindow, lucideBot, lucideChartLine, lucideCheck, lucideCircleDollarSign, lucideChevronDown, lucideCloudDownload, lucideFolderGit2, lucideGitBranch, lucideFolderOpen, lucideColumns2, lucideHouse, lucideLayers, lucideLayoutDashboard, lucideLayoutGrid, lucideMonitor, lucidePanelLeft, lucidePanelLeftClose, lucidePenTool, lucideRotateCw, lucideSearch, lucideShare2, lucideSquareTerminal, lucideWaypoints })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './app.html',
 })
@@ -68,11 +70,18 @@ export class App {
     { page: 'cost', label: T.nav.cost, short: T.rail.cost, icon: 'lucideCircleDollarSign' },
   ] as const;
   /** The menu in three sections: the work, the Kit, and what Loom learns and costs. */
-  protected readonly sections = [
-    { label: T.shell.work, items: this.nav.filter((n) => ['today', 'tickets', 'screens', 'preview', 'compare', 'workspace', 'sync'].includes(n.page)) },
-    { label: T.shell.kit, items: this.nav.filter((n) => n.page === 'figma') },
-    { label: T.shell.insight, items: this.nav.filter((n) => n.page === 'learn' || n.page === 'cost') },
-  ];
+  // The menu is the project's (loom.project.json ui.pages): a section with no page left is not drawn.
+  protected readonly projectSvc = inject(ProjectService);
+  protected readonly theme = inject(ThemeService);
+  protected readonly sections = computed(() => {
+    const has = this.projectSvc.pages();
+    const pick = (pages: string[]) => this.nav.filter((n) => pages.includes(n.page) && has.has(n.page as Page));
+    return [
+      { label: T.shell.work, items: pick(['today', 'tickets', 'screens', 'preview', 'compare', 'workspace', 'sync']) },
+      { label: T.shell.kit, items: pick(['figma']) },
+      { label: T.shell.insight, items: pick(['learn', 'cost']) },
+    ].filter((g) => g.items.length);
+  });
   protected readonly ws = inject(WorkspaceService);
   protected readonly repo = inject(RepoService);
   protected readonly navState = inject(NavState);

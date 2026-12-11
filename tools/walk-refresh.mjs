@@ -77,12 +77,11 @@ if (docs) {
 ok(!/@allianz\.com/.test(docText), 'no people in the Docs list');
 await p.screenshot({ path: `${shots}RF3-docs.png` });
 
-// 4. The status pill menu.
-await p.locator('[data-status-pill]').click();
-await p.waitForTimeout(300);
-ok(await p.locator('[data-refresh-tickets]').count() === 1, 'the status pill menu has Refresh tickets');
-await p.screenshot({ path: `${shots}RF4-status-menu.png` });
-await p.keyboard.press('Escape');
+// 4. Refresh stays one press away without the old status pill (removed 2026-12-09): the Tickets list head.
+await p.evaluate(() => { location.hash = '#/tickets'; }); // the list itself, not the ticket left open above
+await p.locator('loom-refresh-chip').first().waitFor({ timeout: 8000 }).catch(() => {});
+ok(await p.locator('main button', { hasText: /^Refresh$/ }).count() >= 1, 'the Tickets list has Refresh');
+await p.screenshot({ path: `${shots}RF4-tickets-refresh.png` });
 await app.close();
 
 // 5. No token on this Mac: the bar says so with the one step.

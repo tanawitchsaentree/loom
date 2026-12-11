@@ -37,10 +37,23 @@ function shortUrl(href: string): string {
 }
 const link = (label: string, href: string): Seg => ({ t: 'link', v: label, href, src: sourceOf(href), internal: href.startsWith('#') });
 
+/**
+ * A page of the prototype, like /fnol/search or /claims/CLM-2024-001/overview: never a file path, a
+ * system folder or a route pattern with :id. Such a page opens in Loom's Preview (#/open/...).
+ */
+export function pagePath(v: string): string | null {
+  const p = v.trim();
+  if (!/^\/[A-Za-z][\w-]*(\/[\w.~-]+)*\/?(\?[^\s]*)?$/.test(p)) return null;
+  if (/:/.test(p) || /\.(ts|js|mjs|cjs|json|md|html|scss|css|png|svg|sh|txt|yml|yaml)(\?|$)/i.test(p)) return null;
+  if (/^\/(Users|tmp|var|private|etc|opt|usr|bin|src|node_modules|docs|scripts|public|tools|console|electron|dist)(\/|$)/.test(p)) return null;
+  return p;
+}
+const pageLink = (label: string, path: string): Seg => ({ t: 'link', v: label, href: `#/open/${encodeURIComponent(path)}`, src: 'Prototype', internal: true });
+
 const INLINE = new RegExp([
   '`([^`]+)`', // 1 code
   '\\*\\*([^*]+)\\*\\*', // 2 bold
-  '\\[([^\\]]+)\\]\\(((?:https?:\\/\\/|#)[^)\\s]*)\\)', // 3 label, 4 href
+  '\\[([^\\]]+)\\]\\(((?:https?:\\/\\/|#|\\/)[^)\\s]*)\\)', // 3 label, 4 href (a /page of the prototype too)
   '(https?:\\/\\/[^\\s<>()]+[^\\s<>().,;:!?\'"])', // 5 bare url
   '(?<![*\\w])\\*(?![\\s*])([^*\\n]+?)(?<!\\s)\\*(?![*\\w])', // 6 italic
 ].join('|'), 'g');
@@ -52,9 +65,9 @@ export function segments(text: string): Seg[] {
   INLINE.lastIndex = 0;
   for (let m = INLINE.exec(text); m; m = INLINE.exec(text)) {
     if (m.index > at) out.push({ t: 'text', v: text.slice(at, m.index) });
-    if (m[1] !== undefined) out.push({ t: 'code', v: m[1] });
+    if (m[1] !== undefined) { const pg = pagePath(m[1]); out.push(pg ? pageLink(pg, pg) : { t: 'code', v: m[1] }); }
     else if (m[2] !== undefined) out.push({ t: 'bold', v: m[2].replace(/`/g, '') });
-    else if (m[3] !== undefined) out.push(link(m[3].replace(/[`*]/g, ''), m[4]));
+    else if (m[3] !== undefined) out.push(m[4].startsWith('/') ? (pagePath(m[4]) ? pageLink(m[3].replace(/[`*]/g, ''), m[4]) : { t: 'text', v: m[3] }) : link(m[3].replace(/[`*]/g, ''), m[4]));
     else if (m[5] !== undefined) out.push(link(shortUrl(m[5]), m[5]));
     else out.push({ t: 'em', v: m[6] });
     at = m.index + m[0].length;

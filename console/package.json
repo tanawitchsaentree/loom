@@ -9,7 +9,10 @@
     "test": "ng test",
     "app": "ng build && electron .",
     "app:dev": "concurrently -k -n ng,app \"ng serve --port 4300\" \"wait-on http://localhost:4300 && LOOM_DEV_URL=http://localhost:4300 electron .\"",
-    "pack": "node ../tools/pack-app.mjs"
+    "pack": "node ../tools/pack-app.mjs",
+    "prepare": "git -C .. config core.hooksPath .githooks || true",
+    "postinstall": "test -d node_modules/electron/dist || install-electron",
+    "audit": "node ../tools/audit-hardcode.mjs && node ../tools/audit-ui.mjs"
   },
   "private": true,
   "packageManager": "npm@11.19.1",

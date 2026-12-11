@@ -5,7 +5,7 @@
       <h2 class="loom-section-title">{{ T.nav.screens }} <span class="text-muted-foreground font-normal tabular-nums">{{ list().length }}</span></h2>
       <div class="flex flex-wrap gap-1" role="group" [attr.aria-label]="T.screens.filter">
         @for (f of filters; track f[0]) {
-          <button class="loom-chip transition-colors" [class]="show() === f[0] ? 'bg-foreground text-background' : 'loom-tone-quiet hover:text-foreground'" [attr.aria-pressed]="show() === f[0]" (click)="setShow(f[0])">{{ f[1] }}</button>
+          <button class="loom-chip transition-colors" [class]="show() === f[0] ? 'bg-primary text-primary-foreground' : 'loom-tone-quiet hover:text-foreground'" [attr.aria-pressed]="show() === f[0]" (click)="setShow(f[0])">{{ f[1] }}</button>
         }
       </div>
     </div>

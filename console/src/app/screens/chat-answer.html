@@ -109,8 +109,9 @@
   }
 } @else if (!writing()) {
   <!-- What you can do with an answer -->
-  <div class="text-muted-foreground mt-2 flex h-6 items-center gap-0.5 text-xs transition-opacity duration-200"
-    [class]="open() || count() > 1 || latest() ? 'opacity-100' : 'opacity-0 group-hover/answer:opacity-100 focus-within:opacity-100'">
+  <!-- Shown on the latest answer; on older ones it takes no room until the pointer is on the answer -->
+  <div class="text-muted-foreground flex items-center gap-0.5 overflow-hidden text-xs transition-all duration-200"
+    [class]="open() || count() > 1 || latest() ? 'mt-2 h-6 opacity-100' : 'mt-0 h-0 opacity-0 group-hover/answer:mt-2 group-hover/answer:h-6 group-hover/answer:opacity-100 focus-within:mt-2 focus-within:h-6 focus-within:opacity-100'">
     <button hlmBtn size="xs" variant="ghost" (click)="copy()" [attr.aria-label]="T.chat.adjust.copy">
       <ng-icon [name]="copied() ? 'lucideCheck' : 'lucideCopy'" />{{ copied() ? T.chat.adjust.copied : T.chat.adjust.copy }}
     </button>

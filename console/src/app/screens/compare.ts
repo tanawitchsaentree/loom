@@ -67,12 +67,18 @@ export class Compare {
 
   protected readonly withShots = computed(() => this.ws.tickets().filter((t) => Object.keys(t.shots).length));
   protected readonly ticket = computed(() => this.withShots().find((t) => t.key === (this.picked() || this.id())) ?? this.withShots()[0] ?? null);
-  /** The agreed version is the baseline when there is one, otherwise the working copy. */
+  /**
+   * The baseline: the agreed version when it has pictures, otherwise the working copy when it has
+   * pictures, otherwise the first saved set. Before 2026-12-11 it fell back to the working copy even
+   * without its pictures, so the Base column was all "No picture" and every other picture said Changed.
+   */
   protected readonly baseline = computed(() => {
     const t = this.ticket();
     if (!t) return 'working';
     const agreed = t.final ? `v${t.final.version}` : null;
-    return agreed && t.shots[agreed] ? agreed : 'working';
+    if (agreed && t.shots[agreed]) return agreed;
+    if (t.shots['working']) return 'working';
+    return Object.keys(t.shots).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))[0] ?? 'working';
   });
   protected readonly columns = computed<Column[]>(() => {
     const t = this.ticket();
@@ -96,9 +102,9 @@ export class Compare {
         const cells = this.columns().map((c) => {
           const shot = t.shots[c.set]?.acs.find((a) => a.ac === ac.id) ?? null;
           const b = base.get(ac.id);
-          return { col: c, shot, same: !!shot && !!b && shot.md5 === b.md5 };
+          return { col: c, shot, same: !!shot && !!b && shot.md5 === b.md5, compared: !!shot && !!b };
         });
-        return { ac, cells, differs: cells.some((x, i) => i > 0 && x.shot && !x.same) };
+        return { ac, cells, differs: cells.some((x, i) => i > 0 && x.compared && !x.same) };
       })
       .filter((r) => !this.onlyChanged() || r.differs);
   });

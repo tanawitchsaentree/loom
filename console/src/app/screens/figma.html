@@ -1,8 +1,9 @@
 <!-- Figma: the panel is the Kit (page, then part); the work area is the three actions, or one part and what it touches. -->
+@if (!projectSvc.project().figma.kit) { <loom-figma-pick /> } @else {
 <div class="flex min-h-0 flex-1">
   <aside class="loom-panel" [attr.aria-label]="T.nav.figma">
     <div class="loom-panel-head">
-      <h2 class="loom-section-title flex items-center gap-1.5"><loom-brand name="figma" [size]="13" />{{ T.figma.kit }} <span class="text-muted-foreground font-normal tabular-nums">{{ artifacts().length }}</span></h2>
+      <h2 class="loom-section-title flex items-center gap-1.5"><loom-brand name="figma" [size]="13" />{{ projectSvc.project().figma.kitName || T.figma.kit }} <span class="text-muted-foreground font-normal tabular-nums">{{ artifacts().length }}</span></h2>
       <a class="loom-row" href="#/figma" [attr.aria-current]="!selected() ? 'true' : null" (click)="selected.set(null)"><ng-icon name="lucideLayoutDashboard" size="14" />{{ T.figma.overview }}</a>
     </div>
     <div class="loom-panel-body">
@@ -25,7 +26,10 @@
       @if (loading()) {
         <p class="loom-hint flex items-center gap-2"><ng-icon name="lucideLoaderCircle" class="animate-spin" />{{ T.chat.state['starting'] }}</p>
       } @else if (pipe()?.error) {
-        <p class="text-sm">{{ T.figma.noRepo }}</p>
+        <div loom-stack="item">
+          <p class="text-sm">{{ T.figma.noRepo }}</p>
+          <div loom-row="item"><button hlmBtn size="sm" (click)="askKit('read')">{{ T.figma.noRepoRead }}</button><button hlmBtn size="sm" variant="outline" (click)="askKit('check')">{{ T.figma.noRepoCheck }}</button></div>
+        </div>
       } @else if (current(); as a) {
         <!-- One part: facts, then what it uses and what uses it -->
         <header class="space-y-3">
@@ -121,3 +125,4 @@
     </div>
   </div>
 </div>
+}

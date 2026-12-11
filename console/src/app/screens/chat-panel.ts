@@ -4,7 +4,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import {
   lucideArrowLeft, lucideArrowUp, lucideBot, lucideCheck, lucideChevronDown, lucideChevronsUpDown, lucideCpu, lucideSquarePen, lucideArrowDown, lucideSparkles, lucideScanEye, lucideRefreshCw, lucideUserPlus, lucideCopy, lucideCircleCheck, lucideImagePlus, lucideInfo, lucideLoaderCircle, lucideOctagonX,
-  lucidePlus, lucideCircleDollarSign, lucideSend, lucideSendHorizontal, lucideSquare, lucideTrash2, lucideX,
+  lucidePlus, lucideCircleDollarSign, lucideSend, lucideSendHorizontal, lucideSquare, lucideTrash2, lucideX, lucideEye, lucideEyeOff, lucideCircle,
 } from '@ng-icons/lucide';
 import { HlmBadgeImports } from '@spartan-ng/helm/badge';
 import { HlmPopoverImports } from '@spartan-ng/helm/popover';
@@ -28,7 +28,7 @@ const LAST = 'loom:last-room';
 @Component({
   selector: 'loom-chat-panel',
   imports: [HlmBadgeImports, HlmButtonImports, HlmPopoverImports, HlmTextareaImports, NgIcon, NgTemplateOutlet, ChatAnswer, Brand, CostStrip, FigmaJobCard],
-  providers: [provideIcons({ lucideArrowLeft, lucideArrowUp, lucideBot, lucideCheck, lucideChevronDown, lucideChevronsUpDown, lucideCpu, lucideSquarePen, lucideArrowDown, lucideSparkles, lucideScanEye, lucideRefreshCw, lucideUserPlus, lucideCopy, lucideCircleCheck, lucideImagePlus, lucideInfo, lucideLoaderCircle, lucideOctagonX, lucidePlus, lucideCircleDollarSign, lucideSend, lucideSendHorizontal, lucideSquare, lucideTrash2, lucideX })],
+  providers: [provideIcons({ lucideArrowLeft, lucideArrowUp, lucideBot, lucideCheck, lucideChevronDown, lucideChevronsUpDown, lucideCpu, lucideSquarePen, lucideArrowDown, lucideSparkles, lucideScanEye, lucideRefreshCw, lucideUserPlus, lucideCopy, lucideCircleCheck, lucideImagePlus, lucideInfo, lucideLoaderCircle, lucideOctagonX, lucidePlus, lucideCircleDollarSign, lucideSend, lucideSendHorizontal, lucideSquare, lucideTrash2, lucideX, lucideEye, lucideEyeOff, lucideCircle })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'relative flex h-full w-[440px] shrink-0 flex-col border-l bg-background' },
   templateUrl: './chat-panel.html',
@@ -107,7 +107,14 @@ export class ChatPanel {
       const c = this.store.chatContext();
       if (!c) return;
       untracked(() => {
-        const r = this.agent.roomFor(c.key, c.title, c.context);
+        // Busy: stay in it. A new job (send) on a ticket whose last conversation is finished, or a ticket
+        // last talked about more than six hours ago, starts a fresh conversation; the old one is listed in it.
+        const last = this.agent.roomsFor(c.key)[0];
+        const busy = !!last && ['starting', 'working', 'waiting'].includes(last.state);
+        const stale = !!last && last.items.length > 0 && Date.now() - (last.updatedAt ?? 0) > 6 * 3600 * 1000;
+        const r = !last || busy ? this.agent.roomFor(c.key, c.title, c.context)
+          : (c.send && last.items.length) || stale ? this.agent.freshRoom(c.key, c.title, c.context)
+          : this.agent.roomFor(c.key, c.title, c.context);
         this.tab.set('rooms');
         this.roomId.set(r.id);
         this.store.chatContext.set(null);
@@ -152,8 +159,14 @@ export class ChatPanel {
   }
   protected setTab(v: unknown): void { if (v === 'waiting' || v === 'rooms') this.tab.set(v); }
   protected open(r: Room): void { this.tab.set('rooms'); this.roomId.set(r.id); this.draft.set(''); this.shots.set([]); }
-  /** A new conversation reuses an empty one instead of piling up blank rooms. */
+  /** Earlier conversations on the open room's ticket or screen, newest first. */
+  protected readonly siblings = computed(() => { const r = this.room(); return r && !r.key.startsWith('general:') ? this.agent.roomsFor(r.key).filter((x) => x.id !== r.id && x.items.length) : []; });
+  /** Which conversation on its key this room is (1 = the first), for the room list. */
+  protected nth(x: Room): number { const all = this.agent.roomsFor(x.key).slice().reverse(); return x.key.startsWith('general:') ? 0 : all.findIndex((y) => y.id === x.id) + 1; }
+  /** A new conversation: on the open room's ticket or screen when there is one, else a general one. Empty ones are reused. */
   protected newRoom(): void {
+    const cur = this.room();
+    if (cur && !cur.key.startsWith('general:') && cur.items.length) { this.open(this.agent.freshRoom(cur.key, cur.title, cur.context)); setTimeout(() => this.box()?.nativeElement.focus(), 50); return; }
     const page = this.route().page;
     const context = `Page: ${(T.nav as Record<string, string>)[page] ?? page}`;
     const empty = this.agent.rooms().find((x) => x.key.startsWith('general:') && !x.items.length);

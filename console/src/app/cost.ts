@@ -27,10 +27,7 @@ const bridge = (): Bridge | undefined => (window as unknown as { loom?: { cost?:
 
 /** Colours of the categories: Figma in violet, code in blue, the rest quieter. One place, used by every bar. */
 export const CAT_COLOR: Record<string, string> = {
-  'figma-write': 'oklch(0.55 0.2 295)', 'figma-read': 'oklch(0.75 0.12 295)', code: 'oklch(0.58 0.17 258)', read: 'oklch(0.72 0.11 230)',
-  checks: 'oklch(0.66 0.13 165)', jira: 'oklch(0.75 0.14 70)', web: 'oklch(0.72 0.1 195)', helpers: 'oklch(0.68 0.15 15)',
-  prompt: 'oklch(0.8 0.02 260)', answer: 'oklch(0.7 0.08 275)', context: 'oklch(0.88 0.01 260)', other: 'oklch(0.62 0.02 260)',
-  unallocated: 'oklch(0.94 0.005 260)',
+  'figma-write': 'var(--cat-figma-write)', 'figma-read': 'var(--cat-figma-read)', 'code': 'var(--cat-code)', 'read': 'var(--cat-read)', 'checks': 'var(--cat-checks)', 'jira': 'var(--cat-jira)', 'web': 'var(--cat-web)', 'helpers': 'var(--cat-helpers)', 'prompt': 'var(--cat-prompt)', 'answer': 'var(--cat-answer)', 'context': 'var(--cat-context)', 'other': 'var(--cat-other)', 'unallocated': 'var(--cat-unallocated)',
 };
 export const CAT_ORDER = ['figma-write', 'figma-read', 'code', 'checks', 'read', 'jira', 'web', 'helpers', 'answer', 'prompt', 'context', 'other', 'unallocated'];
 

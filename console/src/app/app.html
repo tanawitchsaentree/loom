@@ -40,6 +40,7 @@
             <button class="loom-project-action" (click)="setup.pick(); ctx.close()">
               <ng-icon name="lucideFolderOpen" size="16" class="loom-icon shrink-0" /><span class="min-w-0 flex-1 text-left">{{ G.openFolderMac }}</span>
             </button>
+            <loom-new-figma (done)="ctx.close()" />
           </div>
         </hlm-popover-content>
       </hlm-popover>
@@ -53,23 +54,10 @@
       }
     </nav>
     <span class="flex-1"></span>
-    <!-- The machine, at a glance: green when every check passes -->
-    <hlm-popover align="end" sideOffset="6">
-      <button hlmPopoverTrigger class="loom-pill" [attr.title]="T.nav.doctor" data-status-pill>
-        <span class="loom-status-dot" [class]="refresh.failure() ? 'is-need' : navState.machineProblems() === null ? 'is-wait' : navState.machineProblems() ? 'is-bad' : 'is-ok'"></span>
-        {{ navState.machineProblems() === null ? T.shell.checking : navState.machineProblems() ? T.shell.problems(navState.machineProblems()!) : T.shell.allOk }}
-      </button>
-      <hlm-popover-content *hlmPopoverPortal="let ctx" class="w-72 p-2">
-        <button class="loom-project-action !h-auto py-2" (click)="refresh.run(); ctx.close()" [disabled]="refresh.running()" data-refresh-tickets>
-          <ng-icon name="lucideRotateCw" size="15" class="loom-icon" [class.animate-spin]="refresh.running()" />
-          <span class="min-w-0 flex-1 text-left"><span class="block">{{ refresh.running() ? 'Getting the latest tickets' : 'Refresh tickets' }}</span><span class="loom-hint block !text-xs">{{ refresh.updated() }} · Jira and the PI plan</span></span>
-        </button>
-        <a class="loom-project-action !h-auto py-2" href="#/doctor" (click)="ctx.close()">
-          <ng-icon name="lucideMonitor" size="15" class="loom-icon" />
-          <span class="min-w-0 flex-1"><span class="block">{{ T.nav.doctor }}</span><span class="loom-hint block !text-xs">{{ navState.machineProblems() === null ? T.shell.checking : navState.machineProblems() ? T.shell.problems(navState.machineProblems()!) : T.shell.allOk }}</span></span>
-        </a>
-      </hlm-popover-content>
-    </hlm-popover>
+    <!-- Light or dark: one press; follows the Mac until pressed -->
+    <button class="loom-pill" (click)="theme.toggle()" [attr.aria-label]="theme.dark() ? 'Light mode' : 'Dark mode'" [attr.title]="theme.dark() ? 'Light mode' : 'Dark mode'" data-theme-toggle>
+      <ng-icon [name]="theme.dark() ? 'lucideSun' : 'lucideMoon'" size="14" />
+    </button>
     <button class="loom-pill" [class.is-on]="terminal.open()" (click)="terminal.toggle()" [attr.aria-pressed]="terminal.open()" [attr.title]="T.term.open + ' (⌃`)'" [disabled]="!terminal.available()">
       <ng-icon name="lucideSquareTerminal" size="14" />{{ T.term.open }}
     </button>
@@ -103,7 +91,7 @@
           </div>
         }
       </div>
-      @for (g of sections; track g.label) {
+      @for (g of sections(); track g.label) {
         @if (!folded()) { <div class="loom-side-label">{{ g.label }}</div> } @else { <div class="loom-side-gap" aria-hidden="true"></div> }
         @for (n of g.items; track n.page) {
           <a class="loom-side-row" [href]="'#/' + n.page" [attr.aria-current]="route().page === n.page ? 'page' : null"
@@ -132,12 +120,14 @@
               @if (g.behind) { <span class="loom-status-dot is-need"></span> } @else if (g.ahead) { <span class="loom-count-pill is-you">{{ g.ahead }}</span> }
             </a>
           }
+          @if (projectSvc.project().sharedLink) {
           <a class="loom-side-card-row" href="#/today">
             <ng-icon name="lucideShare2" size="15" class="loom-icon" />
             <span class="min-w-0 flex-1"><span class="block font-medium">{{ T.shell.shareTitle }}</span>
               <span class="loom-hint block truncate text-xs">{{ repo.unshared() ? T.side.notShared(repo.unshared()!) : T.shell.upToDate }}</span></span>
             @if (repo.unshared()) { <span class="loom-status-dot is-need"></span> }
           </a>
+          }
         </div>
       } @else {
         <a class="loom-side-row" href="#/doctor" [attr.aria-current]="route().page === 'doctor' ? 'page' : null" [attr.title]="T.nav.doctor">

@@ -1,0 +1,146 @@
+{
+ "app.html": {
+  "layout": 36,
+  "inline": 0,
+  "proximity": 0,
+  "motion": 0
+ },
+ "screens/chat-answer.html": {
+  "layout": 51,
+  "inline": 0,
+  "proximity": 0,
+  "motion": 1
+ },
+ "screens/chat-panel.html": {
+  "layout": 354,
+  "inline": 0,
+  "proximity": 0,
+  "motion": 0
+ },
+ "screens/compare.html": {
+  "layout": 52,
+  "inline": 0,
+  "proximity": 0,
+  "motion": 0
+ },
+ "screens/compare.ts": {
+  "layout": 1,
+  "inline": 0,
+  "proximity": 0,
+  "motion": 0
+ },
+ "screens/cost-strip.html": {
+  "layout": 20,
+  "inline": 0,
+  "proximity": 0,
+  "motion": 0
+ },
+ "screens/cost.html": {
+  "layout": 154,
+  "inline": 0,
+  "proximity": 0,
+  "motion": 0
+ },
+ "screens/doctor.ts": {
+  "layout": 19,
+  "inline": 0,
+  "proximity": 0,
+  "motion": 0
+ },
+ "screens/figma-job.html": {
+  "layout": 6,
+  "inline": 0,
+  "proximity": 0,
+  "motion": 0
+ },
+ "screens/figma-plan.html": {
+  "layout": 121,
+  "inline": 0,
+  "proximity": 0,
+  "motion": 0
+ },
+ "screens/figma.html": {
+  "layout": 84,
+  "inline": 0,
+  "proximity": 0,
+  "motion": 0
+ },
+ "screens/flow-canvas.html": {
+  "layout": 86,
+  "inline": 0,
+  "proximity": 0,
+  "motion": 0
+ },
+ "screens/flow-map.ts": {
+  "layout": 24,
+  "inline": 0,
+  "proximity": 0,
+  "motion": 0
+ },
+ "screens/learn.html": {
+  "layout": 72,
+  "inline": 0,
+  "proximity": 0,
+  "motion": 0
+ },
+ "screens/preview.html": {
+  "layout": 160,
+  "inline": 0,
+  "proximity": 0,
+  "motion": 0
+ },
+ "screens/refresh-bar.ts": {
+  "layout": 9,
+  "inline": 0,
+  "proximity": 0,
+  "motion": 0
+ },
+ "screens/screens.html": {
+  "layout": 32,
+  "inline": 0,
+  "proximity": 0,
+  "motion": 0
+ },
+ "screens/sync.html": {
+  "layout": 309,
+  "inline": 0,
+  "proximity": 0,
+  "motion": 0
+ },
+ "screens/terminal-dock.html": {
+  "layout": 24,
+  "inline": 0,
+  "proximity": 0,
+  "motion": 0
+ },
+ "screens/ticket-docs.html": {
+  "layout": 15,
+  "inline": 0,
+  "proximity": 0,
+  "motion": 0
+ },
+ "screens/tickets.html": {
+  "layout": 187,
+  "inline": 0,
+  "proximity": 0,
+  "motion": 0
+ },
+ "screens/today.html": {
+  "layout": 134,
+  "inline": 0,
+  "proximity": 0,
+  "motion": 0
+ },
+ "screens/version-actions.html": {
+  "layout": 55,
+  "inline": 0,
+  "proximity": 0,
+  "motion": 0
+ },
+ "screens/workspace-view.html": {
+  "layout": 55,
+  "inline": 0,
+  "proximity": 0,
+  "motion": 0
+ }
+}
